@@ -1957,8 +1957,8 @@ function ivFreshCell(it){const f=ivFresh(it);if(f.st==='none')return '<span clas
 function itemBtn(it){if(PUB)return '';
  if(it.auto==='live')return '<span class="sub" title="線上排程每天自動更新,不用按">自動</span>';
  if(!it.chain||!it.chain.length)return '';
- const run=FS&&FS.chains?it.chain.some(n=>(FS.chains.find(x=>x.name===n)||{}).running):false,key=it.chain.join(',');
- return `<button type="button" class="btn sm" data-fchain="${esc(key)}" ${run||FBUSY?'disabled':''} title="跑「${esc(it.chain.map(chainLabel).join('」「'))}」整條抓取鏈">${FBUSY===key?'啟動…':run?'更新中':'更新'}</button>`}
+ const run=FS&&FS.chains?it.chain.some(n=>(FS.chains.find(x=>x.name===n)||{}).running):false,key=it.chain.join(','),ok=ivFresh(it).st==='ok';
+ return `<button type="button" class="btn sm" data-fchain="${esc(key)}" ${run||FBUSY?'disabled':''} title="${run&&ok?'這份已經是最新;同一條抓取鏈還在抓別的資料,跑完才能再按':'跑「'+esc(it.chain.map(chainLabel).join('」「'))+'」整條抓取鏈'}">${FBUSY===key?'啟動…':run&&!ok?'更新中':'更新'}</button>`}
 const ivHit=it=>{const q=DF.s.trim().toLowerCase();return (DF.fam==='all'||it.fam===DF.fam)&&(!q||[it.name,it.ds||'',...it.seg.map(s=>s.where||'')].join(' ').toLowerCase().includes(q))&&(!DF.late||ivFresh(it).st==='late')};
 const ivLate=xs=>xs.filter(it=>ivFresh(it).st==='late').length;
 function ivStatus(I){const F=FS&&FS.fresh,have=I.items.filter(ivHas);

@@ -504,36 +504,37 @@ tr.tr-cx>td{color:var(--mute)}
 .frow .nm{font-size:14px;font-weight:500;color:var(--ink);line-height:1.4}.frow .ds{font-size:12px;color:var(--ink2);line-height:1.5}
 .frow .lg{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 @media(max-width:760px){.frow{grid-template-columns:1fr}.frow .lg{white-space:normal;word-break:break-all}}
-.dtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.dtile{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card2);color:var(--ink);display:flex;flex-direction:column;gap:2px}
-.dtile b{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:22px;font-weight:500}.dtile span{font-size:13px;color:var(--ink2)}
-.dtile[aria-pressed="true"]{border-color:var(--ink2);box-shadow:inset 0 0 0 1px var(--ink2)}
-.dtile .sw{width:22px;height:6px;border-radius:3px;margin-bottom:4px}
-.dchips{display:flex;flex-wrap:wrap;gap:6px}
-.dchips button{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--panel);color:var(--ink2);cursor:pointer}
-.dchips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dfam{display:flex;flex-direction:column}
-.drow{display:grid;grid-template-columns:minmax(170px,1fr) minmax(220px,1.6fr) minmax(220px,1.4fr);gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line2)}
-.drow.axis{border-top:0;padding:0 0 4px}.drow .nm{font-size:14px;font-weight:500;color:var(--ink);line-height:1.4}
-.drow .ds{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:11px;color:var(--mute);word-break:break-all}
-.drow .use{font-size:12px;color:var(--ink2);line-height:1.5}
-.dtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.dtop:empty{display:none}#v-hub .btn.sm{padding:3px 10px;font-size:12px;min-height:0;white-space:nowrap}.dr-r .num{white-space:nowrap}
-.dfl{display:flex;align-items:flex-start;gap:10px}.dfl .lb{flex:none;width:2.6em;padding-top:6px;font-size:12px;color:var(--mute)}.dfl .dchips{flex:1;min-width:0}
-.dchips button b{font-weight:600;font-variant-numeric:tabular-nums;margin-left:2px}.dchips button .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.drow2{border-top:1px solid var(--line2);padding:8px 0}.dr-main{display:grid;grid-template-columns:minmax(190px,1.2fr) minmax(200px,1.8fr) 200px;gap:14px;align-items:center}.dr-main.axis{padding-bottom:4px}
-.dr-main .nm{font-size:14px;font-weight:500;color:var(--ink);line-height:1.5}.dr-r{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
-.dmore>summary{cursor:pointer;font-size:12px;color:var(--mute);list-style:none;width:fit-content}.dmore>summary::-webkit-details-marker{display:none}.dmore>summary::before{content:'▸ '}.dmore[open]>summary::before{content:'▾ '}
-.drow2 .dmore{margin-top:4px}.drow2 .use,.drow2 .ds{font-size:12px;color:var(--ink2);line-height:1.6;margin-top:4px;overflow-wrap:anywhere}.drow2 .dseg{margin-top:6px}
-.pill.qp1{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.pill.qp2{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.pill.qp3{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
-@media(max-width:760px){.dr-main{grid-template-columns:1fr;gap:6px}.dr-main.axis{display:none}.dr-r{justify-content:flex-start}#v-hub .btn.sm{min-height:44px}}
-.dupd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}.dupd .btn{padding:3px 10px;font-size:12px}
-.dbar{position:relative;height:14px;border-radius:4px;background:var(--panel2);overflow:hidden}
+/* 資料盤點:一句話狀態 + 一顆全部更新;清單依層級分段,每列 = 名稱・時間軸・到哪天・是否落後・更新鈕,點列看細節 */
+.iv-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.iv-status{margin:0;font-size:15px;line-height:1.7;color:var(--ink);max-width:70ch}.iv-status b{font-weight:600;font-variant-numeric:tabular-nums}.iv-status .ok{color:var(--ok)}.iv-status .late{color:var(--bad)}
+.iv-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.iv-prog>summary{cursor:pointer;width:fit-content}
+.iv-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.iv-tools input[type=search],.iv-tools select,.iv-tog{font:inherit;font-size:13px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--ink)}
+.iv-tools input[type=search]{flex:1 1 220px;min-width:0;max-width:340px}.iv-tools input[type=search]::placeholder{color:var(--ink2)}
+.iv-tog{cursor:pointer;color:var(--ink2)}.iv-tog[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.iv-tog:disabled{opacity:.5;cursor:default}
+.iv-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-left:auto;font-size:12px;color:var(--ink2)}.iv-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.iv-sec summary{list-style:none}.iv-sec summary::-webkit-details-marker{display:none}
+.hub .iv-sec>details>summary{align-items:center;gap:6px 12px;padding:0}.iv-sec>details[open]>summary{margin-bottom:10px}
+.iv-sec>details>summary .rule{flex:1 1 240px;min-width:0}.iv-sec .late{color:var(--bad)}
+.iv-grid,.hub .iv-row>summary.iv-grid{display:grid;grid-template-columns:12px minmax(200px,1.3fr) minmax(140px,1.4fr) 96px 92px 64px;gap:12px;align-items:center}
+.hub .iv-row>summary.iv-grid.miss{grid-template-columns:12px minmax(200px,1.3fr) 84px minmax(0,2.4fr)}
+.iv-row{border-top:1px solid var(--line2)}.hub .iv-row>summary{padding:7px 0}
+.iv-row .nm{font-size:14px;color:var(--ink);line-height:1.5;min-width:0;overflow-wrap:anywhere}.iv-row>summary:hover .nm{color:var(--acc)}
+.iv-row .dt{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.iv-row .st{font-size:12px;white-space:nowrap}.iv-row .ac{text-align:right}
+.iv-ok{color:var(--ok)}.iv-ok i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.iv-why{font-size:12px;color:var(--ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iv-body{display:flex;flex-direction:column;gap:6px;padding:2px 0 12px 24px;font-size:12px;color:var(--ink2);line-height:1.6;max-width:110ch;overflow-wrap:anywhere}.iv-body .k{color:var(--mute);margin-right:6px}
+#v-hub .btn.sm{padding:3px 10px;font-size:12px;min-height:0;white-space:nowrap}
+.dbar{position:relative;height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
 .dbar i{position:absolute;top:0;bottom:0}.dbar i.s-have{background:var(--ok)}.dbar i.s-can{background:var(--acc)}.dbar i.s-cant{background:var(--bad);opacity:.75}
 .dbar i.s-unk{background:repeating-linear-gradient(45deg,var(--mute2) 0 3px,transparent 3px 6px)}
 .dbar b{position:absolute;top:0;bottom:0;width:1px;background:var(--bg);opacity:.6}
 .dax{position:relative;height:14px;font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:11px;color:var(--mute)}.dax span{position:absolute;transform:translateX(-50%)}
-.dseg{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink2)}.dseg div{line-height:1.5}.dseg .num{color:var(--ink)}
-.dleg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink2);align-items:center}.dleg i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.dseg{display:flex;flex-direction:column;gap:3px}.dseg div{line-height:1.5}.dseg .num{color:var(--ink)}
+@media (max-width:760px){.hub .iv-row>summary.iv-grid{grid-template-columns:12px 1fr auto auto;gap:2px 10px}.iv-grid .nm{grid-column:2/-1}.iv-grid .dbar,.iv-grid.axis{display:none}.iv-row .dt{grid-column:2;text-align:left}
+ .hub .iv-row>summary.iv-grid.miss{grid-template-columns:12px 1fr}.iv-grid.miss>*{grid-column:2}.iv-why{white-space:normal}.iv-leg{margin-left:0}.iv-tools input[type=search]{max-width:none}#v-hub .btn.sm{min-height:44px}.iv-tools input[type=search],.iv-tools select,.iv-tog{height:44px}}
 @media (max-width:760px){.drow{grid-template-columns:1fr;gap:6px}.drow.axis{display:none}}
 /* ── 研究所 / 控制 共用 ── */
 .btn{font:inherit;font-size:13px;font-weight:500;padding:7px 14px;border-radius:8px;border:1px solid var(--btn);background:var(--panel2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.2;transition:background .15s,border-color .15s}
@@ -1921,76 +1922,103 @@ function hFactory(H){const F=H.factory;
  <section class="card pad" style="display:flex;flex-direction:column;gap:6px"><h2 class="h2">各家族表達式範例</h2><p class="sub" style="margin:0">每族挑 6 條較短、優先本地有資料的公式;報酬都還沒在我們這邊驗證。</p>${samp}</section>
  <section class="card pad"><details><summary><h2 class="h2">方法論全文</h2><span class="sub">封存文件・公式出處與流程</span></summary><div class="md">${mdh(F.md)}</div></details></section>`}
 // ── 資料盤點(hub.json 的 inventory,來源 research_lab/data/inventory.yaml)──
-const DST={have:['已抓','t-ok'],can:['可抓未抓','t-info'],cant:['抓不到','t-risk'],unk:['未知','t-disp']},DF={st:'all',fam:'all',q:0};
+const DST={have:['已抓','t-ok'],can:['可抓未抓','t-info'],cant:['抓不到','t-risk'],unk:['未知','t-disp']},DF={fam:'all',late:false,s:''};
 // 抓取啟動與進度(serve.py /api/fetch;鏈的定義在 research-trunk 的 research_lab/data/fetch_chains.json)
 let FS=null,FMSG='',FBUSY='';
 const fT=t=>t?t.slice(5,16):'';
 function fetchCard(){if(!FS)return '<p class="sub" style="margin:0">讀取抓取狀態…</p>';if(FS.error)return `<p class="sub" style="margin:0">讀不到抓取狀態:${esc(FS.error)}</p>`;
  const st=c=>c.running?['t-info','抓取中']:c.done_ts?['t-ok','完成 '+fT(c.done_ts)]:c.last_ts?['t-risk','中斷 '+fT(c.last_ts)]:['t-disp','還沒跑過'];
- const hint={latest:'頁首「全部更新到最新」跑的就是這幾條,多數幾分鐘到一小時。',backfill:'往回補平常沒在用的長歷史,會跑好幾天,和「更新到最新」共用 FinMind 額度。'};
+ const hint={latest:'「全部更新到最新」跑的就是這幾條,多數幾分鐘到一小時。',backfill:'往回補平常沒在用的長歷史,會跑好幾天,和「更新到最新」共用 FinMind 額度。'};
  return Object.entries(FS.groups).map(([g,gl])=>{const xs=FS.chains.filter(c=>c.group===g),run=xs.filter(c=>c.running).length,all=run===xs.length;
   return `<div class="fgrp"><div class="hd"><h3 class="h2">${esc(gl)}</h3>${g==='latest'?'':`<button type="button" class="btn" data-fetch="${g}" ${all||FBUSY?'disabled':''}>${FBUSY===g?'啟動中…':all?'全部在跑':run?'啟動其餘 '+(xs.length-run)+' 條':'開始'}</button>`}<span class="sub">${esc(hint[g]||'')}</span><span class="sub num">${run} / ${xs.length} 條在跑</span></div>
    ${xs.map(c=>{const [k,l]=st(c);return `<div class="frow"><div><div class="nm">${esc(c.label)}</div><div class="ds">${esc(c.detail)}</div></div><div><span class="pill ${k}">${esc(l)}</span>${c.running&&c.step?` <span class="sub num">第 ${c.step} / ${c.steps} 步</span>`:''}</div><div class="lg" title="${esc(c.last)}">${c.running&&c.cmd?esc(c.cmd)+'・':''}${esc(c.last||'—')}</div></div>`}).join('')}</div>`}).join('')}
 async function loadFetch(){if(PUB)return;try{FS=await (await fetch('api/fetch?'+Date.now())).json()}catch(e){FS={error:e.message}}const b=$('#fetchbody');if(b)b.innerHTML=fetchCard();paintItemBtns()}
 setInterval(()=>{if(curV==='lab'&&curL==='data'&&!document.hidden)loadFetch()},10000);
-$('#v-hub').addEventListener('click',async e=>{const t=e.target.closest('[data-fetch],[data-fchain]');if(!t||FBUSY)return;const g=t.dataset.fetch,cs=t.dataset.fchain;FBUSY=g||cs;FMSG='';paintItemBtns();
- try{const j=await opPost('api/fetch',g?{group:g}:{chains:cs.split(',')});FMSG=`${g?FS.groups[g]:'單項更新('+cs.split(',').map(chainLabel).join('、')+')'}:啟動 ${j.started.length} 條${j.already.length?`、${j.already.length} 條本來就在跑`:''}。`}catch(err){FMSG='啟動失敗:'+err.message}
+$('#v-hub').addEventListener('click',async e=>{const t=e.target.closest('[data-fetch],[data-fchain]');if(!t)return;e.preventDefault();if(FBUSY)return;
+ const g=t.dataset.fetch,cs=t.dataset.fchain;FBUSY=g||cs;FMSG='';paintItemBtns();
+ try{const j=await opPost('api/fetch',g?{group:g}:{chains:cs.split(',')});FMSG=`已啟動 ${j.started.length} 條${j.already.length?`、${j.already.length} 條本來就在跑`:''}`}catch(err){FMSG='啟動失敗:'+err.message}
  FBUSY='';await loadFetch()});
-// 資料盤點每一列的「更新這份」:按下去起那一項所在的整條鏈(同鏈的其他資料一起更新)
 const chainLabel=n=>{const c=FS&&FS.chains&&FS.chains.find(x=>x.name===n);return c?c.label:n};
+const ivHas=it=>it.seg.some(s=>s.st==='have'),ivUpd=it=>!!((it.chain&&it.chain.length)||it.auto==='live');
+const qChains=(I,q)=>[...new Set(I.items.filter(it=>(it.q||4)===q).flatMap(it=>it.chain||[]))];
+// 多久沒動算落後(天):data = 資料日期對最新交易日;fetched = 事件表與清單,看最後一次抓的日期對今天
+const IV_LIM={data:{D:3,W:9,M:75,Q:190},fetched:{D:4,W:9,M:40,Q:40}};
+// 每份資料實際到哪天:用量到的(FS.fresh,research_lab/data/freshness.py),沒有才退回 inventory.yaml 手寫的 to
+function ivFresh(it){const F=FS&&FS.fresh&&FS.fresh.items?FS.fresh:null,m=F&&F.items[it.name],hv=it.seg.filter(s=>s.st==='have').map(s=>String(s.to)).sort().pop();
+ let d=m?m.d:hv;const k=m?m.k:'data';if(!d)return {st:'none'};
+ if(m&&k==='fetched'&&it.chain&&FS.chains){const dn=it.chain.map(n=>((FS.chains.find(x=>x.name===n)||{}).done_ts||'').slice(0,10)).sort()[0];if(dn&&dn>d)d=dn}
+ if(!m||!ivUpd(it))return {d,k,st:'na'};
+ const lag=Math.round((Date.parse(k==='fetched'?F.today:F.ref)-Date.parse(d))/864e5);
+ return {d,k,lag,st:lag>IV_LIM[k][it.freq||'D']?'late':'ok'}}
+const ivD=d=>d.slice(0,4)===String(new Date().getFullYear())?d.slice(5):d;
+function ivFreshCell(it){const f=ivFresh(it);if(f.st==='none')return '<span class="dt"></span><span class="st"></span>';
+ const dt=`<span class="dt" title="${f.k==='fetched'?'事件表或清單:最後一次抓的日期':'資料到這一天'}">${f.k==='fetched'?esc(ivD(f.d))+' 抓':'到 '+esc(ivD(f.d))}</span>`;
+ return dt+(f.st==='late'?`<span class="st"><span class="pill t-risk">落後 ${f.lag} 天</span></span>`:f.st==='ok'?'<span class="st iv-ok"><i></i>最新</span>':`<span class="st sub">${ivUpd(it)?'':'不更新'}</span>`)}
 function itemBtn(it){if(PUB)return '';
  if(it.auto==='live')return '<span class="sub" title="線上排程每天自動更新,不用按">自動</span>';
  if(!it.chain||!it.chain.length)return '';
- const cs=FS&&FS.chains?it.chain.map(n=>FS.chains.find(x=>x.name===n)).filter(Boolean):[];
- const run=cs.some(c=>c.running),done=cs.map(c=>c.done_ts).filter(Boolean).sort()[0],key=it.chain.join(',');
- return `<button type="button" class="btn sm" data-fchain="${esc(key)}" ${run||FBUSY?'disabled':''} title="跑「${esc(it.chain.map(chainLabel).join('」「'))}」整條鏈${done?'・上次完成 '+fT(done):''}">${FBUSY===key?'啟動中…':run?'更新中…':'更新'}</button>`}
-function topBar(){if(PUB)return '';const xs=FS&&FS.chains?FS.chains.filter(c=>c.group==='latest'):[],run=xs.filter(c=>c.running).length,bad=xs.filter(c=>!c.running&&!c.done_ts&&c.last_ts).length,last=xs.map(c=>c.done_ts).filter(Boolean).sort().pop();
- const st=!FS?'讀取中…':FS.error?'讀不到抓取狀態':run?`${run} / ${xs.length} 條在跑`:`上次完成 ${fT(last)||'—'}`;
- return `<button type="button" class="btn pri" data-fetch="latest" ${FBUSY||(xs.length&&run===xs.length)?'disabled':''}>${FBUSY==='latest'?'啟動中…':xs.length&&run===xs.length?'更新中…':'全部更新到最新'}</button><span class="sub num">${esc(st)}${bad?`・${bad} 條中斷`:''}</span>${FMSG?`<span class="sub">${esc(FMSG)}</span>`:''}`}
-function tierInfo(I){const Q=(I.quadrants||[]).find(x=>x.id===DF.q);if(!Q)return '';const cs=qChains(I,Q.id),key=cs.join(','),run=FS&&FS.chains?cs.filter(n=>(FS.chains.find(x=>x.name===n)||{}).running).length:0;
- return `<span class="sub">${esc(Q.rule)}</span>${PUB||!cs.length?'':`<button type="button" class="btn sm" data-fchain="${esc(key)}" ${FBUSY||run===cs.length?'disabled':''}>${FBUSY===key?'啟動中…':run===cs.length?'更新中…':'更新這一級'}</button>`}`}
-function paintItemBtns(){if(!HUB||!HUB.inventory)return;const m=new Map(HUB.inventory.items.map(it=>[it.name,it]));
- const t=$('#dtop');if(t)t.innerHTML=topBar();const q=$('#dqinfo');if(q)q.innerHTML=tierInfo(HUB.inventory);
- document.querySelectorAll('#dlist [data-upd]').forEach(el=>{const it=m.get(el.dataset.upd);if(it)el.innerHTML=itemBtn(it)})}
+ const run=FS&&FS.chains?it.chain.some(n=>(FS.chains.find(x=>x.name===n)||{}).running):false,key=it.chain.join(',');
+ return `<button type="button" class="btn sm" data-fchain="${esc(key)}" ${run||FBUSY?'disabled':''} title="跑「${esc(it.chain.map(chainLabel).join('」「'))}」整條抓取鏈">${FBUSY===key?'啟動…':run?'更新中':'更新'}</button>`}
+const ivHit=it=>{const q=DF.s.trim().toLowerCase();return (DF.fam==='all'||it.fam===DF.fam)&&(!q||[it.name,it.ds||'',...it.seg.map(s=>s.where||'')].join(' ').toLowerCase().includes(q))&&(!DF.late||ivFresh(it).st==='late')};
+const ivLate=xs=>xs.filter(it=>ivFresh(it).st==='late').length;
+function ivStatus(I){const F=FS&&FS.fresh,have=I.items.filter(ivHas);
+ if(PUB||!F||!F.ref)return `<p class="iv-status">已有 <b>${have.length}</b> 份資料,還沒有的 <b>${I.items.length-have.length}</b> 份。</p>`;
+ const late=ivLate(have),ok=have.filter(it=>ivFresh(it).st==='ok').length;
+ return `<p class="iv-status">最新交易日 <b>${esc(F.ref)}</b>。會更新的 <b>${ok+late}</b> 份資料裡,<b class="ok">${ok} 份最新</b>${late?`、<b class="late">${late} 份落後</b>`:',沒有落後的'}。</p>`}
+function ivAct(){if(PUB)return '';const xs=FS&&FS.chains?FS.chains.filter(c=>c.group==='latest'):[],run=xs.filter(c=>c.running).length,all=xs.length&&run===xs.length;
+ return `${FMSG?`<span class="sub">${esc(FMSG)}</span>`:''}<button type="button" class="btn pri" data-fetch="latest" ${FBUSY||all?'disabled':''}>${FBUSY==='latest'?'啟動中…':all?'更新中…':run?'全部更新(其餘 '+(xs.length-run)+' 條)':'全部更新到最新'}</button>`}
+function ivProg(){if(!FS)return '抓取進度:讀取中…';if(FS.error)return '抓取進度:讀不到('+esc(FS.error)+')';
+ const xs=FS.chains.filter(c=>c.group==='latest'),run=xs.filter(c=>c.running).length,bad=xs.filter(c=>!c.running&&!c.done_ts&&c.last_ts).length,last=xs.map(c=>c.done_ts).filter(Boolean).sort().pop();
+ return `抓取進度:${run?`${run} / ${xs.length} 條在跑`:`上次完成 ${fT(last)||'—'}`}${bad?`・${bad} 條中斷`:''}${FS.fresh&&FS.fresh.time?`・日期量測於 ${FS.fresh.time.slice(11,16)}`:''}`}
+function ivLateBtn(I){const n=ivLate(I.items.filter(ivHas));return `<button type="button" class="iv-tog" data-ivlate aria-pressed="${DF.late}" ${n||DF.late?'':'disabled'}>只看落後 ${n}</button>`}
+function ivTierCount(xs){const l=ivLate(xs);return `${xs.length} 份${l?`・<span class="late">${l} 份落後</span>`:''}`}
+function ivTierBtn(I,q){if(PUB)return '';const cs=qChains(I,q);if(!cs.length)return '';const key=cs.join(','),run=FS&&FS.chains?cs.filter(n=>(FS.chains.find(x=>x.name===n)||{}).running).length:0;
+ return `<button type="button" class="btn sm" data-fchain="${esc(key)}" ${FBUSY||run===cs.length?'disabled':''} title="跑這一級用到的 ${cs.length} 條抓取鏈">${FBUSY===key?'啟動…':run===cs.length?'更新中':'更新這一級'}</button>`}
+// 每 10 秒抓取狀態回來時只換會變的格子(日期、落後、按鈕、計數),不重畫清單,展開中的細節不會被收起來
+function paintItemBtns(){if(!HUB||!HUB.inventory)return;const I=HUB.inventory,m=new Map(I.items.map(it=>[it.name,it])),put=(id,h)=>{const el=$(id);if(el)el.innerHTML=h};
+ put('#ivstatus',ivStatus(I));put('#ivact',ivAct());put('#ivprog',ivProg());put('#ivlate',ivLateBtn(I));
+ document.querySelectorAll('#dlist [data-fr]').forEach(el=>{const it=m.get(el.dataset.fr);if(it)el.innerHTML=ivFreshCell(it)});
+ document.querySelectorAll('#dlist [data-upd]').forEach(el=>{const it=m.get(el.dataset.upd);if(it)el.innerHTML=itemBtn(it)});
+ document.querySelectorAll('#dlist [data-tq]').forEach(el=>{const q=+el.dataset.tq;el.innerHTML=ivTierCount(I.items.filter(it=>ivHas(it)&&(it.q||4)===q&&ivHit(it)))});
+ document.querySelectorAll('#dlist [data-tb]').forEach(el=>{el.innerHTML=ivTierBtn(I,+el.dataset.tb)})}
 function hData(H){const I=H.inventory;
  if(!I)return `<section class="card pad"><div class="md">${H.data_md?mdh(H.data_md):'還沒有資料盤點(research_lab/data/inventory.yaml)。'}</div></section>`;
- const n=k=>I.items.filter(it=>it.seg.some(s=>s.st===k)).length,SW={have:'var(--ok)',can:'var(--acc)',cant:'var(--bad)',unk:'repeating-linear-gradient(45deg,var(--mute2) 0 3px,transparent 3px 6px)'};
- const tiers=(I.quadrants||[]).map(Q=>`<button type="button" data-dq="${Q.id}" aria-pressed="${DF.q===Q.id}">${esc(Q.name)} <b>${I.items.filter(it=>it.q===Q.id).length}</b></button>`).join('');
- const sts=Object.entries(DST).map(([k,[l]])=>`<button type="button" data-dst="${k}" aria-pressed="${DF.st===k}"><i class="sw" style="background:${SW[k]}"></i>${l} <b>${n(k)}</b></button>`).join('');
- const fams=[['all','全部'],...I.families.map(f=>[f.id,f.name])].map(([k,l])=>`<button type="button" data-dfam="${k}" aria-pressed="${DF.fam===k}">${esc(l)}</button>`).join('');
- return `<section class="card pad" style="display:flex;flex-direction:column;gap:12px"><div class="between"><h2 class="h2">資料盤點</h2><span class="sub">${esc(I.asof)} 實測・${I.items.length} 項</span></div>
-  ${PUB?'':`<div class="dtop" id="dtop">${topBar()}</div>`}
-  ${tiers?`<div class="dfl"><span class="lb">層級</span><div class="dchips">${tiers}</div></div><div class="dtop" id="dqinfo">${tierInfo(I)}</div>`:''}
-  <div class="dfl"><span class="lb">狀態</span><div class="dchips">${sts}</div></div>
-  <div class="dfl"><span class="lb">分類</span><div class="dchips">${fams}</div></div>
-  <p class="sub" style="margin:0">橫條是 ${I.axis[0].slice(0,4)}–${I.axis[1].slice(0,4)} 的時間軸,顏色同上面的狀態。右邊是已抓到哪一天;「更新」會跑那份資料所在的整條抓取鏈,「自動」是線上每天自己更新。</p></section>
+ const SW={have:'var(--ok)',can:'var(--acc)',cant:'var(--bad)',unk:'repeating-linear-gradient(45deg,var(--mute2) 0 3px,transparent 3px 6px)'};
+ return `<section class="card pad" style="display:flex;flex-direction:column;gap:14px">
+  <div class="iv-head"><div id="ivstatus">${ivStatus(I)}</div><div class="iv-act" id="ivact">${ivAct()}</div></div>
+  ${PUB?'':`<details class="iv-prog"><summary class="sub" id="ivprog">${ivProg()}</summary><div id="fetchbody" style="margin-top:10px">${fetchCard()}</div></details>`}
+  <div class="iv-tools"><input type="search" data-ivs placeholder="找資料:名稱、來源、檔案位置" value="${esc(DF.s)}" aria-label="搜尋資料"><span id="ivlate">${ivLateBtn(I)}</span>
+   <select data-ivfam aria-label="分類"><option value="all">全部分類</option>${I.families.map(f=>`<option value="${esc(f.id)}"${DF.fam===f.id?' selected':''}>${esc(f.name)}</option>`).join('')}</select>
+   <span class="iv-leg">${Object.entries(DST).map(([k,[l]])=>`<span><i style="background:${SW[k]}"></i>${l}</span>`).join('')}</span></div></section>
  <div id="dlist" style="display:flex;flex-direction:column;gap:12px">${dataList(I)}</div>
- ${PUB?'':`<section class="card pad"><details class="dmore"><summary>每條抓取鏈的進度、補抓歷史</summary><div id="fetchbody" style="margin-top:10px">${fetchCard()}</div></details></section>`}
  ${H.data_md?`<section class="card pad"><div class="md">${mdh(H.data_md)}</div></section>`:''}`}
-// 四象限(inventory.yaml 每項的 q;緊急 = 每天在用,重要 = 量不多、好抓、資訊量高)
-const qChains=(I,q)=>[...new Set(I.items.filter(it=>it.q===q).flatMap(it=>it.chain||[]))];
 function dataList(I){const t0=Date.parse(I.axis[0]),t1=Date.parse(I.axis[1]),x=d=>Math.max(0,Math.min(100,(Date.parse(d)-t0)/(t1-t0)*100));
  const ym=d=>String(d).slice(0,7),yrs=[2005,2010,2015,2020,2025].filter(y=>Date.parse(y+'-01-01')>=t0);
  const ticks=yrs.map(y=>`<b style="left:${x(y+'-01-01')}%"></b>`).join('');
- const axis=`<div class="dr-main axis"><span></span><div class="dax">${yrs.map(y=>`<span style="left:${x(y+'-01-01')}%">${y}</span>`).join('')}</div><span></span></div>`;
- const row=it=>{const segs=[...it.seg].sort((a,b)=>String(a.from)<String(b.from)?-1:1);
+ const axis=`<div class="iv-grid axis" aria-hidden="true"><span></span><span></span><div class="dax">${yrs.map(y=>`<span style="left:${x(y+'-01-01')}%">${y}</span>`).join('')}</div><span></span><span></span><span></span></div>`;
+ const sorted=it=>[...it.seg].sort((a,b)=>String(a.from)<String(b.from)?-1:1);
+ const segTxt=segs=>`<div class="dseg">${segs.map(s=>`<div><span class="pill ${DST[s.st][1]}">${DST[s.st][0]}</span> <span class="num">${esc(ym(s.from))} → ${esc(ym(s.to))}</span>${s.where?` ${esc(s.where)}`:''}${s.note?`・${esc(s.note)}`:''}</div>`).join('')}</div>`;
+ const body=(it,segs)=>`<div class="iv-body">${it.use?`<div><span class="k">用途</span>${esc(it.use)}</div>`:''}${it.ds?`<div><span class="k">來源</span>${esc(it.ds)}${it.src_first?`(最早 ${esc(it.src_first)})`:''}</div>`:''}
+   ${ivHas(it)?`<div><span class="k">更新</span>${it.auto==='live'?'線上排程每天自動更新':it.chain&&it.chain.length?`按「更新」會跑「${esc(it.chain.map(chainLabel).join('」「'))}」整條抓取鏈,同一條鏈的其他資料一起更新`:'沒有一鍵更新(手動下載、一次性清單,或來源已停)'}</div>`:''}${segTxt(segs)}</div>`;
+ const row=it=>{const segs=sorted(it);
   const bar=segs.map(s=>{const a=x(s.from),w=Math.max(x(s.to)-a,.8);return `<i class="s-${s.st}" style="left:${a}%;width:${w}%" title="${esc(DST[s.st][0])} ${esc(ym(s.from))} → ${esc(ym(s.to))}"></i>`}).join('');
-  const txt=segs.map(s=>`<div><span class="pill ${DST[s.st][1]}">${DST[s.st][0]}</span> <span class="num">${esc(ym(s.from))} → ${esc(ym(s.to))}</span>${s.where?` <span class="sub">${esc(s.where)}</span>`:''}${s.note?` <span class="sub">・${esc(s.note)}</span>`:''}</div>`).join('');
-  const hv=segs.filter(s=>s.st==='have').map(s=>String(s.to)).sort().pop(),ls=segs[segs.length-1].st;
-  const sum=hv?`<span class="num">到 ${esc(hv)}</span>`:`<span class="pill ${DST[ls][1]}">${DST[ls][0]}</span>`;
-  return `<div class="drow2"><div class="dr-main"><div class="nm">${esc(it.name)}${it.q&&it.q<4?` <span class="pill qp${it.q}">${['','緊急且重要','重要','每天用'][it.q]}</span>`:''}${it.tag==='fetching'?' <span class="pill t-disp">抓取中</span>':''}</div>
-   <div class="dbar">${bar}${ticks}</div><div class="dr-r">${sum}<span data-upd="${esc(it.name)}">${itemBtn(it)}</span></div></div>
-   <details class="dmore"><summary>細節</summary>${it.use?`<div class="use">用途:${esc(it.use)}</div>`:''}<div class="ds">${esc(it.ds||'')}${it.src_first?`・來源最早 ${esc(it.src_first)}`:''}</div><div class="dseg">${txt}</div></details></div>`};
- const out=I.families.filter(f=>DF.fam==='all'||DF.fam===f.id).map(f=>{const xs=I.items.filter(it=>it.fam===f.id&&(DF.st==='all'||it.seg.some(s=>s.st===DF.st))&&(!DF.q||it.q===DF.q));if(!xs.length)return '';
-   const flt=DF.st!=='all'||DF.fam!=='all'||!!DF.q;
-   return `<section class="card pad dfam"><details${flt?' open':''}><summary><h3 class="h2">${esc(f.name)}</h3><span class="num sub">${xs.length} 項</span></summary>${axis}${xs.map(row).join('')}</details></section>`}).join('');
- return out||'<section class="card pad"><p class="sub" style="margin:0">這個條件沒有資料。</p></section>'}
-$('#v-hub').addEventListener('click',e=>{const t=e.target.closest('[data-dst],[data-dfam],[data-dq]');if(!t||!HUB||!HUB.inventory)return;
- if(t.dataset.dq)DF.q=DF.q===+t.dataset.dq?0:+t.dataset.dq;else if(t.dataset.dst)DF.st=DF.st===t.dataset.dst?'all':t.dataset.dst;else DF.fam=t.dataset.dfam;
- document.querySelectorAll('#v-hub [data-dq]').forEach(b=>b.setAttribute('aria-pressed',DF.q===+b.dataset.dq));const qi=$('#dqinfo');if(qi)qi.innerHTML=tierInfo(HUB.inventory);
- document.querySelectorAll('#v-hub [data-dst]').forEach(b=>b.setAttribute('aria-pressed',DF.st===b.dataset.dst));
- document.querySelectorAll('#v-hub [data-dfam]').forEach(b=>b.setAttribute('aria-pressed',DF.fam===b.dataset.dfam));
- $('#dlist').innerHTML=dataList(HUB.inventory)});
+  return `<details class="iv-row"><summary class="iv-grid"><span class="nm">${esc(it.name)}${it.tag==='fetching'||it.seg.some(g=>g.tag==='fetching')?' <span class="pill t-disp">補抓中</span>':''}</span>
+   <div class="dbar">${bar}${ticks}</div><span data-fr="${esc(it.name)}" style="display:contents">${ivFreshCell(it)}</span><span class="ac" data-upd="${esc(it.name)}">${itemBtn(it)}</span></summary>${body(it,segs)}</details>`};
+ const miss=it=>{const segs=sorted(it),g=segs[segs.length-1];
+  return `<details class="iv-row"><summary class="iv-grid miss"><span class="nm">${esc(it.name)}</span><span><span class="pill ${DST[g.st][1]}">${DST[g.st][0]}</span></span><span class="iv-why">${esc(g.note||'')}</span></summary>${body(it,segs)}</details>`};
+ const xs=I.items.filter(ivHit),flt=!!DF.s.trim()||DF.fam!=='all'||DF.late,rank=it=>ivFresh(it).st==='late'?0:1;
+ const Q=I.quadrants||[{id:4,name:'全部資料',rule:''}];
+ const secs=Q.map(q=>{const its=xs.filter(it=>ivHas(it)&&(it.q||4)===q.id).sort((a,b)=>rank(a)-rank(b));if(!its.length)return '';
+  return `<section class="card pad iv-sec"><details${q.id<4||flt||Q.length===1?' open':''}><summary><h3 class="h2">${esc(q.name)}</h3><span class="num sub" data-tq="${q.id}">${ivTierCount(its)}</span>
+   <span class="sub rule">${esc(q.rule||'')}</span><span data-tb="${q.id}">${ivTierBtn(I,q.id)}</span></summary>${axis}${its.map(row).join('')}</details></section>`}).join('');
+ const ms=['can','unk','cant'].flatMap(k=>xs.filter(it=>!ivHas(it)&&sorted(it).pop().st===k)),cnt=k=>ms.filter(it=>sorted(it).pop().st===k).length;
+ const msec=ms.length?`<section class="card pad iv-sec"><details${flt&&!DF.late?' open':''}><summary><h3 class="h2">還沒有的資料</h3><span class="num sub">${ms.length} 份</span>
+   <span class="sub rule">${['can','unk','cant'].filter(cnt).map(k=>`${DST[k][0]} ${cnt(k)}`).join('・')}</span></summary>${ms.map(miss).join('')}</details></section>`:'';
+ return secs+msec||'<section class="card pad"><p class="sub" style="margin:0">沒有符合的資料。</p></section>'}
+const ivRedraw=()=>{if(HUB&&HUB.inventory){$('#dlist').innerHTML=dataList(HUB.inventory)}};
+$('#v-hub').addEventListener('click',e=>{const t=e.target.closest('[data-ivlate]');if(!t)return;DF.late=!DF.late;t.setAttribute('aria-pressed',DF.late);ivRedraw()});
+$('#v-hub').addEventListener('input',e=>{if(e.target.matches('[data-ivs]')){DF.s=e.target.value;ivRedraw()}});
+$('#v-hub').addEventListener('change',e=>{if(e.target.matches('[data-ivfam]')){DF.fam=e.target.value;ivRedraw()}});
 // ── 操盤手分頁(data/trader_<日>.json,由 core/trader_api.export_day 寫)──
 const TZH={am:'早盤',open:'盤中檢查',pre_close:'收盤前',post:'盤後檢查'},KZH={buy:'買',sell:'賣',short:'現沖賣'},
  SZH={sent:'已送出',failed:'失敗',refused:'拒送',unknown:'未知',sending:'送出中'},
@@ -2395,11 +2423,12 @@ $('#v-hub').addEventListener('click',async e=>{const b=e.target.closest('button[
 // ---- 盤勢溫度計(data/thermo_env.json 由 research-trunk 的 research_lab/hub/thermo_env.py 每晚溫度更新後產生)----
 // 資金(央行 M1B 年增率減 M2 年增率,比 3 個月前;小於 0 = 在退)× 位階(中期溫度 20 / 80)× 指數對 20 日均線 → 順風偏冷 / 順風 / 逆風 / 逆風且弱
 // 頁面由上到下:今天(等級、四格、三個讀數、怎麼會換格)→ 歷史圖(底色 = 當天等級,下方 = 資金、短中長三尺度溫度,讀 TH = thermo.json;拖曳框選放大、雙擊還原)
-// → 怎麼讀(名詞與四個等級的說明,統計由 thermo_env.py 每晚重算)→ 摺疊區(原本頁面的其餘內容)
+// → 怎麼讀(名詞與四個等級的說明,統計由 thermo_env.py 每晚重算)→ 摺疊區(原本的溫度圖、圖例、各指標讀數)
+// 原本頁面的短中長溫度卡、過熱訊號、酷寒訊號(#th_cards,thInfo 畫)搬進這張卡的 #te_slot;滑過歷史圖時跟著換日期
 let TE=null,TEk='1y',TEh=null,TEr=null,TEd=null,THopen=false;
 const TEN=['順風偏冷','順風','逆風','逆風且弱'],TEC=['#2a78d6','#2e9d6b','#eb8a1e','#d63c3c'],TEA=[.42,.13,.30,.34];
 function thFold(box){const s=$('#th_env').nextElementSibling;if(!s||s.id==='th_old')return;const d=document.createElement('details');d.id='th_old';d.open=THopen;
- d.innerHTML='<summary class="sub" style="cursor:pointer;padding:8px 2px">更多:短中長溫度的細節(過熱亮燈、各指標讀數)</summary>';s.before(d);d.append(s);d.ontoggle=()=>{THopen=d.open;if(d.open)thDraw()}}
+ d.innerHTML='<summary class="sub" style="cursor:pointer;padding:8px 2px">更多:原本的溫度圖(趨勢翻向標記、亮燈期間底色)、圖例、各指標讀數</summary>';s.before(d);d.append(s);d.ontoggle=()=>{THopen=d.open;if(d.open)thDraw()}}
 async function thEnv(){if(!$('#th_env'))return;if(!TE){try{TE=await (await fetch('data/thermo_env.json?'+Date.now())).json()}catch(e){return}}
  const el=$('#th_env');if(!el)return;const E=TE,R='#d63c3c',G='#2e9d6b',B='#2a78d6',sg=(v,d)=>(v>0?'+':'')+v.toFixed(d),lc=TEC[TEN.indexOf(E.level)]||'var(--ink)',md=s=>+s.slice(5,7)+'/'+ +s.slice(8,10);
  const out=E.liq.out,below=E.ma.below,t=E.temp.value,hot=t>=80,cold=t<=20,ma=Math.round(E.ma.ma20).toLocaleString(),nm=(+E.asof.slice(5,7))%12+1;
@@ -2412,32 +2441,38 @@ async function thEnv(){if(!$('#th_env'))return;if(!TE){try{TE=await (await fetch
  const LV=[['資金沒有在退,位階不冷。','錢還在場內,多數時間都在這一格。'],['資金在退,收盤還在 20 日均線上,位階不到 80。','錢在離開,但指數還撐著。'],['資金沒有在退,而且位階在 20 以下。','錢還在場內,價格卻被打到很冷。'],['資金在退,而且收盤跌破 20 日均線,或位階還在 80 以上。','錢在離開,指數也轉弱了,或是價格還很熱。']];
  const lrow=(i,j)=>{const k=TEN[i],s=S[k];return `<div style="display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line2)"><b style="flex:0 0 96px;color:${TEC[i]};white-space:nowrap">${chip(i)}${k}</b><span style="flex:1 1 260px">${LV[j][0]}<span class="sub" style="font-size:13px"> ${LV[j][1]}</span></span>${s?`<span class="sub num" style="flex:0 0 auto;font-size:13px">${Math.round(s.share*100)}% 的日子・期間指數年化 <b style="color:var(--ink)">${sg(s.ann*100,0)}%</b></span>`:''}</div>`};
  const term=(a,b)=>`<div style="display:flex;flex-wrap:wrap;gap:2px 16px;padding:7px 0"><b style="flex:0 0 96px;white-space:nowrap">${a}</b><span style="flex:1 1 260px">${b}</span></div>`;
+ const tc=$('#th_cards');
  el.innerHTML=`<section class="card pad" style="margin-bottom:12px"><div class="between" style="align-items:baseline;margin-bottom:14px"><h2 class="h2" style="font-size:20px">盤勢溫度計</h2><div class="sub">資料到 ${E.asof}・每晚 21:00 更新・資金用 ${E.liq.month} 的數字${E.liq.stale?'(央行新月份還沒抓到)':''}</div></div>
   <div style="display:flex;flex-wrap:wrap;gap:14px 44px;align-items:center">
   <div style="flex:0 1 250px;min-width:170px"><div style="font-size:30px;font-weight:600;line-height:1.3;color:${lc}">${E.level}</div><div style="font-size:14px;margin-top:2px">${say}</div><div class="sub num" style="margin-top:4px">第 ${E.days} 個交易日(${md(E.since)} 起)</div></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1 1 220px;max-width:320px"><span class="sub" style="text-align:center;font-size:12px">資金沒退</span><span class="sub" style="text-align:center;font-size:12px">資金在退</span>${[1,2,0,3].map(i=>tile(TEN[i])).join('')}</div>
   <div style="display:grid;grid-template-columns:1fr auto 56px;flex:1 1 240px;max-width:360px;font-size:14px">${row('資金',sg(E.liq.value,2),out?'在退':'沒退',out?R:G)}${row('20 日均線',sg(E.ma.gap*100,1)+'%',below?'跌破':'站上',below?R:G)}${row('位階',t,E.temp.state,cold?B:hot?R:'var(--mute)',1)}</div></div>
   <div class="sub" style="font-size:13px;margin-top:14px;line-height:1.7"><b style="color:var(--ink);font-weight:500">怎麼會換格</b>　${chg.join('・')}</div>
+  <div id="te_slot"></div>
   ${E.hist?`<div class="between" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line2);align-items:center;gap:8px;flex-wrap:wrap"><div class="sub num" id="te_ro" style="min-height:20px"></div><div class="seg" id="te_rg"></div></div>
   <canvas id="te_cv" style="width:100%;display:block;margin-top:8px;touch-action:pan-y;cursor:crosshair"></canvas>
-  <div class="sub" style="font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px">${TEN.map((k,i)=>`<span>${chip(i,4)}${k}</span>`).join('')}<span>虛線 = 20 日均線</span><span>資金:綠 沒退、紅 在退</span><span>短 / 中 / 長 = 約 3 週 / 3 個月 / 3 年的溫度,藍 冷 → 紅 熱</span><span class="m-hide">拖曳框選放大,雙擊還原</span></div>`:''}</section>
+  <div class="sub" style="font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px">${TEN.map((k,i)=>`<span>${chip(i,4)}${k}</span>`).join('')}<span>虛線 = 20 日均線</span><span><b style="color:#e8890c">━</b> 過熱・<b style="color:#1f6fd1">━</b> 酷寒</span><span><b style="color:#d62728">▼</b> 過熱亮燈(紅 = 之後真的跌 15%、灰 = 誤報、橘 = 進行中)</span><span><b style="color:#1f6fd1">▲</b> 酷寒+下跌爆量・<b style="color:#1f6fd1">△</b> 單一尺度酷寒+下跌爆量</span><span><b style="color:#2e9e6b">◆</b> 國安基金進場</span><span>資金:綠 沒退、紅 在退</span><span>短 / 中 / 長 = 約 3 週 / 3 個月 / 3 年的溫度,藍 冷 → 紅 熱</span><span class="m-hide">拖曳框選放大,雙擊還原</span></div>`:''}</section>
   <section class="card pad" style="margin-bottom:12px;font-size:14px;line-height:1.65"><h2 class="h2" style="font-size:16px;margin-bottom:6px">怎麼讀</h2>
   ${term('順風 / 逆風','看<b>資金</b>:央行每月公布的 M1B 年增率減 M2 年增率,和 3 個月前比。變大 = 活錢留在場內,順風;變小 = 活錢轉回定存、在離開,逆風。')}
   ${term('偏冷','看<b>位階</b>:中期溫度,0 到 100,指數和籌碼相對自己近期歷史的冷熱。20 以下算冷,80 以上算熱。順風的時候變冷,才叫偏冷。')}
   ${term('弱','看 <b>20 日均線</b>:逆風的時候,收盤跌破 20 日均線就算弱。逆風而位階還在 80 以上,也算弱。')}
+  ${term('短 / 中 / 長','約 3 週、3 個月、3 年三種時間尺度各算一個溫度,0 到 100,越高越熱。分五級:<b>酷寒</b> 20 以下、<b>冰</b> 20–35、<b>溫</b> 35–65、<b>熱</b> 65–80、<b>滾</b> 80 以上。上面說的位階,就是中線這一個。')}
+  ${term('過熱訊號','短中長三個溫度都到 65 以上之後,收盤從這波高點跌 5%,隔天亮燈;收盤比高點再高 2% 就解除。2007 起亮過 31 次,其中 13 次之後真的跌到 15%。')}
+  ${term('酷寒訊號','三個溫度都很冷(都在 35 以下、短線在 20 以下),又出現下跌爆量。2007 起 5 次,20 日、60 日後都上漲,但之後仍可能再跌。空心三角是只有一個尺度酷寒的版本,多半只是短暫反彈。')}
   <div style="margin-top:8px">${[[1,0],[0,2],[2,1],[3,3]].map(([i,j])=>lrow(i,j)).join('')}</div>
   <div class="sub" style="margin-top:6px;border-top:1px solid var(--line2);padding-top:8px">統計從 ${E.hist?E.hist.d[0].slice(0,7):'2007-06'} 起,加權指數不含股利,每晚重算。資金是月資料:某個月的數字,隔兩個月的第一個交易日才開始用。</div></section>`;
+ if(tc&&$('#te_slot'))$('#te_slot').append(tc);
  if(!E.hist)return;
  if(!E.ma20){const c=E.hist.c;let s=0;E.ma20=c.map((v,i)=>{s+=v;if(i>=20)s-=c[i-20];return i>=19?s/20:null})}
  seg($('#te_rg'),TERG,TEk,teSeg);
- if(!E.ix&&TH){const M=new Map(TH.dates.map((d,i)=>[d,i]));E.ix=E.hist.d.map(d=>M.get(d))}
+ if(!E.ix&&TH){const M=new Map(TH.dates.map((d,i)=>[d,i]));E.ix=E.hist.d.map(d=>M.get(d));E.rx=new Map(E.ix.map((v,i)=>[v,i]))}
  const cv=$('#te_cv'),ix=e=>{const g=teGeo(),r=cv.getBoundingClientRect();return Math.max(g.i0,Math.min(g.i1,Math.round(g.i0+(e.clientX-r.left-g.L)/(g.w-g.L-g.R)*(g.i1-g.i0))))};
  cv.onpointermove=e=>{const i=ix(e);if(TEd)TEd[1]=i;if(i!==TEh||TEd){TEh=i;requestAnimationFrame(teDraw)}};
  cv.onpointerleave=()=>{if(!TEd){TEh=null;teDraw()}};
  cv.onpointerdown=e=>{const i=ix(e);if(e.pointerType==='touch'){TEh=i;teDraw();return}TEd=[i,i];try{cv.setPointerCapture(e.pointerId)}catch(_){}};
  cv.onpointerup=()=>{const d=TEd;TEd=null;if(d&&Math.abs(d[1]-d[0])>=10){TEr=[Math.min(...d),Math.max(...d)];TEk=null;seg($('#te_rg'),TERG,TEk,teSeg)}teDraw()};
- cv.ondblclick=()=>{TEr=null;TEk=TEk||'1y';thEnv()};teDraw()}
-const TERG=[['6m','近 6 月'],['1y','近 1 年'],['3y','近 3 年'],['10y','近 10 年'],['all','2007 起']],teSeg=k=>{TEk=k;TEh=null;TEr=null;thEnv()};
+ cv.ondblclick=()=>{TEr=null;teSeg(TEk||'1y')};teDraw()}
+const TERG=[['6m','近 6 月'],['1y','近 1 年'],['3y','近 3 年'],['10y','近 10 年'],['all','2007 起']],teSeg=k=>{TEk=k;TEh=null;TEr=null;seg($('#te_rg'),TERG,TEk,teSeg);teDraw()};
 function teGeo(){const cv=$('#te_cv'),w=cv.clientWidth,m=w<600,h=m?330:440,n=TE.hist.d.length,k={'6m':125,'1y':250,'3y':750,'10y':2500}[TEk],[i0,i1]=TEr||[k?Math.max(0,n-k):0,n-1];
  return {cv,w,h,m,L:m?6:62,R:m?6:10,i0,i1,sh:m?28:36,gap:16,hs:m?12:15}}
 function teDraw(){if(!TE||!TE.hist||!$('#te_cv'))return;const H=TE.hist,g=teGeo(),{cv,w,h,m,L,R,i0,i1,sh,gap,hs}=g,dpr=devicePixelRatio||1,ink=css('--ink'),mute=css('--mute2'),line=css('--line2'),F='"LXGW WenKai TC","Microsoft JhengHei",sans-serif';
@@ -2450,6 +2485,14 @@ function teDraw(){if(!TE||!TE.hist||!$('#te_cv'))return;const H=TE.hist,g=teGeo(
  if(!m){x.textAlign='right';for(let k=0;k<5;k++){const v=Math.exp(a+(b-a)*(k+.5)/5),r=v>20000?1000:v>5000?500:100,t=Math.round(v/r)*r;x.fillStyle=mute;x.fillText(t.toLocaleString(),L-8,Y(t));x.strokeStyle=line;x.globalAlpha=.6;x.beginPath();x.moveTo(L,Y(t));x.lineTo(w-R,Y(t));x.stroke();x.globalAlpha=1}}
  if(n<=520){x.strokeStyle=mute;x.setLineDash([4,3]);x.beginPath();let st=0;for(let i=i0;i<=i1;i++){const v=TE.ma20[i];if(v==null)continue;st++?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v))}x.stroke();x.setLineDash([])}
  x.strokeStyle=ink;x.lineWidth=1.4;x.lineJoin='round';x.beginPath();for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),Y(H.c[i])):x.lineTo(X(i),Y(H.c[i]));x.stroke();
+ if(TE.ix&&TH){const SG=thSig(),P=css('--panel')||'#fff',mx=s=>{const i=TE.rx.get(s);return i==null||i<i0||i>i1?null:i};   // 原本溫度圖的標記:過熱 / 酷寒線段、亮燈、下跌爆量、國安基金
+  [[SG.W,'#e8890c'],[SG.K,'#1f6fd1']].forEach(([Fg,col])=>{x.strokeStyle=col;x.lineWidth=3;x.beginPath();for(let i=i0;i<=i1;i++){if(!Fg[TE.ix[i]])continue;const px=X(i),py=Y(H.c[i]);i>i0&&Fg[TE.ix[i-1]]?x.lineTo(px,py):(x.moveTo(px-bw/2,py),x.lineTo(px+bw/2,py))}x.stroke()});
+  const tri=(i,r,dir,fill,stroke,dash)=>{const px=X(i),py=Y(H.c[i])+7*dir;x.beginPath();x.moveTo(px,py);x.lineTo(px-r,py+r*1.6*dir);x.lineTo(px+r,py+r*1.6*dir);x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle=stroke;x.lineWidth=stroke===P?1:1.6;x.lineJoin='round';x.setLineDash(dash||[]);x.stroke();x.setLineDash([])};
+  SG.rep.forEach(s=>{const i=mx(s);if(i!=null)tri(i,5,1,P,'#4a8fe8',[2,1.5])});SG.kac.forEach(s=>{const i=mx(s);if(i!=null)tri(i,6,1,P,'#1f6fd1')});SG.kc.forEach(s=>{const i=mx(s);if(i!=null)tri(i,6,1,'#1f6fd1',P)});
+  SG.ev.forEach(e=>{const i=mx(e.s);if(i!=null)tri(i,e.k==='true'?6:4,-1,e.k==='true'?'#d62728':e.k==='open'?'#e8890c':'#5c6b7d',P)});
+  thNFi().forEach(([s,dt,ann])=>{const i=mx(s);if(i==null)return;const px=X(i),py=Y(H.c[i])+9,r=6;x.fillStyle='#2e9e6b';x.strokeStyle=P;x.lineWidth=1.5;x.beginPath();x.moveTo(px,py);x.lineTo(px+r,py+r);x.lineTo(px,py+2*r);x.lineTo(px-r,py+r);x.closePath();x.fill();x.stroke();
+   x.font='bold 11px '+F;x.textAlign='center';x.textBaseline='top';const tx=(ann?'國安宣布 ':'國安 ')+dt.slice(2,7).replace('-','/'),hw=x.measureText(tx).width/2+2,tx0=Math.max(L+hw,Math.min(w-R-hw,px));x.lineWidth=3.5;x.strokeText(tx,tx0,py+2*r+3);x.fillText(tx,tx0,py+2*r+3)});
+  x.font=`11px ${F}`;x.textBaseline='middle'}
  const z=y1+sh/2;for(let i=i0;i<=i1;i++){const v=H.q[i];x.fillStyle=v<0?TEC[3]:TEC[1];const hh=Math.abs(v)/qm*sh/2;x.fillRect(X(i)-bw/2,v<0?z:z-hh,Math.max(1,bw+.5),hh)}
  x.strokeStyle=mute;x.lineWidth=.6;x.beginPath();x.moveTo(L,z);x.lineTo(w-R,z);x.stroke();
  if(TE.ix&&TH)SK.forEach((k,r)=>{const T=TH.scales[k].t,y=y2+r*(hs+5);for(let i=i0,st=i0;i<=i1;i++){const v=T[TE.ix[i]],nv=i<i1?T[TE.ix[i+1]]:null;if(i===i1||nv!==T[TE.ix[st]]){const c=thGrad(T[TE.ix[st]],C);if(c){x.fillStyle=c;x.fillRect(X(st)-bw/2,y,X(i)-X(st)+bw+.5,hs)}st=i+1}}});
@@ -2458,6 +2501,7 @@ function teDraw(){if(!TE||!TE.hist||!$('#te_cv'))return;const H=TE.hist,g=teGeo(
  for(let i=i0+1;i<=i1;i++){const d=H.d[i],p=H.d[i-1];if(yr?(d.slice(0,4)!==p.slice(0,4)&&+d.slice(0,4)%step===0):(d.slice(0,7)!==p.slice(0,7)&&+d.slice(5,7)%step===0))x.fillText(yr?d.slice(0,4):(+d.slice(5,7)===1?d.slice(0,4)+'/1':+d.slice(5,7)+'月'),X(i),h-16)}
  const j=TEh==null?i1:TEh;if(TEh!=null){x.strokeStyle=ink;x.globalAlpha=.5;x.lineWidth=1;x.beginPath();x.moveTo(X(j),pT);x.lineTo(X(j),y2+3*(hs+5)-5);x.stroke();x.globalAlpha=1}
  if(TEd&&TEd[0]!==TEd[1]){const p=Math.min(X(TEd[0]),X(TEd[1])),q=Math.max(X(TEd[0]),X(TEd[1]));x.fillStyle=ink;x.globalAlpha=.12;x.fillRect(p,pT,q-p,y2+3*(hs+5)-5-pT);x.globalAlpha=1}
+ if(TE.ix&&TH&&$('#th_cards')&&TE.ix[j]!=null&&TE.hv!==j){TE.hv=j;thInfo(TE.ix[j])}
  const ro=$('#te_ro');if(ro)ro.innerHTML=`${H.d[j]}・${H.c[j].toLocaleString()}・<b style="color:${TEC[H.lv[j]]}">${TEN[H.lv[j]]}</b>・資金 ${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}・溫度 ${TE.ix&&TH?SK.map((k,r)=>'短中長'[r]+' '+(TH.scales[k].t[TE.ix[j]]??'—')).join(' '):'中 '+H.t[j]}`}
 addEventListener('resize',()=>{if(curV==='cycle'&&TE&&$('#te_cv'))teDraw()});
 // ---- 盤勢溫度(data/thermo.json 由 research-trunk 的 research_lab/probes/2026-11-03_cycle_turns/export_thermo.py 發佈)----

@@ -1006,9 +1006,10 @@ const $=s=>document.querySelector(s);
 // 抓資料檔一律「先問有沒有變」:網址不帶時間戳,伺服器對 ETag,沒變回 304 不重傳(serve.py _gz_static;github.io 也支援)
 const NC={cache:'no-cache'};
 const gj=async(u,d=null)=>{try{const r=await fetch(u,NC);return r.ok?await r.json():d}catch(e){return d}};
-// 監看台當日檔:不在監看台分頁時畫面沒人看,沿用上一次的結果不重抓,切回來那一輪就更新
+// 監看台當日檔:不在監看台分頁時畫面沒人看,沿用上一次抓到的原文(每次重新解析,不共用物件)不重抓,切回來那一輪就更新
 const DC={};
-async function dj(u,txt){if(!PUB&&curV!=='monitor'&&u in DC)return DC[u];let v=null;try{const r=await fetch(u,NC);if(r.ok)v=txt?await r.text():await r.json()}catch(e){}return DC[u]=v}
+async function dj(u,txt){let s=DC[u];if(PUB||curV==='monitor'||!(u in DC)){s=null;try{const r=await fetch(u,NC);if(r.ok)s=await r.text()}catch(e){}DC[u]=s}
+ if(s==null||txt)return s;try{return JSON.parse(s)}catch(e){return null}}
 const pct=(x,d=2)=>x==null||isNaN(x)?'—':(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFixed(d)+'%';
 const cls=x=>x==null||isNaN(x)?'':x>0?'up':x<0?'dn':'';
 const money=x=>!x?'—':x>=1e8?(x/1e8).toFixed(2)+' 億':x>=1e4?Math.round(x/1e4).toLocaleString()+' 萬':Math.round(x).toLocaleString();
@@ -1848,7 +1849,7 @@ let HUB=null,curV='monitor';
  s.onload=()=>{marked.use({tokenizer:{del(src){const m=/^~~(?=\S)([\s\S]*?\S)~~/.exec(src);if(m)return{type:'del',raw:m[0],text:m[1],tokens:this.lexer.inlineTokens(m[1])};}}});if(curV!=='monitor')renderHub()};document.head.append(s)}
 const mdh=s=>window.marked?marked.parse(s||''):'<pre>'+esc(s)+'</pre>';
 // hub.json 整份 8 MB:每個分頁只跟 serve.py 要自己用的頂層欄位(?keys=),回來的併進 HUB;另附 built 與 count(各清單筆數)
-const HK={strategies:'strategies,integration',org:'agency,toolbox_md',runs:'agency',parts:'parts',reports:'reports,registry',factory:'factory',data:'inventory,data_md',plan:'plan_md,plan_user_md',method:'method_md'};
+const HK={strategies:'strategies,integration',org:'agency,toolbox_md',runs:'agency,toolbox_md',parts:'parts',reports:'reports,registry',factory:'factory',data:'inventory,data_md',plan:'plan_md,plan_user_md',method:'method_md'};
 const HUB_T={};async function loadHub(k){const ks=HK[k]||'';if(HUB&&!HUB.error&&Date.now()-(HUB_T[ks]||0)<60000)return HUB;
  try{const j=await (await fetch('data/hub.json?keys='+ks,NC)).json();HUB=Object.assign(HUB&&!HUB.error?HUB:{},j);HUB_T[ks]=Date.now()}catch(e){HUB={error:true};for(const x in HUB_T)delete HUB_T[x]}return HUB}
 function setV(v){if(LT.some(x=>x[0]===v)){curL=v;v='lab'}if(!VT.some(x=>x[0]===v))v='monitor';curV=v;try{localStorage.setItem('vtab',v)}catch(e){}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>合體策略監看台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- 字型樣式表 270 KB:先當成列印用載入、載到才套用,不擋第一次顯示 -->
 <style>
 :root{
   --bg:#000000;--panel:#000000;--panel2:#0B0B0B;--line:#2A2A2A;--line2:#1B1B1B;--btn:#3A3A3A;
@@ -999,11 +999,16 @@ body{font-synthesis:none}b,strong,h1,h2,h3,h4{font-weight:600}th{font-weight:400
 <div id="v-hub" hidden></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
 <script>
 const PUB=!!window.CTS_PUBLIC;   // github.io 公開快照(tools/public_site/publish.py 注入):遮掉 .priv 區塊、只留監看台
 if(PUB){document.body.classList.add('pub');document.getElementById('pubnote').hidden=false}
 const $=s=>document.querySelector(s);
+// 抓資料檔一律「先問有沒有變」:網址不帶時間戳,伺服器對 ETag,沒變回 304 不重傳(serve.py _gz_static;github.io 也支援)
+const NC={cache:'no-cache'};
+const gj=async(u,d=null)=>{try{const r=await fetch(u,NC);return r.ok?await r.json():d}catch(e){return d}};
+// 監看台當日檔:不在監看台分頁時畫面沒人看,沿用上一次的結果不重抓,切回來那一輪就更新
+const DC={};
+async function dj(u,txt){if(!PUB&&curV!=='monitor'&&u in DC)return DC[u];let v=null;try{const r=await fetch(u,NC);if(r.ok)v=txt?await r.text():await r.json()}catch(e){}return DC[u]=v}
 const pct=(x,d=2)=>x==null||isNaN(x)?'—':(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFixed(d)+'%';
 const cls=x=>x==null||isNaN(x)?'':x>0?'up':x<0?'dn':'';
 const money=x=>!x?'—':x>=1e8?(x/1e8).toFixed(2)+' 億':x>=1e4?Math.round(x/1e4).toLocaleString()+' 萬':Math.round(x).toLocaleString();
@@ -1258,7 +1263,7 @@ async function render(){
  const sel=$('#day');if(sel.dataset.k!==opts.join()){sel.innerHTML=opts.map(d=>`<option>${d}</option>`).join('');sel.dataset.k=opts.join()}
  if(!dayPinned||!opts.includes(selDay))selDay=opts[opts.length-1];sel.value=selDay;{const dv=$('#dayview');dv.hidden=selDay===td0;dv.textContent='回看 '+selDay}   // 沒手動選日期就跟著今天
  const today=state.updated.slice(0,10),isToday=selDay===today;
- let day=null;try{day=await (await fetch(`day_${selDay}.json?`+Date.now())).json()}catch(e){}
+ const day=await dj(`day_${selDay}.json`);
  const h=H[selDay]||{};
  // market strip
  const sp=state.spark||{},m=state.market||{},n=m.n||0,up=m.up||0,dn=m.down||0,fl=Math.max(0,n-up-dn),tot=up+dn+fl||1;
@@ -1325,7 +1330,7 @@ async function render(){
  const OF=O.filter(fo);
  $('#ord tbody').innerHTML=OF.length?OF.map(o=>`<tr><td class="mute">${o.t}</td><td>${tag(o.k)}</td><td>${o.p}</td><td><span class="side ${o.s.startsWith('賣')?'dn':'up'}">${o.s}</span></td><td class="r">${o.q}</td><td class="r">${o.px}</td><td class="mute">${o.how}</td><td class="r">${money(o.amt)}</td><td class="mute">${o.why}</td></tr>`).join(''):`<tr><td colspan="9" class="mute">${isToday?'今天還沒有委託,09:00 開盤後出現':'這天沒有委託'}</td></tr>`;
  // 實單 vs 理論(tools/remote_bot/fills_today.py 唯讀查券商 → live_fills_<日>.json)
- let LF=null;try{const r=await fetch(`live_fills_${selDay}.json?`+Date.now());if(r.ok)LF=await r.json()}catch(e){}
+ const LF=await dj(`live_fills_${selDay}.json`);
  const ACN={default:'中信',yuanta:'元大'},sidOf=o=>(String(o.p).match(/class="code">(\w+)</)||[])[1],n0=x=>x==null||isNaN(x)?'—':Math.round(x).toLocaleString();
  const rv=[];if(LF)Object.entries(LF.accounts||{}).forEach(([a,x])=>Object.entries(x.matches||{}).forEach(([sid,m])=>[['sell','賣'],['buy','買']].forEach(([k,s])=>{if(!(m[k]>0))return;
   const o=O.find(o=>sidOf(o)===sid&&o.s.startsWith(s)),avg=+m[k+'_avg_price'],d=o&&+o.px?(k==='sell'?avg/o.px-1:1-avg/o.px):null;
@@ -1398,9 +1403,8 @@ async function render(){
   ['17:30','收盤資料補抓','15:3x 那次上櫃資料常常還沒上架,17:30 重抓一次,隔天早盤資訊包才不缺檔',['系統'],['17:35','18:00'],'17:30',T0],
   ['21:00','公開頁','auto_daily 把監看台快照(遮掉實單/帳戶)推到 github.io',['系統'],['21:10','21:30'],'21:00',T0]].filter(x=>!(RGX()&&x[3].join()==='RGMC')).map(x=>RGX()?[x[0],x[1],x[2],x[3].filter(k=>k!=='RGMC'),...x.slice(4)]:x);
  // 每個工作做完自己回報(core/flow_status.py → data/flow_<日>.jsonl);沒回報又過了時間 → 故障
- let FL=null;try{const r=await fetch(`data/flow_${selDay}.jsonl?`+Date.now());if(r.ok)FL=(await r.text()).split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean)}catch(e){}
- let TRD=null,L4P=null;try{const r=await fetch(`data/trader_${selDay}.json?`+Date.now());if(r.ok)TRD=await r.json()}catch(e){}
- try{const r=await fetch(`l4_picks_${selDay}.json?`+Date.now());if(r.ok)L4P=await r.json()}catch(e){}
+ const [flt,TRD,L4P]=await Promise.all([dj(`data/flow_${selDay}.jsonl`,1),dj(`data/trader_${selDay}.json`),dj(`l4_picks_${selDay}.json`)]);
+ const FL=flt==null?null:flt.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean);
  const fdn=new Date(),td=`${fdn.getFullYear()}-${String(fdn.getMonth()+1).padStart(2,"0")}-${String(fdn.getDate()).padStart(2,"0")}`,past=selDay<td;
  const off=!!(MS&&(MS.date===selDay&&MS.closed||(MS.closed_days||[]).includes(selDay)));   // 休市日(含回看過去的休市日):排程本來就停,沒回報不算故障
  const FS={done:['已完成','t-ok'],running:['進行中','t-info'],waiting:['待命','t-info'],failed:['故障','t-risk'],skipped:['已略過','t-disp'],pending:['待執行',''],none:['無紀錄','']};
@@ -1566,7 +1570,7 @@ function hideStack3(j){delete j.stack3;if(j.strategies)delete j.strategies.STACK
 let IG=null,igScheme='plan';const RGX=()=>!!(IG&&IG.rgmc&&IG.rgmc.archived);   // RGMC 封存(config strategies.rgmc.enabled=false)→ 監看台隱藏
 try{const v=localStorage.getItem('c_total');if(v)$('#c_total').value=v;igScheme=localStorage.getItem('ig_scheme_v5')||'plan'}catch(e){}
 $('#c_total').addEventListener('change',e=>{try{localStorage.setItem('c_total',e.target.value)}catch(_){}integ()});
-fetch('integration.json?'+Date.now()).then(r=>r.json()).then(j=>{IG=hideStack3(j);document.body.classList.toggle('rgx',RGX());liveMark();integ()}).catch(()=>{$('#ig_note').textContent='讀不到 integration.json:請先執行 python build_integration.py'});
+fetch('integration.json',NC).then(r=>r.json()).then(j=>{IG=hideStack3(j);document.body.classList.toggle('rgx',RGX());liveMark();integ()}).catch(()=>{$('#ig_note').textContent='讀不到 integration.json:請先執行 python build_integration.py'});
 const IGN={RGMC:['RGMC','動能選股,每 7 個交易日換股'],DISPO:['DISPO','處置股,出關前進場'],V41:['V41','台指期槓桿多單(保證金)'],L1:['L1','跳空股開盤放空・當沖額度'],L4:['L4','籌碼選股隔夜・收盤買開盤賣'],TXN:['TXN','台指期隔夜多單'],STACK3:['STACK3','三模型排名選股・收盤買抱 5 天']};
 const IGC={RGMC:'--c-rg',DISPO:'--c-dp',V41:'--c-v4',L1:'--c-l1',L4:'--c-l4',TXN:'--c-txn',STACK3:'--c-s3'};
 function igAlloc(s,T){const amt={};Object.entries(s.weights).forEach(([k,v])=>amt[k]=v*T);return {amt}}
@@ -1606,7 +1610,7 @@ function integ(){
 
 // ---- 今天期貨實際下單(futures_today.json:serve.py 在 auto_daily 期貨完成後解析 futures/auto_trader.log)----
 let FT=null;
-async function loadFT(){try{FT=await (await fetch('futures_today.json?'+Date.now())).json()}catch(e){FT=null}renderFT()}
+async function loadFT(){try{FT=await (await fetch('futures_today.json',NC)).json()}catch(e){FT=null}renderFT()}
 function renderFT(){const box=$('#fut_real');if(!box)return;const today=new Date().toISOString().slice(0,10);
  if(!FT||FT.date!==today){box.innerHTML=`<div class="note">今天的期貨自動下單(15:00)還沒完成或還沒解析;完成後一分鐘內自動更新。</div>`;return}
  const st={done:['t-ok','已完成'],aborted:['t-risk','中止'],running:['t-info','進行中'],no_run:['','未執行']}[FT.status]||['',FT.status];
@@ -1622,7 +1626,7 @@ function renderFT(){const box=$('#fut_real');if(!box)return;const today=new Date
 // 基準 = 最近一次券商查帳(futures_position{,_2}.json,auto_trader / night_stop / position_snapshot 查帳時寫):base = 權益 − 浮動損益
 // 即時權益 = base + Σ 淨口數 ×(即時價 − 成本)× 每點價值;即時價用元大行情常駐的同月台指期(小台/微台也用台指期價,差幾點)
 let FPS=[null,null];
-async function loadFP(){FPS=await Promise.all(['','_2'].map(s=>fetch(`data/futures_position${s}.json?`+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)));renderFP()}
+async function loadFP(){FPS=await Promise.all(['','_2'].map(s=>fetch(`data/futures_position${s}.json`,NC).then(r=>r.ok?r.json():null).catch(()=>null)));renderFP()}
 const PNM={TXF:'大台',MXF:'小台',TMF:'微台'},nt=x=>x==null||isNaN(x)?'—':Math.round(x).toLocaleString(),snt=x=>x==null||isNaN(x)?'—':(x>0?'+':x<0?'−':'')+Math.abs(Math.round(x)).toLocaleString();
 function fpLive(P){if(!P||P.base==null)return null;
  const fresh=!!(YQ&&YQ.updated>P.time),q=(YQ&&YQ.quotes)||{};
@@ -1648,7 +1652,7 @@ function renderFP(){const L=FPS.map(fpLive),el=$('#futEqCell'),box=$('#fut_live'
   <div class="note">即時權益 = 券商查帳時的權益 − 當時浮動損益 + 用元大即時台指期價重算的浮動損益(小台、微台也用台指期價,差幾點)。查帳後若有平倉 / 新倉(尾盤、夜盤停損、轉倉),要等下一次查帳才會反映;想立刻對帳跑 <code>futures/position_snapshot.py [--account 2]</code>。</div></div>`}
 // ---- 轉倉價差(state.roll:monitor.py 用 core/futures_roll 算)----
 let ROLL=null;
-async function loadRoll(){try{ROLL=await (await fetch('data/roll.json?'+Date.now())).json()}catch(e){ROLL=null}renderRoll()}
+async function loadRoll(){try{ROLL=await (await fetch('data/roll.json',NC)).json()}catch(e){ROLL=null}renderRoll()}
 function renderRoll(){const box=$('#roll_box');if(!box)return;const R=ROLL;rollCell(R);
  if(!R){box.innerHTML='<div class="note">讀不到 data/roll.json(serve.py 每分鐘產生)。</div>';return}
  $('#roll_sub').textContent=`${R.src||''}・更新 ${(R.updated||'').slice(11,16)}`;
@@ -1667,14 +1671,13 @@ let YQ=null,YQN=null,YQD=null;   // 元大即時行情(dashboard/yuanta_quotes.p
 let USQ=null,USQ_T=0;   // 美股三大指數期貨(serve.py us_index_loop:Yahoo 分鐘線 + 新浪即時買賣中價,每 5 秒更新)
 let MS=null;   // serve.py 每分鐘寫:今天是否休市(週末/公告休市/颱風假)
 let YQ_T=0;
-async function tick(){try{MS=await (await fetch('data/market_status.json?'+Date.now())).json()}catch(e){MS=null}session();integ();loadFT();loadRoll();
- if(Date.now()-YQ_T>9000){YQ_T=Date.now();   // 元大行情檔 10 秒才寫一次,不用每 3 秒抓三份
- try{YQ=await (await fetch('data/yuanta_tx.json?'+Date.now())).json()}catch(_){YQ=null}
- try{YQN=await (await fetch('data/yuanta_night.json?'+Date.now())).json()}catch(_){YQN=null}
- try{YQD=await (await fetch('data/yuanta_day.json?'+Date.now())).json()}catch(_){YQD=null}}
- if(Date.now()-USQ_T>5000){USQ_T=Date.now();try{USQ=await (await fetch('data/us_index.json?'+Date.now())).json()}catch(_){}}
+async function tick(){if(document.hidden&&state)return;   // 分頁在背景就不抓,回到前景時(visibilitychange)立刻補一輪
+ const t=Date.now(),yq=t-YQ_T>9000,us=t-USQ_T>5000;if(yq)YQ_T=t;if(us)USQ_T=t;   // 元大行情檔 10 秒才寫一次,不用每 3 秒抓三份
+ const [ms,st,bn,y,u]=await Promise.all([gj('data/market_status.json'),gj('state.json'),gj('bench.json'),   // 一次全送出去,不一個等一個
+  yq?Promise.all(['tx','night','day'].map(k=>gj(`data/yuanta_${k}.json`))):null,us?gj('data/us_index.json'):null]);
+ MS=ms;if(y){YQ=y[0];YQN=y[1];YQD=y[2]}if(u)USQ=u;session();integ();loadFT();loadRoll();
  if(!PUB)loadFP();
- try{state=await (await fetch('state.json?'+Date.now())).json();try{bench=await (await fetch('bench.json?'+Date.now())).json()}catch(_){}$('#upd').textContent=state.updated.slice(11);liveMark();render()}
+ try{if(!st)throw 0;state=st;if(bn)bench=bn;$('#upd').textContent=state.updated.slice(11);liveMark();render()}
  catch(e){$('#hb_txt').textContent='讀不到 state.json';$('#hb_dot').style.background=css('--bad')}}
 // ---- 版面(2026-10-27 重新設計):今天時間軸、策略總表、分頁、警示收合 ----
 const setH=(el,h)=>{if(el&&el._h!==h){el.innerHTML=h;el._h=h}};   // 內容沒變就不重寫:避免 3 秒重繪讓淡入動畫重播(閃爍)
@@ -1826,6 +1829,7 @@ document.addEventListener('click',e=>{const t=e.target;let x;
  if(t.closest('#fcHealth'))toggleFlow()});
 
 tick();setInterval(tick,PUB?60000:3000);setInterval(()=>{if(curV==='trader')renderTrader()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 
 // ---- research hub tabs(資料 data/hub.json 由 research-trunk 的 python research_lab/hub/publish_hub.py 發佈)----
 const VT=PUB?[['monitor','監看台']]:[['monitor','監看台'],['cycle','盤勢溫度'],['trader','操盤手'],['strategies','策略看板'],['lab','研究所'],['ops','控制']];
@@ -1839,11 +1843,16 @@ const STG=[['done','研究完成版本','t-ok'],['wip','研究中','t-disp']];
 const PF={q:'',status:'all',neg:false};
 let HUB=null,curV='monitor';
 // 刪除線只認 ~~字~~:單個 ~ 是「2~3 天」的範圍符號
-if(window.marked)marked.use({tokenizer:{del(src){const m=/^~~(?=\S)([\s\S]*?\S)~~/.exec(src);if(m)return{type:'del',raw:m[0],text:m[1],tokens:this.lexer.inlineTokens(m[1])};}}});
+// marked 不擋畫面:原本用同步 <script> 從 CDN 載,CDN 慢的時候整頁卡白。載到之前 mdh 先用 <pre>,載到後重畫研究分頁
+{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js';
+ s.onload=()=>{marked.use({tokenizer:{del(src){const m=/^~~(?=\S)([\s\S]*?\S)~~/.exec(src);if(m)return{type:'del',raw:m[0],text:m[1],tokens:this.lexer.inlineTokens(m[1])};}}});if(curV!=='monitor')renderHub()};document.head.append(s)}
 const mdh=s=>window.marked?marked.parse(s||''):'<pre>'+esc(s)+'</pre>';
-let HUB_T=0;async function loadHub(){if(HUB&&!HUB.error&&Date.now()-HUB_T<60000)return HUB;try{HUB=await (await fetch('data/hub.json',{cache:'no-cache'})).json();HUB_T=Date.now()}catch(e){HUB={error:true}}return HUB}
+// hub.json 整份 8 MB:每個分頁只跟 serve.py 要自己用的頂層欄位(?keys=),回來的併進 HUB;另附 built 與 count(各清單筆數)
+const HK={strategies:'strategies,integration',org:'agency,toolbox_md',runs:'agency',parts:'parts',reports:'reports,registry',factory:'factory',data:'inventory,data_md',plan:'plan_md,plan_user_md',method:'method_md'};
+const HUB_T={};async function loadHub(k){const ks=HK[k]||'';if(HUB&&!HUB.error&&Date.now()-(HUB_T[ks]||0)<60000)return HUB;
+ try{const j=await (await fetch('data/hub.json?keys='+ks,NC)).json();HUB=Object.assign(HUB&&!HUB.error?HUB:{},j);HUB_T[ks]=Date.now()}catch(e){HUB={error:true};for(const x in HUB_T)delete HUB_T[x]}return HUB}
 function setV(v){if(LT.some(x=>x[0]===v)){curL=v;v='lab'}if(!VT.some(x=>x[0]===v))v='monitor';curV=v;try{localStorage.setItem('vtab',v)}catch(e){}
- seg($('#vtabs'),VT,v,setV);$('#v-monitor').hidden=v!=='monitor';$('#v-hub').hidden=v==='monitor';if(v!=='monitor')renderHub();window.scrollTo(0,0)}
+ seg($('#vtabs'),VT,v,setV);$('#v-monitor').hidden=v!=='monitor';$('#v-hub').hidden=v==='monitor';if(v!=='monitor')renderHub();else if(state)render();window.scrollTo(0,0)}
 function hStrat(H){
  // 一列一個策略:同一段期間的 Sharpe / 年化 / MDD / 逐年並排比較;做法、研究數字、注意事項點開才看
  const I=H.integration||{},S=I.strategies||{},YS=[...new Set(Object.values(S).flatMap(x=>Object.keys(x.years||{})))].sort();
@@ -1905,7 +1914,7 @@ function hReports(H){
   ${ideas.slice().reverse().map(i=>`<tr><td class="num">${esc(i.idea_id)}</td><td>${esc(i.title)}${NEWB(i)}</td><td>${esc(i.status)}</td><td class="num">${esc((i.created_at||'').slice(0,10))}</td></tr>`).join('')}</tbody></table></div></details>
   <details data-md="failures"><summary><b>失敗紀錄 failures.md</b></summary><div class="md"></div></details></section>`}
 function wireReports(){document.querySelectorAll('#v-hub details').forEach(d=>d.addEventListener('toggle',()=>{const box=d.querySelector(':scope>.md');if(!box||!d.open||box.dataset.done)return;
- const r=HUB.reports.find(r=>r.probe+'/'+r.file===d.dataset.key);box.innerHTML=mdh(r?r.md:d.dataset.md==='failures'?HUB.registry.failures_md:'');box.dataset.done=1}))}
+ const r=(HUB.reports||[]).find(r=>r.probe+'/'+r.file===d.dataset.key);box.innerHTML=mdh(r?r.md:d.dataset.md==='failures'?(HUB.registry||{}).failures_md:'');box.dataset.done=1}))}
 function hFactory(H){const F=H.factory;
  if(!F)return '<section class="card pad"><h2 class="h2">因子工廠</h2><p class="sub">還沒有因子工廠資料(research_lab/probes/2026-10-19_factor_factory/)。</p></section>';
  const S=F.stats||{},fam=S.family||[],hv=S.have_locally||[],ops=(S.ops_top||[]).slice(0,30),mx=Math.max(1,...fam.map(x=>x[1]));
@@ -2037,7 +2046,7 @@ let TR=null;
 // ── 操盤手分頁(data/trader_<日>.json,由 core/trader_api.export_day 寫)──
 // 由上到下:今天一句話 + 數字卡 → 每日檢討 → 盤中巡檢時間軸 → 四場會 → 今天的實單 → 帳本 → 計畫與紀錄
 async function renderTrader(){const box=$('#v-hub');let d=(selDay||new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)),fb=null;
- const ld=async x=>{try{const r=await fetch(`data/trader_${x}.json?`+Date.now());return r.ok?await r.json():null}catch(e){return null}};
+ const ld=async x=>{try{const r=await fetch(`data/trader_${x}.json`,NC);return r.ok?await r.json():null}catch(e){return null}};
  TR=await ld(d);
  // 沒手動選日期且當天沒開會(週末/休市/還沒開)→ 往前找最近一個有紀錄的日子
  if(!TR&&!dayPinned){const o=[...$('#day').options].map(x=>x.value).filter(x=>x<d).sort().reverse().slice(0,10);for(const x of o){if(TR=await ld(x)){fb=d;d=x;break}}}
@@ -2326,8 +2335,8 @@ function v41Box(V){if(!V||V.error)return `<p class="sub" style="margin:0">期貨
   <div id="v41c" style="display:flex;flex-direction:column;gap:8px"></div>`}
 let VP=null;
 async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_options?'+Date.now());O=await r.json()}catch(e){return}
- try{const r=await fetch('integration.json?'+Date.now());VP=r.ok?(await r.json()).v41_presets:VP}catch(e){}
- try{const r=await fetch('data/v41_charts.json?'+Date.now());VC=r.ok?await r.json():VC}catch(e){}
+ try{const r=await fetch('integration.json',NC);VP=r.ok?(await r.json()).v41_presets:VP}catch(e){}
+ try{const r=await fetch('data/v41_charts.json',NC);VC=r.ok?await r.json():VC}catch(e){}
  if(curV!=='trader'||!O||O.error)return;const hub=document.querySelector('#v-hub .hub');if(!hub)return;
  let sec=document.getElementById('tr-capopts');if(!sec){sec=document.createElement('section');sec.id='tr-capopts';sec.className='card pad tr-sec';hub.appendChild(sec)}
  const p=x=>(x*100).toFixed(0)+'%',cards=Object.entries(O.options).map(([k,v])=>{const on=k===O.objective,P=v.params;
@@ -2387,7 +2396,7 @@ async function renderOps(msg){const box=$('#v-hub');let O,CT=null,CF=null;
  {const d=document.querySelector('#v-hub details.cfg-more');if(d)CFGMORE=d.open}
  try{CF=await (await fetch('api/config?'+Date.now())).json()}catch(e){CF={error:String(e)}}
  try{O=await (await fetch('api/ops?'+Date.now())).json()}catch(e){O={error:String(e)}}
- try{const r=await fetch('data/capital_today.json?'+Date.now());CT=r.ok?await r.json():null}catch(e){}
+ try{const r=await fetch('data/capital_today.json',NC);CT=r.ok?await r.json():null}catch(e){}
  if(curV!=='ops')return;
  const flash=msg?`<div class="flash ${msg.startsWith('❌')?'err':'ok'}" role="status">${esc(msg)}</div>`:'';
  if(O.error){box.innerHTML=`<div class="hub">${flash}<section class="card pad"><h2 class="h2">控制</h2><p class="lede">讀不到控制介面(api/ops):${esc(O.error)}。控制只能在這台電腦或 Tailscale 裝置上的本機網址使用。</p></section></div>`;return}
@@ -2439,7 +2448,7 @@ let TE=null,TEk='1y',TEh=null,TEr=null,TEd=null,THopen=false;
 const TEN=['順風偏冷','順風','逆風','逆風且弱'],TEC=['#2a78d6','#2e9d6b','#eb8a1e','#d63c3c'],TEA=[.42,.13,.30,.34];
 function thFold(box){const s=$('#th_env').nextElementSibling;if(!s||s.id==='th_old')return;const d=document.createElement('details');d.id='th_old';d.open=THopen;
  d.innerHTML='<summary class="sub" style="cursor:pointer;padding:8px 2px">更多:原本的溫度圖(趨勢翻向標記、亮燈期間底色)、圖例、各指標讀數</summary>';s.before(d);d.append(s);d.ontoggle=()=>{THopen=d.open;if(d.open)thDraw()}}
-async function thEnv(){if(!$('#th_env'))return;if(!TE){try{TE=await (await fetch('data/thermo_env.json?'+Date.now())).json()}catch(e){return}}
+async function thEnv(){if(!$('#th_env'))return;if(!TE){try{TE=await (await fetch('data/thermo_env.json',NC)).json()}catch(e){return}}
  const el=$('#th_env');if(!el)return;const E=TE,R='#d63c3c',G='#2e9d6b',B='#2a78d6',sg=(v,d)=>(v>0?'+':'')+v.toFixed(d),lc=TEC[TEN.indexOf(E.level)]||'var(--ink)',md=s=>+s.slice(5,7)+'/'+ +s.slice(8,10);
  const out=E.liq.out,below=E.ma.below,t=E.temp.value,hot=t>=80,cold=t<=20,ma=Math.round(E.ma.ma20).toLocaleString(),nm=(+E.asof.slice(5,7))%12+1;
  const say={順風偏冷:'錢還在場內,價格被打到很冷',順風:'錢還在場內',逆風:'錢在離開,指數還撐在 20 日均線上',逆風且弱:below?'錢在離開,指數也跌破 20 日均線':'錢在離開,價格卻還很熱'}[E.level]||'';
@@ -2539,7 +2548,7 @@ function thRange(k){const D=TH.dates,last=D.at(-1),y=+last.slice(0,4),ago=n=>`${
  const [a,b]={'3m':[D[Math.max(0,D.length-64)],last],'1y':[ago(1),last],'2025':['2025-01-01',last],'3y':[ago(3),last],'10y':[ago(10),last],all:[D[0],last],'2008':['2007-01-01','2009-12-31'],'2020':['2019-07-01','2022-12-31']}[k];
  let i0=D.findIndex(d=>d>=a),i1=D.length-1;while(i1>0&&D[i1]>b)i1--;return [Math.max(0,i0),i1]}
 async function renderThermo(){const box=$('#v-hub');
- if(!TH){box.innerHTML='<section class="card pad sub">載入盤勢溫度…</section>';try{TH=await (await fetch('data/thermo.json?'+Date.now())).json()}catch(e){box.innerHTML='<section class="card pad"><h2 class="h2">讀不到 data/thermo.json</h2><p class="sub">在 research-trunk 執行 python research_lab/probes/2026-11-03_cycle_turns/export_thermo.py 發佈。</p></section>';return}if(curV!=='cycle')return}
+ if(!TH){box.innerHTML='<section class="card pad sub">載入盤勢溫度…</section>';try{TH=await (await fetch('data/thermo.json',NC)).json()}catch(e){box.innerHTML='<section class="card pad"><h2 class="h2">讀不到 data/thermo.json</h2><p class="sub">在 research-trunk 執行 python research_lab/probes/2026-11-03_cycle_turns/export_thermo.py 發佈。</p></section>';return}if(curV!=='cycle')return}
  if(!THR)THR=thRange(THk);const C=thCol();
  box.innerHTML=`<div id="th_env"></div><section class="card pad"><div class="between th-hd" style="align-items:flex-start"><div><h2 class="h2" style="font-size:20px">盤勢溫度</h2><div class="sub">資料截至 ${TH.asof}<span class="m-hide">・顏色=相對該尺度近期歷史的冷熱・▲▼=當時可知的趨勢翻向・滑過看當天讀數,拖曳框選放大,雙擊還原</span></div></div><div class="seg" id="th_rg"></div></div>
   <div class="th-cards" id="th_cards"></div><div class="m-only thm-ro num" id="th_ro"></div><canvas id="th_cv" role="img" aria-label="加權指數與短中長三尺度溫度帶"></canvas>
@@ -2563,7 +2572,7 @@ async function renderThermo(){const box=$('#v-hub');
 // 分數 = 信用利差、金融狀況、韓國出口、台股月營收四個數字的過去 10 年分位平均;格子 = 溫度三尺度平均(≤35 冷、≥65 熱)× 上月底分數(≥0.6 高、<0.4 低),統計由同一支程式每天重算
 let LS=null,LSv='score';
 async function thLead(){if(!$('#th_lead'))return;
- if(!LS){try{LS=await (await fetch('data/lead_score.json?'+Date.now())).json()}catch(e){LS=null}}
+ if(!LS){try{LS=await (await fetch('data/lead_score.json',NC)).json()}catch(e){LS=null}}
  const el=$('#th_lead');if(!el)return;if(!LS){el.innerHTML='<div class="th-note sub">領先分數:讀不到 data/lead_score.json(在 research-trunk 執行 python research_lab/hub/lead_score.py)</div>';return}
  const L=LS,f2=v=>v==null?'—':v.toFixed(2),pp=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v*100).toFixed(0)+'%',BC={高:'#1f6fd1',中:'#7a8594',低:'#c77700'},G=L.grid||{},gh=G['冷|高']||{},gl=G['冷|低']||{};
  const st=c=>{const s=c&&c.stats;return s&&s.n?`歷史 <b>${s.n}</b> 段,每段第一天進場抱 120 個交易日:<b>${s.up}</b> 段上漲、中位 <b>${pp(s.median)}</b>、<b>${s.dd10}</b> 段途中再跌超過 10%`:'歷史樣本不足'};
@@ -2681,8 +2690,8 @@ addEventListener('resize',()=>{if(curV==='cycle'&&TH&&$('#th_cv'))thDraw()});
 // ── 研究所:Agent 組織圖(除錯用)與飛輪紀錄。組織=hub.json agency(org.yaml + 帳本),即時狀態=data/agency_live.json ──
 const NEWB=x=>x&&x.is_new?'<span class="newb" title="最近一輪新增">新</span>':'';
 function setL(l){curL=l;ORGSEL=null;try{localStorage.setItem('ltab',l)}catch(e){}renderHub()}
-async function loadInbox(){try{const t=await (await fetch('data/agency_inbox.jsonl?'+Date.now())).text();INBOX=t.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean)}catch(e){INBOX=[]}}
-async function loadLive(){try{LIVE=await (await fetch('data/agency_live.json?'+Date.now())).json()}catch(e){LIVE=null}return LIVE}
+async function loadInbox(){try{const t=await (await fetch('data/agency_inbox.jsonl',NC)).text();INBOX=t.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean)}catch(e){INBOX=[]}}
+async function loadLive(){try{LIVE=await (await fetch('data/agency_live.json',NC)).json()}catch(e){LIVE=null}return LIVE}
 const AST={running:['t-info','執行中'],waiting_user:['t-disp','等你裁決'],failed:['t-risk','失敗'],rejected:['t-risk','被退件'],done:['t-ok','完成'],queued:['','排隊'],skipped:['','略過']};
 const ast=s=>{const a=AST[s]||['',s||'—'];return `<span class="pill ${a[0]}">${a[1]}</span>`};
 const PHN={intake:'選題',ideate:'發想','0':'拆題','A-closed':'閉卷 v0','A-lit':'文獻 L','A-merge':'合併 v1','1':'值不值得','2':'資料','3':'實驗','4':'證偽','5-harvest':'收成','5-publish':'發佈'};
@@ -2849,12 +2858,12 @@ async function refreshOrg(){if(curV!=='lab'||curL!=='org'||document.hidden||!HUB
  const b=$('#obanner'),c=$('#ochart');if(!b||!c)return;b.innerHTML=oBanner();drawLive();
  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#ochart'))return;setH(c,oChart(HUB.agency))}
 setInterval(refreshOrg,5000);
-async function renderHub(){if(curV==='cycle')return renderThermo();if(curV==='trader')return renderTrader();if(curV==='ops')return renderOps();const v=curV,H=await loadHub(),box=$('#v-hub');if(v!==curV)return;
+async function renderHub(){if(curV==='cycle')return renderThermo();if(curV==='trader')return renderTrader();if(curV==='ops')return renderOps();const v=curV,k=v==='lab'?curL:v,H=await loadHub(k),box=$('#v-hub'),moved=()=>v!==curV||(v==='lab'&&k!==curL);if(moved())return;   // 等資料時切走了:新的那次會自己畫
  if(H.error){box.innerHTML='<section class="card pad"><h2 class="h2">讀不到 data/hub.json</h2><p class="sub">在 research-trunk 執行 python research_lab/hub/publish_hub.py 發佈研究資料。</p></section>';return}
  const views={strategies:hStrat,org:hOrg,runs:hRuns,parts:hParts,reports:hReports,factory:hFactory,data:hData,plan:H=>`<div class="seg" id="ptabs" role="tablist" aria-label="計畫來源"></div><section class="card pad"><div class="md">${mdh(curP==='user'?H.plan_user_md:H.plan_md)}</div></section>`,method:H=>`<section class="card pad"><div class="md">${mdh(H.method_md)}</div></section>`};
- if(v==='lab'&&(curL==='org'||curL==='runs')){await Promise.all([loadLive(),loadInbox()]);if(v!==curV)return}
- const k=v==='lab'?curL:v;
- box.innerHTML=`<div class="hub">${v==='lab'?`<div class="hd"><div class="seg" id="ltabs" role="tablist" aria-label="研究所分頁"></div><span class="sub">零件 ${H.parts.length}・報告 ${H.reports.length}・資料 ${esc(H.built.slice(5))} 更新</span></div>`:`<span class="sub">研究資料建置於 ${esc(H.built)}・零件 ${H.parts.length} 條・報告 ${H.reports.length} 份・策略 ${H.strategies.length} 個</span>`}${views[k](H)}</div>`;
+ if(v==='lab'&&(k==='org'||k==='runs')){await Promise.all([loadLive(),loadInbox()]);if(moved())return}
+ const N=H.count||{},nP=N.parts??H.parts.length,nR=N.reports??H.reports.length,nS=N.strategies??H.strategies.length;
+ box.innerHTML=`<div class="hub">${v==='lab'?`<div class="hd"><div class="seg" id="ltabs" role="tablist" aria-label="研究所分頁"></div><span class="sub">零件 ${nP}・報告 ${nR}・資料 ${esc(H.built.slice(5))} 更新</span></div>`:`<span class="sub">研究資料建置於 ${esc(H.built)}・零件 ${nP} 條・報告 ${nR} 份・策略 ${nS} 個</span>`}${views[k](H)}</div>`;
  if(v==='lab')seg($('#ltabs'),LT,curL,setL);
  if(k==='plan')seg($('#ptabs'),[['user','我提出的'],['ai','研究所提出的']],curP,p=>{curP=p;renderHub()});
  if(k==='data')loadFetch();if(k==='parts')drawParts();if(k==='reports'||k==='org')wireReports();if(k==='strategies')fitNotes()}

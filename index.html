@@ -2493,11 +2493,16 @@ async function thEnv(){if(!$('#th_env'))return;if(!TE){try{TE=await (await fetch
  cv.onpointerup=()=>{const d=TEd;TEd=null;if(d&&Math.abs(d[1]-d[0])>=10){TEr=[Math.min(...d),Math.max(...d)];TEk=null;seg($('#te_rg'),TERG,TEk,teSeg)}teDraw()};
  cv.ondblclick=()=>{TEr=null;teSeg(TEk||'1y')};teDraw()}
 const TERG=[['6m','近 6 月'],['1y','近 1 年'],['3y','近 3 年'],['10y','近 10 年'],['all','2007 起']],teSeg=k=>{TEk=k;TEh=null;TEr=null;seg($('#te_rg'),TERG,TEk,teSeg);teDraw()};
+// 圖的底圖(不隨滑鼠變的部分)畫一次存在畫面外的 canvas,滑鼠移動時只貼底圖再畫十字線與選取框。
+// 鍵 = 寬高、縮放、日期範圍、深淺色、資料日期、字型載入次數;任何一項變了才重畫底圖(2007 起那段原本每動一下重畫 22–27 毫秒)
+const CVL={};let FONTV=0;if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>{FONTV++});
+function cvLayer(id,key,w,h,dpr,paint){const B=CVL[id]||(CVL[id]={c:document.createElement('canvas'),k:null,lw:1});if(B.k!==key){B.c.width=w*dpr;B.c.height=h*dpr;const x=B.c.getContext('2d');x.scale(dpr,dpr);paint(x);B.lw=x.lineWidth;B.k=key}return B}
+function cvBlit(cv,B,h,dpr){if(cv.width!==B.c.width||cv.height!==B.c.height){cv.width=B.c.width;cv.height=B.c.height}cv.style.height=h+'px';const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);if(B.c.width&&B.c.height)x.drawImage(B.c,0,0);x.setTransform(dpr,0,0,dpr,0,0);return x}
 function teGeo(){const cv=$('#te_cv'),w=cv.clientWidth,m=w<600,h=m?330:440,n=TE.hist.d.length,k={'6m':125,'1y':250,'3y':750,'10y':2500}[TEk],[i0,i1]=TEr||[k?Math.max(0,n-k):0,n-1];
  return {cv,w,h,m,L:m?6:62,R:m?6:10,i0,i1,sh:m?28:36,gap:16,hs:m?12:15}}
 function teDraw(){if(!TE||!TE.hist||!$('#te_cv'))return;const H=TE.hist,g=teGeo(),{cv,w,h,m,L,R,i0,i1,sh,gap,hs}=g,dpr=devicePixelRatio||1,ink=css('--ink'),mute=css('--mute2'),line=css('--line2'),F='"LXGW WenKai TC","Microsoft JhengHei",sans-serif';
- cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
  const n=Math.max(1,i1-i0),X=i=>L+(i-i0)/n*(w-L-R),bw=(w-L-R)/n,pT=6,pB=h-20-(sh+gap)-(3*(hs+5)+gap-5),y1=pB+gap,y2=y1+sh+gap,C=thCol(),SK=['short','medium','long'];
+ const base=cvLayer('te',[w,h,dpr,i0,i1,thLight(),FONTV,TE.asof,TH&&TH.asof,!!(TE.ix&&TH)].join(),w,h,dpr,x=>{
  let lo=Infinity,hi=-Infinity,qm=1;for(let i=i0;i<=i1;i++){lo=Math.min(lo,H.c[i]);hi=Math.max(hi,H.c[i]);qm=Math.max(qm,Math.abs(H.q[i]))}
  const a=Math.log(lo*.97),b=Math.log(hi*1.03),Y=v=>pB-(Math.log(v)-a)/(b-a)*(pB-pT);
  for(let i=i0,s=i0;i<=i1;i++)if(i===i1||H.lv[i+1]!==H.lv[s]){x.globalAlpha=TEA[H.lv[s]];x.fillStyle=TEC[H.lv[s]];x.fillRect(Math.max(L,X(s)-bw/2),pT,Math.min(w-R,X(i)+bw/2)-Math.max(L,X(s)-bw/2),pB-pT);s=i+1}
@@ -2519,6 +2524,7 @@ function teDraw(){if(!TE||!TE.hist||!$('#te_cv'))return;const H=TE.hist,g=teGeo(
  x.fillStyle=mute;x.font=`12px ${F}`;if(m){x.textAlign='left';x.textBaseline='bottom';x.fillText('資金',L,y1-2);x.fillText('短 / 中 / 長',L,y2-2)}else{x.textAlign='right';x.textBaseline='middle';x.fillText('資金',L-8,z);['短','中','長'].forEach((t,r)=>x.fillText(t,L-8,y2+r*(hs+5)+hs/2))}
  x.font=`11px ${F}`;x.textAlign='center';x.textBaseline='top';const yr=n>520,step=yr?Math.ceil((+H.d[i1].slice(0,4)-+H.d[i0].slice(0,4)+1)/(m?6:14)):(n>300&&m?2:1);
  for(let i=i0+1;i<=i1;i++){const d=H.d[i],p=H.d[i-1];if(yr?(d.slice(0,4)!==p.slice(0,4)&&+d.slice(0,4)%step===0):(d.slice(0,7)!==p.slice(0,7)&&+d.slice(5,7)%step===0))x.fillText(yr?d.slice(0,4):(+d.slice(5,7)===1?d.slice(0,4)+'/1':+d.slice(5,7)+'月'),X(i),h-16)}
+ });const x=cvBlit(cv,base,h,dpr);
  const j=TEh==null?i1:TEh;if(TEh!=null){x.strokeStyle=ink;x.globalAlpha=.5;x.lineWidth=1;x.beginPath();x.moveTo(X(j),pT);x.lineTo(X(j),y2+3*(hs+5)-5);x.stroke();x.globalAlpha=1}
  if(TEd&&TEd[0]!==TEd[1]){const p=Math.min(X(TEd[0]),X(TEd[1])),q=Math.max(X(TEd[0]),X(TEd[1]));x.fillStyle=ink;x.globalAlpha=.12;x.fillRect(p,pT,q-p,y2+3*(hs+5)-5-pT);x.globalAlpha=1}
  if(TE.ix&&TH&&$('#th_cards')&&TE.ix[j]!=null&&TE.hv!==j){TE.hv=j;thInfo(TE.ix[j])}
@@ -2632,8 +2638,8 @@ function thSig(){if(THS)return THS;const D=TH.dates,C=TH.close,N=C.length,S=TH.s
  return THS={W,K,KC,kc,KAC,kac,rep,VR,ev,evid,dd,pend}}
 const THSC_COL={true:['#f9c9d4','#e06070'],open:['#fbe3b8','#f0a040'],false:['#e4e8ee','#aab4c0']};
 function thDraw(){const cv=$('#th_cv');if(!cv)return;const g=thGeo(),{w,h,L,R,i0,i1}=g,dpr=devicePixelRatio||1,C=thCol(),ink=css('--ink'),mute=css('--mute2'),line=css('--line'),F='"LXGW WenKai TC","Microsoft JhengHei",sans-serif';
- cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';const c=cv.getContext('2d');c.scale(dpr,dpr);c.font='11px '+F;
  const px=TH.close.slice(i0,i1+1);let lo=Math.min(...px),hi=Math.max(...px);const pd=(hi-lo)*.06||1;lo-=pd;hi+=pd;const Y=v=>g.pB-(v-lo)/(hi-lo)*(g.pB-g.pT);
+ const base=cvLayer('th',[w,h,dpr,i0,i1,thLight(),FONTV,TH.asof].join(),w,h,dpr,c=>{c.font='11px '+F;
  const r0=(hi-lo)/5,p10=10**Math.floor(Math.log10(r0)),st=(r0/p10<1.5?1:r0/p10<3?2:r0/p10<7?5:10)*p10;
  c.textAlign='right';c.textBaseline='middle';c.strokeStyle=line;c.fillStyle=mute;c.lineWidth=1;
  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){const y=Math.round(Y(v))+.5;c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();const t=Math.round(v).toLocaleString();if(g.m){c.textAlign='left';c.fillText(t,L+3,y-7)}else c.fillText(t,L-8,y)}
@@ -2657,6 +2663,7 @@ function thDraw(){const cv=$('#th_cv');if(!cv)return;const g=thGeo(),{w,h,L,R,i0
  // x 軸:跨度長標年,短標月
  const D=TH.dates,yr=g.n>1100,ty=g.h-8;c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=mute;c.font='11px '+F;let lastX=-1e9;
  for(let i=i0+1;i<=i1;i++){const p=D[i-1],d=D[i];if(yr?d.slice(0,4)===p.slice(0,4):d.slice(0,7)===p.slice(0,7))continue;const x=g.X(i);if(x-lastX<(yr?44:58)||x<L+(g.m?24:16)||x>w-R-(g.m?24:16))continue;lastX=x;c.fillText(yr?d.slice(0,4):d.slice(0,7),x,ty)}
+ });const c=cvBlit(cv,base,h,dpr);c.lineWidth=base.lw;   // 十字線的線寬沿用底圖畫完時的值(原本就是這樣)
  if(THdrag&&THdrag[0]!==THdrag[1]){const x0=g.X(Math.min(...THdrag)),x1=g.X(Math.max(...THdrag));c.globalAlpha=.15;c.fillStyle=css('--acc');c.fillRect(x0,g.pT,x1-x0,g.sy(2)+g.sh-g.pT);c.globalAlpha=1}
  if(THhov!=null){const x=Math.round(g.X(THhov))+.5;c.strokeStyle=mute;c.setLineDash([3,3]);c.beginPath();c.moveTo(x,g.pT);c.lineTo(x,g.sy(2)+g.sh);c.stroke();c.setLineDash([]);
   c.fillStyle=ink;c.beginPath();c.arc(x,Y(TH.close[THhov]),3.5,0,7);c.fill()}}

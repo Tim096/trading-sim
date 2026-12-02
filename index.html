@@ -2054,7 +2054,8 @@ async function renderTrader(){const box=$('#v-hub');let d=(selDay||new Date(Date
  if(curV!=='trader')return;
  // 每 30 秒重畫:記住使用者打開的 details,重畫後再打開
  const keep=new Set([...box.querySelectorAll('details[data-tk][open]')].map(x=>x.dataset.tk));
- const paint=h=>{box.innerHTML=h;box.querySelectorAll('details[data-tk]').forEach(x=>{if(keep.has(x.dataset.tk))x.open=true})};
+ const paint=h=>{const cap=document.getElementById('tr-capopts');box.innerHTML=h;const hb=box.querySelector('.hub');if(cap&&hb)hb.appendChild(cap);   // 設定區整塊搬回去,不等 renderCapOpts 的 fetch(否則每 30 秒消失半秒 → 閃)
+  box.querySelectorAll('details[data-tk]').forEach(x=>{if(keep.has(x.dataset.tk))x.open=true})};
  const nw=new Date(),p2=n=>String(n).padStart(2,'0'),today=`${nw.getFullYear()}-${p2(nw.getMonth()+1)}-${p2(nw.getDate())}`,hm=`${p2(nw.getHours())}:${p2(nw.getMinutes())}`,isToday=d===today;
  if(!TR){paint(`<div class="hub"><section class="card pad tr-hero"><div class="tr-meta"><b>${esc(d)}</b><span>操盤手</span></div>
    <p class="tr-head">${esc(d)} 還沒有開會紀錄</p><p class="tr-note">四場會 08:30 早盤・09:20 盤中檢查・12:40 收盤前・13:40 盤後檢查;盤中巡檢 09:30–13:15;每日檢討 16:50。</p></section></div>`);return}
@@ -2372,7 +2373,7 @@ let VP=null;
 async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_options?'+Date.now());O=await r.json()}catch(e){return}
  try{const r=await fetch('integration.json',NC);VP=r.ok?(await r.json()).v41_presets:VP}catch(e){}
  try{const r=await fetch('data/v41_charts.json',NC);VC=r.ok?await r.json():VC}catch(e){}
- try{const r=await fetch('api/turn_short?'+Date.now());if(r.ok)TS_LIVE=await r.json()}catch(e){}
+ try{const r=await fetch('api/turn_short?v9_lev='+(+(VP&&VP.presets&&VP.presets.v9&&VP.presets.v9.next||0))+'&_='+Date.now());if(r.ok)TS_LIVE=await r.json()}catch(e){}
  if(curV!=='trader'||!O||O.error)return;const hub=document.querySelector('#v-hub .hub');if(!hub)return;
  let sec=document.getElementById('tr-capopts');if(!sec){sec=document.createElement('section');sec.id='tr-capopts';sec.className='card pad tr-sec';hub.appendChild(sec)}
  const p=x=>(x*100).toFixed(0)+'%',cards=Object.entries(O.options).map(([k,v])=>{const on=k===O.objective,P=v.params;
@@ -2380,7 +2381,7 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
    <p class="sm">L1 名目 ${P.l1_notional_x}×・期貨 ×${(P.sleeve_mult||{}).V41??1}・${(P.drop||[]).length?'拿掉 '+P.drop.join('、'):'全部策略'}・${P.invvol_lookback} 日反波動、${P.rebalance_days} 日換</p>
    <div class="sc-kpi"><span class="m">本機重算 ${esc(v.local.window[0].slice(0,7))} 起:年化 ${p(v.local.cagr)}・Sharpe ${v.local.sharpe.toFixed(2)}・MDD ${p(v.local.mdd)}</span><span class="bt">研究所 WF:${esc(v.research)}</span></div>
    ${on?'':`<button type="button" class="btn" data-obj="${k}">改用這個</button>`}</div>`}).join('');
- sec.innerHTML=`<details class="cfgd"${CAPOPEN||msg?' open':''} ontoggle="CAPOPEN=this.open"><summary><h2 class="h2">設定</h2><span>資金方案 <b>${esc((O.options[O.objective]||{}).label||O.objective)}</b></span><span>總資金 <b class="num">${O.total?Math.round(O.total/1e4).toLocaleString()+' 萬':'0(測試期)'}</b></span><span>期貨 <b class="num">${esc(O.v41_preset)}</b></span><span class="sub">點開才能改・換了隔天早盤生效</span></summary><div class="tr-sec cfgb">
+ const H=`<details class="cfgd"${CAPOPEN||msg?' open':''} ontoggle="CAPOPEN=this.open"><summary><h2 class="h2">設定</h2><span>資金方案 <b>${esc((O.options[O.objective]||{}).label||O.objective)}</b></span><span>總資金 <b class="num">${O.total?Math.round(O.total/1e4).toLocaleString()+' 萬':'0(測試期)'}</b></span><span>期貨 <b class="num">${esc(O.v41_preset)}</b></span><span class="sub">點開才能改・換了隔天早盤生效</span></summary><div class="tr-sec cfgb">
   ${msg?`<div class="flash ${msg.startsWith('❌')?'err':'ok'}" role="status">${esc(msg)}</div>`:''}
   <div class="sc-kpi"><span class="m"><b>總資金</b>(你打算投入股票 + 期貨的錢;0 = 測試期,各策略 1 元)</span>
    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="tr_cap_in" class="num" type="number" min="0" step="1000000" placeholder="例 10000000" value="${CAPIN??(O.total||'')}" oninput="CAPIN=this.value" aria-label="總資金(元)" style="width:160px"><span class="sub">元</span>
@@ -2397,6 +2398,7 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
   <p class="sub" style="margin:0"><b>v8 資金版</b> = v7 的口數再乘資金乘數:央行 M1B 年增率 − M2 年增率比 3 個月前低(資金在退)→ 口數減半,否則照 v7。用前一交易日晚上溫度計的資金讀數;讀不到或超過 14 天沒更新 → 當成在退(口數較小)。同 v7 內建夜盤停損、k 倍數不套用。研究(2020-01 ~ 2025-10):Sharpe 2.51、最深回撤 −28%;每年只靠以前資料重選後約 1.55 ~ 2.1。尾盤腿是另一個開關(futures_tail)。${v8Money(VP)}</p>
   <p class="sub" style="margin:0">v7 合成版 = v5 與 v6 的目標槓桿取平均,平均低於 4 倍就空手,否則乘 6/6.5(最大 6 倍)。回測 2022 起約六成日子空手、年化 258% / Sharpe 2.28 / 最大回撤 −39%。k 倍數設定不套用在 v7。<b>v7 內建夜盤停損</b>:美股開盤後 2 小時(台北 冬令 00:30 / 夏令 23:30)當晚已賠 2% 權益砍半、5% 全砍,隔天 08:46 比砍價更差才補回;其他版本只記錄不下單。</p>
   <p class="sub" style="margin:0">本機重算 = 用監看台六策略報酬序列(現行策略、L4 不避險、TXN 照研究)跑同一套程式;研究所 WF 數字是五組升級版 + 盤前 L1,照抄未重跑。</p></div></details>`;
+ const hk=H+'|'+(VC&&VC.built);if(sec._hk===hk&&!msg)return;sec._hk=hk;sec.innerHTML=H;   // 內容沒變就不重畫(輸入中的數字、滑鼠提示不會被洗掉)
  v41Paint();
  sec.onclick=async e=>{const c=e.target.closest('button[data-cap]');
   if(c){try{const go=c.dataset.cap==='1'&&CAPT,t=+(($('#tr_cap_in')||{}).value||0),j=await opPost('api/capital',{total:go?CAPT.total:t,confirm:!!go});CAPT=go?null:j;if(go)CAPIN=null;renderCapOpts(go?`已寫入總資金 ${j.total.toLocaleString()} 元,明天早盤生效`:'預覽好了,確認後才寫入')}catch(err){renderCapOpts('❌ '+err.message)}return}

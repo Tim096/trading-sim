@@ -860,7 +860,8 @@ body{font-synthesis:none}b,strong,h1,h2,h3,h4{font-weight:600}th{font-weight:400
         <div class="sub">資金分配:五個策略怎麼分錢・方案 <b id="ig_cur" style="color:var(--ink)">—</b>(切換在「策略」表右上角,會同時套用到累積績效的合體線)</div>
         <div class="cfg">總資金 <input id="c_total" class="num" type="number" value="10000000" step="1000000" style="width:130px"> 元・依權重直接分配;實際可放多少看「資金容量」・<label style="display:inline-flex;align-items:center;gap:6px;color:var(--ink2)"><input type="checkbox" id="l4h_on"> 啟動 L4 避險(L4H:放空 0.9 倍台指期)</label></div>
         <div class="strip" id="ig_kpi"></div>
-        <div class="tbl scroll"><table id="ig_tbl"><thead><tr><th>策略</th><th class="r">權重</th><th class="r">分配金額</th><th class="r">單獨年化</th><th class="r">單獨 Sharpe</th><th class="r">單獨 MDD</th><th>資金用途</th></tr></thead><tbody class="num"></tbody></table></div>
+        <div class="tbl scroll"><table id="ig_tbl"><thead><tr><th>策略</th><th class="r">權重</th><th class="r">分配金額</th><th class="r">單獨年化<br>單利 / 複利</th><th class="r">單獨 Sharpe</th><th class="r">單獨 MDD<br>單利 / 複利</th><th>資金用途</th></tr></thead><tbody class="num"></tbody></table></div>
+        <div class="sub">單利 = 每日損益加總 ÷ 固定本金再年化(245 天),等於各策略固定資本額、賺的不再投入時拿得到的;複利 = 每天報酬連乘,等於賺的全部再投入而且都買得到時的上限。回撤:單利用累加曲線、複利用連乘曲線。</div>
         <div id="ig_chart"></div>
         <div class="legend" id="ig_legend"></div>
         <div class="note" id="ig_note"></div>
@@ -1616,10 +1617,10 @@ function integ(){
  seg($('#ig_seg'),Object.entries(SCH()).map(([k,v])=>[k,v.label.split(':').pop()]),igScheme,k=>{igScheme=k;try{localStorage.setItem('ig_scheme_v5',k)}catch(_){}integ();render()});
  if(!SCH()[igScheme])igScheme='all';
  const s=SCH()[igScheme],T=+$('#c_total').value||0,{amt}=igAlloc(s,T),old=SCH().old;IGAMT=amt;$('#ig_cur').textContent=s.label+(HEDGE()?'・L4 避險':'')+(s.note?'・'+s.note:'');
- $('#ig_kpi').innerHTML=[['方案 Sharpe',s.sharpe.toFixed(2),`現況 ${old.sharpe.toFixed(2)}`],['年化報酬',pct(s.cagr,0),`現況 ${pct(old.cagr,0)}`],['最大回撤',pct(s.mdd,1),`現況 ${pct(old.mdd,1)}`],['最差一年 Sharpe',Math.min(...Object.values(s.years)).toFixed(2),Object.entries(s.years).map(([y,v])=>y.slice(2)+':'+v.toFixed(1)).join(' ')]]
+ $('#ig_kpi').innerHTML=[['方案 Sharpe',s.sharpe.toFixed(2),`現況 ${old.sharpe.toFixed(2)}`],['年化報酬・單利',pct(s.cagr_s,0),`現況 ${pct(old.cagr_s,0)}`],['年化報酬・複利',pct(s.cagr,0),`現況 ${pct(old.cagr,0)}`],['最大回撤・單利',pct(s.mdd_s,1),`現況 ${pct(old.mdd_s,1)}`],['最大回撤・複利',pct(s.mdd,1),`現況 ${pct(old.mdd,1)}`],['最差一年 Sharpe',Math.min(...Object.values(s.years)).toFixed(2),Object.entries(s.years).map(([y,v])=>y.slice(2)+':'+v.toFixed(1)).join(' ')]]
   .map(([l,v,n])=>`<div class="card kpi" style="--kc:var(--c-all)"><div class="sub">${l}</div><div class="v num">${v}</div><div class="sub num">${n}</div></div>`).join('');
  $('#ig_tbl tbody').innerHTML=Object.keys(s.weights).map(k=>{const st=IG.strategies[k];
-  return `<tr><td>${tag(IGN[k][0])}</td><td class="r">${(s.weights[k]*100).toFixed(1)}%</td><td class="r"><b>${money(amt[k])}</b></td><td class="r ${cls(st.cagr)}">${pct(st.cagr,0)}</td><td class="r">${st.sharpe.toFixed(2)}</td><td class="r dn">${pct(st.mdd,1)}</td><td style="font-family:inherit;font-size:12px;color:var(--ink3)">${IGN[k][1]}</td></tr>`+(k==='V41'?futRows(amt):'')}).join('')
+  return `<tr><td>${tag(IGN[k][0])}</td><td class="r">${(s.weights[k]*100).toFixed(1)}%</td><td class="r"><b>${money(amt[k])}</b></td><td class="r ${cls(st.cagr_s)}">${pct(st.cagr_s,0)} / ${pct(st.cagr,0)}</td><td class="r">${st.sharpe.toFixed(2)}</td><td class="r dn">${pct(st.mdd_s,1)} / ${pct(st.mdd,1)}</td><td style="font-family:inherit;font-size:12px;color:var(--ink3)">${IGN[k][1]}</td></tr>`+(k==='V41'?futRows(amt):'')}).join('')
 ;
  igChart();
  // conflict rules + today's checks
@@ -1902,7 +1903,7 @@ function hStrat(H){
  const groups=STG.map(g=>[...g,H.strategies.filter(s=>s.stage===g[0])]).filter(g=>g[3].length);
  const row=(s,k)=>{const x=S[s.integration],m=String(s.name||'').match(/^([^((]+)[((](.*)[))]\s*$/),nm=m?m[1].trim():s.name,sub=m?m[2]:'';
   return `<details class="sg-r" data-tk="sg-${esc(s.name)}"><summary><span class="nm"><b>${esc(nm)}</b>${sub?`<span class="sub">${esc(sub)}</span>`:''}</span>
-   <span class="num r">${x?x.sharpe.toFixed(2):'—'}</span><span class="num r ${x?cls(x.cagr):''}">${x?pct(x.cagr,0):'—'}</span><span class="num r">${x?pct(x.mdd,0):'—'}</span>
+   <span class="num r">${x?x.sharpe.toFixed(2):'—'}</span><span class="num r ${x?cls(x.cagr_s):''}">${x?pct(x.cagr_s,0):'—'}${x?`<br><small style="color:var(--mute)">${pct(x.cagr,0)}</small>`:''}</span><span class="num r">${x?pct(x.mdd_s,0):'—'}${x?`<br><small style="color:var(--mute)">${pct(x.mdd,0)}</small>`:''}</span>
    <span class="sg-y num">${YS.map(y=>{const v=x&&x.years?x.years[y]:null;return `<i class="${v==null?'':cls(v)}">${v==null?'·':v.toFixed(1)}</i>`}).join('')}</span>
    <span class="cl">${esc(s.metrics||'')}</span></summary>
    <div class="sg-b"><div><span class="k">做法</span><p>${esc(s.summary||'')}</p></div>
@@ -1911,9 +1912,9 @@ function hStrat(H){
     ${s.code?`<div><span class="k">出處</span><p class="path">${esc(s.code)}</p></div>`:''}</div></details>`};
  return `<nav class="stg-nav" aria-label="策略階段">${groups.map(([k,l,c,xs])=>`<a href="#stg-${k}">${l}<b>${xs.length}</b></a>`).join('')}</nav>`+groups.map(([k,l,c,xs])=>
   `<section class="card pad stg" id="stg-${k}" style="display:flex;flex-direction:column;gap:10px"><div class="stg-h"><h2 class="h2">${l}</h2><span class="sub">${xs.length} 個・${SD[k]||''}</span></div>
-  <div class="sg"><div class="sg-h"><span>策略</span><span class="r">Sharpe</span><span class="r">年化</span><span class="r">MDD</span><span class="sg-y">${YS.map(y=>`<i>${y.slice(2)}</i>`).join('')}</span><span>研究報告的數字(口徑各自不同)</span></div>
+  <div class="sg"><div class="sg-h"><span>策略</span><span class="r">Sharpe</span><span class="r">年化<br>單/複</span><span class="r">MDD<br>單/複</span><span class="sg-y">${YS.map(y=>`<i>${y.slice(2)}</i>`).join('')}</span><span>研究報告的數字(口徑各自不同)</span></div>
   ${xs.map(s=>row(s,k)).join('')}</div>
-  <p class="sub" style="margin:0">Sharpe / 年化 / MDD / 逐年 = 監看台同一套序列、同一段期間(${esc((I.window||[]).join(' ~ '))}),可以互相比;「—」= 還沒接進監看台序列。</p></section>`).join('')
+  <p class="sub" style="margin:0">Sharpe / 年化 / MDD / 逐年 = 監看台同一套序列、同一段期間(${esc((I.window||[]).join(' ~ '))}),可以互相比;「—」= 還沒接進監看台序列。年化與 MDD 上面是單利、下面是複利:單利 = 每日損益加總 ÷ 固定本金再年化(245 天),等於各策略固定資本額、賺的不再投入時拿得到的;複利 = 每天報酬連乘,等於賺的全部再投入而且都買得到時的上限。回撤:單利用累加曲線、複利用連乘曲線。</p></section>`).join('')
   +`<section class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="stg-h"><h2 class="h2">往前記與實單成交</h2><span class="sub">回測之外的兩本帳:規則凍結後每天照記的成績,以及實單每筆成交離預期差多少</span></div>
    <div id="slot-forward">${fwdHtml(H.forward)}</div>
    <div id="slot-execq">${exqHtml(H.execq)}</div></section>`}

@@ -722,6 +722,58 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
  .iss-t{min-width:0}.cfgd>summary{gap:6px 14px}}
 
 /* ---- 策略看板:卡片 → 比較表 ---- */
+/* ---- 策略看板:先看圖(地圖 → 績效 → 逐年與相關 → 往前記),逐年數字表收在最下面 ---- */
+.sv-lede{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sv-q{padding:2px 20px;border-left:1px solid var(--line2);display:flex;flex-direction:column;gap:4px;min-width:0}.sv-q:first-child{border-left:0;padding-left:0}
+.sv-q h3{margin:0;font-size:12px;font-weight:400;color:var(--mute)}.sv-q p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}.sv-q p b{font-weight:500}.sv-q p .num{color:var(--ink2);margin-right:8px}.sv-q .sub{line-height:1.5}
+.sv-sec{display:flex;flex-direction:column;gap:12px}.sv-sec>p.sub{margin:0;max-width:110ch}
+.sv-mapg{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr);gap:22px;align-items:start}
+.sv-mapc{display:flex;flex-direction:column;gap:10px;min-width:0}.sv-mapw{overflow-x:auto}
+.sv-map{display:grid;grid-template-columns:minmax(112px,.9fr) repeat(6,minmax(98px,1fr));min-width:720px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.sv-map>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 8px;min-width:0}
+.sv-ch0,.sv-rh{font-size:12px;color:var(--mute);background:var(--panel2)}.sv-rh{position:sticky;left:0;z-index:1;color:var(--ink2);line-height:1.4}.sv-rh small{display:block;color:var(--mute);font-size:11px}
+.sv-cell{display:flex;flex-wrap:wrap;gap:4px 8px;align-content:flex-start;min-height:46px}
+.sv-cell.emp{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line2) 6px 7px)}.sv-cell.emp>span{font-size:11px;color:var(--mute)}
+.sv-dot{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:1px 4px 1px 2px;cursor:pointer;font-size:12px;color:var(--ink2);max-width:100%;text-align:left}
+.sv-dot i{flex:none;width:var(--d);height:var(--d);background:var(--c)}
+.sv-dot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap-s{--d:8px}.cap-m{--d:13px}.cap-l{--d:19px}.cap-u{--d:8px}.sv-dot.cap-u i{background:none;border:1.5px dashed var(--c)}
+.st0{--c:var(--c-all)}.st1{--c:var(--c-txn)}.st2{--c:var(--c-rg)}.st3{--c:var(--c-bm)}.st4{--c:var(--ink3)}.st-1{--c:var(--mute2)}
+.sv-dot.st3 span{text-decoration:line-through;color:var(--mute)}.sv-dot.st4 i{background:none;border:1.5px solid var(--c)}.sv-dot.st4.cap-u i{border-style:dashed}
+.sv-dot:hover{background:var(--hover);color:var(--ink)}.sv-dot[aria-pressed="true"]{outline:1px solid var(--acc);color:var(--ink)}.sv-dot.dim{opacity:.22}
+.sv-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);align-items:center}.sv-key .sv-dot{pointer-events:none;padding:0}
+.sv-side{display:flex;flex-direction:column;gap:10px;min-width:0}.sv-side h3{margin:0;font-size:13px;font-weight:500}.sv-side .md{font-size:13px}.sv-side ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.7}
+.sv-grp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line2);padding:6px 4px;cursor:pointer}
+.sv-grp b{font-weight:500;font-size:13px}.sv-grp small{grid-column:1/-1;color:var(--mute);font-size:12px;line-height:1.5}.sv-grp:hover{background:var(--hover)}.sv-grp[aria-pressed="true"]{background:var(--panel2)}
+.sv-card{border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:12px}.sv-card h3{margin:0;font-size:15px;font-weight:500;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.sv-card .sg-b{padding:0;max-width:100ch}
+.sv-leg{display:flex;flex-wrap:wrap;gap:6px}
+.sv-lk{display:inline-flex;align-items:baseline;gap:7px;font-size:12px;background:none;border:1px solid var(--line);padding:3px 9px;cursor:pointer;color:var(--ink2)}
+.sv-lk i{align-self:center;width:14px;height:0;border-top:2px solid var(--c)}.sv-lk i.da{border-top-style:dashed}.sv-lk b{font-weight:500;color:var(--ink)}
+.sv-lk:hover{border-color:var(--mute2)}.sv-lk[aria-pressed="true"]{border-color:var(--acc);background:var(--panel2)}
+.sv-ch{position:relative;height:var(--h,260px)}.sv-ch.dd{--h:110px}
+.sv-ch svg{position:absolute;left:52px;top:0;width:calc(100% - 52px);height:100%;display:block;overflow:visible}
+.sv-ch>i{position:absolute;left:0;width:46px;text-align:right;transform:translateY(-50%);font:11px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute);font-style:normal}
+.sv-svg.foc .ln{opacity:.16}.sv-svg.foc .ln.on{opacity:1}
+.sv-xt{position:relative;height:16px;margin-left:52px}.sv-xt i{position:absolute;top:0;padding-left:4px;font:11px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute);font-style:normal}
+.sv-cap{font-size:12px;color:var(--mute);margin-top:4px}
+.sv-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}.sv-two>div{display:flex;flex-direction:column;gap:8px;min-width:0}.sv-two h3{margin:0;font-size:14px;font-weight:500}.sv-two p{margin:0}
+.sv-x{overflow-x:auto}
+.sv-heat,.sv-corr{border-collapse:separate;border-spacing:2px;width:100%;font-size:13px}
+.sv-heat th,.sv-corr th{font-weight:400;font-size:12px;color:var(--mute);padding:3px 6px;text-align:right;white-space:nowrap}.sv-heat tbody th,.sv-corr tbody th{text-align:left;color:var(--ink2)}
+.sv-heat th i,.sv-corr th i{display:inline-block;width:8px;height:8px;background:var(--c);margin-right:6px}
+.sv-heat td,.sv-corr td{text-align:right;padding:4px 6px;line-height:1.3;color:var(--ink)}
+.sv-heat td b{font-weight:400;display:block}.sv-heat td small{display:block;font-size:11px;color:var(--ink3)}
+.sv-heat td.p{background:color-mix(in srgb,var(--up) var(--a),transparent)}.sv-heat td.n{background:color-mix(in srgb,var(--dn) var(--a),transparent)}.sv-heat td.na{color:var(--mute2)}
+.sv-corr td.p{background:color-mix(in srgb,var(--warn) var(--a),transparent)}.sv-corr td.n{background:color-mix(in srgb,var(--c-txn) var(--a),transparent)}.sv-corr td.hot{outline:1px solid var(--ink3);outline-offset:-1px}.sv-corr td.na{color:var(--mute2)}
+.sv-fw{display:flex;flex-direction:column;border-bottom:1px solid var(--line2)}
+.sv-fr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(120px,1fr) minmax(0,1.2fr);gap:14px;align-items:center;padding:7px 0;border-top:1px solid var(--line2);font-size:13px}
+.sv-fr .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sv-fr .bar{position:relative;height:8px;background:var(--line2)}.sv-fr .bar i{position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c-txn)}
+.sv-fr .v small{color:var(--mute);font-size:12px}
+.hub details.sv-old>summary{font-size:15px;padding:12px 2px}.sv-old>.stg-nav{margin:4px 0 12px}.sv-old>section{margin-bottom:16px}
+.hub details.sv-none{border:0}.hub details.sv-none:last-of-type{border:0}.sv-none>summary{padding:2px;font-size:12px;color:var(--mute)}.sv-none ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--ink2);columns:2 320px}
+@media (max-width:900px){.sv-mapg,.sv-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.sv-lede{grid-template-columns:1fr;gap:12px}.sv-q{border-left:0;padding:0}.sv-fr{grid-template-columns:1fr;gap:4px}.sv-fr .t{white-space:normal}.sv-ch{--h:200px}.sv-heat,.sv-corr{font-size:12px}.sv-heat td,.sv-corr td,.sv-heat th,.sv-corr th{padding:3px}}
 .sg{border-top:1px solid var(--line)}
 .sg-h,.hub .sg-r>summary{display:grid;grid-template-columns:1em minmax(200px,1.3fr) 4.2em 4.6em 4.6em auto minmax(0,1.6fr);gap:14px;align-items:baseline;padding:9px 6px}
 .sg-h{font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}.sg-h::before{content:''}
@@ -1875,7 +1927,7 @@ let HUB=null,curV='monitor';
  s.onload=()=>{marked.use({tokenizer:{del(src){const m=/^~~(?=\S)([\s\S]*?\S)~~/.exec(src);if(m)return{type:'del',raw:m[0],text:m[1],tokens:this.lexer.inlineTokens(m[1])};}}});if(curV!=='monitor')renderHub()};document.head.append(s)}
 const mdh=s=>window.marked?marked.parse(s||''):'<pre>'+esc(s)+'</pre>';
 // hub.json 整份 8 MB:每個分頁只跟 serve.py 要自己用的頂層欄位(?keys=),回來的併進 HUB;另附 built 與 count(各清單筆數)
-const HK={strategies:'strategies,integration,forward,execq',org:'agency,toolbox_md',runs:'agency,toolbox_md',parts:'parts',reports:'reports,registry',factory:'factory',data:'inventory,data_md',plan:'plan_md,plan_user_md',method:'method_md',decide:'decisions'};
+const HK={strategies:'strategies,integration,forward,execq,essence',org:'agency,toolbox_md',runs:'agency,toolbox_md',parts:'parts',reports:'reports,registry',factory:'factory',data:'inventory,data_md',plan:'plan_md,plan_user_md',method:'method_md',decide:'decisions'};
 const HUB_T={};async function loadHub(k){const ks=HK[k]||'';if(HUB&&!HUB.error&&Date.now()-(HUB_T[ks]||0)<60000)return HUB;
  try{const j=await (await fetch('data/hub.json?keys='+ks,NC)).json();HUB=Object.assign(HUB&&!HUB.error?HUB:{},j);HUB_T[ks]=Date.now()}catch(e){HUB={error:true};for(const x in HUB_T)delete HUB_T[x]}return HUB}
 function setV(v){if(LT.some(x=>x[0]===v)){curL=v;v='lab'}if(!VT.some(x=>x[0]===v))v='monitor';curV=v;try{localStorage.setItem('vtab',v)}catch(e){}
@@ -1896,7 +1948,13 @@ function exqHtml(X){if(!X||!X.md)return '<div class="slot"><b style="font-weight
  return `<div class="fw"><h3>執行品質帳 <span class="sub">實際成交價和回測假設差多少・${esc(X.updated)} 重算(沒有排程,手動重跑)</span></h3>
   <p class="sub" style="margin:0">${esc((X.intro||'').replace(/[((].*$/,''))}。正數 = 我們吃虧(買貴或賣便宜)。</p><div class="md">${mdh(X.top)}</div>
   <details><summary>完整統計(按通道、送單時段、策略 × 月)</summary><div class="md">${mdh(X.md)}</div></details></div>`}
-function hStrat(H){
+// ---- 策略看板:先看圖。地圖(賺誰的錢)→ 累積與回撤 → 逐年 Sharpe 熱圖與相關 → 往前記;原本的逐年數字表在最下面的可展開區(svOld,一格不少)----
+// 線由 data/pm_alloc_returns.csv、pm_fuse_parts.csv、stack3_daily.csv 重畫,口徑照 build_integration.py 的 stats():單利 = 每日報酬累加,年化 = 日均 × 245,回撤 = (1 + 累加) 從高點往下
+const SVK=[['RGMC','--c-rg'],['DISPO','--c-dp'],['V41','--c-v4'],['TXN','--c-txn'],['L1','--c-l1'],['L4','--c-l4'],['L4H','--c-l4','5 4'],['STACK3','--c-s3']];
+const SVEV={verified:'t-ok',effect_only:'t-info',inferred:'t-disp',refuted:'t-risk'};
+let SVSEL=null,SVGRP=null,SVFOC=null,SVD=null,SVT=0;
+const svGrp=c=>String(c.overlap_group||'').split(/[;;]/).map(s=>s.replace(/[((].*$/,'').trim()).filter(Boolean);   // 群名後面括號裡的補註不算群名
+function svOld(H){
  // 一列一個策略:同一段期間的 Sharpe / 年化 / MDD / 逐年並排比較;做法、研究數字、注意事項點開才看
  const I=H.integration||{},S=I.strategies||{},YS=[...new Set(Object.values(S).flatMap(x=>Object.keys(x.years||{})))].sort();
  const SD={done:'剃刀版已定、樣本外驗過,剩實單校準',wip:'還在驗,數字可能再變'};
@@ -1914,10 +1972,113 @@ function hStrat(H){
   `<section class="card pad stg" id="stg-${k}" style="display:flex;flex-direction:column;gap:10px"><div class="stg-h"><h2 class="h2">${l}</h2><span class="sub">${xs.length} 個・${SD[k]||''}</span></div>
   <div class="sg"><div class="sg-h"><span>策略</span><span class="r">Sharpe</span><span class="r">年化<br>單/複</span><span class="r">MDD<br>單/複</span><span class="sg-y">${YS.map(y=>`<i>${y.slice(2)}</i>`).join('')}</span><span>研究報告的數字(口徑各自不同)</span></div>
   ${xs.map(s=>row(s,k)).join('')}</div>
-  <p class="sub" style="margin:0">Sharpe / 年化 / MDD / 逐年 = 監看台同一套序列、同一段期間(${esc((I.window||[]).join(' ~ '))}),可以互相比;「—」= 還沒接進監看台序列。年化與 MDD 上面是單利、下面是複利:單利 = 每日損益加總 ÷ 固定本金再年化(245 天),等於各策略固定資本額、賺的不再投入時拿得到的;複利 = 每天報酬連乘,等於賺的全部再投入而且都買得到時的上限。回撤:單利用累加曲線、複利用連乘曲線。</p></section>`).join('')
+  <p class="sub" style="margin:0">Sharpe / 年化 / MDD / 逐年 = 監看台同一套序列、同一段期間(${esc((I.window||[]).join(' ~ '))}),可以互相比;「—」= 還沒接進監看台序列。年化與 MDD 上面是單利、下面是複利:單利 = 每日損益加總 ÷ 固定本金再年化(245 天),等於各策略固定資本額、賺的不再投入時拿得到的;複利 = 每天報酬連乘,等於賺的全部再投入而且都買得到時的上限。回撤:單利用累加曲線、複利用連乘曲線。</p></section>`).join('')}
+// 三個問題的一行答案:只拿表格裡已有的數字排序,不另外算
+function svLede(H){const S=(H.integration||{}).strategies||{},ks=SVK.map(x=>x[0]).filter(k=>S[k]),E=H.essence;if(!ks.length)return '';
+ const ly=[...new Set(ks.flatMap(k=>Object.keys(S[k].years||{})))].sort().at(-1),yv=k=>(S[k].years||{})[ly];
+ const top=ks.slice().sort((a,b)=>S[b].sharpe-S[a].sharpe).slice(0,3),dec=ks.filter(k=>yv(k)!=null&&yv(k)<S[k].sharpe/2).sort((a,b)=>yv(a)-yv(b));
+ const G={};((E&&E.cards)||[]).forEach(c=>svGrp(c).forEach(g=>(G[g]=G[g]||[]).push(c)));const gl=Object.entries(G).filter(g=>g[1].length>1).sort((a,b)=>b[1].length-a[1].length);
+ return `<section class="card pad sv-lede" aria-label="三個問題">
+  <div class="sv-q"><h3>誰在賺</h3><p>${top.map(k=>`<b>${k}</b> <span class="num">${S[k].sharpe.toFixed(2)}</span>`).join('')}</p><span class="sub">全期 Sharpe 前三(有日報酬序列的 ${ks.length} 條裡)</span></div>
+  <div class="sv-q"><h3>誰在衰退</h3><p>${dec.length?dec.map(k=>`<b>${k}</b> <span class="num">${yv(k).toFixed(1)}</span>`).join(''):'沒有'}</p><span class="sub">${ly} 年的 Sharpe 不到自己全期的一半(數字是 ${ly} 年)</span></div>
+  <div class="sv-q"><h3>誰和誰是同一筆錢</h3><p id="sv-q3">${gl.length?`<b>${esc(gl[0][0])}</b> <span class="num">${gl[0][1].length} 條</span>`:'—'}</p><span class="sub">${gl.length?`本質卡列了 ${gl.length} 群重複曝險,這是最大的一群`:''}<span id="sv-q3c"></span></span></div></section>`}
+function svCard(c,A){if(!c)return '<div class="slot"><span class="sub">點地圖上任一條,這裡展開它的本質卡:賺誰的錢、為什麼持續、何時失效、怎麼監看衰退、對手驗過沒有。</span></div>';
+ const ev=((A||{}).evidence_status||{})[c.evidence_status]||c.evidence_status,row=(k,v)=>v?`<div><span class="k">${k}</span><p>${esc(v)}</p></div>`:'';
+ return `<div class="sv-card"><h3>${esc(c.name)}<span class="pill ${SVEV[c.evidence_status]||''}">對手:${esc(ev)}</span></h3>
+  <div class="sg-b">${row('賺誰的錢',c.opponent)}${row('為什麼持續',c.why_persists)}${row('何時失效',c.failure_modes)}
+   ${row('監看衰退',`${c.decay_monitor||'—'}。現在:${c.decay_monitor_what||'—'}`)}${row('建議監看',c.decay_monitor_suggest)}${row('怎麼驗對手',c.how_to_verify)}
+   ${row('持有時間',`${c.holding_bucket}・${c.holding||''}`)}${row('容量',`${c.capacity_bucket}・${c.capacity||''}`)}${row('階段',c.stage)}${row('同一筆錢',c.overlap_group)}</div></div>`}
+function svMap(E){if(!E||!E.cards)return '<section class="card pad"><div class="slot"><b style="font-weight:500">賺誰的錢地圖</b><span class="sub">這次發佈沒有帶到本質卡(research_lab/probes/2026-12-06_strategy_essence_map/essence_cards.json)。</span></div></section>';
+ const A=E.axes||{},HX=A.holding||[],OY=A.opponent_type||[],ST=A.stage||[],C=E.cards,CAP={小:'s',中:'m',大:'l'};
+ const dot=c=>`<button type="button" class="sv-dot st${ST.indexOf(c.stage_bucket)} cap-${CAP[c.capacity_bucket]||'u'}${SVGRP&&!svGrp(c).includes(SVGRP)?' dim':''}" data-sid="${c.id}" aria-pressed="${SVSEL===c.id}" title="${escA(c.name)}・容量 ${escA(c.capacity_bucket)}"><i></i><span>${esc(c.short||c.name)}</span></button>`;
+ const emp=[],rows=OY.map((o,r)=>{const m=o.match(/^([^((]+)[((](.*)[))]$/);return `<div class="sv-rh">${esc(m?m[1]:o)}${m?`<small>${esc(m[2])}</small>`:''}</div>`+HX.map(h=>{const xs=C.filter(c=>c.opponent_type===o&&c.holding_bucket===h),e=!xs.length&&r<3;if(e)emp.push(`${o.replace(/造成的定價延遲|追價\/恐慌/,'')} × ${h}`);
+  return `<div class="sv-cell${e?' emp':''}">${xs.map(dot).join('')||(e?'<span>空</span>':'')}</div>`}).join('')}).join('');
+ const G={};C.forEach(c=>svGrp(c).forEach(g=>(G[g]=G[g]||[]).push(c)));const gl=Object.entries(G).filter(g=>g[1].length>1).sort((a,b)=>b[1].length-a[1].length);
+ const gs=E.gaps||[],top=gs[0],cap=A.capacity||{};
+ return `<section class="card pad sv-sec"><div class="stg-h"><h2 class="h2">賺誰的錢</h2><span class="sub">${C.length} 條策略各一個方塊:橫軸持有多久、縱軸對手是誰、方塊越大容量越大、顏色是階段・本質卡 ${esc(E.generated||'')} 整理</span></div>
+  <div class="sv-mapg"><div class="sv-mapc">
+   <div class="sv-mapw"><div class="sv-map" id="sv-map" role="group" aria-label="賺誰的錢地圖"><div class="sv-ch0">對手 ╲ 持有</div>${HX.map(h=>`<div class="sv-ch0">${esc(h)}</div>`).join('')}${rows}</div></div>
+   <div class="sv-key"><span>階段</span>${ST.map((s,i)=>`<span class="sv-dot st${i} cap-m"><i></i><span>${esc(s.replace(/[((].*$/,''))}</span></span>`).join('')}</div>
+   <div class="sv-key"><span>容量</span>${['小','中','大'].map(k=>`<span class="sv-dot st-1 cap-${CAP[k]}"><i></i><span>${k} ${esc(cap[k]||'')}</span></span>`).join('')}<span class="sv-dot st-1 cap-u"><i></i><span>未記錄</span></span></div>
+   <div id="sv-card">${svCard(C.find(c=>c.id===SVSEL),A)}</div></div>
+  <aside class="sv-side">
+   ${top?`<h3>${esc(top.title.replace(/^[一二三四五六]、/,''))}</h3><div class="md">${mdh(top.md)}</div>`:''}
+   <h3>空的格子 <span class="sub">有對手的三列 18 格裡空 ${emp.length} 格</span></h3><ul>${emp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <h3>賺同一筆錢的群 <span class="sub">點了在地圖上標出來</span></h3><div>${gl.map(([g,xs])=>`<button type="button" class="sv-grp" data-svg="${escA(g)}" aria-pressed="${SVGRP===g}"><b>${esc(g)}</b><span class="num sub">${xs.length} 條</span><small>${xs.map(c=>esc(c.short||c.id)).join('、')}</small></button>`).join('')}</div>
+   ${gs.slice(1).map(s=>`<details><summary>${esc(s.title)}</summary><div class="md">${mdh(s.md)}</div></details>`).join('')}
+  </aside></div></section>`}
+function svSync(){const E=HUB&&HUB.essence;if(!E||!E.cards)return;const C=E.cards;
+ document.querySelectorAll('#sv-map .sv-dot[data-sid]').forEach(b=>{const c=C.find(c=>c.id===b.dataset.sid);b.setAttribute('aria-pressed',SVSEL===c.id);b.classList.toggle('dim',!!SVGRP&&!svGrp(c).includes(SVGRP))});
+ document.querySelectorAll('.sv-grp').forEach(b=>b.setAttribute('aria-pressed',SVGRP===b.dataset.svg));
+ const box=$('#sv-card');if(box)box.innerHTML=svCard(C.find(c=>c.id===SVSEL),E.axes)}
+function svFocus(){document.querySelectorAll('.sv-svg').forEach(s=>{s.classList.toggle('foc',!!SVFOC);s.querySelectorAll('.ln').forEach(p=>p.classList.toggle('on',p.dataset.k===SVFOC))});
+ document.querySelectorAll('.sv-lk').forEach(b=>b.setAttribute('aria-pressed',SVFOC===b.dataset.svk))}
+async function svLoad(){if(SVD&&Date.now()-SVT<3e5)return SVD;
+ const [a,f,s]=await Promise.all(['pm_alloc_returns','pm_fuse_parts','stack3_daily'].map(n=>fetch(`data/${n}.csv`,NC).then(r=>r.ok?r.text():'').catch(()=>'')));
+ const P=t=>{const o={d:[]};if(!t)return o;const L=t.trim().split(/\r?\n/),h=L[0].split(',').slice(1);h.forEach(c=>o[c]=[]);
+  for(let i=1;i<L.length;i++){const c=L[i].split(',');o.d.push(c[0]);h.forEach((k,j)=>{const v=c[j+1];o[k].push(v===''||v==null||isNaN(+v)?null:+v)})}return o};
+ const A=P(a),F=P(f),T=P(s);if(!A.d.length)return null;
+ const fm=new Map(F.d.map((d,i)=>[d,i&&F.L4u?F.L4u[i-1]:null])),sm=new Map(T.d.map((d,i)=>[d,T.STACK3?T.STACK3[i]:null]));   // L4 = L4u 往後移一天(對齊實現日),缺的補 0;STACK3 只有 2023-01 起
+ SVD={d:A.d,r:{RGMC:A.RGMC,DISPO:A.dispo,V41:A.v41,TXN:A.TXN,L1:A.L1,L4:A.d.map(d=>fm.get(d)??0),L4H:A.L4h,STACK3:A.d.map(d=>sm.get(d)??null)}};SVT=Date.now();return SVD}
+function svStat(D,k,N){const r=D.r[k]||[],o={C:[],DD:[],yr:{}};let c=0,pk=null,n=0,mdd=0;
+ for(let i=0;i<N;i++){const v=r[i];if(v==null){o.C.push(null);o.DD.push(null);continue}c+=v;n++;const eq=1+c;if(pk==null||eq>pk)pk=eq;const dd=eq/pk-1;if(dd<mdd)mdd=dd;o.C.push(c);o.DD.push(dd);const y=D.d[i].slice(0,4);o.yr[y]=(o.yr[y]||0)+v}
+ o.cagr_s=n?c/n*245:null;o.mdd_s=mdd;return o}
+function svCorrM(D,ks,N){const M={};ks.forEach(a=>{M[a]={};ks.forEach(b=>{let n=0,sa=0,sb=0,saa=0,sbb=0,sab=0;const A=D.r[a],B=D.r[b];
+  for(let i=0;i<N;i++){const x=A[i],y=B[i];if(x==null||y==null)continue;n++;sa+=x;sb+=y;saa+=x*x;sbb+=y*y;sab+=x*y}
+  const v=(sab-sa*sb/n)/Math.sqrt((saa-sa*sa/n)*(sbb-sb*sb/n));M[a][b]=isFinite(v)?Math.round(v*100)/100:null})});return M}
+function svHeat(H,T){const S=(H.integration||{}).strategies||{},ks=SVK.filter(([k])=>S[k]),YS=[...new Set(ks.flatMap(([k])=>Object.keys(S[k].years||{})))].sort();
+ return `<div class="sv-x"><table class="sv-heat num"><thead><tr><th></th>${YS.map(y=>`<th>${y}</th>`).join('')}<th>全期</th></tr></thead><tbody>${ks.map(([k,c])=>{const x=S[k];
+  return `<tr><th><i style="--c:var(${c})"></i>${k}</th>${YS.map(y=>{const v=x.years?x.years[y]:null,r=T&&T[k]?T[k].yr[y]:null;
+   return v==null||isNaN(v)?'<td class="na">·</td>':`<td class="${v>0?'p':v<0?'n':''}" style="--a:${Math.round(Math.min(1,Math.abs(v)/4)*46)}%"><b>${v.toFixed(1)}</b>${r==null?'':`<small>${pct(r,0)}</small>`}</td>`}).join('')}<td><b>${x.sharpe.toFixed(2)}</b><small>${pct(x.cagr_s,0)}</small></td></tr>`}).join('')}</tbody></table></div>`}
+function svFwd(F){if(!F||!F.entries)return '';const R=Object.entries(F.entries).map(([k,e])=>({k,...e})).filter(e=>e.enabled&&e.type==='rule');if(!R.length)return '';
+ return `<div class="sv-fw">${R.map(e=>{const ja=e.judge_at||[],nx=ja.find(t=>t>(e.n||0))??ja.at(-1),p=nx&&e.n!=null?Math.min(1,e.n/nx):null;
+  return `<div class="sv-fr"><span class="t" title="${escA(e.title)}">${esc(e.title)}</span><span class="bar"${p==null?'':` style="--p:${(p*100).toFixed(1)}%"`}>${p==null?'':'<i></i>'}</span><span class="v"><b class="num">${e.n==null?'—':e.n}${nx?` / ${nx}`:''}</b> <small>${esc(e.count_unit||'')}${nx?'':'・沒有設筆數門檻'}</small></span></div>`}).join('')}</div>`}
+function hStrat(H){const S=(H.integration||{}).strategies||{},none=H.strategies.filter(s=>!S[s.integration]),un=SVK.map(x=>x[0]).filter(k=>S[k]&&!H.strategies.some(s=>s.integration===k));
+ return svLede(H)+svMap(H.essence)
+  +`<section class="card pad sv-sec"><div class="stg-h"><h2 class="h2">累積績效與回撤</h2><span class="sub">單利(固定本金、賺的不再投入)・${esc(((H.integration||{}).window||[]).join(' ~ '))}・點圖例只看一條</span></div>
+   <div id="sv-perf"><div class="sub">載入每日報酬序列…</div></div>
+   <details class="sv-none"><summary>${H.strategies.length} 個策略裡 ${none.length} 個沒有日報酬序列,畫不出線</summary><ul>${none.map(s=>`<li>${esc(s.name)}</li>`).join('')}</ul>${un.length?`<p class="sub">反過來,${un.join('、')} 有序列、畫在圖上,但策略清單裡沒有一列連到它(下面數字表對應的列顯示「—」)。</p>`:''}</details></section>`
+  +`<section class="card pad sv-two"><div><h3>逐年 Sharpe <span class="sub">大字 = 該年 Sharpe(和數字表同一格),小字 = 該年單利報酬;紅正綠負,越深越大</span></h3><div id="sv-heat">${svHeat(H,null)}</div></div>
+   <div><h3>日報酬相關 <span class="sub">同一段期間、兩兩都有資料的日子;框起來的 ≥ 0.60</span></h3><div id="sv-corr"><div class="sub">載入中…</div></div></div></section>`
   +`<section class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="stg-h"><h2 class="h2">往前記與實單成交</h2><span class="sub">回測之外的兩本帳:規則凍結後每天照記的成績,以及實單每筆成交離預期差多少</span></div>
+   ${svFwd(H.forward)?`<div class="sv-sec"><p class="sub">離第一次判定還差多少(已累積 / 下一個門檻)。發佈的資料裡往前記只有筆數和一行訊號文字,沒有回測預期的數字欄,所以成績對照要看下面每條的「最近一次的訊號」與判斷標準。</p>${svFwd(H.forward)}</div>`:''}
    <div id="slot-forward">${fwdHtml(H.forward)}</div>
-   <div id="slot-execq">${exqHtml(H.execq)}</div></section>`}
+   <div id="slot-execq">${exqHtml(H.execq)}</div></section>`
+  +`<details class="sv-old" data-tk="sv-old"><summary>逐年數字表<span class="sub">${H.strategies.length} 個策略・Sharpe / 年化 / MDD / 逐年・做法、研究數字、出處</span></summary>${svOld(H)}</details>`}
+// 圖要等每日報酬序列:畫累積線、回撤、補熱圖的該年報酬與相關矩陣;序列只取到數字表那一段期間的最後一天,兩邊才對得上
+async function svDraw(H){const D=await svLoad(),box=$('#sv-perf');if(!box||curV!=='strategies')return;
+ if(!D){box.innerHTML='<div class="sub">讀不到 data/pm_alloc_returns.csv,畫不出線;逐年 Sharpe 與下面的數字表不受影響。</div>';$('#sv-corr').innerHTML='<div class="sub">沒有序列,算不出相關。</div>';return}
+ const I=H.integration||{},S=I.strategies||{},end=(I.window||[])[1],N=end?D.d.filter(d=>d<=end).length:D.d.length,ks=SVK.filter(([k])=>S[k]&&D.r[k]),T={};ks.forEach(([k])=>T[k]=svStat(D,k,N));
+ const W=800,H1=260,H2=110,X=i=>(i/(N-1)*W).toFixed(1);let hi=0,lo=0,dlo=0;
+ ks.forEach(([k])=>{T[k].C.forEach(v=>{if(v>hi)hi=v;if(v<lo)lo=v});if(T[k].mdd_s<dlo)dlo=T[k].mdd_s});
+ const pd=(hi-lo)*.04||.01;hi+=pd;lo-=pd;dlo=dlo*1.06||-.01;
+ const Y=v=>(H1-(v-lo)/(hi-lo)*H1).toFixed(1),Y2=v=>(v/dlo*H2).toFixed(1);
+ const path=(a,f)=>{let s='',pen=0;a.forEach((v,i)=>{if(v==null){pen=0;return}s+=(pen?'L':'M')+X(i)+' '+f(v)+' ';pen=1});return s};
+ const step=(r,n)=>[.05,.1,.2,.25,.5,1,2,5,10].find(s=>r/s<=n)||20,s1=step(hi-lo,6),s2=step(-dlo,3);
+ let g1='',t1='',g2='',t2='',gx='',tx='';
+ for(let v=Math.ceil(lo/s1)*s1;v<=hi;v+=s1){g1+=`M0 ${Y(v)} H${W} `;t1+=`<i style="top:${(+Y(v)/H1*100).toFixed(2)}%">${pct(v,0)}</i>`}
+ for(let v=0;v>=dlo;v-=s2){g2+=`M0 ${Y2(v)} H${W} `;t2+=`<i style="top:${(+Y2(v)/H2*100).toFixed(2)}%">${v?pct(v,0):'0%'}</i>`}
+ for(let i=1;i<N;i++)if(D.d[i].slice(0,4)!==D.d[i-1].slice(0,4)){gx+=`M${X(i)} 0 V#`;tx+=`<i style="left:${(i/(N-1)*100).toFixed(2)}%">${D.d[i].slice(0,4)}</i>`}
+ tx=`<i style="left:0">${D.d[0].slice(0,4)}</i>`+tx;
+ const ax=h=>`<path d="${gx.replace(/#/g,h)}" stroke="var(--line2)" vector-effect="non-scaling-stroke" fill="none"/>`,ln=(k,c,da,a,f)=>`<path class="ln${SVFOC===k?' on':''}" data-k="${k}" d="${path(a,f)}" stroke="var(${c})" stroke-width="1.6" ${da?`stroke-dasharray="${da}"`:''} vector-effect="non-scaling-stroke" fill="none"/>`;
+ const tip=(f,l)=>i=>`<div class="sub">${D.d[i]}・${l}</div>`+ks.map(([k,c])=>{const v=T[k][f][i];return v==null?'':`<div class="r"><span><i style="background:var(${c})"></i>${k}</span><b class="num ${cls(v)}">${pct(v,f==='C'?0:1)}</b></div>`}).join('');
+ HV.svcum={x:Array.from({length:N},(_,i)=>i/(N-1)),tip:tip('C','累積(單利)')};HV.svdd={x:HV.svcum.x,tip:tip('DD','回撤(單利)')};
+ const bad=ks.filter(([k])=>Math.abs(T[k].cagr_s-S[k].cagr_s)>5e-4||Math.abs(T[k].mdd_s-S[k].mdd_s)>5e-4).map(x=>x[0]);
+ box.innerHTML=`<div class="sv-leg">${ks.map(([k,c,da])=>`<button type="button" class="sv-lk" data-svk="${k}" aria-pressed="${SVFOC===k}" style="--c:var(${c})"><i${da?' class="da"':''}></i><b>${k}</b><span class="num ${cls(S[k].cagr_s)}">年化 ${pct(S[k].cagr_s,0)}</span><span class="num mute">MDD ${pct(S[k].mdd_s,0)}</span></button>`).join('')}</div>
+  <div class="sv-ch">${t1}<svg class="sv-svg${SVFOC?' foc':''}" data-hv="svcum" viewBox="0 0 ${W} ${H1}" preserveAspectRatio="none" role="img" aria-label="各策略單利累積報酬"><path d="${g1}" stroke="var(--line)" vector-effect="non-scaling-stroke" fill="none"/>${ax(H1)}<path d="M0 ${Y(0)} H${W}" stroke="var(--btn)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>${ks.map(([k,c,da])=>ln(k,c,da,T[k].C,Y)).join('')}</svg></div>
+  <div class="sv-cap">回撤:單利曲線從自己的高點往下</div>
+  <div class="sv-ch dd">${t2}<svg class="sv-svg${SVFOC?' foc':''}" data-hv="svdd" viewBox="0 0 ${W} ${H2}" preserveAspectRatio="none" role="img" aria-label="各策略單利回撤"><path d="${g2}" stroke="var(--line)" vector-effect="non-scaling-stroke" fill="none"/>${ax(H2)}${ks.map(([k,c,da])=>ln(k,c,da,T[k].DD,Y2)).join('')}</svg></div>
+  <div class="sv-xt">${tx}</div>
+  <p class="sub" style="margin:8px 0 0">圖例的年化與 MDD 就是下面數字表的單利那一格。線由每日報酬序列重畫,${bad.length?`<span class="warn">其中 ${bad.join('、')} 重算後和數字表差超過 0.05 個百分點:序列和數字表不是同一次更新</span>`:`重算後 ${ks.length} 條的年化與 MDD 都和數字表對得上`}。L4H = L4 加期貨避險的版本(虛線);STACK3 的序列只有 2023-01 到 ${esc((D.d.filter((d,i)=>i<N&&D.r.STACK3[i]!=null).at(-1))||'—')}。</p>`;
+ const hb=$('#sv-heat');if(hb)hb.innerHTML=svHeat(H,T);
+ const ck=ks.map(x=>x[0]).filter(k=>k!=='L4H'),M=svCorrM(D,ck,N),hot=[];ck.forEach((a,i)=>ck.slice(i+1).forEach(b=>{if(M[a][b]>=.6)hot.push([a,b,M[a][b]])}));hot.sort((a,b)=>b[2]-a[2]);
+ $('#sv-corr').innerHTML=`<div class="sv-x"><table class="sv-corr num"><thead><tr><th></th>${ck.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${ck.map(a=>`<tr><th>${a}</th>${ck.map(b=>{const v=M[a][b];return a===b||v==null?'<td class="na">—</td>':`<td class="${v>0?'p':'n'}${v>=.6?' hot':''}" style="--a:${Math.round(Math.min(1,Math.abs(v)/.7)*42)}%">${v.toFixed(2)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="sub">${hot.length?`相關 ≥ 0.60 的 ${hot.length} 對:${hot.map(h=>`${h[0]} × ${h[1]} ${h[2].toFixed(2)}`).join('、')}。這幾對同漲同跌,分散的效果有限。`:'沒有相關 ≥ 0.60 的一對。'}L1 和誰都接近 0。</p>`;
+ const q=$('#sv-q3c');if(q&&hot.length)q.textContent=`;日報酬相關最高的是 ${hot[0][0]} × ${hot[0][1]} ${hot[0][2].toFixed(2)}`}
+$('#v-hub').addEventListener('click',e=>{if(curV!=='strategies')return;let x;
+ if((x=e.target.closest('button[data-sid]'))){SVSEL=SVSEL===x.dataset.sid?null:x.dataset.sid;svSync();if(SVSEL)$('#sv-card').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if((x=e.target.closest('[data-svg]'))){SVGRP=SVGRP===x.dataset.svg?null:x.dataset.svg;svSync();return}
+ if((x=e.target.closest('[data-svk]'))){SVFOC=SVFOC===x.dataset.svk?null:x.dataset.svk;svFocus()}});
 function fitNotes(){document.querySelectorAll('#v-hub .sc-note').forEach(n=>{const p=n.firstElementChild;n.lastElementChild.hidden=p.scrollHeight<=p.clientHeight+2})}
 function hParts(H){
  const cnt=k=>H.parts.filter(p=>p.status===k).length;
@@ -2966,7 +3127,7 @@ async function renderHub(){if(curV==='cycle')return renderThermo();if(curV==='tr
  box.innerHTML=`<div class="hub">${v==='lab'?`<div class="hd"><div class="seg" id="ltabs" role="tablist" aria-label="研究所分頁"></div><span class="sub">零件 ${nP}・報告 ${nR}・資料 ${esc(H.built.slice(5))} 更新</span></div>`:`<span class="sub">研究資料建置於 ${esc(H.built)}・零件 ${nP} 條・報告 ${nR} 份・策略 ${nS} 個</span>`}${views[k](H)}</div>`;
  if(v==='lab')seg($('#ltabs'),LT,curL,setL);
  if(k==='plan')seg($('#ptabs'),[['user','我提出的'],['ai','研究所提出的']],curP,p=>{curP=p;renderHub()});
- if(k==='data')loadFetch();if(k==='parts')drawParts();if(k==='reports'||k==='org')wireReports();if(k==='strategies')fitNotes()}
+ if(k==='data')loadFetch();if(k==='parts')drawParts();if(k==='reports'||k==='org')wireReports();if(k==='strategies'){fitNotes();svDraw(H)}}
 const oPick=id=>{ORGSEL=ORGSEL===id?null:id;document.querySelectorAll('#ochart .onode[data-role]').forEach(n=>n.classList.toggle('sel',n.dataset.role===ORGSEL));
  const box=$('#orgsel');if(box){box.innerHTML=ORGSEL?oSel(HUB.agency,ORGSEL):'';if(ORGSEL)box.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 $('#v-hub').addEventListener('toggle',e=>{const d=e.target,mo=d.classList&&d.classList.contains('oartm');if(!mo&&!(d.classList&&d.classList.contains('oart')))return;const p=mo?'__more':decodeURIComponent(d.dataset.art);d.open?AOPEN.add(p):AOPEN.delete(p);if(d.open)fillArts()},true);

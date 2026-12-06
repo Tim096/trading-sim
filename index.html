@@ -841,6 +841,76 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 /* 字體:英文 IBM Plex Sans、中文霞鶩文楷(只有 400 / 700),數字與代碼用等寬;不讓瀏覽器硬加粗 */
 body{font-synthesis:none}b,strong,h1,h2,h3,h4{font-weight:600}th{font-weight:400}
 .mh-big,.dayhead h1{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace}
+/* ---- 研究所改版 b3:零件總覽圖(.pm-*)、報告時間軸(.tl-*)、計畫與籃子(.pl-*) ---- */
+.st-confirmed{--sc:var(--t-ok-fg)}.st-testing{--sc:var(--t-disp-fg)}.st-new{--sc:var(--t-info-fg)}.st-refuted{--sc:var(--t-risk-fg)}
+.hb-top{display:flex;flex-direction:column;gap:12px}.hb-top>p{margin:0}
+.pm-hd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.pm-box{position:relative;height:300px;background:var(--bg)}
+.pm-t{position:absolute;padding:1px;display:flex;flex-direction:column;gap:2px;min-width:0;min-height:0;transition:opacity .15s}
+.pm-t button{font:inherit;border:0;cursor:pointer;min-width:0;min-height:0;padding:0}
+.pm-h{flex:none;display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:2px 6px!important;font-size:12px!important;line-height:18px;color:var(--ink);background:var(--panel2);text-align:left;overflow:hidden}
+.pm-h b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pm-h span{color:var(--mute);font-size:11px}
+.pm-h:hover{background:var(--line2)}
+.pm-s{flex:1;display:flex;gap:2px;min-height:0}
+.pm-s button{background:var(--sc);color:var(--bg);font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:11px!important;overflow:hidden;white-space:nowrap}
+.pm-s button:hover{filter:brightness(1.12)}
+.pm-t.sm .pm-h{display:none}
+.pm-box.has-sel .pm-t:not(.on){opacity:.32}.pm-box.has-sel .pm-t.on.st .pm-s button:not(.on){opacity:.32}
+.pm-t.on .pm-h{background:var(--acc);color:var(--bg)}.pm-t.on .pm-h span{color:inherit}
+.pm-leg,.tl-leg{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12px;color:var(--ink3)}
+.pm-leg i,.tl-leg i{display:inline-block;width:10px;height:10px;background:var(--sc,var(--lc));margin-right:5px;vertical-align:-1px}
+.pm-leg .sub{margin-left:auto}
+.hb-f{display:flex;flex-direction:column;gap:10px}.hb-f .seg{flex-wrap:wrap;align-self:flex-start;max-width:100%}
+.hb-more{margin:10px 0 4px}
+.tl{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.tl-c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:0 3px;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink3);transition:opacity .15s}
+.tl-c:disabled{cursor:default}
+.tl-c>.num{font-size:11px;text-align:center;line-height:14px;height:14px;margin-top:auto}
+.tl-b{display:flex;flex-direction:column-reverse;gap:2px}.tl-b i{display:block;background:var(--lc);min-height:2px}
+.tl-c:hover:not(:disabled) .tl-b i{filter:brightness(1.12)}
+.tl-xs{display:flex}.tl-xs span{flex:1 1 0;min-width:0;text-align:center;font-size:11px;color:var(--mute);padding-top:3px;white-space:nowrap;overflow:hidden}
+.tl.has-sel .tl-c[aria-pressed="false"]{opacity:.32}
+.tl-wrap{display:flex;flex-direction:column;gap:8px}.tl-plot{min-height:132px}
+.tl-leg button{font:inherit;font-size:12px;background:none;border:0;border-bottom:1px solid transparent;padding:2px 0;color:var(--ink3);cursor:pointer}
+.tl-leg button:hover{color:var(--ink)}.tl-leg button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.tl-leg.has-sel button[aria-pressed="false"]{opacity:.45}
+.rp-q{margin-left:auto;max-width:260px!important}
+.pl-lede{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-size:13px;color:var(--ink2)}.pl-lede b{font-weight:500;color:var(--ink)}
+.pl-chk{font-size:12px;color:var(--ok)}.pl-chk.bad{color:var(--bad)}
+.pl-sec{display:flex;flex-direction:column;gap:12px}.pl-sec>.md>:first-child{margin-top:0}.pl-sec>.md>:last-child{margin-bottom:0}
+.pl-next{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pl-next li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px 10px;padding:13px 0;border-bottom:1px solid var(--line2)}
+.pl-next li:last-child{border-bottom:0;padding-bottom:0}
+.pl-n{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;color:var(--acc);font-size:14px}
+.pl-nb{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:86ch}
+.pl-nt{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline}.pl-nt b{font-size:15px;font-weight:500;color:var(--ink)}.pl-nt .sub code,.pl-kv code,.pl-what code{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:.88em}
+.pl-what{font-size:14px;line-height:1.7;color:var(--ink2)}
+.pl-kv{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:3px 10px;margin:0;font-size:13px;line-height:1.65;color:var(--ink2)}.pl-kv dt{color:var(--mute)}.pl-kv dd{margin:0}
+.pl-bar{display:flex;gap:2px}
+.pl-bar button{font:inherit;font-size:12px;border:0;cursor:pointer;padding:6px 10px;min-width:max-content;text-align:left;white-space:nowrap;transition:opacity .15s}
+.pl-bar button b{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-weight:500;margin-left:4px}
+.pl-bar.has-sel button[aria-pressed="false"]{opacity:.4}.pl-bar button[aria-pressed="true"]{box-shadow:inset 0 -2px 0 currentColor}
+.pl-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pl-tools input[type=search]{flex:1 1 220px;max-width:340px}
+.pl-l{border-top:1px solid var(--line)}.pl-l>.md{padding:8px 6px}
+.pl-sh{margin:0;padding:14px 6px 8px;font-size:13px;font-weight:500;color:var(--acc);border-bottom:1px solid var(--line2)}
+.hub details.pl-i{border:0;border-bottom:1px solid var(--line2)}
+.hub .pl-i>summary{display:grid;grid-template-columns:1em 3.2em minmax(0,1fr);gap:3px 12px;align-items:baseline;padding:10px 6px;flex-wrap:nowrap}
+.pl-i>summary:hover{background:var(--hover)}
+.pl-i>summary>.num{color:var(--mute);font-size:13px}
+.pl-tt{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;min-width:0}.pl-tt b{font-weight:500;font-size:14px;color:var(--ink)}
+.pl-tt .pill{font-size:11px}
+.pl-id{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:11px;color:var(--mute2);word-break:break-all}
+.pl-ds{grid-column:3;font-size:13px;line-height:1.6;color:var(--ink3);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pl-i[open] .pl-ds{display:none}
+.pl-b{padding:2px 6px 18px calc(4.2em + 30px)}
+.hub details.pl-arc{border:0}.pl-arc>summary{padding:0}.pl-arc[open]>summary{margin-bottom:10px}
+@media (max-width:760px){
+ .pm-box{height:440px}.pm-leg .sub{margin-left:0;width:100%}
+ .tl-c{padding:0 2px}.rp-q{max-width:none!important;margin-left:0}
+ .hub .pl-i>summary{grid-template-columns:1em minmax(0,1fr)}.pl-i>summary>.num{grid-column:2;font-size:12px}.pl-tt,.pl-ds{grid-column:2}
+ .pl-b{padding-left:6px}.pl-bar{flex-wrap:wrap}.pl-bar button{min-height:40px}.tl-leg button{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){.pm-t,.tl-c,.pl-bar button{transition:none}}
 </style>
 <script>window.CTS_PUBLIC=1</script></head>
 <body>
@@ -1919,7 +1989,7 @@ if(!LT.some(x=>x[0]===curL))curL='org';
 let curP='user';
 const SPL={new:['t-info','🆕 新發現'],testing:['t-disp','🔬 驗證中'],confirmed:['t-ok','✅ 確認'],refuted:['t-risk','❌ 新樣本不成立']};
 const STG=[['done','研究完成版本','t-ok'],['wip','研究中','t-disp']];
-const PF={q:'',status:'all',neg:false};
+const PF={q:'',status:'all',neg:false,dim:'type',g:null};
 let HUB=null,curV='monitor';
 // 刪除線只認 ~~字~~:單個 ~ 是「2~3 天」的範圍符號
 // marked 不擋畫面:原本用同步 <script> 從 CDN 載,CDN 慢的時候整頁卡白。載到之前 mdh 先用 <pre>,載到後重畫研究分頁
@@ -1927,7 +1997,7 @@ let HUB=null,curV='monitor';
  s.onload=()=>{marked.use({tokenizer:{del(src){const m=/^~~(?=\S)([\s\S]*?\S)~~/.exec(src);if(m)return{type:'del',raw:m[0],text:m[1],tokens:this.lexer.inlineTokens(m[1])};}}});if(curV!=='monitor')renderHub()};document.head.append(s)}
 const mdh=s=>window.marked?marked.parse(s||''):'<pre>'+esc(s)+'</pre>';
 // hub.json 整份 8 MB:每個分頁只跟 serve.py 要自己用的頂層欄位(?keys=),回來的併進 HUB;另附 built 與 count(各清單筆數)
-const HK={strategies:'strategies,integration,forward,execq,essence',org:'agency,toolbox_md',runs:'agency,toolbox_md',parts:'parts',reports:'reports,registry',factory:'factory',data:'inventory,data_md',plan:'plan_md,plan_user_md',method:'method_md',decide:'decisions'};
+const HK={strategies:'strategies,integration,forward,execq,essence',org:'agency,toolbox_md',runs:'agency,toolbox_md',parts:'parts',reports:'reports,registry',factory:'factory',data:'inventory,data_md',plan:'plan_md,plan_user_md,plan',method:'method_md',decide:'decisions'};
 const HUB_T={};async function loadHub(k){const ks=HK[k]||'';if(HUB&&!HUB.error&&Date.now()-(HUB_T[ks]||0)<60000)return HUB;
  try{const j=await (await fetch('data/hub.json?keys='+ks,NC)).json();HUB=Object.assign(HUB&&!HUB.error?HUB:{},j);HUB_T[ks]=Date.now()}catch(e){HUB={error:true};for(const x in HUB_T)delete HUB_T[x]}return HUB}
 function setV(v){if(LT.some(x=>x[0]===v)){curL=v;v='lab'}if(!VT.some(x=>x[0]===v))v='monitor';curV=v;try{localStorage.setItem('vtab',v)}catch(e){}
@@ -2080,27 +2150,132 @@ $('#v-hub').addEventListener('click',e=>{if(curV!=='strategies')return;let x;
  if((x=e.target.closest('[data-svg]'))){SVGRP=SVGRP===x.dataset.svg?null:x.dataset.svg;svSync();return}
  if((x=e.target.closest('[data-svk]'))){SVFOC=SVFOC===x.dataset.svk?null:x.dataset.svk;svFocus()}});
 function fitNotes(){document.querySelectorAll('#v-hub .sc-note').forEach(n=>{const p=n.firstElementChild;n.lastElementChild.hidden=p.scrollHeight<=p.clientHeight+2})}
-function hParts(H){
- const cnt=k=>H.parts.filter(p=>p.status===k).length;
- const chip=(g,v,l)=>`<button type="button" data-grp="${g}" data-v="${esc(v)}" aria-pressed="${PF[g]===v}">${esc(l)}</button>`;
- return `<section class="card pad" style="display:flex;flex-direction:column;gap:10px">
-  <div class="between"><h2 class="h2">零件庫</h2><span class="sub">確認 ${cnt('confirmed')}・驗證中 ${cnt('testing')}・新發現 ${cnt('new')}・不成立 ${cnt('refuted')}</span></div>
-  <p class="sub" style="margin:0">打平、只差成本、負面的發現都是零件:可以反向操作、當過濾器、或當風險警示。</p>
-  <input type="search" id="pq" placeholder="搜尋現象、數字、來源…" value="${esc(PF.q)}" aria-label="搜尋零件">
-  <div class="seg" style="flex-wrap:wrap">${chip('status','all','全部狀態')}${Object.entries(SPL).map(([k,v])=>chip('status',k,v[1])).join('')}</div>
-  <div class="seg" style="flex-wrap:wrap"><button type="button" id="pneg" aria-pressed="${PF.neg}">只看負面發現</button></div>
-  <span class="sub" id="pcount"></span></section><section class="card pad" id="plist"></section>`}
-function drawParts(){const H=HUB,q=PF.q.trim().toLowerCase();
- const xs=H.parts.filter(p=>(PF.status==='all'||p.status===PF.status)&&(!PF.neg||p.negative)
-  &&(!q||[p.id,p.text,p.mag,p.gap,p.src,p.type,...p.tree].join(' ').toLowerCase().includes(q)));
- $('#pcount').textContent=`顯示 ${xs.length} / ${H.parts.length} 條`;
- const row=p=>`<div class="part ${p.negative?'neg':''}"><div class="pid">${esc(p.id)}</div><div class="b">
+// ── 研究所改版 b3:零件總覽圖、報告時間軸、計畫與籃子(資料都在 hub.json;計畫的結構化資料是 hub.json 的 plan,由 build_hub.py plan() 產生)
+const escQ=s=>esc(s).replace(/"/g,'&quot;'),mdi=s=>window.marked&&marked.parseInline?marked.parseInline(s||''):esc(s);
+const PST=['confirmed','testing','new','refuted'],PSN={confirmed:'確認',testing:'驗證中',new:'新發現',refuted:'不成立'};
+const PMD={type:p=>p.type||'(未標類型)',line:p=>p.tree[0]},PMO='\u0001other';let PMG=[],PMTOP=new Set(),PLEAF=[];
+function pmGroups(H){const f=PMD[PF.dim],m=new Map();
+ H.parts.forEach(p=>{const k=f(p);let a=m.get(k);if(!a)m.set(k,a={k,label:k,n:0,confirmed:0,testing:0,new:0,refuted:0});a.n++;a[p.status]++});
+ const all=[...m.values()].sort((a,b)=>b.n-a.n),top=all.slice(0,20),rest=all.slice(20);PMTOP=new Set(top.map(a=>a.k));
+ if(rest.length){const o={k:PMO,label:`其他 ${rest.length} 種`,n:0,confirmed:0,testing:0,new:0,refuted:0};rest.forEach(r=>['n',...PST].forEach(s=>o[s]+=r[s]));top.push(o);top.sort((a,b)=>b.n-a.n)}
+ return PMG=top}
+const pmIn=p=>{if(PF.g==null)return true;const k=PMD[PF.dim](p);return PF.g===PMO?!PMTOP.has(k):k===PF.g};
+// squarified treemap:items 依 n 由大到小,回傳每格的 x/y/w/h(像素);面積正比於 n
+function squarify(items,W,H){const tot=items.reduce((s,i)=>s+i.n,0)||1,sc=W*H/tot,out=[];let x=0,y=0,w=W,h=H,row=[];
+ const worst=(as,side)=>{const s=as.reduce((a,b)=>a+b,0),mx=Math.max(...as),mn=Math.min(...as);return Math.max(side*side*mx/(s*s),s*s/(side*side*mn))};
+ const flush=()=>{const s=row.reduce((a,b)=>a+b.a,0);
+  if(w>=h){const cw=s/h;let cy=y;row.forEach(r=>{out.push({it:r.it,x,y:cy,w:cw,h:r.a/cw});cy+=r.a/cw});x+=cw;w-=cw}
+  else{const ch=s/w;let cx=x;row.forEach(r=>{out.push({it:r.it,x:cx,y,w:r.a/ch,h:ch});cx+=r.a/ch});y+=ch;h-=ch}row=[]};
+ for(const it of items){const a=it.n*sc,side=Math.min(w,h),cur=row.map(r=>r.a);if(row.length&&worst([...cur,a],side)>worst(cur,side))flush();row.push({it,a})}
+ if(row.length)flush();return out}
+function drawPartsMap(){const box=$('#pmbox');if(!box||!HUB||!HUB.parts)return;const W=box.clientWidth||800,Hh=box.clientHeight||300,gs=pmGroups(HUB),pc=v=>(v*100).toFixed(3)+'%';
+ box.innerHTML=squarify(gs,W,Hh).map(r=>{const g=r.it,i=gs.indexOf(g),sm=r.w<60||r.h<44,on=PF.g===g.k,st=on&&PF.status!=='all';
+  return `<div class="pm-t${sm?' sm':''}${on?' on':''}${st?' st':''}" style="left:${pc(r.x/W)};top:${pc(r.y/Hh)};width:${pc(r.w/W)};height:${pc(r.h/Hh)}">
+   <button type="button" class="pm-h" data-pmg="${i}" aria-pressed="${on&&!st}" title="${escQ(g.label)}:${g.n} 條(點一下只看這一格)"><b>${esc(g.label)}</b><span class="num">${g.n}</span></button>
+   <div class="pm-s">${PST.filter(s=>g[s]).map(s=>`<button type="button" class="st-${s}${st&&PF.status===s?' on':''}" data-pmg="${i}" data-pms="${s}" style="flex:${g[s]} 1 0" aria-pressed="${st&&PF.status===s}" title="${escQ(g.label)}・${PSN[s]}:${g[s]} 條" aria-label="${escQ(g.label)}・${PSN[s]} ${g[s]} 條">${(r.w-4)*g[s]/g.n>30&&r.h>24?g[s]:''}</button>`).join('')}</div></div>`}).join('');
+ box.classList.toggle('has-sel',PF.g!=null)}
+const partRow=p=>`<div class="part ${p.negative?'neg':''}"><div class="pid">${esc(p.id)}</div><div class="b">
   <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="pill ${SPL[p.status][0]}" style="font-size:11px;padding:1px 7px">${esc(p.status_raw)}</span><span class="ptype">${esc(p.type)}</span>${NEWB(p)}</div>
   <span class="t">${esc(p.text)}</span><span class="m">${esc(p.mag)}</span><span>${esc(p.gap)}</span>
   <span class="num" style="font-size:11px;color:var(--mute2)">${esc(p.round)}・${esc(p.probe)}・${esc(p.src)}</span></div></div>`;
- const filtered=q||PF.status!=='all'||PF.neg;
+// 只畫看得到的:葉節點打開才畫,一次 200 條
+function pLeafFill(d){const v=PLEAF[+d.dataset.leaf]||[],box=d.lastElementChild,from=+(d.dataset.n||0),to=Math.min(v.length,from+200);
+ const more=box.querySelector('.hb-more');if(more)more.remove();box.insertAdjacentHTML('beforeend',v.slice(from,to).map(partRow).join('')+(to<v.length?`<button type="button" class="btn sm hb-more">再顯示 200 條(還有 ${v.length-to} 條)</button>`:''));d.dataset.n=to}
+// 研究報告時間軸:一週一欄(週一起算),高度 = 那週開的研究數,顏色 = 研究線
+const RF={wk:null,line:null,q:''},RLC={'期貨與盤勢':'--c-txn','制度與事件':'--c-l1','當沖':'--c-rg','選股與因子':'--c-l4','教材與整理':'--c-dp','其他':'--c-bm'};
+const wkOf=d=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)};
+const rpWk=pr=>{const m=pr.match(/^\d{4}-\d\d-\d\d/);return m?wkOf(m[0]):''},rpLine=rs=>RLC[rs[0].line]?rs[0].line:'其他';
+function rpTimeline(by){const W={},tot={};Object.keys(by).forEach(pr=>{const w=rpWk(pr);if(!w)return;const o=W[w]||(W[w]={n:0,docs:0,L:{}}),l=rpLine(by[pr]);o.n++;o.docs+=by[pr].length;o.L[l]=(o.L[l]||0)+1;tot[l]=(tot[l]||0)+1});
+ const ks=Object.keys(W).sort();if(!ks.length)return '';const wks=[];for(const t=new Date(ks[0]+'T00:00:00Z');;t.setUTCDate(t.getUTCDate()+7)){const k=t.toISOString().slice(0,10);wks.push(k);if(k>=ks[ks.length-1]||wks.length>120)break}
+ const mx=Math.max(...ks.map(k=>W[k].n)),LN=Object.keys(RLC),PH=112,md=k=>`${+k.slice(5,7)}/${+k.slice(8)}`;
+ return `<div class="tl-wrap"><div class="tl tl-plot" id="rptl" role="group" aria-label="每週研究數,點一欄只看那週">${wks.map(k=>{const o=W[k]||{n:0,docs:0,L:{}};
+  return `<button type="button" class="tl-c" data-wk="${k}" aria-pressed="false"${o.n?'':' disabled'} title="${md(k)} 那週:${o.n} 個研究・${o.docs} 份文件${o.n?'\n'+LN.filter(l=>o.L[l]).map(l=>`${l} ${o.L[l]}`).join('、'):''}"><span class="num">${o.n||''}</span><span class="tl-b">${LN.filter(l=>o.L[l]).map(l=>`<i style="height:${Math.max(2,Math.round(o.L[l]/mx*PH))}px;--lc:var(${RLC[l]})"></i>`).join('')}</span></button>`}).join('')}</div>
+  <div class="tl-xs" aria-hidden="true">${wks.map(k=>`<span>${md(k)}</span>`).join('')}</div>
+  <div class="tl-leg" id="rpleg">${LN.filter(l=>tot[l]).map(l=>`<button type="button" data-rl="${l}" aria-pressed="false"><i style="--lc:var(${RLC[l]})"></i>${l} <span class="num">${tot[l]}</span></button>`).join('')}<span class="sub">一欄 = 一週(週一起算)開了幾個研究;點一欄或一條研究線篩下面的清單。研究線照資料夾名的關鍵字歸類。</span></div></div>`}
+function rpApply(){const q=RF.q.trim().toLowerCase(),rows=document.querySelectorAll('#v-hub .rp-r');let n=0;
+ rows.forEach(r=>{const hid=(!!q&&!r.dataset.s.includes(q))||(RF.wk&&r.dataset.wk!==RF.wk)||(RF.line&&r.dataset.line!==RF.line);r.hidden=!!hid;if(!hid)n++});
+ document.querySelectorAll('#rptl .tl-c').forEach(c=>c.setAttribute('aria-pressed',c.dataset.wk===RF.wk));document.querySelectorAll('#rpleg button').forEach(c=>c.setAttribute('aria-pressed',c.dataset.rl===RF.line));
+ const tl=$('#rptl'),lg=$('#rpleg');if(tl)tl.classList.toggle('has-sel',!!RF.wk);if(lg)lg.classList.toggle('has-sel',!!RF.line);
+ const c=$('#rpcount');if(c)c.innerHTML=`顯示 ${n} / ${rows.length} 個研究`+(RF.wk||RF.line?` <button type="button" class="link" id="rpclr">${[RF.wk?`${+RF.wk.slice(5,7)}/${+RF.wk.slice(8)} 那週`:'',RF.line||''].filter(Boolean).join('・')} ✕ 取消</button>`:'')}
+// 計畫與籃子:下一輪(置頂)→ 等使用者決定 → 想法籃子(卡片 + 篩選)→ 已結案(收合);解析不到的區塊原樣用 markdown 顯示
+const PL={q:'',st:'all',mo:'all',prio:false},PLS={untested:['t-info','未測'],screened:['t-disp','已快篩'],deep:['t-lu','深挖中'],done:['t-ok','已結案']};
+function hPlan(H){const tabs='<div class="seg" id="ptabs" role="tablist" aria-label="計畫來源"></div>',P=H.plan;
+ if(curP==='user'||!P)return tabs+`<section class="card pad"><div class="md">${mdh(curP==='user'?H.plan_user_md:H.plan_md)}</div></section>`;
+ const C=P.count,items=P.basket.filter(b=>b.k==='item'),cnt=k=>items.filter(i=>i.status===k).length,nP=items.filter(i=>i.prio).length;
+ const same=a=>a[0]===a[1],ok=same(C.next)&&same(C.basket)&&same(C.basket_kids)&&same(C.archive)&&Object.values(C.lossless).every(Boolean);
+ const mos=[...new Set(items.map(i=>i.date.slice(0,7)))].sort().reverse();
+ const nextL=s=>{const body=s.raw.split('\n').slice(1).filter(l=>l.trim()),full=body.length===s.next.length;
+  return `<h2 class="h2">${esc(s.title)}</h2>${full?'':`<div class="md">${mdh(body.join('\n'))}</div>`}<ol class="pl-next">${s.next.map(n=>`<li><span class="pl-n">${n.n}</span><div class="pl-nb">
+   <div class="pl-nt"><b>${mdi(n.title)}</b>${n.tag?`<span class="sub">${mdi(n.tag)}</span>`:''}</div>${n.what?`<div class="pl-what">${mdi(n.what)}</div>`:''}
+   ${n.why||n.gain?`<dl class="pl-kv">${n.why?`<dt>為什麼</dt><dd>${mdi(n.why)}</dd>`:''}${n.gain?`<dt>做完得到</dt><dd>${mdi(n.gain)}</dd>`:''}</dl>`:''}</div></li>`).join('')}</ol>`};
+ const basket=`<div class="pl-bar" id="plbar" role="group" aria-label="依狀態篩選">${Object.entries(PLS).filter(([k])=>cnt(k)).map(([k,v])=>`<button type="button" class="${v[0]}" data-plst="${k}" style="flex:${cnt(k)} 1 0" aria-pressed="${PL.st===k}" title="只看${v[1]}的想法">${v[1]}<b>${cnt(k)}</b></button>`).join('')}</div>
+  <div class="pl-tools"><input type="search" id="plq" placeholder="搜尋想法、編號、probe…" value="${escQ(PL.q)}" aria-label="搜尋想法籃子">
+   <div class="seg" id="plmo">${[['all','全部月份'],...mos.map(m=>[m||'none',m?`${+m.slice(5)} 月`:'沒標日期'])].map(([k,l])=>`<button type="button" data-plmo="${k}" aria-pressed="${PL.mo===k}">${l}</button>`).join('')}</div>
+   <div class="seg"><button type="button" id="plprio" aria-pressed="${PL.prio}">只看標優先的 ${nP}</button></div></div>
+  <span class="sub" id="plcount"></span><div class="pl-l" id="pllist"></div>`;
+ const arc=`<details class="pl-arc" id="plarcd"><summary><b>展開已結案與各輪研究紀錄</b><span class="sub">${C.archive[0]} 段・新的在上面・點一段看原文</span></summary><div class="pl-l" id="plarc"></div></details>`;
+ let hasB=false,hasA=false;
+ const pre=P.head.filter(s=>s.k!=='sec').map(s=>`<section class="card pad pl-sec"><div class="md">${mdh(s.raw)}</div></section>`).join('');   // 檔頭說明放最後,下一輪置頂
+ const secs=P.head.map(s=>{if(s.k!=='sec')return '';
+  if(s.next)return `<section class="card pad pl-sec">${nextL(s)}</section>`;
+  const isB=s.title.startsWith('想法籃子'),isA=s.title.startsWith('已結案');hasB=hasB||isB;hasA=hasA||isA;
+  return `<section class="card pad pl-sec"><div class="md">${mdh(s.raw)}</div>${isB?basket:isA?arc:''}</section>`}).join('');
+ return tabs+`<div class="pl-lede"><span>下一輪 <b class="num">${C.next[0]}</b> 項</span><span>籃子 <b class="num">${items.length}</b> 個想法(未測 ${cnt('untested')}・已快篩 ${cnt('screened')}${cnt('deep')?`・深挖中 ${cnt('deep')}`:''}・已結案 ${cnt('done')};另有 ${C.basket_kids[0]} 個子項)</span><span>已結案紀錄 <b class="num">${C.archive[0]}</b> 段</span>
+  <span class="pl-chk${ok?'':' bad'}" title="項數:解析出 / 原檔另數。下一輪 ${C.next.join(' / ')}、籃子 ${C.basket.join(' / ')}、子項 ${C.basket_kids.join(' / ')}、已結案 ${C.archive.join(' / ')};原文逐字相符:${Object.entries(C.lossless).map(([k,v])=>k+(v?' 是':' 否')).join('、')}">${ok?'✓ 項數與原檔相符,原文一字不少':'⚠ 解析項數和原檔不符,請看原文'}</span></div>`
+  +secs+(hasB?'':`<section class="card pad pl-sec"><h2 class="h2">想法籃子</h2>${basket}</section>`)+(hasA?'':`<section class="card pad pl-sec"><h2 class="h2">已結案</h2>${arc}</section>`)+pre}
+function drawPlan(){const box=$('#pllist'),P=HUB&&HUB.plan;if(!box||!P)return;const q=PL.q.trim().toLowerCase(),flt=q||PL.st!=='all'||PL.mo!=='all'||PL.prio;let n=0,all=0;
+ box.innerHTML=P.basket.map((b,i)=>{if(b.k==='head')return flt||b.level<2?'':`<h3 class="pl-sh">${esc(b.title)}</h3>`;
+  if(b.k!=='item')return flt?'':`<div class="md">${mdh(b.raw)}</div>`;all++;
+  if((PL.st!=='all'&&b.status!==PL.st)||(PL.mo!=='all'&&(b.date.slice(0,7)||'none')!==PL.mo)||(PL.prio&&!b.prio)||(q&&!b.raw.toLowerCase().includes(q)))return '';n++;
+  return `<details class="pl-i" data-pl="${i}"><summary><span class="num">${b.date?b.date.slice(5):'—'}</span><span class="pl-tt"><b>${esc(b.title)}</b><span class="pill ${PLS[b.status][0]}">${PLS[b.status][1]}</span>${b.prio?'<span class="pill t-lu">優先</span>':''}${b.kids.length?`<span class="sub num">${b.kids.length} 個子項</span>`:''}${b.id?`<span class="pl-id">${esc(b.id)}</span>`:''}</span>${b.desc?`<span class="pl-ds">${esc(b.desc)}</span>`:''}</summary><div class="pl-b"></div></details>`}).join('')||'<p class="sub">沒有符合條件的想法。</p>';
+ if(!n&&flt)box.innerHTML='<p class="sub">沒有符合條件的想法。</p>';
+ $('#plcount').innerHTML=`顯示 ${n} / ${all} 個想法・狀態照原文的字眼判定(只快篩、凍結、已轉成決定卡…),沒寫的算未測・點一張看原文`+(flt?' <button type="button" class="link" id="plclr">清除篩選 ✕</button>':'');
+ const bar=$('#plbar');if(bar){bar.classList.toggle('has-sel',PL.st!=='all');bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.plst===PL.st))}
+ document.querySelectorAll('#plmo button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.plmo===PL.mo));const pp=$('#plprio');if(pp)pp.setAttribute('aria-pressed',PL.prio)}
+$('#v-hub').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||curV!=='lab')return;
+ if(d.dataset.leaf!=null&&!d.dataset.n)return pLeafFill(d);
+ if(d.id==='plarcd'&&!d.dataset.done){d.dataset.done=1;$('#plarc').innerHTML=HUB.plan.archive.map((b,i)=>b.k!=='sec'?`<div class="md">${mdh(b.raw)}</div>`:`<details class="pl-i" data-pla="${i}"><summary><span class="num">${b.date?b.date.slice(5):'—'}</span><span class="pl-tt"><b>${esc(b.title)}</b></span></summary><div class="pl-b"></div></details>`).join('');return}
+ if(d.dataset.pl!=null||d.dataset.pla!=null){const box=d.querySelector(':scope>.pl-b');if(!box||box.dataset.done)return;const b=d.dataset.pl!=null?HUB.plan.basket[+d.dataset.pl]:HUB.plan.archive[+d.dataset.pla];box.innerHTML=`<div class="md">${mdh(b.raw)}</div>`;box.dataset.done=1}},true);
+$('#v-hub').addEventListener('click',e=>{if(curV!=='lab')return;const t=e.target;let x;
+ if(curL==='parts'){
+  if((x=t.closest('button[data-pmg]'))){const g=PMG[+x.dataset.pmg],s=x.dataset.pms||'all';if(!g)return;const same=PF.g===g.k&&PF.status===s;PF.g=same?null:g.k;PF.status=same?'all':s}
+  else if((x=t.closest('button[data-pmdim]'))){PF.dim=x.dataset.pmdim;PF.g=null;document.querySelectorAll('#pmdim button').forEach(b=>b.setAttribute('aria-pressed',b===x))}
+  else if(t.id==='pmclr'){PF.g=null}
+  else if((x=t.closest('.hb-more'))){return pLeafFill(x.closest('details'))}
+  else return;
+  document.querySelectorAll('#v-hub button[data-grp="status"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===PF.status));drawPartsMap();drawParts();return}
+ if(curL==='reports'){
+  if((x=t.closest('.tl-c')))RF.wk=RF.wk===x.dataset.wk?null:x.dataset.wk;else if((x=t.closest('button[data-rl]')))RF.line=RF.line===x.dataset.rl?null:x.dataset.rl;else if(t.id==='rpclr'){RF.wk=RF.line=null}else return;rpApply();return}
+ if(curL==='plan'){
+  if((x=t.closest('button[data-plst]')))PL.st=PL.st===x.dataset.plst?'all':x.dataset.plst;else if((x=t.closest('button[data-plmo]')))PL.mo=x.dataset.plmo;else if(t.id==='plprio')PL.prio=!PL.prio;
+  else if(t.id==='plclr'){PL.q='';PL.st=PL.mo='all';PL.prio=false;const i=$('#plq');if(i)i.value=''}else return;drawPlan()}});
+$('#v-hub').addEventListener('input',e=>{if(e.target.id==='plq'){PL.q=e.target.value;drawPlan()}else if(e.target.id==='rpq'){RF.q=e.target.value;rpApply()}});
+{let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(curV==='lab'&&curL==='parts')drawPartsMap()},150)})}
+function hParts(H){
+ const cnt=k=>H.parts.filter(p=>p.status===k).length;
+ const chip=(g,v,l)=>`<button type="button" data-grp="${g}" data-v="${esc(v)}" aria-pressed="${PF[g]===v}">${esc(l)}</button>`;
+ return `<section class="card pad hb-top">
+  <div class="pm-hd"><h2 class="h2">零件庫</h2><span class="sub">${H.parts.length} 條零件・格子大小 = 條數</span>
+   <div class="seg" id="pmdim" style="margin-left:auto"><button type="button" data-pmdim="type" aria-pressed="${PF.dim==='type'}">依類型</button><button type="button" data-pmdim="line" aria-pressed="${PF.dim==='line'}">依研究線</button></div></div>
+  <div class="pm-box" id="pmbox" role="group" aria-label="零件總覽:類型或研究線 × 狀態,點一格篩下面的清單"></div>
+  <div class="pm-leg">${PST.map(s=>`<span class="st-${s}"><i></i>${PSN[s]} <span class="num">${cnt(s)}</span></span>`).join('')}<span class="sub">點色塊 = 那一格的那個狀態;點名稱 = 整格;再點一次取消</span></div>
+  <p class="sub">打平、只差成本、負面的發現都是零件:可以反向操作、當過濾器、或當風險警示。</p></section>
+ <section class="card pad hb-f">
+  <input type="search" id="pq" placeholder="搜尋現象、數字、來源…" value="${escQ(PF.q)}" aria-label="搜尋零件">
+  <div class="seg">${chip('status','all','全部狀態')}${Object.entries(SPL).map(([k,v])=>chip('status',k,v[1])).join('')}</div>
+  <div class="seg"><button type="button" id="pneg" aria-pressed="${PF.neg}">只看負面發現</button></div>
+  <span class="sub" id="pcount"></span><div id="plist"></div></section>`}
+function drawParts(){const H=HUB,q=PF.q.trim().toLowerCase();
+ if(PF.g!=null)drawPartsMap();   // 狀態鈕改了,總覽圖上被選的那格要跟著
+ const xs=H.parts.filter(p=>(PF.status==='all'||p.status===PF.status)&&(!PF.neg||p.negative)&&pmIn(p)
+  &&(!q||[p.id,p.text,p.mag,p.gap,p.src,p.type,...p.tree].join(' ').toLowerCase().includes(q)));
+ const gl=PF.g!=null&&(PMG.find(g=>g.k===PF.g)||{}).label;
+ $('#pcount').innerHTML=`顯示 ${xs.length} / ${H.parts.length} 條`+(gl?` <button type="button" class="link" id="pmclr">${esc(gl)} ✕ 取消格子</button>`:'');
+ const filtered=q||PF.status!=='all'||PF.neg||PF.g!=null,openAll=filtered&&xs.length<=300;PLEAF=[];
  const level=(ps,d)=>{const g=new Map();ps.forEach(p=>{const k=p.tree[d];g.has(k)||g.set(k,[]);g.get(k).push(p)});
-  return [...g].map(([k,v])=>`<details class="ptree l${d}"${filtered?' open':''}><summary><b>${esc(k)}</b><span class="num sub">${v.length} 條</span></summary><div>${d<2?level(v,d+1):v.map(row).join('')}</div></details>`).join('')};
+  return [...g].map(([k,v])=>{const sum=`<summary><b>${esc(k)}</b><span class="num sub">${v.length} 條</span></summary>`;
+   if(d<2)return `<details class="ptree l${d}"${openAll||(filtered&&d===0)?' open':''}>${sum}<div>${level(v,d+1)}</div></details>`;
+   const i=PLEAF.push(v)-1;return `<details class="ptree l2" data-leaf="${i}"${openAll?` open data-n="${v.length}"`:''}>${sum}<div>${openAll?v.map(partRow).join(''):''}</div></details>`}).join('')};
  $('#plist').innerHTML=xs.length?level(xs,0):'<p class="sub">沒有符合條件的零件。</p>'}
 function hReports(H){
  const by={};H.reports.forEach(r=>(by[r.probe]=by[r.probe]||[]).push(r));
@@ -2109,10 +2284,12 @@ function hReports(H){
   const main=(g['總報告']||rs)[0],m=pr.match(/^(\d{4}-\d{2}-\d{2})_(.*)$/),dt=m?m[1].slice(5):'',slug=m?m[2]:pr,nw=rs.map(NEWB).find(Boolean)||'';
   const srch=esc((pr+' '+rs.map(r=>r.title).join(' ')).toLowerCase());
   const head=`<span class="num">${esc(dt)}</span><b>${esc(main.title)}</b>${nw}<span class="num sub sl">${esc(slug)}</span><span class="num sub">${rs.length>1?rs.length+' 份':esc(main.file)}</span>`;
-  if(rs.length===1)return `<details class="rp-r" data-s="${srch}" data-key="${esc(main.probe+'/'+main.file)}"><summary>${head}</summary><div class="md"></div></details>`;
-  return `<details class="rp-r" data-s="${srch}"><summary>${head}</summary><div class="rp-b">${KS.filter(k=>g[k]).map(k=>`<div><div class="k">${k}</div>${g[k].map(r=>`<details data-key="${esc(r.probe+'/'+r.file)}"><summary><b>${esc(r.title)}</b>${NEWB(r)}<span class="num sub">${esc(r.file)}・${esc(r.mtime)}</span></summary><div class="md"></div></details>`).join('')}</div>`).join('')}</div></details>`}).join('');
+  const wl=` data-wk="${rpWk(pr)}" data-line="${rpLine(rs)}"`;
+  if(rs.length===1)return `<details class="rp-r"${wl} data-s="${srch}" data-key="${esc(main.probe+'/'+main.file)}"><summary>${head}</summary><div class="md"></div></details>`;
+  return `<details class="rp-r"${wl} data-s="${srch}"><summary>${head}</summary><div class="rp-b">${KS.filter(k=>g[k]).map(k=>`<div><div class="k">${k}</div>${g[k].map(r=>`<details data-key="${esc(r.probe+'/'+r.file)}"><summary><b>${esc(r.title)}</b>${NEWB(r)}<span class="num sub">${esc(r.file)}・${esc(r.mtime)}</span></summary><div class="md"></div></details>`).join('')}</div>`).join('')}</div></details>`}).join('');
  const probes=`<section class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="stg-h"><h2 class="h2">研究報告</h2><span class="sub">${Object.keys(by).length} 個研究・${H.reports.length} 份文件・新的在上面・點一列看全文</span>
-  <input type="search" placeholder="搜尋標題或資料夾名" aria-label="搜尋研究報告" style="margin-left:auto;max-width:260px" oninput="const q=this.value.trim().toLowerCase();document.querySelectorAll('#v-hub .rp-r').forEach(r=>r.hidden=!!q&&!r.dataset.s.includes(q))"></div>
+  <input type="search" id="rpq" class="rp-q" placeholder="搜尋標題或資料夾名" aria-label="搜尋研究報告" value="${escQ(RF.q)}"></div>
+  ${rpTimeline(by)}<span class="sub" id="rpcount"></span>
   <div class="rp-l">${rows}</div></section>`;
  const ideas=H.registry.ideas,st={};ideas.forEach(i=>st[i.status||'(無)']=(st[i.status||'(無)']||0)+1);
  return probes+`<section class="card pad" style="display:flex;flex-direction:column;gap:10px"><h2 class="h2">舊研究登錄</h2>
@@ -3120,14 +3297,14 @@ async function refreshOrg(){if(curV!=='lab'||curL!=='org'||document.hidden||!HUB
 setInterval(refreshOrg,5000);
 async function renderHub(){if(curV==='cycle')return renderThermo();if(curV==='trader')return renderTrader();if(curV==='ops')return renderOps();const v=curV,k=v==='lab'?curL:v,H=await loadHub(k),box=$('#v-hub'),moved=()=>v!==curV||(v==='lab'&&k!==curL);if(moved())return;   // 等資料時切走了:新的那次會自己畫
  if(H.error){box.innerHTML='<section class="card pad"><h2 class="h2">讀不到 data/hub.json</h2><p class="sub">在 research-trunk 執行 python research_lab/hub/publish_hub.py 發佈研究資料。</p></section>';return}
- const views={strategies:hStrat,org:hOrg,runs:hRuns,parts:hParts,reports:hReports,factory:hFactory,data:hData,plan:H=>`<div class="seg" id="ptabs" role="tablist" aria-label="計畫來源"></div><section class="card pad"><div class="md">${mdh(curP==='user'?H.plan_user_md:H.plan_md)}</div></section>`,method:H=>`<section class="card pad"><div class="md">${mdh(H.method_md)}</div></section>`,decide:hDecide};
+ const views={strategies:hStrat,org:hOrg,runs:hRuns,parts:hParts,reports:hReports,factory:hFactory,data:hData,plan:hPlan,method:H=>`<section class="card pad"><div class="md">${mdh(H.method_md)}</div></section>`,decide:hDecide};
  if(v==='lab'&&(k==='org'||k==='runs')){await Promise.all([loadLive(),loadInbox()]);if(moved())return}
  if(k==='decide'){await loadInbox();if(moved())return;dBadge()}
  const N=H.count||{},nP=N.parts??H.parts.length,nR=N.reports??H.reports.length,nS=N.strategies??H.strategies.length;
  box.innerHTML=`<div class="hub">${v==='lab'?`<div class="hd"><div class="seg" id="ltabs" role="tablist" aria-label="研究所分頁"></div><span class="sub">零件 ${nP}・報告 ${nR}・資料 ${esc(H.built.slice(5))} 更新</span></div>`:`<span class="sub">研究資料建置於 ${esc(H.built)}・零件 ${nP} 條・報告 ${nR} 份・策略 ${nS} 個</span>`}${views[k](H)}</div>`;
  if(v==='lab')seg($('#ltabs'),LT,curL,setL);
  if(k==='plan')seg($('#ptabs'),[['user','我提出的'],['ai','研究所提出的']],curP,p=>{curP=p;renderHub()});
- if(k==='data')loadFetch();if(k==='parts')drawParts();if(k==='reports'||k==='org')wireReports();if(k==='strategies'){fitNotes();svDraw(H)}}
+ if(k==='data')loadFetch();if(k==='parts'){drawPartsMap();drawParts()}if(k==='reports'||k==='org')wireReports();if(k==='reports')rpApply();if(k==='plan')drawPlan();if(k==='strategies'){fitNotes();svDraw(H)}}
 const oPick=id=>{ORGSEL=ORGSEL===id?null:id;document.querySelectorAll('#ochart .onode[data-role]').forEach(n=>n.classList.toggle('sel',n.dataset.role===ORGSEL));
  const box=$('#orgsel');if(box){box.innerHTML=ORGSEL?oSel(HUB.agency,ORGSEL):'';if(ORGSEL)box.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 $('#v-hub').addEventListener('toggle',e=>{const d=e.target,mo=d.classList&&d.classList.contains('oartm');if(!mo&&!(d.classList&&d.classList.contains('oart')))return;const p=mo?'__more':decodeURIComponent(d.dataset.art);d.open?AOPEN.add(p):AOPEN.delete(p);if(d.open)fillArts()},true);

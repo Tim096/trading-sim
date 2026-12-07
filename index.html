@@ -2631,7 +2631,7 @@ function v41Sel(S){if(!S)return '';const y=S.year,nx=(S.for_year||y)+1,pv=S.prev
 // ---- 期貨版本「差在哪」互動圖:data/v41_charts.json(build_v41_charts.py,每天 15:00 期貨換完部位後重算)----
 // 每一塊都是可摺疊的 details(開合狀態記在 VCS.open,30 秒重畫不會洗掉);圖用 svg + data-hv,滑過顯示當天每個數值
 let VC=null;const VCS={n:120,hide:new Set(),open:new Set(['today'])};
-const VCC={v4:'var(--mute)',v5:'var(--v-5)',v6:'var(--v-6)',v7:'var(--acc)',v8:'var(--v-8)',v9:'var(--v-9)',v10:'var(--v-10)'},VCT={v4:'var(--mute)',v5:'var(--v-t5)',v6:'var(--v-t6)',v7:'var(--acc)',v8:'var(--v-t8)',v9:'var(--v-t9)',v10:'var(--v-t10)'},VCN={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版'},VUP='var(--v-up)',VDN='var(--v-dn)';
+const VCC={v4:'var(--mute)',v5:'var(--v-5)',v6:'var(--v-6)',v7:'var(--acc)',v8:'var(--v-8)',v9:'var(--v-9)',v10:'var(--v-10)',v11:'#22c55e',v11_agg:'#f59e0b'},VCT={v4:'var(--mute)',v5:'var(--v-t5)',v6:'var(--v-t6)',v7:'var(--acc)',v8:'var(--v-t8)',v9:'var(--v-t9)',v10:'var(--v-t10)',v11:'#22c55e',v11_agg:'#f59e0b'},VCN={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'★ v11 標準版',v11_agg:'🔥 v11 激進版'},VUP='var(--v-up)',VDN='var(--v-dn)';
 const vcF=(v,d=2)=>v==null?'—':(+v).toFixed(d).replace('-','−');
 const vcTicks=(lo,hi)=>{const r=hi-lo,e=Math.pow(10,Math.floor(Math.log10(r/3))),s=[1,2,5,10].map(m=>m*e).find(x=>r/x<=4)||e*10,t=[];for(let v=Math.ceil(lo/s-1e-9)*s;v<=hi+1e-9;v+=s)t.push(+v.toFixed(10));return t};
 // 一格圖 o={key,h,n,title,note,ser:[{y,c,dash,w}],bars:{y},lo,hi,zero,bands:[{on,c,o}],vline,ticks,tf,xl}
@@ -2665,7 +2665,7 @@ const vcTbl=(head,rows,hl)=>`<div class="tbl"><table><thead><tr>${head.map((h,i)
 function vcRules(){const C=VC.curve,z=C.z,n=z.length,B=VC.base,L=VC.days.length-1,zn=B.zn[L],zb=B.zb[L],fx=v=>Math.min(1,Math.max(0,(v+3)/6)),xl=['z −3','0','+3'];
  const hv=(key,lab,M,u)=>{HV[key]={x:z.map((_,i)=>i/(n-1)),tip:i=>`<div class="sub">${lab} z = ${vcF(z[i])}</div>`+Object.keys(M).map(v=>`<div class="r"><span><i style="background:${VCC[v]}"></i>${v}</span><b class="num">${vcF(M[v][i])}${u}</b></div>`).join('')}};
  hv('v41n','net10',C.n,'');hv('v41b','逆價差',C.b,'');hv('v41l','net10',C.lev,'x');
- const ser=M=>Object.keys(M).map(v=>({y:M[v],c:VCC[v],w:(v==='v7'||v==='v8'||v==='v9'||v==='v10')?2.4:2,dash:v==='v6'?'6 4':null})),cell=h=>`<div style="flex:1 1 280px;min-width:0">${h}</div>`;
+ const ser=M=>Object.keys(M).map(v=>({y:M[v],c:VCC[v],w:(v==='v7'||v==='v8'||v==='v9'||v==='v10'||v==='v11'||v==='v11_agg')?2.4:2,dash:v==='v6'?'6 4':null})),cell=h=>`<div style="flex:1 1 280px;min-width:0">${h}</div>`;
  return vcLeg(VC.names)+`<div class="u-flex u-fww u-g12">`
   +cell(vcPanel({key:'v41n',h:170,n,title:'① net10 z → 乘數',note:`今天 z ${vcF(zn)}`,ser:ser(C.n),zero:1,vline:fx(zn),xl}))
   +cell(vcPanel({key:'v41b',h:170,n,title:'② 逆價差 z → 乘數',note:`今天 z ${vcF(zb)}・距結算 ${B.dte[L]} 日`,ser:ser(C.b),zero:1,vline:fx(zb),xl}))
@@ -2734,17 +2734,18 @@ const V41WHY=`<div class="md" style="font-size:13px;line-height:1.75">
 function v8Money(V){const m=V&&V.presets&&V.presets.v8&&V.presets.v8.money;if(!m)return '';return ` <b>今天:</b>${m.stale?'資金讀數過期或讀不到 → 當成在退':`資金讀數 ${m.q==null?'—':m.q}(${esc(m.q_date||'')})`},乘數 ×${m.mult}。`}
 function v9Diag(V){const o=V&&V.presets&&V.presets.v9&&V.presets.v9.occam;if(!o)return '';const s=o.spx||{};const spxTxt=s.stale?'SPX 過期/讀不到(閘門 0)':`SPX ${s.close??'—'}/${s.ma200??'—'}(${s.spx_date||''} → ${o.g_us?'開':'關'})`;const r1=o.r1_short_ready?'・<span class="pill t-risk u-f11">空手日盤空(R1)條件觸發(僅顯示,未自動下單)</span>':'';return ` <b>今天:</b>雙閘 ${o.gate}(台 ${o.g_tw} / ${spxTxt})・綜合分 ${o.score}(坡道 ${o.ramp})・資金 ×${o.m_liq}・長假 ×${o.m_hol}(距下交易日 ${o.hol_gap_days} 天)${r1}。`}
 let TS_LIVE=null;
-function v10Box(V){
- const ts=TS_LIVE||(V&&V.presets&&V.presets.v10&&V.presets.v10.turn_short);if(!ts)return '';
+function v10Box(V,activePreset){
+ const ts=TS_LIVE||(V&&V.presets&&((V.presets[activePreset]||{}).turn_short||(V.presets.v10||{}).turn_short));if(!ts)return '';
  const sw=ts.switches||{},bd=ts.bond||{};
+ const isV3=(sw.mode==='v3'||ts.mode==='v3'||activePreset==='v11'||activePreset==='v11_agg');
  const pill=(ok,t,cls)=>`<span class="pill ${cls||(ok?'t-ok':'t-mute')} u-f11">${esc(t)}</span>`;
  const on=!!ts.enabled;
  const alertCls=bd.action_needed?'t-risk':(bd.gate_open?'t-ok':'t-mute');
- return `<div class="sc-kpi" style="border-left:3px solid var(--v-10);padding-left:10px;gap:6px">
+ return `<div class="sc-kpi" style="border-left:3px solid ${isV3?'#22c55e':'var(--v-10)'};padding-left:10px;gap:6px">
   <div class="u-flex u-aic u-g8 u-fww">
-   <b>v10 轉折空 v2 控制台（方案 A：單戶 Netting + 控保證金 7–10Y 美債提醒）</b>
-   ${pill(on,on?`已開啟（${ts.start_date||'?'} 起第 ${ts.days_elapsed||0} 天・${ts.status}）`:'未開啟（目前逐位等同 v9）',on?(ts.short_lev>0?'t-risk':'t-ok'):'t-mute')}
-   <button type="button" class="btn${on?'':' pri'}" data-ts-toggle="${on?'0':'1'}">${on?'關閉轉折空 v2':'一鍵開啟轉折空 v2'}</button>
+   <b>${isV3?'v11 轉折空 v3 控制台（溫度計 v3 首波紫▲平空 + ◆破冰關機 + N1 鎖）':'v10 轉折空 v2 控制台（方案 A：單戶 Netting + 控保證金 7–10Y 美債提醒）'}</b>
+   ${pill(on,on?`已開啟（${ts.start_date||'?'} 起第 ${ts.days_elapsed||0} 天・${ts.status}）`:'未開啟（目前純多 + 常駐短腿）',on?(ts.short_lev>0?'t-risk':'t-ok'):'t-mute')}
+   <button type="button" class="btn${on?'':' pri'}" data-ts-toggle="${on?'0':'1'}">${on?(isV3?'關閉轉折空 v3':'關閉轉折空 v2'):(isV3?'一鍵開啟轉折空 v3':'一鍵開啟轉折空 v2')}</button>
    <button type="button" class="btn" data-ts-refresh="1">刷新 FRED 燈號</button>
   </div>
   <div class="u-flex u-g6 u-fww u-aic">
@@ -2754,9 +2755,11 @@ function v10Box(V){
    ${pill(sw.y10!=null&&sw.y10>=3.0,`10Y: ${sw.y10??'—'}% (≥3.0%)`)}
    ${pill(sw.liq_neg,'資金錶: '+(sw.liq_neg?'退潮 1.5×':'寬鬆 1.0×'),sw.liq_neg?'t-risk':'t-mute')}
    ${pill(sw.bond_ok,'美債三閘門: '+(sw.bond_ok?'全開':'關閉'),sw.bond_ok?'t-ok':'t-mute')}
+   ${isV3?pill(!sw.v3_purple_first,'首波紫▲平空: '+(sw.v3_purple_first?'觸發':'無'),sw.v3_purple_first?'t-risk':'t-mute'):''}
+   ${isV3?pill(!sw.v3_breakice,'◆ 破冰關機: '+(sw.v3_breakice?'觸發':'無'),sw.v3_breakice?'t-ok':'t-mute'):''}
    ${sw.macro_stale?pill(false,'⚠ FRED 過期 fail-closed','t-risk'):''}
   </div>
-  <div class="sub u-m0">淨槓桿：v9 ${(+ts.v9_lev||0).toFixed(2)}x − 轉折空 ${(+ts.short_lev||0).toFixed(2)}x = <b>${(+ts.net_lev||0).toFixed(2)}x</b>${ts.ref_high!=null?`・收盤 ${ts.close} / 參考高 ${ts.ref_high} / 破空觸發 ≤${ts.trigger_px}`:''}${ts.trail_stop_px!=null?` / 移動停利 ≥${ts.trail_stop_px}`:''}</div>
+  <div class="sub u-m0">淨槓桿：底座 ${(+ts.v9_lev||0).toFixed(2)}x − 轉折空 ${(+ts.short_lev||0).toFixed(2)}x = <b>${(+ts.net_lev||0).toFixed(2)}x</b>${ts.ref_high!=null?`・收盤 ${ts.close} / 參考高 ${ts.ref_high} / 破空觸發 ≤${ts.trigger_px}`:''}${ts.trail_stop_px!=null?` / 移動停利 ≥${ts.trail_stop_px}`:''}</div>
   <div class="u-flex u-g8 u-aic u-fww">
    <span class="sub">帳外已買 7–10Y 美債（00695B/IEF）</span>
    <input id="ts_bond_in" class="num" type="number" min="0" step="100000" value="${bd.bond_deployed_twd||0}" style="width:130px" aria-label="帳外美債金額(元)">
@@ -2767,7 +2770,7 @@ function v10Box(V){
  </div>`;
 }
 function v41Box(V){if(!V||V.error)return `<p class="sub u-m0">期貨現在槓桿還沒算(${esc((V&&V.error)||'integration.json 沒有 v41_presets')})</p>`;
- const P=V.presets||{},nm={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版'},f=x=>x==null?'—':(+x).toFixed(2)+'x',PS=['v4','v5','v6','v7','v8','v9','v10'].filter(p=>P[p]&&!P[p].error);
+ const P=V.presets||{},nm={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'★ v11 標準版',v11_agg:'🔥 v11 激進版'},f=x=>x==null?'—':(+x).toFixed(2)+'x',PS=['v4','v5','v6','v7','v8','v9','v10','v11','v11_agg'].filter(p=>P[p]&&!P[p].error);
  const row=(l,k,n)=>`<tr><td>${l}</td>${PS.map(p=>`<td class="num r">${f((P[p]||{})[k])}</td>`).join('')}<td class="sub u-wsn">${n}</td></tr>`;
  return `<div class="tbl"><table><thead><tr><th>槓桿(訊號日 ${esc(V.as_of)})</th>${PS.map(p=>`<th class="r">${nm[p]}${p===V.active?' <span class="pill t-ok" style="font-size:10px">config 使用中</span>':''}</th>`).join('')}<th></th></tr></thead><tbody>
   ${row('今天 15:00 目標','next','今天收盤後的訊號、15:00 下單的槓桿(上限 ±6.5;負 = 空單)')}${row('昨天 15:00 目標','held','前一交易日 15:00 下的部位，持有到今天 15:00')}${row('未截上限','uncapped','訊號本身想開多少;超過 6.5 的部分被上限截掉')}${row('近 20 日平均','avg20','')}</tbody></table></div>
@@ -2797,9 +2800,10 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
   <div class="scards">${cards}</div>
   <h3 class="h2" style="font-size:14px;margin:6px 0 0">期貨版本</h3>
   ${v41Box(VP)}
-  <div class="row u-flex u-g8 u-aic u-fww"><span class="sub">切換期貨版本</span>${O.v41_presets.map(v=>`<button type="button" class="btn${v===O.v41_preset?' pri':''}" data-v41="${v}" aria-pressed="${v===O.v41_preset}">${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版'})[v]||v}</button>`).join('')}</div>
-   ${v11TraderBox(V11D)}
-   ${v10Box(VP)}
+  <div class="row u-flex u-g8 u-aic u-fww"><span class="sub">切換期貨版本</span>${O.v41_presets.map(v=>`<button type="button" class="btn${v===O.v41_preset?' pri':''}" data-v41="${v}" aria-pressed="${v===O.v41_preset}">${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'★ v11 標準版',v11_agg:'🔥 v11 激進版 ×1.30'})[v]||v}</button>`).join('')}</div>
+   ${v11TraderBox(V11D,O.v41_preset)}
+   ${v10Box(VP,O.v41_preset)}
+   <p class="sub u-m0"><b>★ v11 標準版 / 🔥 v11 激進版 ×1.30</b> ＝ v9 多方底座（不動底層、NY+120 夜停）＋ <b>常駐凍結日盤空</b>（08:46→13:44）＋ <b>常駐 V2 紫▲夜盤多</b>（15:00→隔日 08:46，同日碰日空合併為單筆淨賣單）＋ <b>手動轉折空 v3</b>（溫度計 v3 首波紫▲平空＋無條件◆破冰關機＋N1 互斥鎖）。標準版全期年化 +253% / Sh 2.86 / MDD −22.1%；激進版 ×1.30 依期交所動態上限 6.5× 夾限，全期年化 +303% / Sh 2.78 / MDD −29.2%（嚴格壓在 −30% 內）。</p>
    <p class="sub u-m0"><b>v10 奧卡姆雙引擎版</b> = v9 多方核心 + <b>手動轉折空 v2</b>（方案 A 單戶 Netting L_net = L_v9 − L_ts_short + 控保證金 7–10Y 美債提醒，不疊加重複空手夜追/日空腿）。未開啟轉折空時逐位等同 v9；開啟後只吃衰退大波段空單（1.0×/1.5×）與過閘門 7–10Y 美債（00695B/IEF，不選 20Y+ 00679B），帳外美債加回總權益並以元大實際現金 1.5× 原始保證金夾限防追繳。內建夜盤停損（淨空單不觸發多單停損）。</p>
   <p class="sub u-m0"><b>v9 奧卡姆版</b> = 籌碼折返×基差綜合分經平滑坡道(0.40→0.70,消除 4 倍斷崖)× 雙市場 200 日趨勢閘門(台指 50% + S&amp;P 500 50%)× 資金減半 × 連假減半(距下交易日 ≥4 天),最高 6 倍。不需每年重選參數;同 v7/v8 內建夜盤停損、k 倍數不套用。研究(2020-01 ~ 2026-11,含夜盤停損+尾盤):O-M2 純多 Sharpe 3.07 / MDD −21.2%(驗證期 3.87)。${v9Diag(VP)}</p>
   <p class="sub u-m0"><b>v8 資金版</b> = v7 的口數再乘資金乘數:央行 M1B 年增率 − M2 年增率比 3 個月前低(資金在退)→ 口數減半,否則照 v7。用前一交易日晚上溫度計的資金讀數;讀不到或超過 14 天沒更新 → 當成在退(口數較小)。同 v7 內建夜盤停損、k 倍數不套用。研究(2020-01 ~ 2025-10):Sharpe 2.51、最深回撤 −28%;每年只靠以前資料重選後約 1.55 ~ 2.1。尾盤腿是另一個開關(futures_tail)。${v8Money(VP)}</p>
@@ -2816,7 +2820,7 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
   const tsR=e.target.closest('button[data-ts-refresh]');
   if(tsR){try{const j=await opPost('api/turn_short',{refresh_fred:true,v9_lev:+(VP&&VP.presets&&VP.presets.v9&&VP.presets.v9.next||0)});TS_LIVE=j.turn_short;renderCapOpts('已向 FRED 刷新 4 個總經燈號')}catch(err){renderCapOpts('❌ '+err.message)}return}
   const b=e.target.closest('button[data-obj],button[data-v41]');if(!b)return;
-  try{const j=await opPost('api/objective',{objective:b.dataset.obj||O.objective,v41_preset:b.dataset.v41||O.v41_preset});renderCapOpts(`已改成 ${O.options[j.objective].label}・期貨 ${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版'})[j.v41_preset]||j.v41_preset}`)}catch(err){renderCapOpts('❌ '+err.message)}}}
+  try{const j=await opPost('api/objective',{objective:b.dataset.obj||O.objective,v41_preset:b.dataset.v41||O.v41_preset});renderCapOpts(`已改成 ${O.options[j.objective].label}・期貨 ${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'★ v11 標準版',v11_agg:'🔥 v11 激進版 ×1.30'})[j.v41_preset]||j.v41_preset}`)}catch(err){renderCapOpts('❌ '+err.message)}}}
 // ---- 控制(臨時休市 / 紙上監看開關 / 重開機):serve.py /api/*,只有本機與 tailnet 進得來 ----
 async function opPost(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-CTS-Op':'1'},body:JSON.stringify(body)});
  const j=await r.json().catch(()=>({error:'HTTP '+r.status}));if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));return j}
@@ -3242,22 +3246,28 @@ addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if
 
 // ---- 期貨 v11-Clean（標準版）+ v11-Agg（激進版 ×1.30，MDD < -30%）互動看板（data/v11_clean.json）----
 let V11D=null,V11T='eq',V11H=null;
-function v11TraderBox(D){
+function v11TraderBox(D,activePreset){
   if(!D||!D.today)return '';
-  const T=D.today,v9=T.v9||{},tv=T.thermo_v3||{},fd=T.frozen_day||{},v2=T.v2_night||{},ts=T.turn_short_v3||{};
+  const T=D.today,v9=T.v9||{},tv=T.thermo_v3||{},fd=T.frozen_day||{},v2=T.v2_night||{};
   const pill=(ok,t,cls)=>`<span class="pill ${cls||(ok?'t-ok':'t-mute')} u-f11">${esc(t)}</span>`;
-  return `<div class="sc-kpi" style="border-left:3px solid #22c55e;padding-left:10px;gap:6px">
+  const isStd=activePreset==='v11',isAgg=activePreset==='v11_agg';
+  const statusPill=isStd?pill(true,'使用中：★ v11 標準版','t-ok')
+    :isAgg?pill(true,'使用中：🔥 v11 激進版 ×1.30','t-disp')
+    :pill(true,'已可切換（點按鈕即寫入 config）','t-info');
+  return `<div class="sc-kpi" style="border-left:3px solid ${isAgg?'#f59e0b':'#22c55e'};padding-left:10px;gap:6px">
    <div class="u-flex u-aic u-g8 u-fww">
-    <b>★ v11-Clean（溫度計 v3 升級版）＋ 🔥 v11-Agg 激進版</b>
-    ${pill(true,'紙上往前測（2026-12-08 起・未接實單）','t-info')}
+    <b>★ v11-Clean（標準版）＋ 🔥 v11-Agg（激進版 ×1.30）</b>
+    ${statusPill}
+    ${isStd?'':`<button type="button" class="btn pri" data-v41="v11">切換為 ★ v11 標準版</button>`}
+    ${isAgg?'':`<button type="button" class="btn" data-v41="v11_agg" style="border-color:#f59e0b;color:#f59e0b">切換為 🔥 v11 激進版 ×1.30</button>`}
     ${pill(v2.armed,v2.armed?'V2 紫▲夜多武裝':'V2 夜多待機',v2.armed?'t-lu':'t-mute')}
     ${pill(fd.armed,fd.armed?'凍結日空籌碼就緒':'凍結日空待機',fd.armed?'t-disp':'t-mute')}
     ${tv.is_purple_first?pill(true,'首波紫▲平空觸發','t-risk'):''}
     ${tv.is_breakice?pill(true,'◆ 破冰關機觸發','t-ok'):''}
    </div>
    <div class="sub u-m0">
-    今日目標（${esc(v9.asof)}）：<b>★ 標準版</b> v9 底座 <b class="num">${v9.next==null?'—':v9.next.toFixed(2)+'x'}</b>（上限 6.0×｜Sh 2.86 / MDD −22.1%）
-    ・<b>🔥 激進版 ×1.30</b> <b class="num" style="color:#f59e0b">${v9.agg_next==null?'—':v9.agg_next.toFixed(2)+'x'}</b>（動態上限 6.5×｜CAGR 303% / Sh 2.78 / MDD −29.2%）
+    今日目標（${esc(v9.asof)}）：<b>★ 標準版</b> <b class="num">${v9.next==null?'—':v9.next.toFixed(2)+'x'}</b>（上限 6.0×｜CAGR +253% / Sh 2.86 / MDD −22.1%）
+    ・<b>🔥 激進版 ×1.30</b> <b class="num" style="color:#f59e0b">${v9.agg_next==null?'—':v9.agg_next.toFixed(2)+'x'}</b>（動態上限 6.5×｜CAGR +303% / Sh 2.78 / MDD −29.2%）
     ・溫度計 v3（${esc(tv.asof)}）：<b>${esc(tv.gear)}</b> k=${tv.k==null?'—':tv.k.toFixed(2)}（詳見「策略看板」v11 互動圖）
    </div>
   </div>`;
@@ -3286,7 +3296,7 @@ async function v11Mount(){
      ${pill(`標準版 +${kStd.cagr||253}% · Sh ${kStd.sh||2.86} · MDD ${kStd.mdd||-22.1}%`,'t-ok')}
      ${pill(`激進版 ×1.30 +${kAgg.cagr||303}% · Sh ${kAgg.sh||2.78} · MDD ${kAgg.mdd||-29.2}%`,'t-disp')}
     </div>
-    <span class="sub">資料至 ${esc(T.asof)}・${esc(T.mode)}・自 ${esc(T.prereg_start)} 潔淨往前測</span>
+    <span class="sub">資料至 ${esc(T.asof)}・可至「操盤手 → 設定 → 切換期貨版本」直接切換實單・自 ${esc(T.prereg_start)} 往前追蹤</span>
    </div>
    <div class="u-flex u-fww u-g10">
     ${blk(1,'主引擎 v9（不動底層）',v9.next!=null?`標準 ${v9.next.toFixed(2)}× / 激進 ${v9.agg_next.toFixed(2)}×`:'—',v9.next>0?'t-ok':'t-mute',

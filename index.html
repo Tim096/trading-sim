@@ -2934,7 +2934,6 @@ async function thV3(){
   const mCol=V.trend.above20?C.bullT:C.redT;
   const S=V.stats||{};
   const chip=(col,g)=>`<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${col};margin-right:${g||6}px;vertical-align:-1px"></i>`;
-  const term=(a,b)=>`<div style="display:flex;flex-wrap:wrap;gap:2px 16px;padding:7px 0"><b style="flex:0 0 104px;white-space:nowrap">${a}</b><span style="flex:1 1 260px">${b}</span></div>`;
   const guide=[
     {id:0,c:C.bull,t:C.bullT,p:'1.0x',desc:'活水順風（L ≥ 0）且槓桿安全（k > 1.5）。底倉抱牢；見 橙▼ 只降高倍槓桿。'},
     {id:2,c:C.cold,t:C.coldT,p:'1.0~1.5x',desc:'順風中寬度洗到 B ≤ 25% 且 k > 2.0。場內有錢、籌碼洗淨，最甜加碼點。'},
@@ -2948,7 +2947,7 @@ async function thV3(){
   const grow=r=>{
     const g=V.gears[r.id],st=S[String(r.id)];
     const statTxt=st&&st.days?`${(st.share*100).toFixed(1)}% 日子・隔日進場年化 <b class="u-c-ink">${st.ann==null?'—':sg(st.ann*100,0)+'%'}</b>`:'';
-    return `<div style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line2)"><b style="flex:0 0 112px;color:${r.t};white-space:nowrap">${chip(r.c)}${g.name}</b><span class="num sub" style="flex:0 0 70px">${r.p}</span><span style="flex:1 1 260px">${r.desc}</span><span class="sub num" style="flex:0 0 auto;font-size:12.5px">${statTxt}</span></div>`;
+    return `<div style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line2)"><b style="flex:0 0 108px;color:${r.t};white-space:nowrap">${chip(r.c)}${g.name}</b><span class="num sub" style="flex:0 0 68px">${r.p}</span><span style="flex:1 1 260px">${r.desc}</span><span class="sub num" style="flex:0 0 auto;font-size:12.5px">${statTxt}</span></div>`;
   };
   el.innerHTML=`<section class="card pad" style="margin-bottom:12px">
     <div class="between" style="align-items:baseline;margin-bottom:14px">
@@ -2979,25 +2978,23 @@ async function thV3(){
     <canvas id="tv3_cv" style="width:100%;display:block;margin-top:8px;touch-action:pan-y;cursor:crosshair"></canvas>
     <div class="sub" style="font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px">
       <span>${chip(C.bull,4)}多頭區</span>
-      <span>${chip(C.purp,4)}紫後築底區</span>
+      <span>${chip(C.purp,4)}紫後築底</span>
       <span>${chip(C.red,4)}逆風 / 斷頭防守</span>
-      <span><b style="color:${C.warnT}">▼</b> 過熱跌5%初警</span>
-      <span><b style="color:${C.redT}">▼</b> 斷頭引爆 (k≤1.5)</span>
-      <span><b style="color:${C.purpT}">▲</b> 見骨平空 (k≤1.0)</span>
+      <span><b style="color:${C.warnT}">▼</b> 過熱跌5%</span>
+      <span><b style="color:${C.redT}">▼</b> 斷頭引爆</span>
+      <span><b style="color:${C.purpT}">▲</b> 見骨平空</span>
       <span><b style="color:${C.iceT}">◆</b> 破冰翻多</span>
       <span><b style="color:${C.coldT}">▲</b> 順風洗冷</span>
       <span><b style="color:var(--th-fund)">◆</b> 國安基金</span>
-      <span class="m-hide">拖曳框選放大，雙擊還原</span>
+      <span class="m-hide">滑過看當日操盤卡・拖曳放大・雙擊還原</span>
     </div>
   </section>
-  <section class="card pad" style="margin-bottom:12px;font-size:14px;line-height:1.65">
-    <h2 class="h2" style="font-size:16px;margin-bottom:6px">怎麼讀</h2>
-    ${term('資金尺 L','央行 <b>M1B − M2</b> 年增率差比 3 個月前（M 月數據於 M+2 月首日生效）。≥ 0 活錢進場（順風）；< 0 活錢退潮（逆風）。')}
-    ${term('脆度尺 k','大盤融資維持率距 <b>130%</b> 法定追繳線還剩幾根跌停。> 2.0 安全；≤ 1.5（152.3%）斷頭引爆；≤ 1.0（144.4%）見骨平空。')}
-    ${term('寬度 B 與均線','上市櫃普通股站上季線比例 <b>B</b> 配大盤 <b>MA20 / MA60</b>。順風中 B ≤ 25% 為洗冷買點；紫後守月線試單，站季線且 B ≥ 50% 破冰翻多。')}
-    ${term('初警 橙▼','動能或寬度達 70 以上後自高點回跌 5% 亮燈，過前高或退燒解鎖。只提醒降高倍槓桿，不砍 1x 底倉。')}
-    <div class="u-mt8">${guide.map(grow).join('')}</div>
-    <div class="sub" style="margin-top:8px;border-top:1px solid var(--line2);padding-top:8px">統計自 ${V.hist.d[0].slice(0,7)} 起，加權指數不含息，嚴格採盤後讀數配隔日收盤進場（無前視），每晚隨資料重算。</div>
+  <section class="card pad" style="margin-bottom:12px;font-size:14px;line-height:1.6">
+    <div class="between" style="align-items:baseline;margin-bottom:4px">
+      <h2 class="h2" style="font-size:16px">六檔用法與歷史統計</h2>
+      <div class="sub">自 ${V.hist.d[0].slice(0,7)} 起，加權不含息，盤後讀數配隔日收盤進場</div>
+    </div>
+    <div>${guide.map(grow).join('')}</div>
   </section>`;
   seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg);
   const cv=$('#tv3_cv'),ix=e=>{const g=tv3Geo(),r=cv.getBoundingClientRect();return Math.max(g.i0,Math.min(g.i1,Math.round(g.i0+(e.clientX-r.left-g.L)/(g.w-g.L-g.R)*(g.i1-g.i0))))};
@@ -3009,28 +3006,45 @@ async function thV3(){
   tv3Draw();
 }
 function tv3Geo(){
-  const cv=$('#tv3_cv'),w=cv.clientWidth||900,m=w<600,h=m?390:500,n=TV3.hist.d.length;
+  const cv=$('#tv3_cv'),w=cv.clientWidth||900,m=w<600,h=m?440:590,n=TV3.hist.d.length;
   const k={'6m':125,'1y':250,'3y':750,'10y':2500}[TV3k],[i0,i1]=TV3r||[k?Math.max(0,n-k):0,n-1];
-  return {cv,w,h,m,L:m?8:64,R:m?8:12,i0,i1,kh:m?56:72,bh:m?40:48,qh:m?28:34,gap:14};
+  return {cv,w,h,m,L:m?8:58,R:m?8:112,i0,i1,kh:m?72:96,bh:m?48:62,qh:m?32:40,gap:20};
+}
+function tv3EvMap(V){
+  if(V._evm)return V._evm;
+  const M=new Map(),EV=V.events||{},H=V.hist;
+  const add=(i,k,t,hint)=>{if(!M.has(i))M.set(i,{k,t,hint})};
+  (EV.purple||[]).forEach(i=>add(i,'purple','▲ 見骨','15:00 空單必平，進築底等站月線'));
+  (EV.breakice||[]).forEach(i=>add(i,'ice','◆ 破冰','站季線＋B≥50%＋k>2，鎖回 1.0x'));
+  (EV.red||[]).forEach(i=>add(i,'red','▼ 斷頭','距追繳 ≤1.5 根，強制賣壓區空手'));
+  (EV.green||[]).forEach(i=>add(i,'green','▲ 洗冷','順風中 B≤25% 且 k>2，黃金買點'));
+  (EV.orange||[]).forEach(e=>add(e.i,'orange','▼ -5%','過熱自高點回跌 5%，降高倍槓桿'));
+  THNF.forEach(([dt])=>{if(dt>=H.d[0]){const s=H.d.findIndex(d=>d>=dt);if(s>=0)add(s,'nf','◆ 國安','國安基金進場護盤')}});
+  return (V._evm=M);
 }
 function tv3Draw(){
   if(!TV3||!TV3.hist||!$('#tv3_cv'))return;
   const H=TV3.hist,EV=TV3.events,g=tv3Geo(),{cv,w,h,m,L,R,i0,i1,kh,bh,qh,gap}=g,dpr=devicePixelRatio||1;
-  const C=TV3C(),ink=css('--ink'),mute=css('--mute2'),line=css('--line2'),panel=css('--panel')||'#000',lt=thLight();
+  const C=TV3C(),ink=css('--ink'),ink2=css('--ink2'),mute=css('--mute2'),line=css('--line2'),panel=css('--panel')||'#000',lt=thLight();
   const F='"IBM Plex Sans","LXGW WenKai TC","Microsoft JhengHei",sans-serif';
+  const FM='"IBM Plex Mono","IBM Plex Sans","Microsoft JhengHei",monospace';
   const n=Math.max(1,i1-i0),X=i=>L+(i-i0)/n*(w-L-R),bw=(w-L-R)/n;
-  const pT=10,pB=h-22-qh-gap-bh-gap-kh-gap,yK0=pB+gap,yK1=yK0+kh,yB0=yK1+gap,yB1=yB0+bh,yQ0=yB1+gap,yQ1=yQ0+qh;
-  const base=cvLayer('tv3',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof].join(),w,h,dpr,x=>{
-    let lo=Infinity,hi=-Infinity,qm=0.5;
-    for(let i=i0;i<=i1;i++){lo=Math.min(lo,H.c[i]);hi=Math.max(hi,H.c[i]);qm=Math.max(qm,Math.abs(H.q[i]))}
-    const a=Math.log(lo*.96),b=Math.log(hi*1.04),Y=v=>pB-(Math.log(v)-a)/(b-a)*(pB-pT);
-    const bgCol=[C.bull,C.purp,C.red],bgA=lt?[.12,.14,.13]:[.11,.15,.14];
+  const pT=12,pB=h-22-qh-gap-bh-gap-kh-gap,yK0=pB+gap,yK1=yK0+kh,yB0=yK1+gap,yB1=yB0+bh,yQ0=yB1+gap,yQ1=yQ0+qh;
+  let lo=Infinity,hi=-Infinity,qm=0.5;
+  for(let i=i0;i<=i1;i++){lo=Math.min(lo,H.c[i]);hi=Math.max(hi,H.c[i]);qm=Math.max(qm,Math.abs(H.q[i]))}
+  const a=Math.log(lo*.95),b=Math.log(hi*1.05),Y=v=>pB-(Math.log(v)-a)/(b-a)*(pB-pT);
+  const kMax=3.5,YK=v=>yK1-Math.max(0,Math.min(kMax,v))/kMax*kh;
+  const YB=v=>yB1-Math.max(0,Math.min(100,v))/100*bh;
+  const zQ=yQ0+qh/2;
+  const rrect=(x,rx,ry,rw,rh,rr)=>{x.beginPath();x.moveTo(rx+rr,ry);x.arcTo(rx+rw,ry,rx+rw,ry+rh,rr);x.arcTo(rx+rw,ry+rh,rx,ry+rh,rr);x.arcTo(rx,ry+rh,rx,ry,rr);x.arcTo(rx,ry,rx+rw,ry,rr);x.closePath()};
+  const base=cvLayer('tv3v2',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof].join(),w,h,dpr,x=>{
+    const bgCol=[C.bull,C.purp,C.red],bgA=lt?[.11,.13,.12]:[.10,.15,.13];
     for(let i=i0,s=i0;i<=i1;i++)if(i===i1||H.bg[i+1]!==H.bg[s]){
       x.globalAlpha=bgA[H.bg[s]];x.fillStyle=bgCol[H.bg[s]];
       const x0=Math.max(L,X(s)-bw/2),x1=Math.min(w-R,X(i)+bw/2);
       x.fillRect(x0,pT,Math.max(1,x1-x0),pB-pT);s=i+1;
     }
-    x.globalAlpha=1;x.font=`11px ${F}`;x.textBaseline='middle';x.lineWidth=1;
+    x.globalAlpha=1;x.font=`11px ${FM}`;x.textBaseline='middle';x.lineWidth=1;
     if(!m){
       x.textAlign='right';
       for(let k=0;k<5;k++){
@@ -3039,73 +3053,141 @@ function tv3Draw(){
         x.strokeStyle=line;x.globalAlpha=.55;x.beginPath();x.moveTo(L,Y(t));x.lineTo(w-R,Y(t));x.stroke();x.globalAlpha=1;
       }
     }
+    // 橙▼解鎖前高水平參考線（若目前警戒中且高點落在可視區間內）
+    if(TV3.orange&&TV3.orange.active&&n<=760){
+      const rh=TV3.orange.ref_H;
+      if(rh>=lo*.96&&rh<=hi*1.04){
+        x.strokeStyle=C.warn;x.globalAlpha=.45;x.lineWidth=.9;x.setLineDash([4,4]);
+        x.beginPath();x.moveTo(L,Y(rh));x.lineTo(w-R,Y(rh));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+      }
+    }
     // MA60 & MA20
-    if(n<=1200){x.strokeStyle=C.ice;x.globalAlpha=.45;x.lineWidth=1;x.beginPath();for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),Y(H.m60[i])):x.lineTo(X(i),Y(H.m60[i]));x.stroke();x.globalAlpha=1}
-    if(n<=520){x.strokeStyle=mute;x.lineWidth=1;x.setLineDash([4,3]);x.beginPath();for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),Y(H.m20[i])):x.lineTo(X(i),Y(H.m20[i]));x.stroke();x.setLineDash([])}
+    if(n<=1200){x.strokeStyle=C.ice;x.globalAlpha=.52;x.lineWidth=1.1;x.beginPath();for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),Y(H.m60[i])):x.lineTo(X(i),Y(H.m60[i]));x.stroke();x.globalAlpha=1}
+    if(n<=520){x.strokeStyle=mute;x.globalAlpha=.85;x.lineWidth=1;x.setLineDash([4,3]);x.beginPath();for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),Y(H.m20[i])):x.lineTo(X(i),Y(H.m20[i]));x.stroke();x.setLineDash([]);x.globalAlpha=1}
     // TAIEX main curve
-    x.strokeStyle=ink;x.lineWidth=1.55;x.lineJoin='round';x.beginPath();
+    x.strokeStyle=ink;x.lineWidth=1.65;x.lineJoin='round';x.beginPath();
     for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),Y(H.c[i])):x.lineTo(X(i),Y(H.c[i]));x.stroke();
-    // Markers
+    // 主軌左上角極簡線條圖例
+    x.font=`11px ${F}`;x.textAlign='left';x.textBaseline='top';
+    let lx=L+8;const ly=pT+6;
+    const mleg=(txt,col,dash)=>{
+      x.strokeStyle=col;x.lineWidth=1.6;x.setLineDash(dash||[]);
+      x.beginPath();x.moveTo(lx,ly+6);x.lineTo(lx+13,ly+6);x.stroke();x.setLineDash([]);
+      x.fillStyle=mute;x.fillText(txt,lx+17,ly);lx+=17+x.measureText(txt).width+12;
+    };
+    mleg('加權',ink);
+    if(n<=520)mleg('MA20 月線',mute,[3,2]);
+    if(n<=1200)mleg('MA60 季線',C.ice);
+    // Markers + 2D 防重疊短標
+    const placed=[];
+    const tryTag=(px,py,txt,col,alignDir)=>{
+      x.font=`600 10.5px ${F}`;const tw=x.measureText(txt).width+6,th=14;
+      const cx=Math.max(L+tw/2+2,Math.min(w-R-tw/2-2,px));
+      const cy=Math.max(pT+22,Math.min(pB-10,py+alignDir*14));
+      const bx0=cx-tw/2-3,bx1=cx+tw/2+3,by0=cy-th/2-2,by1=cy+th/2+2;
+      for(const B of placed)if(!(bx1<B[0]||bx0>B[2]||by1<B[1]||by0>B[3]))return;
+      placed.push([bx0,by0,bx1,by1]);
+      x.textAlign='center';x.textBaseline='middle';
+      x.strokeStyle=panel;x.lineWidth=3.2;x.lineJoin='round';x.strokeText(txt,cx,cy);
+      x.fillStyle=col;x.fillText(txt,cx,cy);
+    };
     const tri=(i,r,dir,fill)=>{
-      if(i<i0||i>i1)return;const px=X(i),py=Y(H.c[i])+7*dir;
+      if(i<i0||i>i1)return false;const px=X(i),py=Y(H.c[i])+7*dir;
       x.beginPath();x.moveTo(px,py);x.lineTo(px-r,py+r*1.65*dir);x.lineTo(px+r,py+r*1.65*dir);x.closePath();
-      x.fillStyle=fill;x.fill();x.strokeStyle=panel;x.lineWidth=1;x.stroke();
+      x.fillStyle=fill;x.fill();x.strokeStyle=panel;x.lineWidth=1;x.stroke();return true;
     };
     const dia=(i,r,fill,dy)=>{
-      if(i<i0||i>i1)return;const px=X(i),py=Y(H.c[i])+dy;
+      if(i<i0||i>i1)return false;const px=X(i),py=Y(H.c[i])+dy;
       x.beginPath();x.moveTo(px,py-r);x.lineTo(px+r,py);x.lineTo(px,py+r);x.lineTo(px-r,py);x.closePath();
-      x.fillStyle=fill;x.fill();x.strokeStyle=panel;x.lineWidth=1.2;x.stroke();
+      x.fillStyle=fill;x.fill();x.strokeStyle=panel;x.lineWidth=1.2;x.stroke();return true;
     };
     (EV.orange||[]).forEach(e=>tri(e.i,4.5,-1,C.warn));
     (EV.red||[]).forEach(i=>tri(i,5.5,-1,C.red));
     (EV.purple||[]).forEach(i=>tri(i,6,1,C.purp));
     (EV.green||[]).forEach(i=>tri(i,5.5,1,C.cold));
-    (EV.breakice||[]).forEach(i=>dia(i,5.5,C.ice,-10));
-    THNF.forEach(([dt,ann])=>{
+    (EV.breakice||[]).forEach(i=>dia(i,5.8,C.ice,-10));
+    const nfIdx=[];
+    THNF.forEach(([dt])=>{
       if(dt<H.d[0])return;
       const s=H.d.findIndex(d=>d>=dt);if(s<i0||s>i1)return;
-      dia(s,4.8,css('--th-fund')||'#2e9e6b',13);
+      if(dia(s,4.8,css('--th-fund')||'#2e9e6b',13))nfIdx.push(s);
     });
+    // 短標按重要度優先搶位（破冰 > 見骨 > 斷頭 > 洗冷 > 國安 > -5%），永不重疊
+    (EV.breakice||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-14,'破冰',C.iceT,-1)});
+    (EV.purple||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+14,'見骨',C.purpT,1)});
+    if(n<=1200)(EV.red||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-13,'斷頭',C.redT,-1)});
+    if(n<=1500)(EV.green||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+13,'洗冷',C.coldT,1)});
+    if(n<=2600)nfIdx.forEach(s=>tryTag(X(s),Y(H.c[s])+16,'國安',css('--th-fund')||'#2e9e6b',1));
+    if(n<=760)(EV.orange||[]).forEach(e=>{if(e.i>=i0&&e.i<=i1)tryTag(X(e.i),Y(H.c[e.i])-12,'-5%',C.warnT,-1)});
+    // 主軌右側價位與關鍵線標籤軸（自動防重疊）
+    if(!m){
+      const rx=w-R+6,tags=[];
+      tags.push({y:Y(H.c[i1]),txt:`現 ${Math.round(H.c[i1]).toLocaleString()}`,bg:ink,fg:panel,pri:3,bold:true});
+      if(n<=520)tags.push({y:Y(H.m20[i1]),txt:`月 ${Math.round(H.m20[i1]).toLocaleString()}`,bg:null,fg:ink2,pri:2});
+      if(n<=1200)tags.push({y:Y(H.m60[i1]),txt:`季 ${Math.round(H.m60[i1]).toLocaleString()}`,bg:null,fg:C.iceT,pri:2});
+      if(TV3.orange&&TV3.orange.active&&n<=760&&TV3.orange.ref_H>=lo*.96&&TV3.orange.ref_H<=hi*1.04)
+        tags.push({y:Y(TV3.orange.ref_H),txt:`前高 ${Math.round(TV3.orange.ref_H).toLocaleString()}`,bg:null,fg:C.warnT,pri:1});
+      tags.sort((p,q)=>p.y-q.y);
+      for(let t=1;t<tags.length;t++)if(tags[t].y-tags[t-1].y<15)tags[t].y=tags[t-1].y+15;
+      for(let t=tags.length-2;t>=0;t--)if(tags[t+1].y-tags[t].y<15)tags[t].y=tags[t+1].y-15;
+      tags.forEach(tg=>{
+        const ty=Math.max(pT+8,Math.min(pB-8,tg.y));
+        x.font=`${tg.bold?'600':'500'} 10.5px ${FM}`;x.textAlign='left';x.textBaseline='middle';
+        if(tg.bg){
+          const tw=x.measureText(tg.txt).width+10;
+          rrect(x,rx-2,ty-8,tw,16,4);x.fillStyle=tg.bg;x.fill();
+          x.fillStyle=tg.fg;x.fillText(tg.txt,rx+3,ty+.5);
+        }else{
+          x.fillStyle=tg.fg;x.fillText(tg.txt,rx+2,ty+.5);
+        }
+      });
+    }
+    // 區塊分隔線與內嵌副標
+    const stripHead=(yTop,title,desc)=>{
+      x.strokeStyle=line;x.globalAlpha=.8;x.lineWidth=1;x.beginPath();x.moveTo(L,yTop-6);x.lineTo(w-R,yTop-6);x.stroke();x.globalAlpha=1;
+      x.font=`600 10.5px ${F}`;x.textAlign='left';x.textBaseline='bottom';x.fillStyle=ink2;x.fillText(title,L+2,yTop-7);
+      if(!m&&desc){const tw=x.measureText(title).width;x.font=`10.5px ${F}`;x.fillStyle=mute;x.fillText(' · '+desc,L+2+tw,yTop-7)}
+    };
     // Track 2: Fragility k (0..4.5)
-    const kMax=4.5,YK=v=>yK1-Math.max(0,Math.min(kMax,v))/kMax*kh;
+    stripHead(yK0,'脆度尺 k','距 130% 追繳剩幾根跌停');
     x.fillStyle=C.red;x.globalAlpha=lt?.09:.11;x.fillRect(L,YK(1.5),w-L-R,YK(1.0)-YK(1.5));
     x.fillStyle=C.purp;x.globalAlpha=lt?.12:.14;x.fillRect(L,YK(1.0),w-L-R,yK1-YK(1.0));
     x.globalAlpha=1;
-    [[1.5,C.red],[1.0,C.purp],[2.0,mute]].forEach(([lv,col])=>{
-      x.strokeStyle=col;x.globalAlpha=lv===2?.35:.7;x.lineWidth=.8;x.setLineDash([3,3]);
-      x.beginPath();x.moveTo(L,YK(lv));x.lineTo(w-R,YK(lv));x.stroke();
+    [[2.0,mute,'2.0 安全'],[1.5,C.redT,'1.5 紅▼ 152%'],[1.0,C.purpT,'1.0 紫▲ 144%']].forEach(([lv,col,lbl])=>{
+      x.strokeStyle=col;x.globalAlpha=lv===2?.35:.72;x.lineWidth=.8;x.setLineDash([3,3]);
+      x.beginPath();x.moveTo(L,YK(lv));x.lineTo(w-R,YK(lv));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+      if(!m){x.font=`500 10px ${FM}`;x.textAlign='left';x.textBaseline='middle';x.fillStyle=col;x.fillText(lbl,w-R+6,YK(lv))}
     });
-    x.setLineDash([]);x.globalAlpha=1;
-    x.strokeStyle=lt?'#334155':'#cbd5e1';x.lineWidth=1.2;x.beginPath();
+    x.strokeStyle=lt?'#334155':'#cbd5e1';x.lineWidth=1.25;x.beginPath();
     for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),YK(H.k[i])):x.lineTo(X(i),YK(H.k[i]));x.stroke();
+    if(!m){x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';x.fillStyle=mute;x.fillText('3.5',L-8,YK(3.5));x.fillText('1.5',L-8,YK(1.5));x.fillText('0.0',L-8,YK(0))}
     // Track 3a: Breadth B (0..100%)
-    const YB=v=>yB1-Math.max(0,Math.min(100,v))/100*bh;
-    [25,50,70].forEach(lv=>{
-      x.strokeStyle=lv===25?C.cold:lv===70?C.warn:mute;x.globalAlpha=.45;x.lineWidth=.7;x.setLineDash([2,3]);
-      x.beginPath();x.moveTo(L,YB(lv));x.lineTo(w-R,YB(lv));x.stroke();
+    stripHead(yB0,'寬度 B','普通股站上季線 %');
+    [[70,C.warnT,'70% 過熱'],[50,mute,'50% 破冰'],[25,C.coldT,'25% 洗冷']].forEach(([lv,col,lbl])=>{
+      x.strokeStyle=col;x.globalAlpha=.48;x.lineWidth=.75;x.setLineDash([2,3]);
+      x.beginPath();x.moveTo(L,YB(lv));x.lineTo(w-R,YB(lv));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+      if(!m){x.font=`500 10px ${FM}`;x.textAlign='left';x.textBaseline='middle';x.fillStyle=col;x.fillText(lbl,w-R+6,YB(lv))}
     });
-    x.setLineDash([]);x.globalAlpha=1;
-    x.strokeStyle=C.ice;x.lineWidth=1.15;x.beginPath();
+    x.beginPath();x.moveTo(X(i0),yB1);for(let i=i0;i<=i1;i++)x.lineTo(X(i),YB(H.b[i]));x.lineTo(X(i1),yB1);x.closePath();
+    x.fillStyle=C.ice;x.globalAlpha=lt?.10:.12;x.fill();x.globalAlpha=1;
+    x.strokeStyle=C.ice;x.lineWidth=1.2;x.beginPath();
     for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),YB(H.b[i])):x.lineTo(X(i),YB(H.b[i]));x.stroke();
+    if(!m){x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';x.fillStyle=mute;x.fillText('100%',L-8,YB(100));x.fillText('50%',L-8,YB(50));x.fillText('0%',L-8,YB(0))}
     // Track 3b: Liquidity L bars
-    const zQ=yQ0+qh/2;
+    stripHead(yQ0,'資金尺 L','央行 M1B−M2 3M 變化（M+2 生效）');
     for(let i=i0;i<=i1;i++){
       const v=H.q[i];x.fillStyle=v<0?C.red:C.bull;
       const hh=Math.abs(v)/qm*(qh/2);x.fillRect(X(i)-bw/2,v<0?zQ:zQ-hh,Math.max(1,bw+.4),hh);
     }
-    x.strokeStyle=mute;x.lineWidth=.6;x.beginPath();x.moveTo(L,zQ);x.lineTo(w-R,zQ);x.stroke();
-    // Axis labels
-    x.fillStyle=mute;x.font=`11px ${F}`;
-    if(m){
-      x.textAlign='left';x.textBaseline='bottom';
-      x.fillText('脆度 k（紅1.5 / 紫1.0）',L,yK0-1);x.fillText('寬度 B%',L,yB0-1);x.fillText('資金 L',L,yQ0-1);
-    }else{
-      x.textAlign='right';x.textBaseline='middle';
-      x.fillText('脆度 k',L-8,(yK0+yK1)/2);x.fillText('1.5',L-8,YK(1.5));
-      x.fillText('寬度 B',L-8,(yB0+yB1)/2);x.fillText('資金 L',L-8,zQ);
+    x.strokeStyle=mute;x.lineWidth=.65;x.beginPath();x.moveTo(L,zQ);x.lineTo(w-R,zQ);x.stroke();
+    if(!m){
+      x.font=`500 10px ${F}`;x.textAlign='left';x.textBaseline='middle';
+      x.fillStyle=C.bullT;x.fillText('+ 順風',w-R+6,yQ0+qh*.25);
+      x.fillStyle=C.redT;x.fillText('− 逆風',w-R+6,yQ0+qh*.78);
+      x.font=`10.5px ${FM}`;x.textAlign='right';x.fillStyle=mute;x.fillText('0',L-8,zQ);
     }
     // Date ticks
-    x.textAlign='center';x.textBaseline='top';
+    x.fillStyle=mute;x.font=`11px ${FM}`;x.textAlign='center';x.textBaseline='top';
     const yr=n>520,step=yr?Math.ceil((+H.d[i1].slice(0,4)-+H.d[i0].slice(0,4)+1)/(m?6:14)):(n>300&&m?2:1);
     for(let i=i0+1;i<=i1;i++){
       const d=H.d[i],p=H.d[i-1];
@@ -3114,17 +3196,45 @@ function tv3Draw(){
     }
   });
   const x=cvBlit(cv,base,h,dpr);
-  const j=TV3h==null?i1:TV3h;
+  const j=TV3h==null?i1:TV3h,gid=H.g[j],gn=TV3.gears[gid]?TV3.gears[gid].name:'',gCol=tv3GearCol(gid,C),gTxt=tv3GearTxt(gid,C);
+  // 滑鼠十字線、交點亮點與浮動操盤卡
   if(TV3h!=null){
-    x.strokeStyle=ink;x.globalAlpha=.45;x.lineWidth=1;
-    x.beginPath();x.moveTo(X(j),pT);x.lineTo(X(j),yQ1);x.stroke();x.globalAlpha=1;
+    const cx=X(j);
+    x.strokeStyle=ink;x.globalAlpha=.42;x.lineWidth=1;x.setLineDash([3,3]);
+    x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,yQ1);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+    [[Y(H.c[j]),gCol],[YK(H.k[j]),H.k[j]<=1?C.purp:H.k[j]<=1.5?C.red:ink],[YB(H.b[j]),C.ice]].forEach(([py,col])=>{
+      x.beginPath();x.arc(cx,py,3.5,0,Math.PI*2);x.fillStyle=col;x.fill();x.strokeStyle=panel;x.lineWidth=1.4;x.stroke();
+    });
+    if(!m){
+      const ev=tv3EvMap(TV3).get(j),gap20=(H.c[j]/H.m20[j]-1)*100,gap60=(H.c[j]/H.m60[j]-1)*100;
+      const l1a=`${H.d[j]}  ${H.c[j].toLocaleString()}`,l1b=`${gn} · ${H.p1[j].toFixed(1)}x`;
+      const l2=`脆度 k ${H.k[j].toFixed(2)}（${H.mm[j].toFixed(1)}%）  寬度 B ${H.b[j].toFixed(1)}%  資金 ${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}`;
+      const l3=ev?`${ev.t}：${ev.hint}`:`月線 ${Math.round(H.m20[j]).toLocaleString()} (${gap20>=0?'+':''}${gap20.toFixed(1)}%) · 季線 ${Math.round(H.m60[j]).toLocaleString()} (${gap60>=0?'+':''}${gap60.toFixed(1)}%)`;
+      x.font=`600 12px ${FM}`;const w1=x.measureText(l1a).width+14+x.measureText(l1b).width;
+      x.font=`11.5px ${FM}`;const w2=x.measureText(l2).width;
+      x.font=`11.5px ${F}`;const w3=x.measureText(l3).width;
+      const bwCard=Math.max(w1,w2,w3)+26,bhCard=66;
+      const onLeft=cx>(L+(w-L-R)*.56);
+      const bx=onLeft?Math.max(L+8,cx-bwCard-14):Math.min(w-R-bwCard-8,cx+14);
+      const by=pT+24;
+      rrect(x,bx,by,bwCard,bhCard,7);
+      x.fillStyle=lt?'rgba(244,243,238,.94)':'rgba(12,12,12,.92)';x.fill();
+      x.strokeStyle=css('--line')||'#333';x.lineWidth=1;x.stroke();
+      rrect(x,bx,by,3.5,bhCard,2);x.fillStyle=gCol;x.fill();
+      x.textAlign='left';x.textBaseline='top';
+      x.font=`600 12px ${FM}`;x.fillStyle=ink;x.fillText(l1a,bx+12,by+9);
+      const x1b=bx+12+x.measureText(l1a).width+10;
+      x.font=`600 12px ${F}`;x.fillStyle=gTxt;x.fillText(l1b,x1b,by+9);
+      x.font=`11.5px ${FM}`;x.fillStyle=ink2;x.fillText(l2,bx+12,by+28);
+      x.font=`${ev?'600':'400'} 11.5px ${F}`;x.fillStyle=ev?gTxt:mute;x.fillText(l3,bx+12,by+46);
+    }
   }
   if(TV3d&&TV3d[0]!==TV3d[1]){
     const p=Math.min(X(TV3d[0]),X(TV3d[1])),q=Math.max(X(TV3d[0]),X(TV3d[1]));
     x.fillStyle=ink;x.globalAlpha=.12;x.fillRect(p,pT,q-p,yQ1-pT);x.globalAlpha=1;
   }
-  const ro=$('#tv3_ro'),gid=H.g[j],gn=TV3.gears[gid]?TV3.gears[gid].name:'';
-  if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${tv3GearTxt(gid,C)}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>`;
+  const ro=$('#tv3_ro');
+  if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>`;
 }
 addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw()});
 

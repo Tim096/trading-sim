@@ -1192,7 +1192,7 @@ const tkA=p=>new Proxy({},{get:(_,k)=>css('--'+p+'-'+String(k))});// 色盤一�
 let names={},dispo=new Set(),selDay=null,dayPinned=false,state=null,bench={},range='ALL',ofilter='all';
 try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;
  ['c_ov','c_ct','part'].forEach(id=>{const v=localStorage.getItem(id);if(v)$('#'+id).value=v});$('#l4h_on').checked=localStorage.getItem('l4h_on')==='1'}catch(e){}
-$('#theme').onclick=()=>{const r=document.documentElement;const n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){};render();if(curV==='cycle'&&TH)renderThermo()};
+$('#theme').onclick=()=>{const r=document.documentElement;const n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){};render();if(curV==='cycle'&&(TV3||TH))renderThermo()};
 $('#refresh').onclick=()=>{const b=$('#refresh');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');tick()};
 ['c_ov','c_ct','part'].forEach(id=>$('#'+id).addEventListener('change',e=>{try{localStorage.setItem(id,e.target.value)}catch(_){}integ();render()}));
 $('#l4h_on').addEventListener('change',e=>{try{localStorage.setItem('l4h_on',e.target.checked?'1':'0')}catch(_){}integ();render()});
@@ -2891,15 +2891,251 @@ $('#v-hub').addEventListener('click',async e=>{const b=e.target.closest('button[
   else if(b.dataset.op==='reboot'){if(prompt('輸入 REBOOT 確認重開整台機器')!=='REBOOT')return;j=await opPost('api/reboot',{confirm:'REBOOT'});m=j.msg}
   renderOps(m)}catch(err){renderOps('❌ '+err.message)}});
 
-// ---- 盤勢溫度計(data/thermo_env.json 由 research-trunk 的 research_lab/hub/thermo_env.py 每晚溫度更新後產生)----
-// 資金(央行 M1B 年增率減 M2 年增率,比 3 個月前;小於 0 = 在退)× 位階(中期溫度 20 / 80)× 指數對 20 日均線 → 順風偏冷 / 順風 / 逆風 / 逆風且弱
-// 頁面由上到下:今天(等級、四格、三個讀數、怎麼會換格)→ 歷史圖(底色 = 當天等級,下方 = 資金、短中長三尺度溫度,讀 TH = thermo.json;拖曳框選放大、雙擊還原)
-// → 怎麼讀(名詞與四個等級的說明,統計由 thermo_env.py 每晚重算)→ 摺疊區(原本的溫度圖、圖例、各指標讀數)
-// 原本頁面的短中長溫度卡、過熱訊號、酷寒訊號(#th_cards,thInfo 畫)搬進這張卡的 #te_slot;滑過歷史圖時跟著換日期
+// ---- 盤勢溫度計 v3（Clean V3-Razor：data/thermo_v3.json，每晚 21:00 由 thermo_v3.py 產生）----
+let TV3=null,TV3k='1y',TV3h=null,TV3r=null,TV3d=null,TEopen=false;
+const TV3RG=[['6m','近 6 月'],['1y','近 1 年'],['3y','近 3 年'],['10y','近 10 年'],['all','2007 起']];
+const TV3C=()=>({
+  bull:css('--te-1')||'#2e9d6b', bullT:css('--te-t1')||'#2e9d6b',
+  cold:css('--te-0')||'#2a78d6', coldT:css('--te-t0')||'#5c9df0',
+  ice:css('--v-9')||'#0EA5E9',   iceT:css('--v-t9')||'#38B6F0',
+  warn:css('--te-2')||'#eb8a1e', warnT:css('--te-t2')||'#eb8a1e',
+  red:css('--te-3')||'#d63c3c',  redT:css('--te-t3')||'#ef5b5b',
+  purp:css('--v-6')||'#9B5DE5',  purpT:css('--v-t6')||'#B58AF0',
+});
+const tv3GearCol=(gid,C)=>[C.bull,C.ice,C.cold,C.red,C.red,C.purp,C.purp,C.cold][gid]||C.bull;
+const tv3GearTxt=(gid,C)=>[C.bullT,C.iceT,C.coldT,C.redT,C.redT,C.purpT,C.purpT,C.coldT][gid]||C.bullT;
+const tv3Seg=k=>{TV3k=k;TV3h=null;TV3r=null;seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg);tv3Draw()};
+async function thV3(){
+  const el=$('#th_v3');if(!el)return;
+  if(!TV3){
+    el.innerHTML='<section class="card pad sub" style="margin-bottom:12px">載入盤勢溫度計 v3…</section>';
+    try{TV3=await (await fetch('data/thermo_v3.json',NC)).json()}
+    catch(e){el.innerHTML='<section class="card pad" style="margin-bottom:12px"><h2 class="h2">讀不到 data/thermo_v3.json</h2><p class="sub">在 research-trunk 執行 python research_lab/hub/thermo_v3.py 產生。</p></section>';return}
+    if(curV!=='cycle')return;
+  }
+  const V=TV3,C=TV3C(),sg=(v,d)=>(v>0?'+':'')+v.toFixed(d),md=s=>+s.slice(5,7)+'/'+ +s.slice(8,10);
+  const gc=tv3GearCol(V.gear_id,C),gt=tv3GearTxt(V.gear_id,C);
+  const posLbl=V.pos_pro!==V.pos_1x?`底倉 ${V.pos_1x.toFixed(1)}x（Pro ${V.pos_pro.toFixed(1)}x）`:`建議底倉 ${V.pos_1x.toFixed(1)}x`;
+  const oBadge=V.orange&&V.orange.active?`<span class="pill" style="margin-left:8px;background:color-mix(in srgb,${C.warn} 16%,transparent);color:${C.warnT};font-weight:500">橙▼ 警戒中 · 距高點 ${V.orange.dd_pct.toFixed(1)}%</span>`:'';
+  const botActive=V.gear_id>=5;
+  const botLbl=V.gear_id===5?'斷頭見骨':V.gear_id===7?'紫後站月線':'紫後月線下';
+  const tiles=[
+    {id:0,n:'順風常態',p:'1.0x',on:V.gear_id===0,c:C.bull},
+    {id:2,n:'順風洗冷',p:'1.5x',on:V.gear_id===2,c:C.cold},
+    {id:1,n:'紫後破冰',p:'1.0x',on:V.gear_id===1,c:C.ice},
+    {id:3,n:'逆風防守',p:'0.0x',on:V.gear_id===3,c:C.red},
+    {id:4,n:'斷頭引爆',p:'0.0x',on:V.gear_id===4,c:C.red},
+    {id:6,n:botActive?botLbl:'見骨築底',p:V.gear_id===7?'0.5x':botActive?'0.0x':'0~0.5x',on:botActive,c:V.gear_id===7?C.cold:C.purp},
+  ];
+  const tileH=t=>`<span style="padding:8px 6px;border-radius:7px;text-align:center;line-height:1.3;${t.on?`background:${t.c};color:#fff;font-weight:600`:'background:var(--panel2);color:var(--mute)'}"><div style="font-size:13px">${t.n}</div><div class="num" style="font-size:11px;opacity:${t.on?.92:.72}">${t.p}</div></span>`;
+  const row=(n,v,s,c,last)=>{const b=last?'':'border-bottom:1px solid var(--line2)';return `<span class="sub" style="padding:7px 0;${b}">${n}</span><b class="num" style="padding:7px 0;text-align:right;${b}">${v}</b><b style="padding:7px 0;text-align:right;color:${c};${b}">${s}</b>`};
+  const kCol=V.frag.k<=1?C.purpT:V.frag.k<=1.5?C.redT:V.frag.k<=2?C.warnT:C.bullT;
+  const bCol=V.breadth.value<=25?C.coldT:V.breadth.value>=70?C.warnT:V.breadth.value>=50?C.bullT:'var(--ink2)';
+  const mCol=V.trend.above20?C.bullT:C.redT;
+  const S=V.stats||{};
+  const chip=(col,g)=>`<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${col};margin-right:${g||6}px;vertical-align:-1px"></i>`;
+  const term=(a,b)=>`<div style="display:flex;flex-wrap:wrap;gap:2px 16px;padding:7px 0"><b style="flex:0 0 104px;white-space:nowrap">${a}</b><span style="flex:1 1 260px">${b}</span></div>`;
+  const guide=[
+    {id:0,c:C.bull,t:C.bullT,p:'1.0x',desc:'活水順風（L ≥ 0）且槓桿安全（k > 1.5）。底倉抱牢；見 橙▼ 只降高倍槓桿。'},
+    {id:2,c:C.cold,t:C.coldT,p:'1.0~1.5x',desc:'順風中寬度洗到 B ≤ 25% 且 k > 2.0。場內有錢、籌碼洗淨，最甜加碼點。'},
+    {id:1,c:C.ice,t:C.iceT,p:'1.0x',desc:'紫後站回季線（MA60）＋ 寬度 B ≥ 50% ＋ k > 2.0。確認大底、直接鎖回 1.0x。'},
+    {id:3,c:C.red,t:C.redT,p:'0.0x',desc:'活水退潮（L < 0）且未斷頭出清。長期期望值偏負，空手觀望。'},
+    {id:4,c:C.red,t:C.redT,p:'0.0x',desc:'距 130% 追繳線剩 1.0～1.5 根跌停（維持率 144～152%）。強制賣壓絞肉區，絕對空手。'},
+    {id:5,c:C.purp,t:C.purpT,p:'0.0x 平空',desc:'距追繳線剩不到 1 根跌停（k ≤ 1.0）。15:00 空單必全平，進入紫後築底階梯。'},
+    {id:7,c:C.cold,t:C.coldT,p:'0.5x',desc:'紫後築底期收盤站上月線（MA20）。右側半倉試單，以月線作唯一停損線。'},
+    {id:6,c:C.purp,t:C.purpT,p:'0.0x',desc:'紫後築底期收盤跌破月線（MA20）。空手防二探，試單嚴格停損。'},
+  ];
+  const grow=r=>{
+    const g=V.gears[r.id],st=S[String(r.id)];
+    const statTxt=st&&st.days?`${(st.share*100).toFixed(1)}% 日子・隔日進場年化 <b class="u-c-ink">${st.ann==null?'—':sg(st.ann*100,0)+'%'}</b>`:'';
+    return `<div style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line2)"><b style="flex:0 0 112px;color:${r.t};white-space:nowrap">${chip(r.c)}${g.name}</b><span class="num sub" style="flex:0 0 70px">${r.p}</span><span style="flex:1 1 260px">${r.desc}</span><span class="sub num" style="flex:0 0 auto;font-size:12.5px">${statTxt}</span></div>`;
+  };
+  el.innerHTML=`<section class="card pad" style="margin-bottom:12px">
+    <div class="between" style="align-items:baseline;margin-bottom:14px">
+      <h2 class="h2" style="font-size:20px">盤勢溫度計</h2>
+      <div class="sub">資料到 ${V.asof}・每晚 21:00 更新・資金用 ${V.liq.month}${V.frag.mm_est?'・維持率暫估':''}</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center">
+      <div style="flex:1 1 240px;min-width:210px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="font-size:30px;font-weight:600;line-height:1.25;color:${gt}">${V.gear}</span>
+          <span class="pill num" style="background:color-mix(in srgb,${gc} 16%,transparent);color:${gt};font-weight:600;padding:3px 10px">${posLbl}</span>
+        </div>
+        <div style="font-size:14px;margin-top:4px;color:var(--ink2)">${V.say}</div>
+        <div class="sub num u-mt4">第 ${V.days} 個交易日（${md(V.since)} 起）${oBadge}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1 1 280px;max-width:390px">${tiles.map(tileH).join('')}</div>
+      <div style="display:grid;grid-template-columns:auto 1fr 64px;gap:0 12px;flex:1 1 260px;max-width:360px;font-size:14px">
+        ${row('資金尺 L',sg(V.liq.value,2),V.liq.out?'逆風':'順風',V.liq.out?C.redT:C.bullT)}
+        ${row('脆度尺 k',`${V.frag.k.toFixed(2)} 根 (${V.frag.mm.toFixed(1)}%)`,V.frag.state,kCol)}
+        ${row('寬度 / 月線',`B ${V.breadth.value.toFixed(1)}% · ${sg(V.trend.gap20*100,1)}%`,V.trend.above20?'站月線':'月線下',V.breadth.value<=25&&V.trend.above20?bCol:mCol,1)}
+      </div>
+    </div>
+    <div class="sub" style="font-size:13px;margin-top:14px;line-height:1.7"><b class="u-c-ink u-fw5">怎麼會換檔</b>　${V.triggers.slice(0,2).join('・')}</div>
+    <div class="between" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line2);align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="sub num" id="tv3_ro" style="min-height:20px"></div>
+      <div class="seg" id="tv3_rg"></div>
+    </div>
+    <canvas id="tv3_cv" style="width:100%;display:block;margin-top:8px;touch-action:pan-y;cursor:crosshair"></canvas>
+    <div class="sub" style="font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px">
+      <span>${chip(C.bull,4)}多頭區</span>
+      <span>${chip(C.purp,4)}紫後築底區</span>
+      <span>${chip(C.red,4)}逆風 / 斷頭防守</span>
+      <span><b style="color:${C.warnT}">▼</b> 過熱跌5%初警</span>
+      <span><b style="color:${C.redT}">▼</b> 斷頭引爆 (k≤1.5)</span>
+      <span><b style="color:${C.purpT}">▲</b> 見骨平空 (k≤1.0)</span>
+      <span><b style="color:${C.iceT}">◆</b> 破冰翻多</span>
+      <span><b style="color:${C.coldT}">▲</b> 順風洗冷</span>
+      <span><b style="color:var(--th-fund)">◆</b> 國安基金</span>
+      <span class="m-hide">拖曳框選放大，雙擊還原</span>
+    </div>
+  </section>
+  <section class="card pad" style="margin-bottom:12px;font-size:14px;line-height:1.65">
+    <h2 class="h2" style="font-size:16px;margin-bottom:6px">怎麼讀</h2>
+    ${term('資金尺 L','央行 <b>M1B − M2</b> 年增率差比 3 個月前（M 月數據於 M+2 月首日生效）。≥ 0 活錢進場（順風）；< 0 活錢退潮（逆風）。')}
+    ${term('脆度尺 k','大盤融資維持率距 <b>130%</b> 法定追繳線還剩幾根跌停。> 2.0 安全；≤ 1.5（152.3%）斷頭引爆；≤ 1.0（144.4%）見骨平空。')}
+    ${term('寬度 B 與均線','上市櫃普通股站上季線比例 <b>B</b> 配大盤 <b>MA20 / MA60</b>。順風中 B ≤ 25% 為洗冷買點；紫後守月線試單，站季線且 B ≥ 50% 破冰翻多。')}
+    ${term('初警 橙▼','動能或寬度達 70 以上後自高點回跌 5% 亮燈，過前高或退燒解鎖。只提醒降高倍槓桿，不砍 1x 底倉。')}
+    <div class="u-mt8">${guide.map(grow).join('')}</div>
+    <div class="sub" style="margin-top:8px;border-top:1px solid var(--line2);padding-top:8px">統計自 ${V.hist.d[0].slice(0,7)} 起，加權指數不含息，嚴格採盤後讀數配隔日收盤進場（無前視），每晚隨資料重算。</div>
+  </section>`;
+  seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg);
+  const cv=$('#tv3_cv'),ix=e=>{const g=tv3Geo(),r=cv.getBoundingClientRect();return Math.max(g.i0,Math.min(g.i1,Math.round(g.i0+(e.clientX-r.left-g.L)/(g.w-g.L-g.R)*(g.i1-g.i0))))};
+  cv.onpointermove=e=>{const i=ix(e);if(TV3d)TV3d[1]=i;if(i!==TV3h||TV3d){TV3h=i;requestAnimationFrame(tv3Draw)}};
+  cv.onpointerleave=()=>{if(!TV3d){TV3h=null;tv3Draw()}};
+  cv.onpointerdown=e=>{const i=ix(e);if(e.pointerType==='touch'){TV3h=i;tv3Draw();return}TV3d=[i,i];try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+  cv.onpointerup=()=>{const d=TV3d;TV3d=null;if(d&&Math.abs(d[1]-d[0])>=10){TV3r=[Math.min(...d),Math.max(...d)];TV3k=null;seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg)}tv3Draw()};
+  cv.ondblclick=()=>{TV3r=null;tv3Seg(TV3k||'1y')};
+  tv3Draw();
+}
+function tv3Geo(){
+  const cv=$('#tv3_cv'),w=cv.clientWidth||900,m=w<600,h=m?390:500,n=TV3.hist.d.length;
+  const k={'6m':125,'1y':250,'3y':750,'10y':2500}[TV3k],[i0,i1]=TV3r||[k?Math.max(0,n-k):0,n-1];
+  return {cv,w,h,m,L:m?8:64,R:m?8:12,i0,i1,kh:m?56:72,bh:m?40:48,qh:m?28:34,gap:14};
+}
+function tv3Draw(){
+  if(!TV3||!TV3.hist||!$('#tv3_cv'))return;
+  const H=TV3.hist,EV=TV3.events,g=tv3Geo(),{cv,w,h,m,L,R,i0,i1,kh,bh,qh,gap}=g,dpr=devicePixelRatio||1;
+  const C=TV3C(),ink=css('--ink'),mute=css('--mute2'),line=css('--line2'),panel=css('--panel')||'#000',lt=thLight();
+  const F='"IBM Plex Sans","LXGW WenKai TC","Microsoft JhengHei",sans-serif';
+  const n=Math.max(1,i1-i0),X=i=>L+(i-i0)/n*(w-L-R),bw=(w-L-R)/n;
+  const pT=10,pB=h-22-qh-gap-bh-gap-kh-gap,yK0=pB+gap,yK1=yK0+kh,yB0=yK1+gap,yB1=yB0+bh,yQ0=yB1+gap,yQ1=yQ0+qh;
+  const base=cvLayer('tv3',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof].join(),w,h,dpr,x=>{
+    let lo=Infinity,hi=-Infinity,qm=0.5;
+    for(let i=i0;i<=i1;i++){lo=Math.min(lo,H.c[i]);hi=Math.max(hi,H.c[i]);qm=Math.max(qm,Math.abs(H.q[i]))}
+    const a=Math.log(lo*.96),b=Math.log(hi*1.04),Y=v=>pB-(Math.log(v)-a)/(b-a)*(pB-pT);
+    const bgCol=[C.bull,C.purp,C.red],bgA=lt?[.12,.14,.13]:[.11,.15,.14];
+    for(let i=i0,s=i0;i<=i1;i++)if(i===i1||H.bg[i+1]!==H.bg[s]){
+      x.globalAlpha=bgA[H.bg[s]];x.fillStyle=bgCol[H.bg[s]];
+      const x0=Math.max(L,X(s)-bw/2),x1=Math.min(w-R,X(i)+bw/2);
+      x.fillRect(x0,pT,Math.max(1,x1-x0),pB-pT);s=i+1;
+    }
+    x.globalAlpha=1;x.font=`11px ${F}`;x.textBaseline='middle';x.lineWidth=1;
+    if(!m){
+      x.textAlign='right';
+      for(let k=0;k<5;k++){
+        const v=Math.exp(a+(b-a)*(k+.5)/5),r=v>20000?1000:v>5000?500:100,t=Math.round(v/r)*r;
+        x.fillStyle=mute;x.fillText(t.toLocaleString(),L-8,Y(t));
+        x.strokeStyle=line;x.globalAlpha=.55;x.beginPath();x.moveTo(L,Y(t));x.lineTo(w-R,Y(t));x.stroke();x.globalAlpha=1;
+      }
+    }
+    // MA60 & MA20
+    if(n<=1200){x.strokeStyle=C.ice;x.globalAlpha=.45;x.lineWidth=1;x.beginPath();for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),Y(H.m60[i])):x.lineTo(X(i),Y(H.m60[i]));x.stroke();x.globalAlpha=1}
+    if(n<=520){x.strokeStyle=mute;x.lineWidth=1;x.setLineDash([4,3]);x.beginPath();for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),Y(H.m20[i])):x.lineTo(X(i),Y(H.m20[i]));x.stroke();x.setLineDash([])}
+    // TAIEX main curve
+    x.strokeStyle=ink;x.lineWidth=1.55;x.lineJoin='round';x.beginPath();
+    for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),Y(H.c[i])):x.lineTo(X(i),Y(H.c[i]));x.stroke();
+    // Markers
+    const tri=(i,r,dir,fill)=>{
+      if(i<i0||i>i1)return;const px=X(i),py=Y(H.c[i])+7*dir;
+      x.beginPath();x.moveTo(px,py);x.lineTo(px-r,py+r*1.65*dir);x.lineTo(px+r,py+r*1.65*dir);x.closePath();
+      x.fillStyle=fill;x.fill();x.strokeStyle=panel;x.lineWidth=1;x.stroke();
+    };
+    const dia=(i,r,fill,dy)=>{
+      if(i<i0||i>i1)return;const px=X(i),py=Y(H.c[i])+dy;
+      x.beginPath();x.moveTo(px,py-r);x.lineTo(px+r,py);x.lineTo(px,py+r);x.lineTo(px-r,py);x.closePath();
+      x.fillStyle=fill;x.fill();x.strokeStyle=panel;x.lineWidth=1.2;x.stroke();
+    };
+    (EV.orange||[]).forEach(e=>tri(e.i,4.5,-1,C.warn));
+    (EV.red||[]).forEach(i=>tri(i,5.5,-1,C.red));
+    (EV.purple||[]).forEach(i=>tri(i,6,1,C.purp));
+    (EV.green||[]).forEach(i=>tri(i,5.5,1,C.cold));
+    (EV.breakice||[]).forEach(i=>dia(i,5.5,C.ice,-10));
+    THNF.forEach(([dt,ann])=>{
+      if(dt<H.d[0])return;
+      const s=H.d.findIndex(d=>d>=dt);if(s<i0||s>i1)return;
+      dia(s,4.8,css('--th-fund')||'#2e9e6b',13);
+    });
+    // Track 2: Fragility k (0..4.5)
+    const kMax=4.5,YK=v=>yK1-Math.max(0,Math.min(kMax,v))/kMax*kh;
+    x.fillStyle=C.red;x.globalAlpha=lt?.09:.11;x.fillRect(L,YK(1.5),w-L-R,YK(1.0)-YK(1.5));
+    x.fillStyle=C.purp;x.globalAlpha=lt?.12:.14;x.fillRect(L,YK(1.0),w-L-R,yK1-YK(1.0));
+    x.globalAlpha=1;
+    [[1.5,C.red],[1.0,C.purp],[2.0,mute]].forEach(([lv,col])=>{
+      x.strokeStyle=col;x.globalAlpha=lv===2?.35:.7;x.lineWidth=.8;x.setLineDash([3,3]);
+      x.beginPath();x.moveTo(L,YK(lv));x.lineTo(w-R,YK(lv));x.stroke();
+    });
+    x.setLineDash([]);x.globalAlpha=1;
+    x.strokeStyle=lt?'#334155':'#cbd5e1';x.lineWidth=1.2;x.beginPath();
+    for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),YK(H.k[i])):x.lineTo(X(i),YK(H.k[i]));x.stroke();
+    // Track 3a: Breadth B (0..100%)
+    const YB=v=>yB1-Math.max(0,Math.min(100,v))/100*bh;
+    [25,50,70].forEach(lv=>{
+      x.strokeStyle=lv===25?C.cold:lv===70?C.warn:mute;x.globalAlpha=.45;x.lineWidth=.7;x.setLineDash([2,3]);
+      x.beginPath();x.moveTo(L,YB(lv));x.lineTo(w-R,YB(lv));x.stroke();
+    });
+    x.setLineDash([]);x.globalAlpha=1;
+    x.strokeStyle=C.ice;x.lineWidth=1.15;x.beginPath();
+    for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),YB(H.b[i])):x.lineTo(X(i),YB(H.b[i]));x.stroke();
+    // Track 3b: Liquidity L bars
+    const zQ=yQ0+qh/2;
+    for(let i=i0;i<=i1;i++){
+      const v=H.q[i];x.fillStyle=v<0?C.red:C.bull;
+      const hh=Math.abs(v)/qm*(qh/2);x.fillRect(X(i)-bw/2,v<0?zQ:zQ-hh,Math.max(1,bw+.4),hh);
+    }
+    x.strokeStyle=mute;x.lineWidth=.6;x.beginPath();x.moveTo(L,zQ);x.lineTo(w-R,zQ);x.stroke();
+    // Axis labels
+    x.fillStyle=mute;x.font=`11px ${F}`;
+    if(m){
+      x.textAlign='left';x.textBaseline='bottom';
+      x.fillText('脆度 k（紅1.5 / 紫1.0）',L,yK0-1);x.fillText('寬度 B%',L,yB0-1);x.fillText('資金 L',L,yQ0-1);
+    }else{
+      x.textAlign='right';x.textBaseline='middle';
+      x.fillText('脆度 k',L-8,(yK0+yK1)/2);x.fillText('1.5',L-8,YK(1.5));
+      x.fillText('寬度 B',L-8,(yB0+yB1)/2);x.fillText('資金 L',L-8,zQ);
+    }
+    // Date ticks
+    x.textAlign='center';x.textBaseline='top';
+    const yr=n>520,step=yr?Math.ceil((+H.d[i1].slice(0,4)-+H.d[i0].slice(0,4)+1)/(m?6:14)):(n>300&&m?2:1);
+    for(let i=i0+1;i<=i1;i++){
+      const d=H.d[i],p=H.d[i-1];
+      if(yr?(d.slice(0,4)!==p.slice(0,4)&&+d.slice(0,4)%step===0):(d.slice(0,7)!==p.slice(0,7)&&+d.slice(5,7)%step===0))
+        x.fillText(yr?d.slice(0,4):(+d.slice(5,7)===1?d.slice(0,4)+'/1':+d.slice(5,7)+'月'),X(i),h-16);
+    }
+  });
+  const x=cvBlit(cv,base,h,dpr);
+  const j=TV3h==null?i1:TV3h;
+  if(TV3h!=null){
+    x.strokeStyle=ink;x.globalAlpha=.45;x.lineWidth=1;
+    x.beginPath();x.moveTo(X(j),pT);x.lineTo(X(j),yQ1);x.stroke();x.globalAlpha=1;
+  }
+  if(TV3d&&TV3d[0]!==TV3d[1]){
+    const p=Math.min(X(TV3d[0]),X(TV3d[1])),q=Math.max(X(TV3d[0]),X(TV3d[1]));
+    x.fillStyle=ink;x.globalAlpha=.12;x.fillRect(p,pT,q-p,yQ1-pT);x.globalAlpha=1;
+  }
+  const ro=$('#tv3_ro'),gid=H.g[j],gn=TV3.gears[gid]?TV3.gears[gid].name:'';
+  if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${tv3GearTxt(gid,C)}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>`;
+}
+addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw()});
+
+// ---- 舊版盤勢溫度計 v2（data/thermo_env.json，已收合至底部摺疊區）----
 let TE=null,TEk='1y',TEh=null,TEr=null,TEd=null,THopen=false;
 const TEN=['順風偏冷','順風','逆風','逆風且弱'],TEC=tkA('te'),TET=[0,1,2,3].map(i=>`var(--te-t${i})`),TEA=[.42,.13,.30,.34];
-function thFold(box){const s=$('#th_env').nextElementSibling;if(!s||s.id==='th_old')return;const d=document.createElement('details');d.id='th_old';d.open=THopen;
- d.innerHTML='<summary class="sub" style="cursor:pointer;padding:8px 2px">更多:原本的溫度圖(趨勢翻向標記、亮燈期間底色)、圖例、各指標讀數</summary>';s.before(d);d.append(s);d.ontoggle=()=>{THopen=d.open;if(d.open)thDraw()}}
+function thFold(box){
+  const v2=$('#th_old_v2'),v1=$('#th_old');
+  if(v2){v2.open=TEopen;v2.ontoggle=()=>{TEopen=v2.open;if(v2.open)thEnv()}}
+  if(v1){v1.open=THopen;v1.ontoggle=()=>{THopen=v1.open;if(v1.open){thDraw();thInfo(THR[1]);thLead()}}}
+}
 async function thEnv(){if(!$('#th_env'))return;if(!TE){try{TE=await (await fetch('data/thermo_env.json',NC)).json()}catch(e){return}}
  const el=$('#th_env');if(!el)return;const E=TE,R='var(--te-t3)',G='var(--te-t1)',B='var(--te-t0)',sg=(v,d)=>(v>0?'+':'')+v.toFixed(d),lc=TET[TEN.indexOf(E.level)]||'var(--ink)',md=s=>+s.slice(5,7)+'/'+ +s.slice(8,10);
  const out=E.liq.out,below=E.ma.below,t=E.temp.value,hot=t>=80,cold=t<=20,ma=Math.round(E.ma.ma20).toLocaleString(),nm=(+E.asof.slice(5,7))%12+1;
@@ -3008,7 +3244,9 @@ function thRange(k){const D=TH.dates,last=D.at(-1),y=+last.slice(0,4),ago=n=>`${
 async function renderThermo(){const box=$('#v-hub');
  if(!TH){box.innerHTML='<section class="card pad sub">載入盤勢溫度…</section>';try{TH=await (await fetch('data/thermo.json',NC)).json()}catch(e){box.innerHTML='<section class="card pad"><h2 class="h2">讀不到 data/thermo.json</h2><p class="sub">在 research-trunk 執行 python research_lab/probes/2026-11-03_cycle_turns/export_thermo.py 發佈。</p></section>';return}if(curV!=='cycle')return}
  if(!THR)THR=thRange(THk);const C=thCol();
- box.innerHTML=`<div id="th_env"></div><section class="card pad"><div class="between th-hd" style="align-items:flex-start"><div><h2 class="h2" style="font-size:20px">盤勢溫度</h2><div class="sub">資料截至 ${TH.asof}<span class="m-hide">・顏色=相對該尺度近期歷史的冷熱・▲▼=當時可知的趨勢翻向・滑過看當天讀數,拖曳框選放大,雙擊還原</span></div></div><div class="seg" id="th_rg"></div></div>
+ box.innerHTML=`<div id="th_v3"></div>
+  <details id="th_old_v2" style="margin-top:4px"><summary class="sub" style="cursor:pointer;padding:8px 2px">舊版對照：v2 四格溫度計（資金 × 位階）與短中長三尺度</summary><div id="th_env" style="margin-top:8px"></div></details>
+  <details id="th_old" style="margin-top:2px"><summary class="sub" style="cursor:pointer;padding:8px 2px">更早舊版：v1 溫度圖（趨勢翻向標記、亮燈期間底色）、各指標讀數與領先分數</summary><section class="card pad" style="margin-top:8px"><div class="between th-hd" style="align-items:flex-start"><div><h2 class="h2" style="font-size:20px">盤勢溫度</h2><div class="sub">資料截至 ${TH.asof}<span class="m-hide">・顏色=相對該尺度近期歷史的冷熱・▲▼=當時可知的趨勢翻向・滑過看當天讀數,拖曳框選放大,雙擊還原</span></div></div><div class="seg" id="th_rg"></div></div>
   <div class="th-cards" id="th_cards"></div><div class="m-only thm-ro num" id="th_ro"></div><canvas id="th_cv" role="img" aria-label="加權指數與短中長三尺度溫度帶"></canvas>
   <div class="m-fold a-fold th-fold">圖例與說明<span class="sub">線與標記、亮燈怎麼讀、色階</span></div><div>
   <div class="th-legx">
@@ -3017,15 +3255,15 @@ async function renderThermo(){const box=$('#v-hub');
    <div class="th-note"><b>過熱亮燈怎麼讀</b><ul><li>亮燈=過熱後收盤跌破這波高點 5%,隔天亮(過熱結束 60 個交易日內有效);收盤超過高點 2% 解除。</li><li>2007 起 31 盞:真 13、誤報 18(準確率 42%),15% 大跌都有亮。真/誤報是事後才知道(研究中,未回測交易規則)。</li><li>擔心等級=亮燈後最後真跌 15% 的比例:亮燈 0–19 天 ~4 成、20 天以上仍沒創新高 ~3 成</li><li>進度條=離高點跌幅</li></ul></div>
   </div>
   <div class="th-lg th-lgrow"><div style="display:flex;flex-direction:column;gap:5px;width:100%;max-width:420px"><div class="th-lgh">溫度色階</div><span style="height:10px;border-radius:5px;background:linear-gradient(90deg,${[0,10,20,27.5,35,50,65,72.5,80,90,100].map(t=>thGrad(t,C)+' '+t+'%').join(',')})"></span><span class="sub num" style="position:relative;height:14px;font-size:11px">${[[10,'酷寒'],[27.5,'冰'],[50,'溫'],[72.5,'熱'],[90,'滾']].map(([t,n])=>`<span style="position:absolute;left:${t}%;transform:translateX(-50%)">${n}</span>`).join('')}</span></div><div style="display:flex;flex-direction:column;gap:5px"><div class="th-lgh">指標</div><span class="sub" style="line-height:1.55">漲跌・乖離・指數均線差・回撤・融資變化・維持率・量能・VIX;中線另加站上 MA60 家數比例</span></div></div></div>
-  <div class="m-fold m-only th-fold">各指標讀數</div><div id="th_det"></div><div id="th_lead"></div></section>`;
- thSeg();if(MOB())$('#th_ro').before($('#th_rg'));thFold(box);thEnv();
+  <div class="m-fold m-only th-fold">各指標讀數</div><div id="th_det"></div><div id="th_lead"></div></section></details>`;
+ thSeg();if(MOB())$('#th_ro').before($('#th_rg'));thFold(box);thV3();if(TEopen)thEnv();
  const cv=$('#th_cv'),ix=e=>{const g=thGeo(),r=cv.getBoundingClientRect();return Math.max(g.i0,Math.min(g.i1,g.I(e.clientX-r.left)))};
  cv.onpointermove=e=>{const i=ix(e);if(THdrag!=null)THdrag[1]=i;if(i!==THhov||THdrag){THhov=i;requestAnimationFrame(()=>{thDraw();thInfo(THhov)})}};
  cv.onpointerleave=e=>{if(THdrag||e.pointerType==='touch')return;THhov=null;thDraw();thInfo(THR[1])};
  cv.onpointerdown=e=>{const i=ix(e);if(e.pointerType==='touch'){THhov=i;thDraw();thInfo(i);return}THdrag=[i,i];try{cv.setPointerCapture(e.pointerId)}catch(_){}};
  cv.onpointerup=()=>{const d=THdrag;THdrag=null;if(d&&Math.abs(d[1]-d[0])>=10){THR=[Math.min(...d),Math.max(...d)];THk=null;thSeg()}thDraw()};
  cv.ondblclick=()=>{THk=THk||'2025';THR=thRange(THk);renderThermo()};
- thDraw();thInfo(THR[1]);thLead()}
+ if(THopen){thDraw();thInfo(THR[1]);thLead()}}
 // ---- 領先分數(data/lead_score.json 由 research-trunk 的 research_lab/hub/lead_score.py 在交易日 16:10、每晚 21:00 溫度更新後各算一次;說明 research_lab/hub/lead_score.md)----
 // 分數 = 信用利差、金融狀況、韓國出口、台股月營收四個數字的過去 10 年分位平均;格子 = 溫度三尺度平均(≤35 冷、≥65 熱)× 上月底分數(≥0.6 高、<0.4 低),統計由同一支程式每天重算
 let LS=null,LSv='score';

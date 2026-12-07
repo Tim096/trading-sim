@@ -2126,7 +2126,7 @@ function svFwd(F){if(!F||!F.entries)return '';const R=Object.entries(F.entries).
  return `<div class="sv-fw">${R.map(e=>{const ja=e.judge_at||[],nx=ja.find(t=>t>(e.n||0))??ja.at(-1),p=nx&&e.n!=null?Math.min(1,e.n/nx):null;
   return `<div class="sv-fr"><span class="t" title="${escA(e.title)}">${esc(e.title)}</span><span class="bar"${p==null?'':` style="--p:${(p*100).toFixed(1)}%"`}>${p==null?'':'<i></i>'}</span><span class="v"><b class="num">${e.n==null?'—':e.n}${nx?` / ${nx}`:''}</b> <small>${esc(e.count_unit||'')}${nx?'':'・沒有設筆數門檻'}</small></span></div>`}).join('')}</div>`}
 function hStrat(H){const S=(H.integration||{}).strategies||{},none=H.strategies.filter(s=>!S[s.integration]),un=SVK.map(x=>x[0]).filter(k=>S[k]&&!H.strategies.some(s=>s.integration===k));
- return svLede(H)+svMap(H.essence)
+ return svLede(H)+`<section id="v11-board" class="card pad sv-sec"><div class="sub">載入期貨 v11-Clean / v11-Agg 互動看板…</div></section>`+svMap(H.essence)
   +`<section class="card pad sv-sec"><div class="stg-h"><h2 class="h2">累積績效與回撤</h2><span class="sub">單利(固定本金、賺的不再投入)・${esc(((H.integration||{}).window||[]).join(' ~ '))}・點圖例只看一條</span></div>
    <div id="sv-perf"><div class="sub">載入每日報酬序列…</div></div>
    <details class="sv-none"><summary>${H.strategies.length} 個策略裡 ${none.length} 個沒有日報酬序列,畫不出線</summary><ul>${none.map(s=>`<li>${esc(s.name)}</li>`).join('')}</ul>${un.length?`<p class="sub">反過來,${un.join('、')} 有序列、畫在圖上,但策略清單裡沒有一列連到它(下面數字表對應的列顯示「—」)。</p>`:''}</details></section>`
@@ -2779,6 +2779,7 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
  try{const r=await fetch('integration.json',NC);VP=r.ok?(await r.json()).v41_presets:VP}catch(e){}
  try{const r=await fetch('data/v41_charts.json',NC);VC=r.ok?await r.json():VC}catch(e){}
  try{const r=await fetch('api/turn_short?v9_lev='+(+(VP&&VP.presets&&VP.presets.v9&&VP.presets.v9.next||0))+'&_='+Date.now());if(r.ok)TS_LIVE=await r.json()}catch(e){}
+ try{const r=await fetch('data/v11_clean.json',NC);if(r.ok)V11D=await r.json()}catch(e){}
  if(curV!=='trader'||!O||O.error)return;const hub=document.querySelector('#v-hub .hub');if(!hub)return;
  let sec=document.getElementById('tr-capopts');if(!sec){sec=document.createElement('section');sec.id='tr-capopts';sec.className='card pad tr-sec';hub.appendChild(sec)}
  const p=x=>(x*100).toFixed(0)+'%',cards=Object.entries(O.options).map(([k,v])=>{const on=k===O.objective,P=v.params;
@@ -2797,6 +2798,7 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
   <h3 class="h2" style="font-size:14px;margin:6px 0 0">期貨版本</h3>
   ${v41Box(VP)}
   <div class="row u-flex u-g8 u-aic u-fww"><span class="sub">切換期貨版本</span>${O.v41_presets.map(v=>`<button type="button" class="btn${v===O.v41_preset?' pri':''}" data-v41="${v}" aria-pressed="${v===O.v41_preset}">${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版'})[v]||v}</button>`).join('')}</div>
+   ${v11TraderBox(V11D)}
    ${v10Box(VP)}
    <p class="sub u-m0"><b>v10 奧卡姆雙引擎版</b> = v9 多方核心 + <b>手動轉折空 v2</b>（方案 A 單戶 Netting L_net = L_v9 − L_ts_short + 控保證金 7–10Y 美債提醒，不疊加重複空手夜追/日空腿）。未開啟轉折空時逐位等同 v9；開啟後只吃衰退大波段空單（1.0×/1.5×）與過閘門 7–10Y 美債（00695B/IEF，不選 20Y+ 00679B），帳外美債加回總權益並以元大實際現金 1.5× 原始保證金夾限防追繳。內建夜盤停損（淨空單不觸發多單停損）。</p>
   <p class="sub u-m0"><b>v9 奧卡姆版</b> = 籌碼折返×基差綜合分經平滑坡道(0.40→0.70,消除 4 倍斷崖)× 雙市場 200 日趨勢閘門(台指 50% + S&amp;P 500 50%)× 資金減半 × 連假減半(距下交易日 ≥4 天),最高 6 倍。不需每年重選參數;同 v7/v8 內建夜盤停損、k 倍數不套用。研究(2020-01 ~ 2026-11,含夜盤停損+尾盤):O-M2 純多 Sharpe 3.07 / MDD −21.2%(驗證期 3.87)。${v9Diag(VP)}</p>
@@ -3236,7 +3238,237 @@ function tv3Draw(){
   const ro=$('#tv3_ro');
   if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>`;
 }
-addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw()});
+addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw()});
+
+// ---- 期貨 v11-Clean（標準版）+ v11-Agg（激進版 ×1.30，MDD < -30%）互動看板（data/v11_clean.json）----
+let V11D=null,V11T='eq',V11H=null;
+function v11TraderBox(D){
+  if(!D||!D.today)return '';
+  const T=D.today,v9=T.v9||{},tv=T.thermo_v3||{},fd=T.frozen_day||{},v2=T.v2_night||{},ts=T.turn_short_v3||{};
+  const pill=(ok,t,cls)=>`<span class="pill ${cls||(ok?'t-ok':'t-mute')} u-f11">${esc(t)}</span>`;
+  return `<div class="sc-kpi" style="border-left:3px solid #22c55e;padding-left:10px;gap:6px">
+   <div class="u-flex u-aic u-g8 u-fww">
+    <b>★ v11-Clean（溫度計 v3 升級版）＋ 🔥 v11-Agg 激進版</b>
+    ${pill(true,'紙上往前測（2026-12-08 起・未接實單）','t-info')}
+    ${pill(v2.armed,v2.armed?'V2 紫▲夜多武裝':'V2 夜多待機',v2.armed?'t-lu':'t-mute')}
+    ${pill(fd.armed,fd.armed?'凍結日空籌碼就緒':'凍結日空待機',fd.armed?'t-disp':'t-mute')}
+    ${tv.is_purple_first?pill(true,'首波紫▲平空觸發','t-risk'):''}
+    ${tv.is_breakice?pill(true,'◆ 破冰關機觸發','t-ok'):''}
+   </div>
+   <div class="sub u-m0">
+    今日目標（${esc(v9.asof)}）：<b>★ 標準版</b> v9 底座 <b class="num">${v9.next==null?'—':v9.next.toFixed(2)+'x'}</b>（上限 6.0×｜Sh 2.86 / MDD −22.1%）
+    ・<b>🔥 激進版 ×1.30</b> <b class="num" style="color:#f59e0b">${v9.agg_next==null?'—':v9.agg_next.toFixed(2)+'x'}</b>（動態上限 6.5×｜CAGR 303% / Sh 2.78 / MDD −29.2%）
+    ・溫度計 v3（${esc(tv.asof)}）：<b>${esc(tv.gear)}</b> k=${tv.k==null?'—':tv.k.toFixed(2)}（詳見「策略看板」v11 互動圖）
+   </div>
+  </div>`;
+}
+async function v11Mount(){
+  const box=$('#v11-board');if(!box||curV!=='strategies')return;
+  if(!V11D){
+    try{const r=await fetch('data/v11_clean.json',NC);if(!r.ok)throw new Error('HTTP '+r.status);V11D=await r.json()}
+    catch(e){box.innerHTML='<div class="stg-h"><h2 class="h2">期貨 v11-Clean（尚未產出資料）</h2><span class="sub">請執行 python research_lab/hub/v11_refresh.py</span></div>';return}
+  }
+  const T=V11D.today||{},B=V11D.bt||{},v9=T.v9||{},tv=T.thermo_v3||{},fd=T.frozen_day||{},v2=T.v2_night||{},ts=T.turn_short_v3||{};
+  const kStd=(B.kpis||[]).find(x=>x.id==='v11')||{},kAgg=(B.kpis||[]).find(x=>x.id==='v11a')||{};
+  const pill=(t,cls)=>`<span class="pill ${cls} u-f11">${esc(t)}</span>`;
+  const blk=(n,t,badge,cls,body)=>`<div class="sc-kpi" style="flex:1 1 210px;min-width:0;padding:10px 12px;background:var(--card2);border-radius:8px;gap:4px">
+    <div class="u-flex u-aic u-jcsb u-g6"><b style="font-size:12.5px">${n}. ${esc(t)}</b>${pill(badge,cls)}</div>
+    <div class="sub u-m0" style="line-height:1.5">${body}</div></div>`;
+  const kpiRows=(B.kpis||[]).map(k=>{
+    const hi=k.id==='v11'?'background:rgba(34,197,94,.09);font-weight:600':(k.id==='v11a'?'background:rgba(245,158,11,.09);font-weight:600':'');
+    return `<tr style="${hi}"><td>${esc(k.name)}</td><td class="num r">${k.cagr>0?'+':''}${k.cagr.toFixed(1)}%</td><td class="num r">${k.sh.toFixed(2)}</td><td class="num r">${k.sh_dev.toFixed(2)}</td><td class="num r">${k.sh_hld.toFixed(2)}</td><td class="num r">${k.mdd.toFixed(1)}%</td><td class="num r">${k.calmar.toFixed(2)}</td><td class="num r">${k.sh_8pt.toFixed(2)}</td><td class="num r">${k.avgL.toFixed(2)}× / ${k.maxL.toFixed(1)}×</td><td class="num r">${k.flat.toFixed(0)}%</td></tr>`;
+  }).join('');
+
+  box.innerHTML=`
+   <div class="stg-h" style="flex-wrap:wrap;gap:8px">
+    <div class="u-flex u-aic u-g8 u-fww">
+     <h2 class="h2" style="margin:0">★ 期貨 v11-Clean（溫度計 v3 升級）＋ 🔥 v11-Agg 激進版</h2>
+     ${pill(`標準版 +${kStd.cagr||253}% · Sh ${kStd.sh||2.86} · MDD ${kStd.mdd||-22.1}%`,'t-ok')}
+     ${pill(`激進版 ×1.30 +${kAgg.cagr||303}% · Sh ${kAgg.sh||2.78} · MDD ${kAgg.mdd||-29.2}%`,'t-disp')}
+    </div>
+    <span class="sub">資料至 ${esc(T.asof)}・${esc(T.mode)}・自 ${esc(T.prereg_start)} 潔淨往前測</span>
+   </div>
+   <div class="u-flex u-fww u-g10">
+    ${blk(1,'主引擎 v9（不動底層）',v9.next!=null?`標準 ${v9.next.toFixed(2)}× / 激進 ${v9.agg_next.toFixed(2)}×`:'—',v9.next>0?'t-ok':'t-mute',
+      `訊號日 ${esc(v9.asof)}・昨日持有 <b class="num">${v9.held==null?'—':v9.held.toFixed(2)+'×'}</b>・內建 NY+120 夜盤停損（−2%半/−5%全）。激進版依期交所動態上限 6.5× 夾限。`)}
+    ${blk(2,'常駐凍結日盤空 (−1×)',fd.armed?'籌碼就緒':'待機中',fd.armed?'t-disp':'t-mute',esc(fd.say||'—'))}
+    ${blk(3,'常駐紫▲夜盤多 V2 (+1×)',v2.armed?'紫▲武裝':'待機中',v2.armed?'t-lu':'t-mute',esc(v2.say||'—'))}
+    ${blk(4,'手動轉折空 v3 ＋ 美債',ts.enabled?'手動已開':'手動關閉',ts.enabled?'t-risk':'t-mute',
+      `${esc(ts.say||'—')}・美債三閘門：<b>${ts.bond_ok?'全開':'關閉'}</b>（手動提醒不常駐）。`)}
+   </div>
+   <div class="u-flex u-aic u-jcsb u-fww u-g8" style="margin-top:4px">
+    <div class="seg" id="v11_tabs" role="tablist" aria-label="v11 檢視模式">
+     <button type="button" data-v11t="eq" aria-pressed="${V11T==='eq'}">① 全世代淨值與回撤 (v5~v11)</button>
+     <button type="button" data-v11t="lev" aria-pressed="${V11T==='lev'}">② 每日實際槓桿與出手點</button>
+     <button type="button" data-v11t="yr" aria-pressed="${V11T==='yr'}">③ 逐年實績 (含 2021) 與五大股災</button>
+    </div>
+    <span class="sub num" id="v11_ro">2020-01-17 ~ 2026-12-04（1,671 交易日・紅虛線 = 2025-10-31 開發期截點・滑過圖面看逐日數值）</span>
+   </div>
+   <div id="v11_stage" style="width:100%"></div>
+   <div class="tbl" style="margin-top:4px"><table><thead><tr>
+    <th>版本（微台 1pt 實單引擎同尺）</th><th class="r">全期年化</th><th class="r">全期 Sh</th><th class="r">開發 Sh</th><th class="r">期末 Sh</th><th class="r">全期 MDD</th><th class="r">Calmar</th><th class="r">8pt Sh</th><th class="r">均槓 / 大槓</th><th class="r">空手%</th>
+   </tr></thead><tbody>${kpiRows}</tbody></table></div>
+   <details style="margin-top:2px"><summary><b>四積木與激進版怎麼用（一分鐘白話）</b><span class="sub">零新排程・與 v9 零衝突・實單護欄</span></summary>
+    <div class="sub" style="line-height:1.75;padding:6px 2px 2px">
+     <p style="margin:0 0 6px"><b>標準版 ★ v11-Clean（MDD −22.1%）</b>＝現行 <b>v9 多方</b>（不動底層、含 NY+120 夜盤停損）＋ <b>常駐凍結日盤空</b>（08:46:30 空 1×、13:44 平，專吃 2022 慢熊）＋ <b>常駐 V2 紫▲夜多</b>（前晚溫度計 v3 k≤1.0 且今日 13:44 期貨收跌 → 15:00 買 +1×、隔日 08:46 平；與 v9 重疊 0 晚、1× 零觸停損）。手動開轉折空時升級<b>首波紫▲平空（20日冷卻）</b>與<b>無條件 ◆ 破冰關機</b>，持空時鎖 <b>N1（空單上限 −1.5×）</b>，美債三閘門維持手動提醒。</p>
+     <p style="margin:0"><b>激進版 🔥 v11-Agg（MDD −29.2%，嚴格壓在 −30% 內）</b>＝保留 v9 原生凱利斜率（64 組壓扁/切層測試全輸原斜率），僅等比例放大 <b>×1.30</b> 並以<b>期交所動態保證金上限 cap_dyn（最高 6.5×）</b>夾限防追繳，日盤空與 V2 同倍放大至 1.30×。全期年化由 253% 推升至 <b>303%</b>（終值 13,324×），Sharpe 維持 <b>2.78</b>（仍勝原版 v9 的 2.76），回撤不到 v7（−57.5%）的一半。</p>
+    </div></details>`;
+
+  box.querySelectorAll('#v11_tabs button').forEach(b=>b.onclick=()=>{
+    V11T=b.dataset.v11t;
+    box.querySelectorAll('#v11_tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v11t===V11T));
+    v11RenderStage();
+  });
+  v11RenderStage();
+}
+function v11RenderStage(){
+  const st=$('#v11_stage');if(!st||!V11D)return;
+  if(V11T==='yr'){
+    const Y=V11D.bt.yearly||[],E=V11D.bt.episodes||[];
+    const yRows=Y.map(r=>`<tr><td><b>${esc(r.year)}</b></td><td class="num r">${r.v5>0?'+':''}${r.v5.toFixed(0)}%</td><td class="num r">${r.v7>0?'+':''}${r.v7.toFixed(0)}%</td><td class="num r">${r.v9ns>0?'+':''}${r.v9ns.toFixed(0)}%</td><td class="num r">${r.v9>0?'+':''}${r.v9.toFixed(0)}%</td><td class="num r" style="color:#22c55e;font-weight:600">${r.v11>0?'+':''}${r.v11.toFixed(1)}%</td><td class="num r" style="color:${r.diff>0?'#22c55e':(r.diff<0?'#f59e0b':'var(--mute)')}">${r.diff>0?'+':''}${r.diff.toFixed(1)}%</td><td class="num r" style="color:#f59e0b;font-weight:600">${r.v11a>0?'+':''}${r.v11a.toFixed(1)}%</td></tr>`).join('');
+    const eRows=E.map(e=>`<tr><td><b>${esc(e.name)}</b> <span class="sub">${esc(e.note)}</span></td><td class="num r">${e.v10>0?'+':''}${e.v10.toFixed(1)}%</td><td class="num r" style="color:#38bdf8">${e.ts3>0?'+':''}${e.ts3.toFixed(1)}%</td><td class="num r" style="color:#22c55e;font-weight:600">${e.v11>0?'+':''}${e.v11.toFixed(1)}%</td><td class="num r" style="color:#10b981">${e.v11_bond==null?'—':(e.v11_bond>0?'+':'')+e.v11_bond.toFixed(1)+'%'}</td></tr>`).join('');
+    st.innerHTML=`<div class="u-flex u-fww u-g14">
+      <div style="flex:1.3 1 420px;min-width:0"><div class="vc-t"><span>2020 ~ 2026* 逐年複利報酬（補齊 2021 完整實數）</span><span class="sub">*2026 至 12/04</span></div>
+       <div class="tbl"><table><thead><tr><th>年度</th><th class="r">v5</th><th class="r">v7</th><th class="r">v9無夜停</th><th class="r">v9含夜停</th><th class="r">★ v11-Clean</th><th class="r">v11−v9</th><th class="r">🔥 v11-Agg</th></tr></thead><tbody>${yRows}</tbody></table></div></div>
+      <div style="flex:1 1 320px;min-width:0"><div class="vc-t"><span>五大歷史股災：手動轉折空 v10 → v11-Clean</span><span class="sub">啟用窗內相對基準增減</span></div>
+       <div class="tbl"><table><thead><tr><th>危機</th><th class="r">v10原版</th><th class="r">轉折空v3</th><th class="r">★ v11完整</th><th class="r">+帳外美債</th></tr></thead><tbody>${eRows}</tbody></table></div>
+       <p class="sub" style="margin:6px 0 0">87 個開發期啟用日：v10 平均 +0.9%（輸盤率 52.9%、最差 −15.9%）→ 轉折空 v3 單獨 +6.9%（最差 −6.3%）→ v11-Clean 完整版中位 <b>+24.1%</b>、輸盤率降至 <b>9.2%</b>。</p></div></div>`;
+    return;
+  }
+  st.innerHTML=`<canvas id="v11_cv" style="width:100%;height:${V11T==='eq'?460:330}px;display:block;cursor:crosshair"></canvas>`;
+  const cv=$('#v11_cv');if(!cv)return;
+  cv.onmousemove=e=>{const r=cv.getBoundingClientRect(),H=V11D.bt.hist,L=56,R=102,pw=r.width-L-R;
+    const f=(e.clientX-r.left-L)/Math.max(pw,1);V11H=Math.max(0,Math.min(H.d.length-1,Math.round(f*(H.d.length-1))));v11Draw()};
+  cv.onmouseleave=()=>{V11H=null;v11Draw()};
+  v11Draw();
+}
+function v11Draw(){
+  const cv=$('#v11_cv');if(!cv||!V11D)return;
+  const H=V11D.bt.hist,n=H.d.length;if(!n)return;
+  const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||800,h=cv.clientHeight||440;
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const lt=document.documentElement.dataset.theme==='light';
+  const F=getComputedStyle(document.body).fontFamily,FM='ui-monospace,Consolas,monospace';
+  const ink=css('--ink')||'#e2e8f0',ink2=css('--ink2')||'#cbd5e1',mute=css('--mute')||'#94a3b8',grid=css('--line')||'#233044';
+  const L=56,R=102,pw=w-L-R,X=i=>L+(i/(n-1))*pw;
+  const cutI=H.d.findIndex(d=>d>H.dev_end);
+  const rrect=(c,rx,ry,rw,rh,rad)=>{c.beginPath();c.moveTo(rx+rad,ry);c.lineTo(rx+rw-rad,ry);c.quadraticCurveTo(rx+rw,ry,rx+rw,ry+rad);c.lineTo(rx+rw,ry+rh-rad);c.quadraticCurveTo(rx+rw,ry+rh,rx+rw-rad,ry+rh);c.lineTo(rx+rad,ry+rh);c.quadraticCurveTo(rx,ry+rh,rx,ry+rh-rad);c.lineTo(rx,ry+rad);c.quadraticCurveTo(rx,ry,rx+rad,ry);c.closePath()};
+
+  if(V11T==='eq'){
+    const pT=22,pH=Math.round((h-62)*.64),dT=pT+pH+22,dH=h-dT-24;
+    // Top: Log10 equity
+    const sers=[
+      {k:'eq5',n:'v5',c:'#94a3b8',w:1.1,dash:[3,3]},
+      {k:'eq7',n:'v7',c:'#f97316',w:1.4},
+      {k:'eq8',n:'v8',c:'#a855f7',w:1.4},
+      {k:'eq9',n:'v9',c:'#60a5fa',w:1.8},
+      {k:'eq11',n:'★ v11-Clean',c:'#22c55e',w:2.4},
+      {k:'eq11a',n:'🔥 v11-Agg',c:'#f59e0b',w:2.2}
+    ];
+    const lMin=-0.35,lMax=4.55,Y1=v=>pT+(1-(Math.log10(Math.max(v,0.3))-lMin)/(lMax-lMin))*pH;
+    // Red post-dev shading
+    if(cutI>0){
+      x.fillStyle='rgba(239,68,68,.06)';x.fillRect(X(cutI),pT,w-R-X(cutI),pH);x.fillRect(X(cutI),dT,w-R-X(cutI),dH);
+      x.strokeStyle='rgba(239,68,68,.55)';x.setLineDash([4,4]);x.lineWidth=1;
+      x.beginPath();x.moveTo(X(cutI),pT);x.lineTo(X(cutI),dT+dH);x.stroke();x.setLineDash([]);
+    }
+    // Grid lines log10
+    x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';
+    [0,1,2,3,4].forEach(e=>{
+      const y=pT+(1-(e-lMin)/(lMax-lMin))*pH;
+      x.strokeStyle=grid;x.lineWidth=.8;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();
+      x.fillStyle=mute;x.fillText(Math.pow(10,e).toLocaleString()+'×',L-6,y);
+    });
+    // Strip headers
+    x.textAlign='left';x.textBaseline='top';x.font=`600 11px ${F}`;x.fillStyle=ink2;
+    x.fillText('對數淨值倍數（v5 ~ v11-Agg，微台 1pt 實單引擎同尺）',L+6,pT+2);
+    x.fillText('水下回撤 MDD（%）— 綠線 −22.1% / 橘線 −29.2% / 灰虛線 −30% 上限',L+6,dT+2);
+    // Draw equity curves + collect right labels
+    const rLabs=[];
+    sers.forEach(s=>{
+      const arr=H[s.k];x.strokeStyle=s.c;x.lineWidth=s.w;if(s.dash)x.setLineDash(s.dash);
+      x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y1(arr[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+      const lv=arr[n-1];rLabs.push({y:Y1(lv),c:s.c,t:`${s.n.replace('★ ','').replace('🔥 ','')} ${lv>=1000?Math.round(lv).toLocaleString():lv.toFixed(0)}×`,b:s.k.startsWith('eq11')});
+    });
+    rLabs.sort((a,b)=>a.y-b.y);
+    for(let i=1;i<rLabs.length;i++)if(rLabs[i].y-rLabs[i-1].y<13)rLabs[i].y=rLabs[i-1].y+13;
+    x.textAlign='left';x.textBaseline='middle';
+    rLabs.forEach(lb=>{x.font=`${lb.b?'700':'500'} 10.5px ${FM}`;x.fillStyle=lb.c;x.fillText(lb.t,w-R+6,lb.y)});
+
+    // Bottom: Drawdown
+    const dMin=-85,Y2=v=>dT+(Math.max(v,dMin)/dMin)*dH;
+    x.textAlign='right';x.font=`10px ${FM}`;
+    [0,-20,-30,-50,-80].forEach(v=>{
+      const y=Y2(v);x.strokeStyle=v===-30?'rgba(245,158,11,.55)':grid;x.lineWidth=v===-30?1:.7;
+      if(v===-30)x.setLineDash([4,3]);x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.setLineDash([]);
+      x.fillStyle=v===-30?'#f59e0b':mute;x.fillText(v+'%',L-6,y);
+    });
+    [['dd5','#94a3b8',1,[3,3]],['dd7','#f97316',1.2,null],['dd9','#60a5fa',1.4,null],['dd11a','#f59e0b',1.7,null],['dd11','#22c55e',2.1,null]].forEach(([k,c,lw,ds])=>{
+      const arr=H[k];x.strokeStyle=c;x.lineWidth=lw;if(ds)x.setLineDash(ds);
+      x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y2(arr[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+    });
+    // X year labels
+    x.textAlign='center';x.textBaseline='top';x.font=`10.5px ${FM}`;x.fillStyle=mute;
+    let ly='';for(let i=0;i<n;i++){const yr=H.d[i].slice(0,4);if(yr!==ly){ly=yr;x.fillText(yr,X(i),dT+dH+6)}}
+    // Hover HUD
+    const j=V11H!=null?V11H:n-1;
+    if(V11H!=null){
+      const cx=X(j);x.strokeStyle=ink;x.globalAlpha=.35;x.lineWidth=1;x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,dT+dH);x.stroke();x.globalAlpha=1;
+      const l1=`${H.d[j]}${H.d[j]>H.dev_end?'  (期末對帳)':''}`;
+      const l2=`★ v11-Clean  ${H.eq11[j].toLocaleString()}× (DD ${H.dd11[j]}%)   🔥 v11-Agg  ${H.eq11a[j].toLocaleString()}× (DD ${H.dd11a[j]}%)`;
+      const l3=`v9 ${H.eq9[j].toLocaleString()}× (${H.dd9[j]}%) · v8 ${H.eq8[j].toLocaleString()}× · v7 ${H.eq7[j].toLocaleString()}× (${H.dd7[j]}%)`;
+      x.font=`600 11.5px ${FM}`;const cw=Math.max(x.measureText(l1).width,x.measureText(l2).width,x.measureText(l3).width)+24,ch=62;
+      const bx=cx>L+pw*.55?Math.max(L+6,cx-cw-12):Math.min(w-R-cw-6,cx+12),by=pT+22;
+      rrect(x,bx,by,cw,ch,7);x.fillStyle=lt?'rgba(244,243,238,.95)':'rgba(11,16,24,.94)';x.fill();
+      x.strokeStyle=grid;x.lineWidth=1;x.stroke();
+      rrect(x,bx,by,3.5,ch,2);x.fillStyle='#22c55e';x.fill();
+      x.textAlign='left';x.textBaseline='top';
+      x.fillStyle=ink;x.fillText(l1,bx+11,by+7);
+      x.fillStyle='#22c55e';x.fillText(l2,bx+11,by+24);
+      x.fillStyle=ink2;x.font=`11px ${FM}`;x.fillText(l3,bx+11,by+42);
+    }
+    const ro=$('#v11_ro');
+    if(ro)ro.innerHTML=`${H.d[j]}・<b style="color:#22c55e">v11-Clean ${H.eq11[j].toLocaleString()}× (${H.dd11[j]}%)</b>・<b style="color:#f59e0b">v11-Agg ${H.eq11a[j].toLocaleString()}× (${H.dd11a[j]}%)</b>・v9 ${H.eq9[j].toLocaleString()}× (${H.dd9[j]}%)`;
+  } else if(V11T==='lev'){
+    const pT=22,pH=h-50,yMin=-1.6,yMax=7.0,Y=v=>pT+(1-(v-yMin)/(yMax-yMin))*pH;
+    if(cutI>0){
+      x.fillStyle='rgba(239,68,68,.06)';x.fillRect(X(cutI),pT,w-R-X(cutI),pH);
+      x.strokeStyle='rgba(239,68,68,.55)';x.setLineDash([4,4]);x.beginPath();x.moveTo(X(cutI),pT);x.lineTo(X(cutI),pT+pH);x.stroke();x.setLineDash([]);
+    }
+    x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';
+    [-1,0,1.5,3,4.5,6,6.5].forEach(v=>{
+      const y=Y(v);x.strokeStyle=v===0?mute:grid;x.lineWidth=v===0?1:.7;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();
+      x.fillStyle=mute;x.fillText(v+'×',L-6,y);
+    });
+    // v9 area + v11-Agg step + v5 20d avg dotted
+    x.fillStyle='rgba(96,165,250,.22)';x.beginPath();x.moveTo(X(0),Y(0));
+    for(let i=0;i<n;i++)x.lineTo(X(i),Y(H.l9[i]));x.lineTo(X(n-1),Y(0));x.closePath();x.fill();
+    x.strokeStyle='#60a5fa';x.lineWidth=1.2;x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y(H.l9[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    x.strokeStyle='#f59e0b';x.lineWidth=1.1;x.globalAlpha=.8;x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y(H.la[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.globalAlpha=1;
+    x.strokeStyle='#94a3b8';x.lineWidth=1;x.setLineDash([2,3]);x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y(H.l5[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+    // Frozen day short (-1x orange) & V2 night long (+1x purple)
+    x.strokeStyle='#f97316';x.lineWidth=2.0;H.f.forEach(i=>{const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(-1.1));x.stroke()});
+    x.strokeStyle='#c084fc';x.lineWidth=2.4;H.v2.forEach(i=>{const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(1.25));x.stroke()});
+    // Legend on plot + right edge
+    x.textAlign='left';x.textBaseline='top';x.font=`600 11px ${F}`;x.fillStyle=ink2;
+    x.fillText('每日實際槓桿：藍=v9(均1.72×) · 橘線=v11-Agg(均2.07×/上限6.5×) · 灰虛=v5均槓 · 橘柱=凍結日空(64天) · 紫柱=V2夜多(18晚)',L+6,pT+2);
+    x.textAlign='center';x.textBaseline='top';x.font=`10.5px ${FM}`;x.fillStyle=mute;
+    let ly='';for(let i=0;i<n;i++){const yr=H.d[i].slice(0,4);if(yr!==ly){ly=yr;x.fillText(yr,X(i),pT+pH+6)}}
+    const fSet=new Set(H.f),v2Set=new Set(H.v2),j=V11H!=null?V11H:n-1;
+    if(V11H!=null){
+      const cx=X(j);x.strokeStyle=ink;x.globalAlpha=.35;x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,pT+pH);x.stroke();x.globalAlpha=1;
+      const tag=(v2Set.has(j)?' · ▲ V2 夜多 +1×':'')+(fSet.has(j)?' · ▼ 凍結日空 −1×':'');
+      const l1=`${H.d[j]}${tag}`,l2=`v9 ${H.l9[j].toFixed(2)}× · 🔥 v11-Agg ${H.la[j].toFixed(2)}× · v5(20d) ${H.l5[j].toFixed(2)}×`;
+      x.font=`600 11.5px ${FM}`;const cw=Math.max(x.measureText(l1).width,x.measureText(l2).width)+22,ch=44;
+      const bx=cx>L+pw*.55?Math.max(L+6,cx-cw-12):Math.min(w-R-cw-6,cx+12),by=pT+24;
+      rrect(x,bx,by,cw,ch,7);x.fillStyle=lt?'rgba(244,243,238,.95)':'rgba(11,16,24,.94)';x.fill();x.strokeStyle=grid;x.stroke();
+      x.textAlign='left';x.textBaseline='top';x.fillStyle=ink;x.fillText(l1,bx+10,by+7);x.fillStyle='#f59e0b';x.fillText(l2,bx+10,by+24);
+    }
+    const ro=$('#v11_ro');
+    if(ro)ro.innerHTML=`${H.d[j]}・v9 <b>${H.l9[j].toFixed(2)}×</b>・<b style="color:#f59e0b">v11-Agg ${H.la[j].toFixed(2)}×</b>${v2Set.has(j)?'・<b style="color:#c084fc">▲ V2 夜盤多 +1×</b>':''}${fSet.has(j)?'・<b style="color:#f97316">▼ 凍結日盤空 −1×</b>':''}`;
+  }
+}
 
 // ---- 舊版盤勢溫度計 v2（data/thermo_env.json，已收合至底部摺疊區）----
 let TE=null,TEk='1y',TEh=null,TEr=null,TEd=null,THopen=false;
@@ -3674,7 +3906,7 @@ async function renderHub(){if(curV==='cycle')return renderThermo();if(curV==='tr
  box.innerHTML=`<div class="hub">${v==='lab'?`<div class="hd"><div class="seg" id="ltabs" role="tablist" aria-label="研究所分頁"></div><span class="sub">零件 ${nP}・報告 ${nR}・資料 ${esc(H.built.slice(5))} 更新</span></div>`:`<span class="sub">研究資料建置於 ${esc(H.built)}・零件 ${nP} 條・報告 ${nR} 份・策略 ${nS} 個</span>`}${views[k](H)}</div>`;
  if(v==='lab')seg($('#ltabs'),LT,curL,setL);
  if(k==='plan')seg($('#ptabs'),[['user','我提出的'],['ai','研究所提出的']],curP,p=>{curP=p;renderHub()});
- if(k==='data')loadFetch();if(k==='parts'){drawPartsMap();drawParts()}if(k==='reports'||k==='org')wireReports();if(k==='reports')rpApply();if(k==='plan')drawPlan();if(k==='strategies'){fitNotes();svDraw(H)}}
+ if(k==='data')loadFetch();if(k==='parts'){drawPartsMap();drawParts()}if(k==='reports'||k==='org')wireReports();if(k==='reports')rpApply();if(k==='plan')drawPlan();if(k==='strategies'){fitNotes();svDraw(H);v11Mount()}}
 const oPick=id=>{ORGSEL=ORGSEL===id?null:id;document.querySelectorAll('#ochart .onode[data-role]').forEach(n=>n.classList.toggle('sel',n.dataset.role===ORGSEL));
  const box=$('#orgsel');if(box){box.innerHTML=ORGSEL?oSel(HUB.agency,ORGSEL):'';if(ORGSEL)box.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 $('#v-hub').addEventListener('toggle',e=>{const d=e.target,mo=d.classList&&d.classList.contains('oartm');if(!mo&&!(d.classList&&d.classList.contains('oart')))return;const p=mo?'__more':decodeURIComponent(d.dataset.art);d.open?AOPEN.add(p):AOPEN.delete(p);if(d.open)fillArts()},true);

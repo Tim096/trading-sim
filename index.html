@@ -2781,7 +2781,8 @@ let VP=null;
 async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_options?'+Date.now());O=await r.json()}catch(e){return}
  try{const r=await fetch('integration.json',NC);VP=r.ok?(await r.json()).v41_presets:VP}catch(e){}
  try{const r=await fetch('data/v41_charts.json',NC);VC=r.ok?await r.json():VC}catch(e){}
- try{const r=await fetch('api/turn_short?v9_lev='+(+(VP&&VP.presets&&VP.presets.v9&&VP.presets.v9.next||0))+'&_='+Date.now());if(r.ok)TS_LIVE=await r.json()}catch(e){}
+ const _baseV9Lev=()=>{const p=O&&O.v41_preset,pr=VP&&VP.presets||{};const oc=(pr[p]&&pr[p].occam)||null;return +(oc&&oc.v9_lev!=null?oc.v9_lev:(pr.v9&&pr.v9.next||0))};
+ try{const r=await fetch('api/turn_short?v9_lev='+_baseV9Lev()+'&_='+Date.now());if(r.ok)TS_LIVE=await r.json()}catch(e){}
  try{const r=await fetch('data/v11_clean.json',NC);if(r.ok)V11D=await r.json()}catch(e){}
  if(curV!=='trader'||!O||O.error)return;const hub=document.querySelector('#v-hub .hub');if(!hub)return;
  let sec=document.getElementById('tr-capopts');if(!sec){sec=document.createElement('section');sec.id='tr-capopts';sec.className='card pad tr-sec';hub.appendChild(sec)}
@@ -2814,11 +2815,11 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
  sec.onclick=async e=>{const c=e.target.closest('button[data-cap]');
   if(c){try{const go=c.dataset.cap==='1'&&CAPT,t=+(($('#tr_cap_in')||{}).value||0),j=await opPost('api/capital',{total:go?CAPT.total:t,confirm:!!go});CAPT=go?null:j;if(go)CAPIN=null;renderCapOpts(go?`已寫入總資金 ${j.total.toLocaleString()} 元,明天早盤生效`:'預覽好了,確認後才寫入')}catch(err){renderCapOpts('❌ '+err.message)}return}
   const tsT=e.target.closest('button[data-ts-toggle]');
-  if(tsT){try{const on=tsT.dataset.tsToggle==='1',j=await opPost('api/turn_short',{enabled:on,v9_lev:+(VP&&VP.presets&&VP.presets.v9&&VP.presets.v9.next||0)});TS_LIVE=j.turn_short;renderCapOpts(on?`已開啟轉折空 v2（啟用日 ${j.turn_short.start_date}）`:'已關閉轉折空 v2（v10 回復純 v9）')}catch(err){renderCapOpts('❌ '+err.message)}return}
+  if(tsT){try{const on=tsT.dataset.tsToggle==='1',j=await opPost('api/turn_short',{enabled:on,v9_lev:_baseV9Lev()});TS_LIVE=j.turn_short;renderCapOpts(on?`已開啟轉折空（啟用日 ${j.turn_short.start_date}）`:'已關閉轉折空')}catch(err){renderCapOpts('❌ '+err.message)}return}
   const tsB=e.target.closest('button[data-ts-bond]');
-  if(tsB){try{const v=+(($('#ts_bond_in')||{}).value||0),j=await opPost('api/turn_short',{bond_deployed_twd:v,v9_lev:+(VP&&VP.presets&&VP.presets.v9&&VP.presets.v9.next||0)});TS_LIVE=j.turn_short;renderCapOpts(`已更新 v10 帳外美債為 ${v.toLocaleString()} 元`)}catch(err){renderCapOpts('❌ '+err.message)}return}
+  if(tsB){try{const v=+(($('#ts_bond_in')||{}).value||0),j=await opPost('api/turn_short',{bond_deployed_twd:v,v9_lev:_baseV9Lev()});TS_LIVE=j.turn_short;renderCapOpts(`已更新帳外美債為 ${v.toLocaleString()} 元`)}catch(err){renderCapOpts('❌ '+err.message)}return}
   const tsR=e.target.closest('button[data-ts-refresh]');
-  if(tsR){try{const j=await opPost('api/turn_short',{refresh_fred:true,v9_lev:+(VP&&VP.presets&&VP.presets.v9&&VP.presets.v9.next||0)});TS_LIVE=j.turn_short;renderCapOpts('已向 FRED 刷新 4 個總經燈號')}catch(err){renderCapOpts('❌ '+err.message)}return}
+  if(tsR){try{const j=await opPost('api/turn_short',{refresh_fred:true,v9_lev:_baseV9Lev()});TS_LIVE=j.turn_short;renderCapOpts('已向 FRED 刷新 4 個總經燈號')}catch(err){renderCapOpts('❌ '+err.message)}return}
   const b=e.target.closest('button[data-obj],button[data-v41]');if(!b)return;
   try{const j=await opPost('api/objective',{objective:b.dataset.obj||O.objective,v41_preset:b.dataset.v41||O.v41_preset});renderCapOpts(`已改成 ${O.options[j.objective].label}・期貨 ${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'★ v11 標準版',v11_agg:'🔥 v11 激進版 ×1.30'})[j.v41_preset]||j.v41_preset}`)}catch(err){renderCapOpts('❌ '+err.message)}}}
 // ---- 控制(臨時休市 / 紙上監看開關 / 重開機):serve.py /api/*,只有本機與 tailnet 進得來 ----

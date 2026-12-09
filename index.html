@@ -2758,14 +2758,14 @@ const V41TBL=`<div class="tbl"><table><thead><tr><th>核心維度</th><th>v12 / 
    <tr><td>主引擎結構</td><td>50% Track A（v9 折返）＋ 50% Track B（無折返絕對籌碼 B2_RAW）</td><td>100% v9 折返底座（無正二防呆）</td><td>100% v9 折返底座</td><td>單純 z 分數（v4 無折、v5/v6 折返、v7/v8 合成）</td></tr>
    <tr><td>正二 ETF 籌碼防呆</td><td><b>DivGate</b>：期交所 15:00 扣投信（z_net10&gt;0.5 且 z_ex_trust&lt;0 → Track B 歸零）</td><td>無（2026 股災受正二撐高 net10 影響）</td><td>無</td><td>無</td></tr>
    <tr><td>溫度計脆性風控</td><td><b>連續斜坡 k_ramp(1.5~2.5)</b>：k≥2.5 滿載、1.5~2.5 線性退、k≤1.5 休眠（無橙燈遲滯）</td><td>無主引擎降溫（僅靠夜盤停損與短腿）</td><td>無</td><td>v6 僅准空窗 40 日</td></tr>
-   <tr><td>常駐短腿與停損</td><td>凍結日空（−1.0× / −1.3×）＋ V2 紫▲夜多<b>降半</b>（+0.5× / +0.65×）＋ NY+120 ＋ 轉折空 v3 ＋ 硬回撤斷路器</td><td>凍結日空（−1.0× / −1.3×）＋ V2 全額（+1.0× / +1.3×）＋ NY+120 ＋ 轉折空 v3 ＋ 硬回撤斷路器</td><td>NY+120（v10 另配手動轉折空 v2）</td><td>v7/v8 有 NY+120；v4–v6 無夜停</td></tr>
-   <tr><td>2020–26 實戰引擎（1pt+夜停）</td><td><b>v12</b> +160% / Sh 2.46 / MDD −23.2%（裸跑 −23.8%）<br><b>v12_agg</b> +206% / Sh 2.49 / MDD −28.7%（裸跑 −29.2%）</td><td><b>v11</b> +240% / Sh 2.77 / MDD −24.9%（裸跑 −38.3%）<br><b>v11_agg</b> +283% / Sh 2.67 / MDD −32.1%（裸跑 −41.7%）</td><td>v9 +211% / Sh 2.68 / MDD −25%（裸跑 −39%）</td><td>v5 +216% / MDD −63%；v7/v8 MDD −28~−39%</td></tr>
+   <tr><td>常駐短腿與停損</td><td><b>15:00 ①+② 分級自動空</b>（紅▼+DivGate：−0.5/−1.0×，agg −0.65/−1.30×，k≤1.0 立刻平空）＋ 凍結日空（總空上限 1.5×）＋ V2 紫▲夜多<b>降半</b>（+0.5× / +0.65×）＋ NY+120 ＋ 轉折空 v3 ＋ 硬回撤斷路器</td><td>凍結日空（−1.0× / −1.3×）＋ V2 全額（+1.0× / +1.3×）＋ NY+120 ＋ 轉折空 v3 ＋ 硬回撤斷路器</td><td>NY+120（v10 另配手動轉折空 v2）</td><td>v7/v8 有 NY+120；v4–v6 無夜停</td></tr>
+   <tr><td>2020–26 實戰引擎（1pt+夜停）</td><td><b>v12</b> +171.8% / Sh 2.54 / MDD −22.0%（裸跑 −22.7%）<br><b>v12_agg</b> +224.1% / Sh 2.57 / MDD −27.2%（裸跑 −28.2%）</td><td><b>v11</b> +240% / Sh 2.77 / MDD −24.9%（裸跑 −38.3%）<br><b>v11_agg</b> +283% / Sh 2.67 / MDD −32.1%（裸跑 −41.7%）</td><td>v9 +211% / Sh 2.68 / MDD −25%（裸跑 −39%）</td><td>v5 +216% / MDD −63%；v7/v8 MDD −28~−39%</td></tr>
    <tr><td>2006–18 13 年盲測 / 21 年 O2O</td><td><b>盲測 Sh +0.71（+20.8%）｜21 年 Sh +1.37 全系列第 1</b></td><td>盲測 Sh +0.35（舊體制下折返失效）</td><td>盲測 Sh +0.35（+6.1%，輸大盤）</td><td>跨時代不穩</td></tr></tbody></table></div>`;
 const V41WHY=`<div class="md" style="font-size:13px;line-height:1.75">
    <p><b>1. 真正跨 21 年最硬的地基（保留 100%）。</b>長期風險溢酬（台股向上漂移＋除息逆價差收斂）＋ <b>雙市場 200 日趨勢閘門</b>（台指＋S&amp;P 500 各半）＋ <b>資金動能 M1B−M2 / 長假防跳空</b> ＋ <b>動態保證金上限 6.5×</b>（扛過史上連兩天 −14.7%）。</p>
    <p><b>2. 為什麼不再 100% 押注 net10 倒 U 折返？</b>2026-12-09 補齊 2006–2018 13 年盲測後發現：折返在 2019–2025 非常神，但在 2006–2018 順勢體制卻失效（Sh 掉到 +0.35）；而且 2024–2026 散戶買爆正二 ETF 讓投信期貨淨多飆破 9.6 萬口（占 OI 71%），把原始 net10 撐到 z&gt;+2 造成嚴重結構失真。因此 <b>v12 採雙軌 50/50</b>：一半留 v9 折返，一半改用無折返絕對籌碼 B2_RAW＋期交所 15:00 即時扣投信背離鎖 <b>DivGate</b>。</p>
    <p><b>3. 為什麼把「橙▼」換成連續脆性斜坡 k_ramp(1.5~2.5)？</b>舊橙燈要等創歷史新高才解鎖，2020–2026 有 47.5% 天數亮燈、近半數是在大盤早已站回月線反彈時卡死減半。改用溫度計維持率距離連續斜坡 <code>clip((k−1.5)/1.0, 0, 1)</code> 後，盲測、21 年全史與 2020–26 實盤全線 Pareto 勝出（賺更多、回撤更小）。</p>
-   <p><b>4. 為什麼 V2 紫▲夜多在 v12 降半（+0.5× / +0.65×）？</b>拆解夜盤 1 分 K 發現約 2/3 報酬來自美股當晚同步反彈（美股續跌時平均虧 −37.7bp），台股斷頭殘差約占 1/3，降半保留正期望值並減少美股單夜賭博。</p>
+   <p><b>4. 15:00 ①+② 分級自動空＋V2 降半。</b>空手且未進紫▲超賣（k&gt;1.0）時，① 紅▼區（1.0&lt;k≤1.5，多單停損加速段）與 ② 正二假撐盤背離（DivGate 且雙閘≤0.5）分級投票做空 −0.5× / −1.0×（agg −0.65× / −1.30×），k≤1.0 立刻平空防軋空，與凍結日空合計嚴守 ≤1.5×；V2 紫▲夜多降半（+0.5× / +0.65×）保留反彈正期望值。</p>
    <p><b>5. 誠實邊界。</b>2020–2026 屬已讀歷史考卷；<b>2026-12-09 起為乾淨樣本外（OOS）起算點</b>，由雙軌歸因帳本逐日驗證 Track A vs Track B 誰真有 edge。</p>
    <p class="sub">來源：CTS-research research_lab/probes/2026-12-09_first_principles_audit/（REPORT_v1.md / V12_PROPOSAL.md / DISCOVERIES.md）</p></div>`;
 function v8Money(V){const m=V&&V.presets&&V.presets.v8&&V.presets.v8.money;if(!m)return '';return ` <b>今天:</b>${m.stale?'資金讀數過期或讀不到 → 當成在退':`資金讀數 ${m.q==null?'—':m.q}(${esc(m.q_date||'')})`},乘數 ×${m.mult}。`}
@@ -2810,13 +2810,13 @@ const FVOPEN=new Set();
 const FV_NAME={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'★ v12 雙軌版',v12_agg:'🔥 v12 激進版 ×1.30'};
 const FV_MAIN=[
  {id:'v12_agg',title:'🔥 v12 激進版',tag:'×1.30・反脆弱高報酬',tagCls:'t-disp',
-  why:'雙軌保護等比放大 1.30×（動態上限 6.5×），實戰與無夜停裸跑 MDD 雙壓 −30% 內。',
-  bt:'2020–26 實戰 <b>+206%</b>・Sh <b>2.49</b>・MDD <b>−28.7%</b>',
-  stress:'裸跑 <b>−29.2%</b>（8pt −29.8%）｜2006–18 雙軌抗體質'},
+  why:'雙軌保護 ×1.30＋15:00 ①+② 分級自動空（−0.65/−1.30×，k≤1.0 立刻平空），四項壓力 MDD 全壓 −30% 內。',
+  bt:'2020–26 實戰 <b>+224.1%</b>・Sh <b>2.57</b>・MDD <b>−27.2%</b>',
+  stress:'裸跑 <b>−28.2%</b>（8pt 裸跑 −29.5%）｜2025/26 急殺空單再賺 +12.6% / +5.8%'},
  {id:'v12',title:'★ v12 雙軌標準版',tag:'×1.00・最穩反脆弱',tagCls:'t-ok',
-  why:'50% 留舊折返＋50% 改無折返×正二防呆×連續脆性斜坡，不把身家全押單一時代規則。',
-  bt:'2020–26 實戰 <b>+160%</b>・Sh <b>2.46</b>・MDD <b>−23.2%</b>',
-  stress:'裸跑 <b>−23.8%</b>｜21 年 O2O Sh <b>+1.37</b> 第 1・盲測 +0.71'},
+  why:'50% 留舊折返＋50% 正二防呆×脆性斜坡＋15:00 ①+② 分級自動空（−0.5/−1.0×），正偏態崩盤保險。',
+  bt:'2020–26 實戰 <b>+171.8%</b>・Sh <b>2.54</b>・MDD <b>−22.0%</b>',
+  stress:'裸跑 <b>−22.7%</b>｜21 年 12 年零誤觸・崩盤年穩定咬肉'},
  {id:'v11_agg',title:'v11 激進版',tag:'×1.30・純押舊規則',tagCls:'t-risk',
   why:'100% 押籌碼折返＋全額 V2 夜多，2020–26 最暴力，但吃正二失真與裸跑深回撤風險。',
   bt:'2020–26 實戰 <b>+283%</b>・Sh <b>2.67</b>・MDD <b>−32.1%</b>',
@@ -2830,7 +2830,7 @@ function futLiveHero(V,D,activePreset){
  if(!V||V.error)return `<div class="fv-hero"><p class="sub u-m0">期貨現在槓桿還沒算（${esc((V&&V.error)||'integration.json 沒有 v41_presets')}）</p></div>`;
  const P=V.presets||{},cur=P[activePreset]||P[V.active]||{},v12=P.v12||{},v12a=P.v12_agg||{};
  const oc=(cur.occam&&cur.occam.dual_track?cur.occam:(v12.occam||cur.occam))||{};
- const spx=oc.spx||{},dg=oc.div_gate||{},tb=oc.track_b_thermo||{},mo=oc.money||{},v2=oc.v2_night||{};
+ const spx=oc.spx||{},dg=oc.div_gate||{},tb=oc.track_b_thermo||{},mo=oc.money||{},v2=oc.v2_night||{},ash=oc.auto_short||{};
  const fd=(D&&D.today&&D.today.frozen_day)||{};
  const f=x=>x==null?'—':(+x).toFixed(2)+'×',fn=(x,d=2)=>x==null?'—':(+x).toFixed(d).replace('-','−');
  const pill=(t,cls)=>`<span class="pill ${cls} u-f11">${esc(t)}</span>`;
@@ -2845,11 +2845,16 @@ function futLiveHero(V,D,activePreset){
  const isV12=activePreset==='v12'||activePreset==='v12_agg';
  const sc=cur.lev_scale||1;
  const v12oc=v12.occam||{};
+ const ashLev=+(v12oc.auto_short_lev||0);
  const eqLine=v12oc.dual_track
-  ? `<b>今日雙軌拆解（${esc(V.as_of)}）</b>：v12 = 0.5 × Track A 舊折返 <b class="num">${f(v12oc.track_a_lev)}</b> ＋ 0.5 × Track B 防呆斜坡 <b class="num">${f(v12oc.track_b_lev)}</b> ＋ V2 夜多 <b class="num">${f(v12oc.v2_lev)}</b> ＝ <b class="num">${f(v12.next)}</b>`
+  ? `<b>今日雙軌拆解（${esc(V.as_of)}）</b>：v12 = 0.5 × Track A 舊折返 <b class="num">${f(v12oc.track_a_lev)}</b> ＋ 0.5 × Track B 防呆斜坡 <b class="num">${f(v12oc.track_b_lev)}</b>`
+    + (ashLev>0?` − ①+② 自動空 <b class="num" style="color:var(--bad)">${f(ashLev)}</b>`:` ＋ V2 夜多 <b class="num">${f(v12oc.v2_lev)}</b>`)
+    + ` ＝ <b class="num">${f(v12.next)}</b>`
     + (v12a.next!=null?`　｜　<b>v12_agg (×1.30)</b> ＝ <b class="num">${f(v12a.next)}</b>`:'')
     + (isV12?'':`　｜　目前使用 <b>${esc(FV_NAME[activePreset]||activePreset)}</b> ＝ <b class="num">${f(cur.next)}</b>`)
   : `訊號日 ${esc(V.as_of)}・逆價差 z ${fn(V.zb)}・net10 z ${fn(V.zn)}・距結算 ${V.dte} 日`;
+ const shortBadge=ash.active?pill(`自動空 ${ash.votes}票 −${(+ash.short_lev||0).toFixed(2)}×`,'t-risk')
+  :(v2.fire?pill('V2 紫▲觸發','t-lu'):(fd.armed?pill('日空就緒','t-disp'):pill('短腿待機','t-mute')));
  return `<div class="fv-hero">
   <div class="fv-top">
    <div class="fv-act">
@@ -2881,9 +2886,9 @@ function futLiveHero(V,D,activePreset){
     <div class="sn">k≥2.5 滿載・1.5~2.5 線性降溫・k≤1.5 休眠（無舊橙燈卡死）</div>
    </div>
    <div class="fv-sig">
-    <div class="sh"><span>④ 資金・連假・短腿</span>${pill(v2.fire?'V2 紫▲觸發':(fd.armed?'日空就緒':'短腿待機'),v2.fire?'t-lu':(fd.armed?'t-disp':'t-mute'))}</div>
+    <div class="sh"><span>④ 資金・自動空・短腿</span>${shortBadge}</div>
     <div class="sv">資金 ×${mo.mult??'—'} ・ 連假 ×${oc.m_hol??'—'} ・ 逆價差 z ${fn(V.zb)}</div>
-    <div class="sn">資金讀數 ${mo.stale?'過期':(mo.q??'—')}・V2 夜多 ${isV12?(sc>1?'+0.65×':'+0.50×'):(sc>1?'+1.30×':'+1.00×')}・凍結日空 ${sc>1?'−1.30×':'−1.00×'}</div>
+    <div class="sn">${ash.active?`15:00 自動空：${esc(ash.reason||'')}`:`資金 ${mo.stale?'過期':(mo.q??'—')}・自動空 ${sc>1?'−0.65/−1.30×':'−0.50/−1.00×'}・V2 ${isV12?(sc>1?'+0.65×':'+0.50×'):(sc>1?'+1.30×':'+1.00×')}・日空 ${sc>1?'−1.30×':'−1.00×'}`}</div>
    </div>
   </div>
   <div class="fv-eq">${eqLine}</div>
@@ -2909,7 +2914,7 @@ function futPrinciplesBox(){
   <tr><td><b>雙市場 200D 閘門＋逆價差＋資金/連假</b></td><td>跨 21 年最硬機械與總經物理，樣本外結構穩定</td><td><b>100% 保留</b>（台股＋SPX 各半、M1B−M2 資金退潮減半、長假減半）</td></tr>
   <tr><td><b>net10 倒 U 折返</b></td><td>2019–25 極神，但 2006–18 盲測失效（Sh +0.35）；2024–26 正二 ETF 把投信淨多推到 9.6 萬口造成原始 net10 失真</td><td><b>雙軌各 50%</b>：Track A 留舊折返；Track B 改無折返絕對籌碼 B2_RAW ＋ <b>DivGate</b>（15:00 期交所扣投信防虛胖）</td></tr>
   <tr><td><b>溫度計脆性保護</b></td><td>舊「橙▼」須創歷史新高才解鎖，47.5% 天數亮燈、近半在反彈期卡死少賺</td><td>改 <b>連續斜坡 k_ramp(1.5~2.5)</b>，盲測・21 年・2020–26 實戰全線賺更多且回撤更小</td></tr>
-  <tr><td><b>V2 紫▲夜多＋凍結日空＋轉折空 v3</b></td><td>V2 約 2/3 靠美股當晚反彈（美股續跌平均 −37.7bp）；破冰 ◆ 跨四國 213 年成立</td><td>V2 <b>降半</b>（+0.50× / +0.65×）；凍結日空（−1.0× / −1.3×）與手動轉折空 v3 全保留，配 −30/−40/−50% 硬回撤斷路器</td></tr>
+  <tr><td><b>15:00 ①+② 分級自動空＋短腿</b></td><td>18 組無邊界空頭測試中僅「強迫平倉對手盤」跨 21 年存活；V2 約 2/3 靠美股當晚反彈</td><td>空手且 k&gt;1.0 時由<b>紅▼＋DivGate</b>分級做空（−0.5/−1.0×，agg −0.65/−1.30×，k≤1.0 立刻平空），與凍結日空合計上限 1.5×；V2 降半（+0.50× / +0.65×）＋轉折空 v3</td></tr>
  </tbody></table></div>
  <p class="sub u-m0"><b>誠實驗證紀律</b>：2020–2026 屬已讀考卷；<b>2026-12-09 起為乾淨前瞻起算點</b>，由雙軌歸因帳本（<code>track_live_attribution.py</code>）追蹤 12 個月，決定未來是否加減 Track A / Track B 權重。</p>`;
 }

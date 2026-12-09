@@ -755,6 +755,13 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 .fv-sub{border:1px solid var(--line2);border-radius:8px;padding:2px 12px;background:var(--panel2)}
 .fv-sub>summary{padding:8px 0;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .fv-sub>.fv-subb{padding:6px 0 12px;display:flex;flex-direction:column;gap:10px}
+.fv-exp{display:flex;flex-direction:column;gap:10px;padding:13px 15px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.fv-bar2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between}
+.fv-dates{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12px;color:var(--mute)}
+.fv-dates input[type="date"]{padding:3px 7px;font-size:12px;height:28px;border-radius:6px;background:var(--panel2);color:var(--ink);border:1px solid var(--btn);font-family:'IBM Plex Mono',ui-monospace,monospace}
+.fv-ver{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.fv-ver .btn{padding:3px 9px;font-size:12px;border-radius:6px;line-height:1.4}
+.fv-ro{font-size:12px;color:var(--ink2);min-height:18px;line-height:1.55}
 @media (max-width:760px){.tr-2{grid-template-columns:1fr}
  .hub .mt-r>summary,div.mt-r{display:flex;flex-wrap:wrap;gap:6px 10px}.mt-r .l1{flex-basis:100%;white-space:normal}.mt-b{padding-left:10px}
  table.iss th:nth-child(3),table.iss td:nth-child(3),table.iss th:nth-child(4),table.iss td:nth-child(4),table.iss th:nth-child(6),table.iss td:nth-child(6){display:none}
@@ -2906,6 +2913,275 @@ function futPrinciplesBox(){
  </tbody></table></div>
  <p class="sub u-m0"><b>誠實驗證紀律</b>：2020–2026 屬已讀考卷；<b>2026-12-09 起為乾淨前瞻起算點</b>，由雙軌歸因帳本（<code>track_live_attribution.py</code>）追蹤 12 個月，決定未來是否加減 Track A / Track B 權重。</p>`;
 }
+// ---- 期貨績效 / 回撤 DD / 槓桿 互動瀏覽器（比照盤勢溫度計：自選日期起迄、快捷區間、拖曳框選放大、雙擊還原）----
+const FVE={k:'all',r:null,scale:'auto',show:new Set(['v12_agg','v12','v11_agg','v11','bm']),hov:null,drag:null};
+const FVE_RG=[['3m','近3月'],['6m','近6月'],['1y','近1年'],['2025','2025起'],['3y','近3年'],['all','全期'],['2020','2020疫情'],['2022','2022熊市'],['2026','2026股災']];
+const FVE_ORDER=['v12_agg','v12','v11_agg','v11','bm','v9','v8','v7','v6','v5','v4'];
+const FVE_COL={...VCC,bm:'#94a3b8'};
+const FVE_LBL={v12_agg:'🔥 v12 激進',v12:'★ v12 雙軌',v11_agg:'v11 激進',v11:'v11 標準',bm:'台指 1×',v9:'v9',v8:'v8',v7:'v7',v6:'v6',v5:'v5',v4:'v4'};
+function fvIdxByDate(D,dt,isEnd){
+ if(!D||!D.length)return 0;
+ if(isEnd){let i=D.length-1;while(i>0&&D[i]>dt)i--;return i}
+ const i=D.findIndex(d=>d>=dt);return i<0?D.length-1:i;
+}
+function fvRangeFor(D,k){
+ const n=D.length,last=D[n-1],y=+last.slice(0,4),ago=m=>`${y-m}${last.slice(4)}`;
+ const map={'3m':[D[Math.max(0,n-64)],last],'6m':[D[Math.max(0,n-126)],last],'1y':[ago(1),last],'2025':['2025-01-01',last],'3y':[ago(3),last],all:[D[0],last],'2020':['2020-01-17','2020-12-31'],'2022':['2022-01-01','2022-12-31'],'2026':['2026-09-01',last]};
+ const [a,b]=map[k]||map.all;
+ const i0=fvIdxByDate(D,a,false),i1=Math.max(i0+1,fvIdxByDate(D,b,true));
+ return [Math.max(0,Math.min(i0,n-2)),Math.min(n-1,i1)];
+}
+function fvGetRange(H){
+ const n=H.d.length;
+ if(!FVE.r)FVE.r=fvRangeFor(H.d,FVE.k||'all');
+ let [i0,i1]=FVE.r;
+ i0=Math.max(0,Math.min(i0,n-2));i1=Math.max(i0+1,Math.min(i1,n-1));
+ FVE.r=[i0,i1];return [i0,i1];
+}
+function fvExpMount(){
+ const host=document.getElementById('fv_exp');if(!host)return;
+ const H=VC&&VC.hist;
+ if(!H||!H.d||!H.d.length){host.innerHTML='<div class="fv-exp"><span class="sub">逐日歷史資料載入中或尚未建立（data/v41_charts.json）</span></div>';return}
+ const [i0,i1]=fvGetRange(H);
+ const dMin=H.d[0],dMax=H.d[H.d.length-1];
+ const avail=FVE_ORDER.filter(k=>k==='bm'||(H.eq&&H.eq[k]));
+ host.innerHTML=`<div class="fv-exp">
+  <div class="fv-bar2">
+   <div><b style="font-size:14px">績效・回撤 DD・槓桿 互動瀏覽器</b> <span class="sub">15:00 主引擎逐日裸跑（滑價 ${H.slip??4.5} 點・不含夜盤停損與日空）</span></div>
+   <div class="seg" id="fv_sc">${[['auto','自動刻度'],['lin','線性'],['log','對數']].map(([k,t])=>`<button type="button" data-fvsc="${k}" aria-pressed="${FVE.scale===k}">${t}</button>`).join('')}</div>
+  </div>
+  <div class="fv-bar2">
+   <div class="seg" id="fv_rg">${FVE_RG.map(([k,t])=>`<button type="button" data-fvrg="${k}" aria-pressed="${FVE.k===k}">${t}</button>`).join('')}</div>
+   <div class="fv-dates">
+    <span>自選區間</span>
+    <input type="date" id="fv_d0" value="${H.d[i0]}" min="${dMin}" max="${dMax}" aria-label="起日">
+    <span>～</span>
+    <input type="date" id="fv_d1" value="${H.d[i1]}" min="${dMin}" max="${dMax}" aria-label="迄日">
+   </div>
+  </div>
+  <div class="fv-ver">
+   <span class="sub">顯示版本</span>
+   ${avail.map(k=>{const on=FVE.show.has(k),c=FVE_COL[k]||'var(--ink)';return `<button type="button" class="btn" data-fvv="${k}" aria-pressed="${on}" style="${on?`border-color:${c};background:color-mix(in srgb,${c} 14%,transparent)`:'opacity:.45'}"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${c};margin-right:5px"></i>${esc(FVE_LBL[k]||k)}</button>`}).join('')}
+  </div>
+  <div class="fv-ro num" id="fv_ro"></div>
+  <canvas id="fv_cv" style="width:100%;height:480px;display:block;cursor:crosshair;touch-action:pan-y"></canvas>
+  <div class="sub" style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px">
+   <span><i style="display:inline-block;width:10px;height:10px;background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.4);border-radius:2px;margin-right:4px;vertical-align:-1px"></i>紅淡底 = DivGate 正二虛胖攔截日</span>
+   <span>橘虛線 = −30% 硬回撤警戒線</span>
+   <span>滑過看當日績效／DD／槓桿・拖曳框選放大・雙擊還原全期</span>
+  </div>
+  <div id="fv_kpi"></div>
+ </div>`;
+ const syncDates=()=>{
+  const [a,b]=fvGetRange(H);
+  const e0=document.getElementById('fv_d0'),e1=document.getElementById('fv_d1');
+  if(e0)e0.value=H.d[a];if(e1)e1.value=H.d[b];
+  host.querySelectorAll('[data-fvrg]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fvrg===FVE.k));
+ };
+ host.querySelectorAll('[data-fvrg]').forEach(b=>b.onclick=()=>{FVE.k=b.dataset.fvrg;FVE.r=fvRangeFor(H.d,FVE.k);FVE.hov=null;syncDates();fvDraw();fvKpiPaint()});
+ host.querySelectorAll('[data-fvsc]').forEach(b=>b.onclick=()=>{FVE.scale=b.dataset.fvsc;host.querySelectorAll('[data-fvsc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fvsc===FVE.scale));fvDraw()});
+ host.querySelectorAll('[data-fvv]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.fvv;if(FVE.show.has(k)){if(FVE.show.size>1)FVE.show.delete(k)}else FVE.show.add(k);
+  const on=FVE.show.has(k),c=FVE_COL[k]||'var(--ink)';
+  b.setAttribute('aria-pressed',on);b.style.cssText=on?`border-color:${c};background:color-mix(in srgb,${c} 14%,transparent)`:'opacity:.45';
+  fvDraw();fvKpiPaint();
+ });
+ const onDateIn=()=>{
+  const v0=document.getElementById('fv_d0').value,v1=document.getElementById('fv_d1').value;
+  if(!v0||!v1)return;
+  const a=fvIdxByDate(H.d,v0<v1?v0:v1,false),b=fvIdxByDate(H.d,v0<v1?v1:v0,true);
+  if(b<=a)return;
+  FVE.k=null;FVE.r=[a,b];FVE.hov=null;syncDates();fvDraw();fvKpiPaint();
+ };
+ const d0El=document.getElementById('fv_d0'),d1El=document.getElementById('fv_d1');
+ if(d0El)d0El.onchange=onDateIn;if(d1El)d1El.onchange=onDateIn;
+ const cv=document.getElementById('fv_cv');
+ if(cv){
+  const ix=e=>{
+   const [i0,i1]=fvGetRange(H),r=cv.getBoundingClientRect(),m=r.width<600,L=m?44:56,R=m?64:112,pw=Math.max(r.width-L-R,1);
+   const f=(e.clientX-r.left-L)/pw;return Math.max(i0,Math.min(i1,Math.round(i0+f*(i1-i0))));
+  };
+  cv.onpointermove=e=>{const i=ix(e);if(FVE.drag)FVE.drag[1]=i;if(i!==FVE.hov||FVE.drag){FVE.hov=i;requestAnimationFrame(fvDraw)}};
+  cv.onpointerleave=()=>{if(!FVE.drag){FVE.hov=null;fvDraw()}};
+  cv.onpointerdown=e=>{const i=ix(e);if(e.pointerType==='touch'){FVE.hov=i;fvDraw();return}FVE.drag=[i,i];try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+  cv.onpointerup=()=>{
+   const d=FVE.drag;FVE.drag=null;
+   if(d&&Math.abs(d[1]-d[0])>=5){FVE.r=[Math.min(d[0],d[1]),Math.max(d[0],d[1])];FVE.k=null;FVE.hov=null;syncDates();fvKpiPaint()}
+   fvDraw();
+  };
+  cv.ondblclick=()=>{FVE.k='all';FVE.r=fvRangeFor(H.d,'all');FVE.hov=null;syncDates();fvDraw();fvKpiPaint()};
+ }
+ fvDraw();fvKpiPaint();
+}
+function fvWinSeries(H,k,i0,i1){
+ const raw=k==='bm'?H.bm:(H.eq&&H.eq[k]);
+ if(!raw)return null;
+ let b=raw[i0];if(!b||b<=0)for(let i=i0;i<=i1;i++)if(raw[i]>0){b=raw[i];break}
+ if(!b||b<=0)return null;
+ const eq=[],dd=[];let pk=0;
+ for(let i=i0;i<=i1;i++){
+  const v=(raw[i]!=null&&raw[i]>0)?raw[i]/b:(eq.length?eq[eq.length-1]:1);
+  eq.push(v);if(v>pk)pk=v;dd.push(pk>0?(v/pk-1)*100:0);
+ }
+ return {eq,dd};
+}
+function fvKpiPaint(){
+ const el=document.getElementById('fv_kpi');if(!el||!VC||!VC.hist)return;
+ const H=VC.hist,[i0,i1]=fvGetRange(H),n=i1-i0+1;
+ const keys=FVE_ORDER.filter(k=>FVE.show.has(k)&&(k==='bm'||(H.eq&&H.eq[k])));
+ const rows=keys.map(k=>{
+  const ws=fvWinSeries(H,k,i0,i1);if(!ws)return '';
+  const end=ws.eq[ws.eq.length-1],totPct=(end-1)*100;
+  const yrs=Math.max((n-1)/245,1/245),cagr=n>20?((Math.pow(Math.max(end,1e-6),1/yrs)-1)*100):null;
+  const rets=[];for(let i=1;i<ws.eq.length;i++)if(ws.eq[i-1]>0)rets.push(ws.eq[i]/ws.eq[i-1]-1);
+  const mu=rets.length?rets.reduce((a,b)=>a+b,0)/rets.length:0;
+  const sd=rets.length>1?Math.sqrt(rets.reduce((a,b)=>a+(b-mu)*(b-mu),0)/(rets.length-1)):0;
+  const sh=sd>0?mu/sd*Math.sqrt(245):null;
+  const mdd=Math.min(...ws.dd);
+  const levArr=k==='bm'?null:(H.lev&&H.lev[k]);
+  let avgL='1.00×',maxL='1.0×';
+  if(levArr){
+   let sum=0,mx=0,cnt=0;
+   for(let i=i0;i<=i1;i++){const v=levArr[i];if(v!=null){sum+=v;mx=Math.max(mx,Math.abs(v));cnt++}}
+   avgL=cnt?(sum/cnt).toFixed(2)+'×':'—';maxL=cnt?mx.toFixed(1)+'×':'—';
+  }
+  const c=FVE_COL[k]||'var(--ink)';
+  const fmtRet=end>=10?(end>=100?Math.round(end).toLocaleString()+'×':end.toFixed(1)+'×'):((totPct>=0?'+':'')+totPct.toFixed(1)+'%');
+  const fmtCagr=cagr==null?'—':((cagr>=0?'+':'')+cagr.toFixed(1)+'%');
+  return `<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c};margin-right:6px"></i><b>${esc(FVE_LBL[k]||k)}</b></td>
+   <td class="num r" style="color:${totPct>=0?'var(--ok)':'var(--bad)'};font-weight:600">${fmtRet}</td>
+   <td class="num r">${fmtCagr}</td>
+   <td class="num r">${sh==null?'—':sh.toFixed(2)}</td>
+   <td class="num r" style="color:${mdd<=-30?'var(--bad)':'var(--ink)'}">${mdd.toFixed(1)}%</td>
+   <td class="num r">${avgL} / ${maxL}</td></tr>`;
+ }).join('');
+ el.innerHTML=`<div class="tbl"><table><thead><tr><th>選定區間 ${H.d[i0]} ～ ${H.d[i1]}（${n} 交易日）</th><th class="r">區間報酬</th><th class="r">年化 CAGR</th><th class="r">區間 Sharpe</th><th class="r">區間 MDD</th><th class="r">均槓 / 最大槓</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function fvDraw(){
+ const cv=document.getElementById('fv_cv');if(!cv||!VC||!VC.hist)return;
+ const H=VC.hist,[i0,i1]=fvGetRange(H),n=i1-i0+1;if(n<2)return;
+ const w=cv.clientWidth;if(!w)return;
+ const m=w<600,h=m?410:480;cv.style.height=h+'px';
+ const dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+ const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ const lt=document.documentElement.dataset.theme==='light';
+ const F=getComputedStyle(document.body).fontFamily,FM='IBM Plex Mono,ui-monospace,Consolas,monospace';
+ const ink=css('--ink')||'#e6e6e2',ink2=css('--ink2')||'#cacac5',mute=css('--mute')||'#8e8e89',grid=css('--line2')||'#1b1b1b',grid2=css('--line')||'#2a2a2a';
+ const L=m?44:56,R=m?64:112,pw=Math.max(w-L-R,1),X=i=>L+((i-i0)/(n-1))*pw;
+ const p1T=20,p1H=Math.round((h-74)*.48),p2T=p1T+p1H+20,p2H=Math.round((h-74)*.26),p3T=p2T+p2H+20,p3H=h-p3T-22;
+ const keys=FVE_ORDER.filter(k=>FVE.show.has(k)&&(k==='bm'||(H.eq&&H.eq[k])));
+ const serMap={};let eMin=Infinity,eMax=-Infinity,dMin=-15,lMin=-0.5,lMax=2.0;
+ keys.forEach(k=>{
+  const ws=fvWinSeries(H,k,i0,i1);if(!ws)return;
+  serMap[k]=ws;
+  ws.eq.forEach(v=>{if(v<eMin)eMin=v;if(v>eMax)eMax=v});
+  ws.dd.forEach(v=>{if(v<dMin)dMin=v});
+  if(k!=='bm'&&H.lev&&H.lev[k])for(let i=i0;i<=i1;i++){const lv=H.lev[k][i];if(lv!=null){if(lv<lMin)lMin=lv;if(lv>lMax)lMax=lv}}
+ });
+ const useLog=FVE.scale==='log'||(FVE.scale==='auto'&&eMax/Math.max(eMin,0.1)>=3.0);
+ // Panel backgrounds & DivGate shading
+ [ [p1T,p1H],[p2T,p2H],[p3T,p3H] ].forEach(([t,hh])=>{x.fillStyle=lt?'rgba(0,0,0,.025)':'rgba(255,255,255,.02)';x.fillRect(L,t,pw,hh)});
+ if(H.dg){
+  x.fillStyle='rgba(239,68,68,.12)';let s=-1;
+  for(let i=i0;i<=i1+1;i++){
+   const on=i<=i1&&H.dg[i];
+   if(on&&s<0)s=i;
+   else if(!on&&s>=0){const x0=X(s),x1=X(Math.min(i,i1));const bw=Math.max(2,x1-x0);x.fillRect(x0,p1T,bw,p1H);x.fillRect(x0,p2T,bw,p2H);x.fillRect(x0,p3T,bw,p3H);s=-1}
+  }
+ }
+ // Panel 1: Equity
+ let Y1;
+ if(useLog){
+  const lo=Math.log10(Math.max(eMin*0.92,0.05)),hi=Math.log10(Math.max(eMax*1.08,1.1));
+  Y1=v=>p1T+(1-(Math.log10(Math.max(v,0.05))-lo)/(hi-lo||1))*p1H;
+  const ticks=[];for(let p=-1;p<=4;p++){[1,2,5].forEach(m0=>{const val=m0*Math.pow(10,p);if(val>=Math.pow(10,lo)*0.99&&val<=Math.pow(10,hi)*1.01)ticks.push(val)})}
+  x.font=`10px ${FM}`;x.textAlign='right';x.textBaseline='middle';
+  ticks.slice(0,8).forEach(v=>{const y=Y1(v);x.strokeStyle=Math.abs(v-1)<1e-6?grid2:grid;x.lineWidth=Math.abs(v-1)<1e-6?1:.7;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillStyle=mute;x.fillText(v>=100?Math.round(v).toLocaleString()+'×':v>=1?v+'×':v.toFixed(1)+'×',L-5,y)});
+ } else {
+  const pad=(eMax-eMin||0.2)*0.1,lo=Math.max(0.05,eMin-pad),hi=eMax+pad;
+  Y1=v=>p1T+(1-(v-lo)/(hi-lo||1))*p1H;
+  const ticks=vcTicks(lo,hi);
+  x.font=`10px ${FM}`;x.textAlign='right';x.textBaseline='middle';
+  ticks.forEach(v=>{const y=Y1(v);x.strokeStyle=Math.abs(v-1)<1e-4?grid2:grid;x.lineWidth=Math.abs(v-1)<1e-4?1:.7;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillStyle=mute;const pct=(v-1)*100;x.fillText((pct>=0?'+':'')+pct.toFixed(0)+'%',L-5,y)});
+ }
+ const rLabs=[];
+ keys.forEach(k=>{
+  const ws=serMap[k];if(!ws)return;
+  const c=FVE_COL[k]||ink,isHero=k==='v12_agg'||k==='v12';
+  x.strokeStyle=c;x.lineWidth=isHero?2.2:(k==='bm'?1.3:1.5);
+  x.setLineDash(k==='bm'?[4,3]:[]);
+  x.beginPath();for(let q=0;q<ws.eq.length;q++){const px=X(i0+q),py=Y1(ws.eq[q]);q?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+  const lv=ws.eq[ws.eq.length-1],txt=lv>=10?(lv>=100?Math.round(lv).toLocaleString()+'×':lv.toFixed(1)+'×'):(((lv-1)*100>=0?'+':'')+((lv-1)*100).toFixed(1)+'%');
+  rLabs.push({y:Y1(lv),c,t:`${(FVE_LBL[k]||k).replace(/🔥 |★ /g,'')} ${txt}`,b:isHero});
+ });
+ rLabs.sort((a,b)=>a.y-b.y);
+ for(let i=1;i<rLabs.length;i++)if(rLabs[i].y-rLabs[i-1].y<12)rLabs[i].y=rLabs[i-1].y+12;
+ x.textAlign='left';x.textBaseline='middle';
+ rLabs.forEach(lb=>{x.font=`${lb.b?'700':'500'} 10px ${FM}`;x.fillStyle=lb.c;x.fillText(lb.t,w-R+5,Math.min(p1T+p1H-4,Math.max(p1T+6,lb.y)))});
+ // Panel 2: Drawdown
+ const ddLo=Math.max(-90,Math.min(-35,Math.floor(dMin/10)*10-5));
+ const Y2=v=>p2T+(Math.max(v,ddLo)/ddLo)*p2H;
+ x.font=`10px ${FM}`;x.textAlign='right';x.textBaseline='middle';
+ [0,-10,-20,-30,-40,-50,-60,-80].filter(v=>v>=ddLo).forEach(v=>{
+  const y=Y2(v),warn=v===-30;
+  x.strokeStyle=warn?'rgba(245,158,11,.6)':grid;x.lineWidth=warn?1:.7;
+  if(warn)x.setLineDash([4,3]);x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.setLineDash([]);
+  x.fillStyle=warn?'#f59e0b':mute;x.fillText(v+'%',L-5,y);
+ });
+ keys.forEach(k=>{
+  const ws=serMap[k];if(!ws)return;
+  const c=FVE_COL[k]||ink,isHero=k==='v12_agg'||k==='v12';
+  x.strokeStyle=c;x.lineWidth=isHero?2.0:(k==='bm'?1.1:1.3);
+  x.setLineDash(k==='bm'?[4,3]:[]);
+  x.beginPath();for(let q=0;q<ws.dd.length;q++){const px=X(i0+q),py=Y2(ws.dd[q]);q?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+ });
+ // Panel 3: Leverage
+ const lvLo=Math.min(-0.5,Math.floor(lMin)),lvHi=Math.max(6.5,Math.ceil(lMax));
+ const Y3=v=>p3T+(1-(v-lvLo)/(lvHi-lvLo||1))*p3H;
+ x.font=`10px ${FM}`;x.textAlign='right';x.textBaseline='middle';
+ [0,2,4,6.5].filter(v=>v>=lvLo&&v<=lvHi).forEach(v=>{
+  const y=Y3(v);x.strokeStyle=v===0?grid2:grid;x.lineWidth=v===0?1:.7;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();
+  x.fillStyle=mute;x.fillText(v+'×',L-5,y);
+ });
+ keys.filter(k=>k!=='bm'&&H.lev&&H.lev[k]).forEach(k=>{
+  const arr=H.lev[k],c=FVE_COL[k]||ink,isHero=k==='v12_agg'||k==='v12';
+  x.strokeStyle=c;x.lineWidth=isHero?1.9:1.25;
+  x.beginPath();let pen=0;
+  for(let i=i0;i<=i1;i++){const lv=arr[i];if(lv==null){pen=0;continue}const px=X(i),py=Y3(lv);if(pen)x.lineTo(px,py);else x.moveTo(px,py);pen=1}
+  x.stroke();
+ });
+ // Titles & X axis dates
+ x.textAlign='left';x.textBaseline='top';x.font=`600 11px ${F}`;x.fillStyle=ink2;
+ x.fillText(`① 區間績效曲線（${H.d[i0]} 歸 1.00×・${useLog?'對數軸':'線性軸'}）`,L+4,4);
+ x.fillText('② 區間水下回撤 DD（%）',L+4,p2T-16);
+ x.fillText('③ 每日 15:00 目標槓桿（×）',L+4,p3T-16);
+ x.textAlign='center';x.textBaseline='top';x.font=`10px ${FM}`;x.fillStyle=mute;
+ const step=Math.max(1,Math.floor((n-1)/Math.min(7,Math.max(2,Math.floor(pw/95)))));
+ for(let i=i0;i<=i1;i+=step){const dt=H.d[i];x.fillText(n>400?dt.slice(0,7):dt.slice(2),X(i),p3T+p3H+5)}
+ // Drag highlight
+ if(FVE.drag&&Math.abs(FVE.drag[1]-FVE.drag[0])>=2){
+  const xa=Math.min(X(FVE.drag[0]),X(FVE.drag[1])),xb=Math.max(X(FVE.drag[0]),X(FVE.drag[1]));
+  x.fillStyle='rgba(56,189,248,.16)';x.fillRect(xa,p1T,xb-xa,p3T+p3H-p1T);
+  x.strokeStyle='rgba(56,189,248,.6)';x.lineWidth=1;x.strokeRect(xa,p1T,xb-xa,p3T+p3H-p1T);
+ }
+ // Hover crosshair & readout
+ const j=FVE.hov!=null&&FVE.hov>=i0&&FVE.hov<=i1?FVE.hov:i1;
+ if(FVE.hov!=null&&FVE.hov>=i0&&FVE.hov<=i1){
+  const cx=X(j);x.strokeStyle=ink;x.globalAlpha=.38;x.lineWidth=1;x.beginPath();x.moveTo(cx,p1T);x.lineTo(cx,p3T+p3H);x.stroke();x.globalAlpha=1;
+ }
+ const ro=document.getElementById('fv_ro');
+ if(ro){
+  const q=j-i0,pxTxt=H.px&&H.px[j]!=null?`台指 ${H.px[j].toLocaleString()}`:'';
+  const dgTag=H.dg&&H.dg[j]?'・<span class="pill t-risk u-f11">DivGate 攔截</span>':'';
+  const parts=keys.slice(0,5).map(k=>{
+   const ws=serMap[k];if(!ws)return '';
+   const v=ws.eq[q],dd=ws.dd[q],lv=k==='bm'?1:(H.lev&&H.lev[k]?H.lev[k][j]:null);
+   const rTxt=v>=10?v.toFixed(1)+'×':(((v-1)*100>=0?'+':'')+((v-1)*100).toFixed(1)+'%');
+   return `<span style="color:${FVE_COL[k]}"><b>${esc((FVE_LBL[k]||k).replace(/🔥 |★ /g,''))}</b> ${rTxt} (DD ${dd.toFixed(1)}%${lv!=null?`・${lv.toFixed(2)}×`:''})</span>`;
+  }).filter(Boolean).join('　');
+  ro.innerHTML=`<b>${H.d[j]}</b> ${pxTxt}${dgTag}　${parts}`;
+ }
+}
 function v41Box(V,O){if(!V||V.error)return `<p class="sub u-m0">期貨現在槓桿還沒算(${esc((V&&V.error)||'integration.json 沒有 v41_presets')})</p>`;
  const P=V.presets||{},f=x=>x==null?'—':(+x).toFixed(2)+'x',PS=['v4','v5','v6','v7','v8','v9','v10','v11','v11_agg','v12','v12_agg'].filter(p=>P[p]&&!P[p].error);
  const LEG=['v4','v5','v6','v7','v8','v9','v10'].filter(v=>O&&O.v41_presets&&O.v41_presets.includes(v));
@@ -2933,7 +3209,7 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
  const curNextTxt=curP&&curP.next!=null?`（今 ${(+curP.next).toFixed(2)}×）`:'';
  const isLegacy=['v4','v5','v6','v7','v8','v9','v10'].includes(O.v41_preset);
  const fvDet=(k,title,sub,body)=>`<details class="fv-sub" data-fvk="${k}"${FVOPEN.has(k)?' open':''}><summary>${title}<span class="sub">${sub}</span></summary><div class="fv-subb">${body}</div></details>`;
- const H=`<details class="cfgd"${CAPOPEN||msg?' open':''} ontoggle="CAPOPEN=this.open"><summary><h2 class="h2">設定</h2><span>資金方案 <b>${esc((O.options[O.objective]||{}).label||O.objective)}</b></span><span>總資金 <b class="num">${O.total?Math.round(O.total/1e4).toLocaleString()+' 萬':'0(測試期)'}</b></span><span>期貨 <b>${esc(FV_NAME[O.v41_preset]||O.v41_preset)}</b><span class="num">${curNextTxt}</span></span><span class="sub">點開才能改・換了隔天早盤 / 15:00 生效</span></summary><div class="tr-sec cfgb">
+ const H=`<details class="cfgd"${CAPOPEN||msg?' open':''} ontoggle="CAPOPEN=this.open;if(this.open)requestAnimationFrame(fvDraw)"><summary><h2 class="h2">設定</h2><span>資金方案 <b>${esc((O.options[O.objective]||{}).label||O.objective)}</b></span><span>總資金 <b class="num">${O.total?Math.round(O.total/1e4).toLocaleString()+' 萬':'0(測試期)'}</b></span><span>期貨 <b>${esc(FV_NAME[O.v41_preset]||O.v41_preset)}</b><span class="num">${curNextTxt}</span></span><span class="sub">點開才能改・換了隔天早盤 / 15:00 生效</span></summary><div class="tr-sec cfgb">
   ${msg?`<div class="flash ${msg.startsWith('❌')?'err':'ok'}" role="status">${esc(msg)}</div>`:''}
   <div class="sc-kpi"><span class="m"><b>總資金</b>(你打算投入股票 + 期貨的錢;0 = 測試期,各策略 1 元)</span>
    <div class="u-flex u-g8 u-aic u-fww"><input id="tr_cap_in" class="num" type="number" min="0" step="1000000" placeholder="例 10000000" value="${CAPIN??(O.total||'')}" oninput="CAPIN=this.value" aria-label="總資金(元)" style="width:160px"><span class="sub">元</span>
@@ -2941,9 +3217,10 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
    ${CAPT?`<div style="white-space:pre-wrap;font-size:13px;color:var(--ink2);line-height:1.65">${esc(CAPT.text)}</div>`:''}
    <span class="bt">確認後寫進 config 各策略資本額,隔天早盤生效;每天期貨跑完 TG 兩個帳戶該匯多少(也在「控制」分頁)。TG 也可以打 /capital 1000萬。</span></div>
   <div class="scards">${cards}</div>
-  <div class="stg-h" style="margin-top:6px"><h3 class="h2" style="font-size:15px;margin:0">期貨策略中控台</h3><span class="sub">核心 4 版直選・即時雙軌防呆診斷・轉折空 v3 隨開隨關</span></div>
+  <div class="stg-h" style="margin-top:6px"><h3 class="h2" style="font-size:15px;margin:0">期貨策略中控台</h3><span class="sub">核心 4 版直選・即時雙軌防呆診斷・自選日期績效／DD／槓桿・轉折空 v3</span></div>
   ${futLiveHero(VP,V11D,O.v41_preset)}
   ${futMainCards(VP,O.v41_preset)}
+  <div id="fv_exp"></div>
   ${v10Box(VP,O.v41_preset)}
   ${fvDet('fp','第一性原理速讀：v12 留什麼、改什麼、怎麼防呆','4 項核心決策與 2026-12-09 乾淨 OOS 起算點',futPrinciplesBox())}
   ${fvDet('legacy','歷史舊版切換（v4 ~ v10）與全 11 版對照表',isLegacy?`目前使用舊版 ${O.v41_preset}・點此檢視或切換`:'封存基準版與 v6 年度選參狀態',v41Box(VP,O))}
@@ -2951,6 +3228,7 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
   <p class="sub u-m0">本機重算 = 用監看台六策略報酬序列(現行策略、L4 不避險、TXN 照研究)跑同一套程式;研究所 WF 數字是五組升級版 + 盤前 L1,照抄未重跑。</p></div></details>`;
  const hk=H+'|'+(VC&&VC.built);if(sec._hk===hk&&!msg)return;sec._hk=hk;sec.innerHTML=H;   // 內容沒變就不重畫(輸入中的數字、滑鼠提示不會被洗掉)
  sec.querySelectorAll('details[data-fvk]').forEach(d=>d.ontoggle=()=>{const k=d.dataset.fvk;if(d.open)FVOPEN.add(k);else FVOPEN.delete(k)});
+ fvExpMount();
  v41Paint();
  sec.onclick=async e=>{const c=e.target.closest('button[data-cap]');
   if(c){try{const go=c.dataset.cap==='1'&&CAPT,t=+(($('#tr_cap_in')||{}).value||0),j=await opPost('api/capital',{total:go?CAPT.total:t,confirm:!!go});CAPT=go?null:j;if(go)CAPIN=null;renderCapOpts(go?`已寫入總資金 ${j.total.toLocaleString()} 元,明天早盤生效`:'預覽好了,確認後才寫入')}catch(err){renderCapOpts('❌ '+err.message)}return}
@@ -3383,10 +3661,10 @@ function tv3Draw(){
   const ro=$('#tv3_ro');
   if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>`;
 }
-addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw()});
+addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw();if(curV==='trader'&&VC&&$('#fv_cv'))fvDraw()});
 
 // ---- 期貨 v11-Clean（標準版）+ v11-Agg（激進版 ×1.30，MDD < -30%）互動看板（data/v11_clean.json）----
-let V11D=null,V11T='eq',V11H=null;
+let V11D=null,V11T='eq',V11H=null,V11K='all',V11R=null,V11DR=null;
 function v11TraderBox(D,activePreset){
   if(!D||!D.today)return '';
   const T=D.today,v9=T.v9||{},tv=T.thermo_v3||{},fd=T.frozen_day||{},v2=T.v2_night||{};
@@ -3472,6 +3750,12 @@ async function v11Mount(){
   });
   v11RenderStage();
 }
+function v11GetRange(H){
+  const n=H.d.length;
+  if(!V11R)V11R=fvRangeFor(H.d,V11K||'all');
+  let [i0,i1]=V11R;i0=Math.max(0,Math.min(i0,n-2));i1=Math.max(i0+1,Math.min(i1,n-1));
+  V11R=[i0,i1];return [i0,i1];
+}
 function v11RenderStage(){
   const st=$('#v11_stage');if(!st||!V11D)return;
   if(V11T==='yr'){
@@ -3486,89 +3770,124 @@ function v11RenderStage(){
        <p class="sub" style="margin:6px 0 0">87 個開發期啟用日：v10 平均 +0.9%（輸盤率 52.9%、最差 −15.9%）→ 轉折空 v3 單獨 +6.9%（最差 −6.3%）→ v11-Clean 完整版中位 <b>+24.1%</b>、輸盤率降至 <b>9.2%</b>。</p></div></div>`;
     return;
   }
-  st.innerHTML=`<canvas id="v11_cv" style="width:100%;height:${V11T==='eq'?460:330}px;display:block;cursor:crosshair"></canvas>`;
+  const H=V11D.bt.hist,[i0,i1]=v11GetRange(H),dMin=H.d[0],dMax=H.d[H.d.length-1];
+  st.innerHTML=`<div class="fv-bar2" style="margin-bottom:6px">
+    <div class="seg" id="v11_rg">${FVE_RG.map(([k,t])=>`<button type="button" data-v11rg="${k}" aria-pressed="${V11K===k}">${t}</button>`).join('')}</div>
+    <div class="fv-dates"><span>自選區間</span><input type="date" id="v11_d0" value="${H.d[i0]}" min="${dMin}" max="${dMax}" aria-label="起日"><span>～</span><input type="date" id="v11_d1" value="${H.d[i1]}" min="${dMin}" max="${dMax}" aria-label="迄日"></div>
+   </div>
+   <canvas id="v11_cv" style="width:100%;height:${V11T==='eq'?460:330}px;display:block;cursor:crosshair;touch-action:pan-y"></canvas>
+   <div class="sub" style="font-size:11.5px;margin-top:4px">滑過看當日・拖曳框選放大・雙擊還原全期（放大時淨值自動以起日歸 1、回撤改算選定區間內 DD）</div>`;
+  const syncV11=()=>{
+    const [a,b]=v11GetRange(H);
+    const e0=$('#v11_d0'),e1=$('#v11_d1');if(e0)e0.value=H.d[a];if(e1)e1.value=H.d[b];
+    st.querySelectorAll('[data-v11rg]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v11rg===V11K));
+  };
+  st.querySelectorAll('[data-v11rg]').forEach(b=>b.onclick=()=>{V11K=b.dataset.v11rg;V11R=fvRangeFor(H.d,V11K);V11H=null;syncV11();v11Draw()});
+  const onD=()=>{
+    const v0=$('#v11_d0').value,v1=$('#v11_d1').value;if(!v0||!v1)return;
+    const a=fvIdxByDate(H.d,v0<v1?v0:v1,false),b=fvIdxByDate(H.d,v0<v1?v1:v0,true);if(b<=a)return;
+    V11K=null;V11R=[a,b];V11H=null;syncV11();v11Draw();
+  };
+  if($('#v11_d0'))$('#v11_d0').onchange=onD;if($('#v11_d1'))$('#v11_d1').onchange=onD;
   const cv=$('#v11_cv');if(!cv)return;
-  cv.onmousemove=e=>{const r=cv.getBoundingClientRect(),H=V11D.bt.hist,L=56,R=102,pw=r.width-L-R;
-    const f=(e.clientX-r.left-L)/Math.max(pw,1);V11H=Math.max(0,Math.min(H.d.length-1,Math.round(f*(H.d.length-1))));v11Draw()};
-  cv.onmouseleave=()=>{V11H=null;v11Draw()};
+  const ix=e=>{const [a,b]=v11GetRange(H),r=cv.getBoundingClientRect(),L=56,R=102,pw=Math.max(r.width-L-R,1);
+    const f=(e.clientX-r.left-L)/pw;return Math.max(a,Math.min(b,Math.round(a+f*(b-a))))};
+  cv.onpointermove=e=>{const i=ix(e);if(V11DR)V11DR[1]=i;if(i!==V11H||V11DR){V11H=i;requestAnimationFrame(v11Draw)}};
+  cv.onpointerleave=()=>{if(!V11DR){V11H=null;v11Draw()}};
+  cv.onpointerdown=e=>{const i=ix(e);if(e.pointerType==='touch'){V11H=i;v11Draw();return}V11DR=[i,i];try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+  cv.onpointerup=()=>{const d=V11DR;V11DR=null;if(d&&Math.abs(d[1]-d[0])>=5){V11R=[Math.min(d[0],d[1]),Math.max(d[0],d[1])];V11K=null;V11H=null;syncV11()}v11Draw()};
+  cv.ondblclick=()=>{V11K='all';V11R=fvRangeFor(H.d,'all');V11H=null;syncV11();v11Draw()};
   v11Draw();
 }
 function v11Draw(){
   const cv=$('#v11_cv');if(!cv||!V11D)return;
-  const H=V11D.bt.hist,n=H.d.length;if(!n)return;
+  const H=V11D.bt.hist;if(!H.d.length)return;
+  const [i0,i1]=v11GetRange(H),n=i1-i0+1;if(n<2)return;
   const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||800,h=cv.clientHeight||440;
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
   const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
   const lt=document.documentElement.dataset.theme==='light';
   const F=getComputedStyle(document.body).fontFamily,FM='ui-monospace,Consolas,monospace';
   const ink=css('--ink')||'#e2e8f0',ink2=css('--ink2')||'#cbd5e1',mute=css('--mute')||'#94a3b8',grid=css('--line')||'#233044';
-  const L=56,R=102,pw=w-L-R,X=i=>L+(i/(n-1))*pw;
+  const L=56,R=102,pw=w-L-R,X=i=>L+((i-i0)/(n-1))*pw;
   const cutI=H.d.findIndex(d=>d>H.dev_end);
   const rrect=(c,rx,ry,rw,rh,rad)=>{c.beginPath();c.moveTo(rx+rad,ry);c.lineTo(rx+rw-rad,ry);c.quadraticCurveTo(rx+rw,ry,rx+rw,ry+rad);c.lineTo(rx+rw,ry+rh-rad);c.quadraticCurveTo(rx+rw,ry+rh,rx+rw-rad,ry+rh);c.lineTo(rx+rad,ry+rh);c.quadraticCurveTo(rx,ry+rh,rx,ry+rh-rad);c.lineTo(rx,ry+rad);c.quadraticCurveTo(rx,ry,rx+rad,ry);c.closePath()};
 
   if(V11T==='eq'){
     const pT=22,pH=Math.round((h-62)*.64),dT=pT+pH+22,dH=h-dT-24;
-    // Top: Log10 equity
     const sers=[
-      {k:'eq5',n:'v5',c:'#94a3b8',w:1.1,dash:[3,3]},
-      {k:'eq7',n:'v7',c:'#f97316',w:1.4},
-      {k:'eq8',n:'v8',c:'#a855f7',w:1.4},
-      {k:'eq9',n:'v9',c:'#60a5fa',w:1.8},
-      {k:'eq11',n:'★ v11-Clean',c:'#22c55e',w:2.4},
-      {k:'eq11a',n:'🔥 v11-Agg',c:'#f59e0b',w:2.2}
+      {k:'eq5',dk:'dd5',n:'v5',c:'#94a3b8',w:1.1,dash:[3,3]},
+      {k:'eq7',dk:'dd7',n:'v7',c:'#f97316',w:1.4},
+      {k:'eq8',dk:'dd8',n:'v8',c:'#a855f7',w:1.4},
+      {k:'eq9',dk:'dd9',n:'v9',c:'#60a5fa',w:1.8},
+      {k:'eq11',dk:'dd11',n:'★ v11-Clean',c:'#22c55e',w:2.4},
+      {k:'eq11a',dk:'dd11a',n:'🔥 v11-Agg',c:'#f59e0b',w:2.2}
     ];
-    const lMin=-0.35,lMax=4.55,Y1=v=>pT+(1-(Math.log10(Math.max(v,0.3))-lMin)/(lMax-lMin))*pH;
-    // Red post-dev shading
-    if(cutI>0){
+    // Rebase equity & recompute drawdown inside [i0, i1]
+    const winEq={},winDd={};let eMin=Infinity,eMax=-Infinity,dMin=-35;
+    sers.forEach(s=>{
+      const a=H[s.k],b=a[i0]||1,eq=[],dd=[];let pk=0;
+      for(let i=i0;i<=i1;i++){const v=(a[i]||b)/b;eq.push(v);if(v>pk)pk=v;const d=(v/pk-1)*100;dd.push(d);if(v<eMin)eMin=v;if(v>eMax)eMax=v;if(d<dMin)dMin=d}
+      winEq[s.k]=eq;winDd[s.k]=dd;
+    });
+    const useLog=eMax/Math.max(eMin,0.1)>=3.0;
+    let Y1;
+    if(useLog){
+      const lMin=Math.log10(Math.max(eMin*0.85,0.1)),lMax=Math.log10(Math.max(eMax*1.15,1.2));
+      Y1=v=>pT+(1-(Math.log10(Math.max(v,0.1))-lMin)/(lMax-lMin||1))*pH;
+      x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';
+      for(let e=-1;e<=5;e++){const val=Math.pow(10,e);if(e>=lMin&&e<=lMax){const y=Y1(val);x.strokeStyle=grid;x.lineWidth=.8;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillStyle=mute;x.fillText(val>=1?val.toLocaleString()+'×':val.toFixed(1)+'×',L-6,y)}}
+    } else {
+      const pad=(eMax-eMin||0.2)*0.1,lo=Math.max(0.05,eMin-pad),hi=eMax+pad;
+      Y1=v=>pT+(1-(v-lo)/(hi-lo||1))*pH;
+      x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';
+      vcTicks(lo,hi).forEach(v=>{const y=Y1(v);x.strokeStyle=grid;x.lineWidth=.8;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillStyle=mute;const pct=(v-1)*100;x.fillText((pct>=0?'+':'')+pct.toFixed(0)+'%',L-6,y)});
+    }
+    if(cutI>i0&&cutI<=i1){
       x.fillStyle='rgba(239,68,68,.06)';x.fillRect(X(cutI),pT,w-R-X(cutI),pH);x.fillRect(X(cutI),dT,w-R-X(cutI),dH);
       x.strokeStyle='rgba(239,68,68,.55)';x.setLineDash([4,4]);x.lineWidth=1;
       x.beginPath();x.moveTo(X(cutI),pT);x.lineTo(X(cutI),dT+dH);x.stroke();x.setLineDash([]);
     }
-    // Grid lines log10
-    x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';
-    [0,1,2,3,4].forEach(e=>{
-      const y=pT+(1-(e-lMin)/(lMax-lMin))*pH;
-      x.strokeStyle=grid;x.lineWidth=.8;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();
-      x.fillStyle=mute;x.fillText(Math.pow(10,e).toLocaleString()+'×',L-6,y);
-    });
-    // Strip headers
     x.textAlign='left';x.textBaseline='top';x.font=`600 11px ${F}`;x.fillStyle=ink2;
-    x.fillText('對數淨值倍數（v5 ~ v11-Agg，微台 1pt 實單引擎同尺）',L+6,pT+2);
-    x.fillText('水下回撤 MDD（%）— 綠線 −22.1% / 橘線 −29.2% / 灰虛線 −30% 上限',L+6,dT+2);
-    // Draw equity curves + collect right labels
+    x.fillText(`淨值倍數（${H.d[i0]} 歸 1×・${useLog?'對數軸':'線性軸'}，微台 1pt 實單引擎）`,L+6,pT+2);
+    x.fillText(`選定區間水下回撤 DD（%）— ${H.d[i0]} ～ ${H.d[i1]}`,L+6,dT+2);
     const rLabs=[];
     sers.forEach(s=>{
-      const arr=H[s.k];x.strokeStyle=s.c;x.lineWidth=s.w;if(s.dash)x.setLineDash(s.dash);
-      x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y1(arr[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
-      const lv=arr[n-1];rLabs.push({y:Y1(lv),c:s.c,t:`${s.n.replace('★ ','').replace('🔥 ','')} ${lv>=1000?Math.round(lv).toLocaleString():lv.toFixed(0)}×`,b:s.k.startsWith('eq11')});
+      const arr=winEq[s.k];x.strokeStyle=s.c;x.lineWidth=s.w;if(s.dash)x.setLineDash(s.dash);
+      x.beginPath();for(let q=0;q<arr.length;q++){const px=X(i0+q),py=Y1(arr[q]);q?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+      const lv=arr[arr.length-1],txt=lv>=10?(lv>=1000?Math.round(lv).toLocaleString()+'×':lv.toFixed(0)+'×'):(((lv-1)*100>=0?'+':'')+((lv-1)*100).toFixed(1)+'%');
+      rLabs.push({y:Y1(lv),c:s.c,t:`${s.n.replace('★ ','').replace('🔥 ','')} ${txt}`,b:s.k.startsWith('eq11')});
     });
     rLabs.sort((a,b)=>a.y-b.y);
     for(let i=1;i<rLabs.length;i++)if(rLabs[i].y-rLabs[i-1].y<13)rLabs[i].y=rLabs[i-1].y+13;
     x.textAlign='left';x.textBaseline='middle';
-    rLabs.forEach(lb=>{x.font=`${lb.b?'700':'500'} 10.5px ${FM}`;x.fillStyle=lb.c;x.fillText(lb.t,w-R+6,lb.y)});
+    rLabs.forEach(lb=>{x.font=`${lb.b?'700':'500'} 10.5px ${FM}`;x.fillStyle=lb.c;x.fillText(lb.t,w-R+6,Math.min(pT+pH-4,Math.max(pT+6,lb.y)))});
 
-    // Bottom: Drawdown
-    const dMin=-85,Y2=v=>dT+(Math.max(v,dMin)/dMin)*dH;
+    const ddLo=Math.max(-90,Math.min(-35,Math.floor(dMin/10)*10-5)),Y2=v=>dT+(Math.max(v,ddLo)/ddLo)*dH;
     x.textAlign='right';x.font=`10px ${FM}`;
-    [0,-20,-30,-50,-80].forEach(v=>{
+    [0,-10,-20,-30,-50,-80].filter(v=>v>=ddLo).forEach(v=>{
       const y=Y2(v);x.strokeStyle=v===-30?'rgba(245,158,11,.55)':grid;x.lineWidth=v===-30?1:.7;
       if(v===-30)x.setLineDash([4,3]);x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.setLineDash([]);
       x.fillStyle=v===-30?'#f59e0b':mute;x.fillText(v+'%',L-6,y);
     });
-    [['dd5','#94a3b8',1,[3,3]],['dd7','#f97316',1.2,null],['dd9','#60a5fa',1.4,null],['dd11a','#f59e0b',1.7,null],['dd11','#22c55e',2.1,null]].forEach(([k,c,lw,ds])=>{
-      const arr=H[k];x.strokeStyle=c;x.lineWidth=lw;if(ds)x.setLineDash(ds);
-      x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y2(arr[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+    [['eq5','#94a3b8',1,[3,3]],['eq7','#f97316',1.2,null],['eq9','#60a5fa',1.4,null],['eq11a','#f59e0b',1.7,null],['eq11','#22c55e',2.1,null]].forEach(([k,c,lw,ds])=>{
+      const arr=winDd[k];x.strokeStyle=c;x.lineWidth=lw;if(ds)x.setLineDash(ds);
+      x.beginPath();for(let q=0;q<arr.length;q++){const px=X(i0+q),py=Y2(arr[q]);q?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
     });
-    // X year labels
     x.textAlign='center';x.textBaseline='top';x.font=`10.5px ${FM}`;x.fillStyle=mute;
-    let ly='';for(let i=0;i<n;i++){const yr=H.d[i].slice(0,4);if(yr!==ly){ly=yr;x.fillText(yr,X(i),dT+dH+6)}}
-    // Hover HUD
-    const j=V11H!=null?V11H:n-1;
-    if(V11H!=null){
+    const step=Math.max(1,Math.floor((n-1)/Math.min(7,Math.max(2,Math.floor(pw/95)))));
+    for(let i=i0;i<=i1;i+=step){const dt=H.d[i];x.fillText(n>400?dt.slice(0,7):dt.slice(2),X(i),dT+dH+6)}
+    if(V11DR&&Math.abs(V11DR[1]-V11DR[0])>=2){
+      const xa=Math.min(X(V11DR[0]),X(V11DR[1])),xb=Math.max(X(V11DR[0]),X(V11DR[1]));
+      x.fillStyle='rgba(56,189,248,.16)';x.fillRect(xa,pT,xb-xa,dT+dH-pT);
+    }
+    const j=V11H!=null&&V11H>=i0&&V11H<=i1?V11H:i1,q=j-i0;
+    const fmtE=v=>v>=10?v.toFixed(1)+'×':(((v-1)*100>=0?'+':'')+((v-1)*100).toFixed(1)+'%');
+    if(V11H!=null&&V11H>=i0&&V11H<=i1){
       const cx=X(j);x.strokeStyle=ink;x.globalAlpha=.35;x.lineWidth=1;x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,dT+dH);x.stroke();x.globalAlpha=1;
       const l1=`${H.d[j]}${H.d[j]>H.dev_end?'  (期末對帳)':''}`;
-      const l2=`★ v11-Clean  ${H.eq11[j].toLocaleString()}× (DD ${H.dd11[j]}%)   🔥 v11-Agg  ${H.eq11a[j].toLocaleString()}× (DD ${H.dd11a[j]}%)`;
-      const l3=`v9 ${H.eq9[j].toLocaleString()}× (${H.dd9[j]}%) · v8 ${H.eq8[j].toLocaleString()}× · v7 ${H.eq7[j].toLocaleString()}× (${H.dd7[j]}%)`;
+      const l2=`★ v11-Clean  ${fmtE(winEq.eq11[q])} (DD ${winDd.eq11[q].toFixed(1)}%)   🔥 v11-Agg  ${fmtE(winEq.eq11a[q])} (DD ${winDd.eq11a[q].toFixed(1)}%)`;
+      const l3=`v9 ${fmtE(winEq.eq9[q])} (${winDd.eq9[q].toFixed(1)}%) · v8 ${fmtE(winEq.eq8[q])} · v7 ${fmtE(winEq.eq7[q])} (${winDd.eq7[q].toFixed(1)}%)`;
       x.font=`600 11.5px ${FM}`;const cw=Math.max(x.measureText(l1).width,x.measureText(l2).width,x.measureText(l3).width)+24,ch=62;
       const bx=cx>L+pw*.55?Math.max(L+6,cx-cw-12):Math.min(w-R-cw-6,cx+12),by=pT+22;
       rrect(x,bx,by,cw,ch,7);x.fillStyle=lt?'rgba(244,243,238,.95)':'rgba(11,16,24,.94)';x.fill();
@@ -3580,10 +3899,10 @@ function v11Draw(){
       x.fillStyle=ink2;x.font=`11px ${FM}`;x.fillText(l3,bx+11,by+42);
     }
     const ro=$('#v11_ro');
-    if(ro)ro.innerHTML=`${H.d[j]}・<b style="color:#22c55e">v11-Clean ${H.eq11[j].toLocaleString()}× (${H.dd11[j]}%)</b>・<b style="color:#f59e0b">v11-Agg ${H.eq11a[j].toLocaleString()}× (${H.dd11a[j]}%)</b>・v9 ${H.eq9[j].toLocaleString()}× (${H.dd9[j]}%)`;
+    if(ro)ro.innerHTML=`${H.d[j]}（區間 ${H.d[i0]}～${H.d[i1]}）・<b style="color:#22c55e">v11-Clean ${fmtE(winEq.eq11[q])} (${winDd.eq11[q].toFixed(1)}%)</b>・<b style="color:#f59e0b">v11-Agg ${fmtE(winEq.eq11a[q])} (${winDd.eq11a[q].toFixed(1)}%)</b>・v9 ${fmtE(winEq.eq9[q])} (${winDd.eq9[q].toFixed(1)}%)`;
   } else if(V11T==='lev'){
     const pT=22,pH=h-50,yMin=-1.6,yMax=7.0,Y=v=>pT+(1-(v-yMin)/(yMax-yMin))*pH;
-    if(cutI>0){
+    if(cutI>i0&&cutI<=i1){
       x.fillStyle='rgba(239,68,68,.06)';x.fillRect(X(cutI),pT,w-R-X(cutI),pH);
       x.strokeStyle='rgba(239,68,68,.55)';x.setLineDash([4,4]);x.beginPath();x.moveTo(X(cutI),pT);x.lineTo(X(cutI),pT+pH);x.stroke();x.setLineDash([]);
     }
@@ -3592,22 +3911,24 @@ function v11Draw(){
       const y=Y(v);x.strokeStyle=v===0?mute:grid;x.lineWidth=v===0?1:.7;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();
       x.fillStyle=mute;x.fillText(v+'×',L-6,y);
     });
-    // v9 area + v11-Agg step + v5 20d avg dotted
-    x.fillStyle='rgba(96,165,250,.22)';x.beginPath();x.moveTo(X(0),Y(0));
-    for(let i=0;i<n;i++)x.lineTo(X(i),Y(H.l9[i]));x.lineTo(X(n-1),Y(0));x.closePath();x.fill();
-    x.strokeStyle='#60a5fa';x.lineWidth=1.2;x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y(H.l9[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
-    x.strokeStyle='#f59e0b';x.lineWidth=1.1;x.globalAlpha=.8;x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y(H.la[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.globalAlpha=1;
-    x.strokeStyle='#94a3b8';x.lineWidth=1;x.setLineDash([2,3]);x.beginPath();for(let i=0;i<n;i++){const px=X(i),py=Y(H.l5[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
-    // Frozen day short (-1x orange) & V2 night long (+1x purple)
-    x.strokeStyle='#f97316';x.lineWidth=2.0;H.f.forEach(i=>{const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(-1.1));x.stroke()});
-    x.strokeStyle='#c084fc';x.lineWidth=2.4;H.v2.forEach(i=>{const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(1.25));x.stroke()});
-    // Legend on plot + right edge
+    x.fillStyle='rgba(96,165,250,.22)';x.beginPath();x.moveTo(X(i0),Y(0));
+    for(let i=i0;i<=i1;i++)x.lineTo(X(i),Y(H.l9[i]));x.lineTo(X(i1),Y(0));x.closePath();x.fill();
+    x.strokeStyle='#60a5fa';x.lineWidth=1.2;x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(H.l9[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    x.strokeStyle='#f59e0b';x.lineWidth=1.1;x.globalAlpha=.8;x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(H.la[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.globalAlpha=1;
+    x.strokeStyle='#94a3b8';x.lineWidth=1;x.setLineDash([2,3]);x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(H.l5[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+    x.strokeStyle='#f97316';x.lineWidth=2.0;H.f.forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(-1.1));x.stroke()});
+    x.strokeStyle='#c084fc';x.lineWidth=2.4;H.v2.forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(1.25));x.stroke()});
     x.textAlign='left';x.textBaseline='top';x.font=`600 11px ${F}`;x.fillStyle=ink2;
-    x.fillText('每日實際槓桿：藍=v9(均1.72×) · 橘線=v11-Agg(均2.07×/上限6.5×) · 灰虛=v5均槓 · 橘柱=凍結日空(64天) · 紫柱=V2夜多(18晚)',L+6,pT+2);
+    x.fillText(`每日實際槓桿（${H.d[i0]}～${H.d[i1]}）：藍=v9 · 橘線=v11-Agg · 灰虛=v5 · 橘柱=凍結日空 · 紫柱=V2夜多`,L+6,pT+2);
     x.textAlign='center';x.textBaseline='top';x.font=`10.5px ${FM}`;x.fillStyle=mute;
-    let ly='';for(let i=0;i<n;i++){const yr=H.d[i].slice(0,4);if(yr!==ly){ly=yr;x.fillText(yr,X(i),pT+pH+6)}}
-    const fSet=new Set(H.f),v2Set=new Set(H.v2),j=V11H!=null?V11H:n-1;
-    if(V11H!=null){
+    const step=Math.max(1,Math.floor((n-1)/Math.min(7,Math.max(2,Math.floor(pw/95)))));
+    for(let i=i0;i<=i1;i+=step){const dt=H.d[i];x.fillText(n>400?dt.slice(0,7):dt.slice(2),X(i),pT+pH+6)}
+    if(V11DR&&Math.abs(V11DR[1]-V11DR[0])>=2){
+      const xa=Math.min(X(V11DR[0]),X(V11DR[1])),xb=Math.max(X(V11DR[0]),X(V11DR[1]));
+      x.fillStyle='rgba(56,189,248,.16)';x.fillRect(xa,pT,xb-xa,pH);
+    }
+    const fSet=new Set(H.f),v2Set=new Set(H.v2),j=V11H!=null&&V11H>=i0&&V11H<=i1?V11H:i1;
+    if(V11H!=null&&V11H>=i0&&V11H<=i1){
       const cx=X(j);x.strokeStyle=ink;x.globalAlpha=.35;x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,pT+pH);x.stroke();x.globalAlpha=1;
       const tag=(v2Set.has(j)?' · ▲ V2 夜多 +1×':'')+(fSet.has(j)?' · ▼ 凍結日空 −1×':'');
       const l1=`${H.d[j]}${tag}`,l2=`v9 ${H.l9[j].toFixed(2)}× · 🔥 v11-Agg ${H.la[j].toFixed(2)}× · v5(20d) ${H.l5[j].toFixed(2)}×`;

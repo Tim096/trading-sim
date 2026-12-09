@@ -2770,7 +2770,7 @@ function v10Box(V,activePreset){
  </div>`;
 }
 function v41Box(V){if(!V||V.error)return `<p class="sub u-m0">期貨現在槓桿還沒算(${esc((V&&V.error)||'integration.json 沒有 v41_presets')})</p>`;
- const P=V.presets||{},nm={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'★ v11 標準版',v11_agg:'🔥 v11 激進版'},f=x=>x==null?'—':(+x).toFixed(2)+'x',PS=['v4','v5','v6','v7','v8','v9','v10','v11','v11_agg'].filter(p=>P[p]&&!P[p].error);
+ const P=V.presets||{},nm={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版',v12:'★ v12 雙軌版'},f=x=>x==null?'—':(+x).toFixed(2)+'x',PS=['v4','v5','v6','v7','v8','v9','v10','v11','v11_agg','v12'].filter(p=>P[p]&&!P[p].error);
  const row=(l,k,n)=>`<tr><td>${l}</td>${PS.map(p=>`<td class="num r">${f((P[p]||{})[k])}</td>`).join('')}<td class="sub u-wsn">${n}</td></tr>`;
  return `<div class="tbl"><table><thead><tr><th>槓桿(訊號日 ${esc(V.as_of)})</th>${PS.map(p=>`<th class="r">${nm[p]}${p===V.active?' <span class="pill t-ok" style="font-size:10px">config 使用中</span>':''}</th>`).join('')}<th></th></tr></thead><tbody>
   ${row('今天 15:00 目標','next','今天收盤後的訊號、15:00 下單的槓桿(上限 ±6.5;負 = 空單)')}${row('昨天 15:00 目標','held','前一交易日 15:00 下的部位，持有到今天 15:00')}${row('未截上限','uncapped','訊號本身想開多少;超過 6.5 的部分被上限截掉')}${row('近 20 日平均','avg20','')}</tbody></table></div>
@@ -2801,7 +2801,7 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
   <div class="scards">${cards}</div>
   <h3 class="h2" style="font-size:14px;margin:6px 0 0">期貨版本</h3>
   ${v41Box(VP)}
-  <div class="row u-flex u-g8 u-aic u-fww"><span class="sub">切換期貨版本</span>${O.v41_presets.map(v=>`<button type="button" class="btn${v===O.v41_preset?' pri':''}" data-v41="${v}" aria-pressed="${v===O.v41_preset}">${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'★ v11 標準版',v11_agg:'🔥 v11 激進版 ×1.30'})[v]||v}</button>`).join('')}</div>
+  <div class="row u-flex u-g8 u-aic u-fww"><span class="sub">切換期貨版本</span>${O.v41_presets.map(v=>`<button type="button" class="btn${v===O.v41_preset?' pri':''}" data-v41="${v}" aria-pressed="${v===O.v41_preset}">${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'★ v12 雙軌版'})[v]||v}</button>`).join('')}</div>
    ${v11TraderBox(V11D,O.v41_preset)}
    ${v10Box(VP,O.v41_preset)}
    <p class="sub u-m0"><b>★ v11 標準版 / 🔥 v11 激進版 ×1.30</b> ＝ v9 多方底座（不動底層、NY+120 夜停）＋ <b>常駐凍結日盤空</b>（08:46→13:44）＋ <b>常駐 V2 紫▲夜盤多</b>（15:00→隔日 08:46，同日碰日空合併為單筆淨賣單）＋ <b>手動轉折空 v3</b>（溫度計 v3 首波紫▲平空＋無條件◆破冰關機＋N1 互斥鎖）。標準版全期年化 +253% / Sh 2.86 / MDD −22.1%；激進版 ×1.30 依期交所動態上限 6.5× 夾限，全期年化 +303% / Sh 2.78 / MDD −29.2%（嚴格壓在 −30% 內）。</p>
@@ -2821,7 +2821,7 @@ async function renderCapOpts(msg){let O;try{const r=await fetch('api/capital_opt
   const tsR=e.target.closest('button[data-ts-refresh]');
   if(tsR){try{const j=await opPost('api/turn_short',{refresh_fred:true,v9_lev:_baseV9Lev()});TS_LIVE=j.turn_short;renderCapOpts('已向 FRED 刷新 4 個總經燈號')}catch(err){renderCapOpts('❌ '+err.message)}return}
   const b=e.target.closest('button[data-obj],button[data-v41]');if(!b)return;
-  try{const j=await opPost('api/objective',{objective:b.dataset.obj||O.objective,v41_preset:b.dataset.v41||O.v41_preset});renderCapOpts(`已改成 ${O.options[j.objective].label}・期貨 ${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'★ v11 標準版',v11_agg:'🔥 v11 激進版 ×1.30'})[j.v41_preset]||j.v41_preset}`)}catch(err){renderCapOpts('❌ '+err.message)}}}
+  try{const j=await opPost('api/objective',{objective:b.dataset.obj||O.objective,v41_preset:b.dataset.v41||O.v41_preset});renderCapOpts(`已改成 ${O.options[j.objective].label}・期貨 ${({v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'★ v12 雙軌版'})[j.v41_preset]||j.v41_preset}`)}catch(err){renderCapOpts('❌ '+err.message)}}}
 // ---- 控制(臨時休市 / 紙上監看開關 / 重開機):serve.py /api/*,只有本機與 tailnet 進得來 ----
 async function opPost(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-CTS-Op':'1'},body:JSON.stringify(body)});
  const j=await r.json().catch(()=>({error:'HTTP '+r.status}));if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));return j}

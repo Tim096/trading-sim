@@ -3370,7 +3370,8 @@ async function thV3(){
     const rt=L2.retail||{},fg=L2.foreign||{};
     const rs=rt.score,fs=fg.score;
     const rCol=rs==null?'var(--mute)':rs>=84?C.warnT:rs<=16?C.bullT:'var(--ink2)';
-    const fCol=fs==null?'var(--mute)':fs<=16?C.iceT:fs>=84?C.warnT:'var(--ink2)';
+    const fCol=fs==null?'var(--mute)':fs<=16?C.bullT:fs>=84?C.warnT:'var(--ink2)';
+    const fLbl=fs==null?'—':fs<=16?'大幅賣超(洗盤)':fs<=35?'偏賣':fs>=84?'大幅買超':fs>=65?'偏買':'中性';
     const fmtS=(v,d)=>v==null?'—':sg(v,d);
     const staleTag=L2.stale&&L2.stale.length?`<span class="pill" style="margin-left:6px;background:color-mix(in srgb,${C.warn} 16%,transparent);color:${C.warnT};font-size:11px">資料落後：${L2.stale.join('、')}</span>`:'';
     const posTag=L2.active?`<span class="sub num" style="margin-left:8px;font-size:12px">底倉派 <b class="u-c-ink">${L2.pos_m2c!=null?L2.pos_m2c.toFixed(1)+'x':'—'}</b> · 高槓桿派 <b class="u-c-ink">${L2.pos_m1!=null?L2.pos_m1.toFixed(1)+'x':'—'}</b></span>`:'';
@@ -3384,13 +3385,13 @@ async function thV3(){
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;opacity:${L2.active?1:.72}">
         <div>
-          <div class="sub" style="font-size:11.5px">副尺 A・散戶槓桿熱度（0–100）</div>
+          <div class="sub" style="font-size:11.5px">副尺 A・散戶槓桿熱度（0冷–100熱）</div>
           <div class="num"><b style="color:${rCol}">${rs==null?'—':rs+' 分'}</b> <span style="color:${rCol};font-size:12px">${rt.state||'—'}</span></div>
           <div class="sub num" style="font-size:11px">融資 ${fmtS(rt.m20,1)}% · 正二 ${fmtS(rt.pos2_20,1)}% · 小微台 ${fmtS(rt.fut5,1)}%</div>
         </div>
         <div>
-          <div class="sub" style="font-size:11.5px">副尺 B・外資 20D 動向（0–100）</div>
-          <div class="num"><b style="color:${fCol}">${fs==null?'—':fs+' 分'}</b> <span style="color:${fCol};font-size:12px">${fg.state||'—'}</span></div>
+          <div class="sub" style="font-size:11.5px">副尺 B・外資 20D 買賣熱度（0連賣–100連買）</div>
+          <div class="num"><b style="color:${fCol}">${fs==null?'—':fs+' 分'}</b> <span style="color:${fCol};font-size:12px">${fLbl}</span></div>
           <div class="sub num" style="font-size:11px">20D 淨額 ${fmtS(fg.f20_adv,2)}x 日均額</div>
         </div>
       </div>
@@ -3463,7 +3464,7 @@ async function thV3(){
     <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);font-size:13px;color:var(--ink2);line-height:1.65">
       <b class="u-c-ink">第二層・順風油門雙副尺（0～100 分制；只在第一層順風期開啟，絕不砍破 1.0x 底倉）</b><br>
       ・<b>副尺 A（散戶槓桿熱度）</b>：融資 20D 增速 ＋ 正二 20D 淨申購率 ＋ 小微台 5D 多空比（1 小台＝5 微台等值合併），換算為 0～100 分熱度。<b>84 分以上</b>表示散戶全面過熱，高槓桿派（1.5x）先退回 1.0x；<b>16 分以下</b>表示浮額乾淨，底倉派可踩 1.5x。<br>
-      ・<b>副尺 B（外資 20D 動向）</b>：外資 20D 買賣超換算為 0～100 分（50 中性）。掉到 <b>16 分以下</b>且散戶熱度未過熱（≤ 84 分）時，代表順風中權值股遭外資砸出洗盤低點，底倉派可踩 1.5x；進入非順風期自動休眠不接刀。
+      ・<b>副尺 B（外資 20D 買賣熱度）</b>：外資近 20 日累計買賣超（佔日均額）換算為 0～100 分——<b>0 分＝外資大幅連賣（砸盤洗盤）、50 分＝中性、100 分＝外資大幅連買追高</b>。順風期掉到 <b>16 分以下</b>且散戶熱度未過熱（≤ 84 分）時，代表外資砸出權值股洗盤低點、底倉派可踩 1.5x；進入非順風期自動休眠不接刀。
     </div>
   </section>`;
   seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg);
@@ -3514,7 +3515,7 @@ function tv3Draw(){
   const YR=v=>yR1-Math.max(0,Math.min(100,v))/100*r3h;
   const zF=yF0+fwh/2;
   const rrect=(x,rx,ry,rw,rh,rr)=>{x.beginPath();x.moveTo(rx+rr,ry);x.arcTo(rx+rw,ry,rx+rw,ry+rh,rr);x.arcTo(rx+rw,ry+rh,rx,ry+rh,rr);x.arcTo(rx,ry+rh,rx,ry,rr);x.arcTo(rx,ry,rx+rw,ry,rr);x.closePath()};
-  const base=cvLayer('tv3v4',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof].join(),w,h,dpr,x=>{
+  const base=cvLayer('tv3v5',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof].join(),w,h,dpr,x=>{
     const bgCol=[C.bull,C.purp,C.red],bgA=lt?[.11,.13,.12]:[.10,.15,.13];
     for(let i=i0,s=i0;i<=i1;i++)if(i===i1||H.bg[i+1]!==H.bg[s]){
       x.globalAlpha=bgA[H.bg[s]];x.fillStyle=bgCol[H.bg[s]];
@@ -3711,9 +3712,9 @@ function tv3Draw(){
       x.globalAlpha=1;
       if(!m){x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';x.fillStyle=mute;x.fillText('100',L-8,YR(100));x.fillText('50',L-8,YR(50));x.fillText('0',L-8,YR(0))}
     }
-    // Track 5: 副尺 B — 外資 20D 動向（單色柱狀圖，以 50 分為中軸；順風 ≤16 分亮藍＝洗盤買點）
+    // Track 5: 副尺 B — 外資 20D 買賣熱度（單色柱狀圖，以 50 中性為中軸；向上=連買、向下=連賣，順風 ≤16 分亮綠＝洗盤踩 1.5x）
     if(fwh>0){
-      stripHead(yF0,'副尺 B・外資 20D 洗盤','以 50 為中軸；順風向下 ≤16 分（且散戶 ≤84）亮藍＝洗盤踩 1.5x');
+      stripHead(yF0,'副尺 B・外資 20D 買賣熱度','0=大幅連賣、50=中性、100=大幅連買；順風向下 ≤16（且散戶 ≤84）亮綠＝洗盤踩 1.5x');
       for(let i=i0;i<=i1;i++){
         const v=H.fws[i];if(v==null)continue;
         const twOn=(H.g[i]===0||H.g[i]===2),rHot=(H.r3s[i]!=null&&H.r3s[i]>=84);
@@ -3732,8 +3733,8 @@ function tv3Draw(){
       x.beginPath();x.moveTo(L,yWash);x.lineTo(w-R,yWash);x.stroke();x.setLineDash([]);x.globalAlpha=1;
       if(!m){
         x.font=`500 10px ${F}`;x.textAlign='left';x.textBaseline='middle';
-        x.fillStyle=mute;x.fillText('外資買超',w-R+6,yF0+fwh*.22);
-        x.fillStyle=C.bullT;x.fillText('≤16 洗盤',w-R+6,yWash);
+        x.fillStyle=mute;x.fillText('100 連買',w-R+6,yF0+fwh*.20);
+        x.fillStyle=C.bullT;x.fillText('≤16 連賣洗盤',w-R+6,yWash);
         x.font=`10.5px ${FM}`;x.textAlign='right';x.fillStyle=mute;x.fillText('50',L-8,zF);
       }
     }
@@ -3762,31 +3763,34 @@ function tv3Draw(){
     if(!m){
       const ev=tv3EvMap(TV3).get(j),gap20=(H.c[j]/H.m20[j]-1)*100,gap60=(H.c[j]/H.m60[j]-1)*100;
       const l1a=`${H.d[j]}  ${H.c[j].toLocaleString()}`,l1b=`${gn} · ${H.p1[j].toFixed(1)}x`;
-      const l2=`脆度 k ${H.k[j].toFixed(2)}（${H.mm[j].toFixed(1)}%）  寬度 B ${H.b[j].toFixed(1)}%  資金 ${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}`;
-      const l3=ev?`${ev.t}：${ev.hint}`:`月線 ${Math.round(H.m20[j]).toLocaleString()} (${gap20>=0?'+':''}${gap20.toFixed(1)}%) · 季線 ${Math.round(H.m60[j]).toLocaleString()} (${gap60>=0?'+':''}${gap60.toFixed(1)}%)`;
+      const l2=`k ${H.k[j].toFixed(2)}(${H.mm[j].toFixed(1)}%)  B ${H.b[j].toFixed(1)}%  資金 ${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}`;
+      const l3=ev?`${ev.t}：${ev.hint}`:`月 ${Math.round(H.m20[j]).toLocaleString()}(${gap20>=0?'+':''}${gap20.toFixed(1)}%) · 季 ${Math.round(H.m60[j]).toLocaleString()}(${gap60>=0?'+':''}${gap60.toFixed(1)}%)`;
       const hasL2j=r3h>0&&(H.r3s[j]!=null||H.fws[j]!=null);
       const twOn=(gid===0||gid===2);
       const rTxt=H.r3s[j]==null?'—':`${Math.round(H.r3s[j])}分`;
-      const fTxt=H.fws[j]==null?'—':`${Math.round(H.fws[j])}分`;
-      const l4=hasL2j?`二層油門：散戶熱度 ${rTxt} · 外資動向 ${fTxt}${twOn&&H.p2c?` · 底倉派 ${H.p2c[j].toFixed(1)}x`:'（休眠）'}`:'';
-      x.font=`600 12px ${FM}`;const w1=x.measureText(l1a).width+14+x.measureText(l1b).width;
-      x.font=`11.5px ${FM}`;const w2=x.measureText(l2).width,w4=l4?x.measureText(l4).width:0;
-      x.font=`11.5px ${F}`;const w3=x.measureText(l3).width;
-      const bwCard=Math.max(w1,w2,w3,w4)+26,bhCard=l4?84:66;
-      const onLeft=cx>(L+(w-L-R)*.56);
-      const bx=onLeft?Math.max(L+8,cx-bwCard-14):Math.min(w-R-bwCard-8,cx+14);
-      const by=pT+24;
+      const fv=H.fws[j],fTag=fv==null?'—':fv<=16?`連賣${Math.round(fv)}分`:fv>=84?`連買${Math.round(fv)}分`:`${Math.round(fv)}分`;
+      const l4=hasL2j?`散戶 ${rTxt} · 外資 ${fTag}${twOn&&H.p2c?` · 底倉派${H.p2c[j].toFixed(1)}x`:'(休眠)'}`:'';
+      x.font=`600 11.5px ${FM}`;const w1=x.measureText(l1a).width+12+x.measureText(l1b).width;
+      x.font=`11px ${FM}`;const w2=x.measureText(l2).width,w4=l4?x.measureText(l4).width:0;
+      x.font=`11px ${F}`;const w3=x.measureText(l3).width;
+      const bwCard=Math.max(w1,w2,w3,w4)+22,bhCard=l4?78:62;
+      // 永遠優先擺在滑鼠「左側」（已走過的歷史），絕不遮住右側後續走勢；只有貼到最左邊放不下才擺右側
+      const canLeft=(cx-bwCard-14)>=L+4;
+      const bx=canLeft?(cx-bwCard-14):Math.min(w-R-bwCard-6,cx+14);
+      // 垂直也自動閃開價格線（價格在上半部時字卡放下方、下半部放上方）
+      const pyCur=Y(H.c[j]),midY=(pT+pB)/2;
+      const by=pyCur<midY?Math.max(pT+22,pB-bhCard-8):(pT+22);
       rrect(x,bx,by,bwCard,bhCard,7);
-      x.fillStyle=lt?'rgba(244,243,238,.94)':'rgba(12,12,12,.92)';x.fill();
+      x.fillStyle=lt?'rgba(244,243,238,.92)':'rgba(12,12,12,.90)';x.fill();
       x.strokeStyle=css('--line')||'#333';x.lineWidth=1;x.stroke();
       rrect(x,bx,by,3.5,bhCard,2);x.fillStyle=gCol;x.fill();
       x.textAlign='left';x.textBaseline='top';
-      x.font=`600 12px ${FM}`;x.fillStyle=ink;x.fillText(l1a,bx+12,by+9);
-      const x1b=bx+12+x.measureText(l1a).width+10;
-      x.font=`600 12px ${F}`;x.fillStyle=gTxt;x.fillText(l1b,x1b,by+9);
-      x.font=`11.5px ${FM}`;x.fillStyle=ink2;x.fillText(l2,bx+12,by+28);
-      x.font=`${ev?'600':'400'} 11.5px ${F}`;x.fillStyle=ev?gTxt:mute;x.fillText(l3,bx+12,by+46);
-      if(l4){x.font=`11.5px ${FM}`;x.fillStyle=twOn?C.purpT:mute;x.fillText(l4,bx+12,by+64)}
+      x.font=`600 11.5px ${FM}`;x.fillStyle=ink;x.fillText(l1a,bx+10,by+8);
+      const x1b=bx+10+x.measureText(l1a).width+8;
+      x.font=`600 11.5px ${F}`;x.fillStyle=gTxt;x.fillText(l1b,x1b,by+8);
+      x.font=`11px ${FM}`;x.fillStyle=ink2;x.fillText(l2,bx+10,by+26);
+      x.font=`${ev?'600':'400'} 11px ${F}`;x.fillStyle=ev?gTxt:mute;x.fillText(l3,bx+10,by+43);
+      if(l4){x.font=`11px ${FM}`;x.fillStyle=twOn?C.purpT:mute;x.fillText(l4,bx+10,by+60)}
     }
   }
   if(TV3d&&TV3d[0]!==TV3d[1]){
@@ -3794,7 +3798,8 @@ function tv3Draw(){
     x.fillStyle=ink;x.globalAlpha=.12;x.fillRect(p,pT,q-p,yBot-pT);x.globalAlpha=1;
   }
   const ro=$('#tv3_ro');
-  const l2Ro=r3h>0&&(H.r3s[j]!=null||H.fws[j]!=null)?`・散戶 <b>${H.r3s[j]==null?'—':Math.round(H.r3s[j])+'分'}</b>・外資 <b>${H.fws[j]==null?'—':Math.round(H.fws[j])+'分'}</b>`:'';
+  const fRo=H.fws&&H.fws[j]!=null?(H.fws[j]<=16?`連賣${Math.round(H.fws[j])}分`:H.fws[j]>=84?`連買${Math.round(H.fws[j])}分`:`${Math.round(H.fws[j])}分`):'—';
+  const l2Ro=r3h>0&&(H.r3s[j]!=null||H.fws[j]!=null)?`・散戶 <b>${H.r3s[j]==null?'—':Math.round(H.r3s[j])+'分'}</b>・外資 <b>${fRo}</b>`:'';
   if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>${l2Ro}`;
 }
 addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw();if(curV==='trader'&&VC&&$('#fv_cv'))fvDraw()});

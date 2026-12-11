@@ -3362,8 +3362,39 @@ async function thV3(){
   const kCol=V.frag.k<=1?C.purpT:V.frag.k<=1.5?C.redT:V.frag.k<=2?C.warnT:C.bullT;
   const bCol=V.breadth.value<=25?C.coldT:V.breadth.value>=70?C.warnT:V.breadth.value>=50?C.bullT:'var(--ink2)';
   const mCol=V.trend.above20?C.bullT:C.redT;
-  const S=V.stats||{};
+  const S=V.stats||{},L2=V.layer2||null;
   const chip=(col,g)=>`<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${col};margin-right:${g||6}px;vertical-align:-1px"></i>`;
+  const l2Col=!L2?'var(--mute2)':L2.state==='boost'?C.bull:L2.state==='trim'?C.warn:L2.state==='normal'?C.ice:'var(--mute2)';
+  const l2Txt=!L2?'var(--mute)':L2.state==='boost'?C.bullT:L2.state==='trim'?C.warnT:L2.state==='normal'?C.iceT:'var(--mute)';
+  const l2Box=L2?(()=>{
+    const rt=L2.retail||{},fg=L2.foreign||{};
+    const rCol=rt.z==null?'var(--mute)':rt.z>1?C.warnT:rt.z<-1?C.bullT:'var(--ink2)';
+    const fCol=fg.z==null?'var(--mute)':fg.z<-1?C.iceT:fg.z>1?C.warnT:'var(--ink2)';
+    const fmtS=(v,d)=>v==null?'—':sg(v,d);
+    const staleTag=L2.stale&&L2.stale.length?`<span class="pill" style="margin-left:6px;background:color-mix(in srgb,${C.warn} 16%,transparent);color:${C.warnT};font-size:11px">資料落後：${L2.stale.join('、')}</span>`:'';
+    const posTag=L2.active?`<span class="sub num" style="margin-left:8px;font-size:12px">底倉派 <b class="u-c-ink">${L2.pos_m2c!=null?L2.pos_m2c.toFixed(1)+'x':'—'}</b> · 高槓桿派 <b class="u-c-ink">${L2.pos_m1!=null?L2.pos_m1.toFixed(1)+'x':'—'}</b></span>`:'';
+    return `<div style="margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--panel2);border-left:3px solid ${l2Col};display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center">
+      <div style="flex:1 1 260px;min-width:220px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <b style="font-size:13px;color:var(--ink)">第二層・順風油門</b>
+          <span class="pill" style="background:color-mix(in srgb,${l2Col} 16%,transparent);color:${l2Txt};font-weight:600;font-size:12px;padding:2px 9px">${L2.label}</span>${posTag}${staleTag}
+        </div>
+        <div class="sub" style="font-size:12.5px;margin-top:4px;line-height:1.5">${L2.say}</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;opacity:${L2.active?1:.72}">
+        <div>
+          <div class="sub" style="font-size:11.5px">副尺 A・散戶三大槓桿</div>
+          <div class="num"><b style="color:${rCol}">${rt.z==null?'—':sg(rt.z,2)+'σ'}</b> <span style="color:${rCol};font-size:12px">${rt.state||'—'}</span></div>
+          <div class="sub num" style="font-size:11px">融資 ${fmtS(rt.m20,1)}% · 正二 ${fmtS(rt.pos2_20,1)}% · 小微台 ${fmtS(rt.fut5,1)}%</div>
+        </div>
+        <div>
+          <div class="sub" style="font-size:11.5px">副尺 B・外資 20D 洗盤</div>
+          <div class="num"><b style="color:${fCol}">${fg.z==null?'—':sg(fg.z,2)+'σ'}</b> <span style="color:${fCol};font-size:12px">${fg.state||'—'}</span></div>
+          <div class="sub num" style="font-size:11px">20D 淨額 ${fmtS(fg.f20_adv,2)}x 日均額</div>
+        </div>
+      </div>
+    </div>`;
+  })():'';
   const guide=[
     {id:0,c:C.bull,t:C.bullT,p:'1.0x',desc:'活水順風（L ≥ 0）且槓桿安全（k > 1.5）。底倉抱牢；見 橙▼ 只降高倍槓桿。'},
     {id:2,c:C.cold,t:C.coldT,p:'1.0~1.5x',desc:'順風中寬度洗到 B ≤ 25% 且 k > 2.0。場內有錢、籌碼洗淨，最甜加碼點。'},
@@ -3401,6 +3432,7 @@ async function thV3(){
       </div>
     </div>
     <div class="sub" style="font-size:13px;margin-top:14px;line-height:1.7"><b class="u-c-ink u-fw5">怎麼會換檔</b>　${V.triggers.slice(0,2).join('・')}</div>
+    ${l2Box}
     <div class="between" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line2);align-items:center;gap:8px;flex-wrap:wrap">
       <div class="sub num" id="tv3_ro" style="min-height:20px"></div>
       <div class="seg" id="tv3_rg"></div>
@@ -3415,6 +3447,8 @@ async function thV3(){
       <span><b style="color:${C.purpT}">▲</b> 見骨平空</span>
       <span><b style="color:${C.iceT}">◆</b> 破冰翻多</span>
       <span><b style="color:${C.coldT}">▲</b> 順風洗冷</span>
+      <span><b style="color:${C.bullT}">▲</b> 二層踩1.5x</span>
+      <span><b style="color:${C.warnT}">●</b> 散戶過熱退1x</span>
       <span><b style="color:var(--th-fund)">◆</b> 國安基金</span>
       <span class="m-hide">滑過看當日操盤卡・拖曳放大・雙擊還原</span>
     </div>
@@ -3425,6 +3459,11 @@ async function thV3(){
       <div class="sub">自 ${V.hist.d[0].slice(0,7)} 起，加權不含息，盤後讀數配隔日收盤進場</div>
     </div>
     <div>${guide.map(grow).join('')}</div>
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);font-size:13px;color:var(--ink2);line-height:1.65">
+      <b class="u-c-ink">第二層・順風油門雙副尺（只在第一層順風期開啟，絕不砍破 1.0x 底倉）</b><br>
+      ・<b>副尺 A（散戶三大槓桿抽屜）</b>：融資 20D 增速 ＋ 正二 20D 淨申購率 ＋ 小微台 5D 多空比（1 小台＝5 微台等值合併），統一標準化 5 日均。高於 <b>+1.0σ</b> 表示散戶全面過熱，高槓桿派（1.5x）退回 1.0x；低於 <b>-1.0σ</b> 表示浮額乾淨，底倉派可踩 1.5x。<br>
+      ・<b>副尺 B（外資現貨 20D 洗盤）</b>：外資 20D 買賣超佔均額之標準分數 5 日均。低於 <b>-1.0σ</b> 且副尺 A 未過熱（≤ +1.0σ）時，代表順風中權值股遭外資砸出洗盤買點，底倉派可踩 1.5x；進入非順風期自動休眠不接刀。
+    </div>
   </section>`;
   seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg);
   const cv=$('#tv3_cv'),ix=e=>{const g=tv3Geo(),r=cv.getBoundingClientRect();return Math.max(g.i0,Math.min(g.i1,Math.round(g.i0+(e.clientX-r.left-g.L)/(g.w-g.L-g.R)*(g.i1-g.i0))))};
@@ -3436,9 +3475,10 @@ async function thV3(){
   tv3Draw();
 }
 function tv3Geo(){
-  const cv=$('#tv3_cv'),w=cv.clientWidth||900,m=w<600,h=m?440:590,n=TV3.hist.d.length;
+  const cv=$('#tv3_cv'),w=cv.clientWidth||900,m=w<600,hasL2=!!(TV3.hist&&TV3.hist.r3&&TV3.hist.fw);
+  const h=hasL2?(m?510:678):(m?440:590),n=TV3.hist.d.length;
   const k={'6m':125,'1y':250,'3y':750,'10y':2500}[TV3k],[i0,i1]=TV3r||[k?Math.max(0,n-k):0,n-1];
-  return {cv,w,h,m,L:m?8:58,R:m?8:112,i0,i1,kh:m?72:96,bh:m?48:62,qh:m?32:40,gap:20};
+  return {cv,w,h,m,L:m?8:58,R:m?8:112,i0,i1,kh:m?68:92,bh:m?46:58,qh:m?30:38,l2h:hasL2?(m?54:68):0,gap:20};
 }
 function tv3EvMap(V){
   if(V._evm)return V._evm;
@@ -3449,25 +3489,29 @@ function tv3EvMap(V){
   (EV.red||[]).forEach(i=>add(i,'red','▼ 斷頭','距追繳 ≤1.5 根，強制賣壓區空手'));
   (EV.green||[]).forEach(i=>add(i,'green','▲ 洗冷','順風中 B≤25% 且 k>2，黃金買點'));
   (EV.orange||[]).forEach(e=>add(e.i,'orange','▼ -5%','過熱自高點回跌 5%，降高倍槓桿'));
+  (EV.l2_boost||[]).forEach(i=>add(i,'l2b','▲ 二層踩1.5x','順風中散戶冷靜或外資洗盤(散戶不熱)，底倉派可踩 1.5x'));
+  (EV.l2_trim||[]).forEach(i=>add(i,'l2t','● 散戶過熱','散戶三大槓桿 >+1σ，1.5x 高槓桿退回 1.0x（不砍 1x 底倉）'));
   THNF.forEach(([dt])=>{if(dt>=H.d[0]){const s=H.d.findIndex(d=>d>=dt);if(s>=0)add(s,'nf','◆ 國安','國安基金進場護盤')}});
   return (V._evm=M);
 }
 function tv3Draw(){
   if(!TV3||!TV3.hist||!$('#tv3_cv'))return;
-  const H=TV3.hist,EV=TV3.events,g=tv3Geo(),{cv,w,h,m,L,R,i0,i1,kh,bh,qh,gap}=g,dpr=devicePixelRatio||1;
+  const H=TV3.hist,EV=TV3.events,g=tv3Geo(),{cv,w,h,m,L,R,i0,i1,kh,bh,qh,l2h,gap}=g,dpr=devicePixelRatio||1;
   const C=TV3C(),ink=css('--ink'),ink2=css('--ink2'),mute=css('--mute2'),line=css('--line2'),panel=css('--panel')||'#000',lt=thLight();
   const F='"IBM Plex Sans","LXGW WenKai TC","Microsoft JhengHei",sans-serif';
   const FM='"IBM Plex Mono","IBM Plex Sans","Microsoft JhengHei",monospace';
   const n=Math.max(1,i1-i0),X=i=>L+(i-i0)/n*(w-L-R),bw=(w-L-R)/n;
-  const pT=12,pB=h-22-qh-gap-bh-gap-kh-gap,yK0=pB+gap,yK1=yK0+kh,yB0=yK1+gap,yB1=yB0+bh,yQ0=yB1+gap,yQ1=yQ0+qh;
+  const l2Block=l2h?(l2h+gap):0;
+  const pT=12,pB=h-22-l2Block-qh-gap-bh-gap-kh-gap,yK0=pB+gap,yK1=yK0+kh,yB0=yK1+gap,yB1=yB0+bh,yQ0=yB1+gap,yQ1=yQ0+qh,yL0=yQ1+gap,yL1=yL0+l2h;
   let lo=Infinity,hi=-Infinity,qm=0.5;
   for(let i=i0;i<=i1;i++){lo=Math.min(lo,H.c[i]);hi=Math.max(hi,H.c[i]);qm=Math.max(qm,Math.abs(H.q[i]))}
   const a=Math.log(lo*.95),b=Math.log(hi*1.05),Y=v=>pB-(Math.log(v)-a)/(b-a)*(pB-pT);
   const kMax=3.5,YK=v=>yK1-Math.max(0,Math.min(kMax,v))/kMax*kh;
   const YB=v=>yB1-Math.max(0,Math.min(100,v))/100*bh;
   const zQ=yQ0+qh/2;
+  const zMax=2.6,YL=v=>yL1-(Math.max(-zMax,Math.min(zMax,v))+zMax)/(2*zMax)*l2h;
   const rrect=(x,rx,ry,rw,rh,rr)=>{x.beginPath();x.moveTo(rx+rr,ry);x.arcTo(rx+rw,ry,rx+rw,ry+rh,rr);x.arcTo(rx+rw,ry+rh,rx,ry+rh,rr);x.arcTo(rx,ry+rh,rx,ry,rr);x.arcTo(rx,ry,rx+rw,ry,rr);x.closePath()};
-  const base=cvLayer('tv3v2',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof].join(),w,h,dpr,x=>{
+  const base=cvLayer('tv3v3',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof].join(),w,h,dpr,x=>{
     const bgCol=[C.bull,C.purp,C.red],bgA=lt?[.11,.13,.12]:[.10,.15,.13];
     for(let i=i0,s=i0;i<=i1;i++)if(i===i1||H.bg[i+1]!==H.bg[s]){
       x.globalAlpha=bgA[H.bg[s]];x.fillStyle=bgCol[H.bg[s]];
@@ -3536,6 +3580,13 @@ function tv3Draw(){
     (EV.purple||[]).forEach(i=>tri(i,6,1,C.purp));
     (EV.green||[]).forEach(i=>tri(i,5.5,1,C.cold));
     (EV.breakice||[]).forEach(i=>dia(i,5.8,C.ice,-10));
+    if(n<=1200){
+      (EV.l2_boost||[]).forEach(i=>tri(i,4.2,1,C.bull));
+      (EV.l2_trim||[]).forEach(i=>{
+        if(i<i0||i>i1)return;const px=X(i),py=Y(H.c[i])-10;
+        x.beginPath();x.arc(px,py,3.5,0,Math.PI*2);x.fillStyle=C.warn;x.fill();x.strokeStyle=panel;x.lineWidth=1;x.stroke();
+      });
+    }
     const nfIdx=[];
     THNF.forEach(([dt])=>{
       if(dt<H.d[0])return;
@@ -3616,6 +3667,30 @@ function tv3Draw(){
       x.fillStyle=C.redT;x.fillText('− 逆風',w-R+6,yQ0+qh*.78);
       x.font=`10.5px ${FM}`;x.textAlign='right';x.fillStyle=mute;x.fillText('0',L-8,zQ);
     }
+    // Track 4: Layer 2 — 順風油門雙副尺（散戶三大槓桿抽屜 紫線 + 外資20D洗盤 藍線；非順風休眠淡灰）
+    if(l2h>0){
+      stripHead(yL0,'第二層・順風油門','紫=散戶三通道槓桿  藍=外資20D洗盤（非順風休眠）');
+      x.fillStyle=C.warn;x.globalAlpha=lt?.08:.10;x.fillRect(L,yL0,w-L-R,YL(1.0)-yL0);
+      x.fillStyle=C.bull;x.globalAlpha=lt?.08:.10;x.fillRect(L,YL(-1.0),w-L-R,yL1-YL(-1.0));
+      x.globalAlpha=1;
+      [[1.0,C.warnT,'+1σ 過熱退1x'],[0.0,mute,'0'],[-1.0,C.bullT,'-1σ 踩1.5x']].forEach(([lv,col,lbl])=>{
+        x.strokeStyle=col;x.globalAlpha=lv===0?.35:.65;x.lineWidth=.75;x.setLineDash(lv===0?[]:[3,3]);
+        x.beginPath();x.moveTo(L,YL(lv));x.lineTo(w-R,YL(lv));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+        if(!m&&lv!==0){x.font=`500 10px ${FM}`;x.textAlign='left';x.textBaseline='middle';x.fillStyle=col;x.fillText(lbl,w-R+6,YL(lv))}
+      });
+      const drawL2=(arr,colActive)=>{
+        // 先畫全線淡灰（休眠視覺），再疊畫順風期彩色段
+        x.strokeStyle=mute;x.globalAlpha=.32;x.lineWidth=1;x.beginPath();let st0=0;
+        for(let i=i0;i<=i1;i++){const v=arr[i];if(v==null){st0=0;continue}st0++?x.lineTo(X(i),YL(v)):x.moveTo(X(i),YL(v))}
+        x.stroke();
+        x.strokeStyle=colActive;x.globalAlpha=.95;x.lineWidth=1.55;x.beginPath();let st1=0;
+        for(let i=i0;i<=i1;i++){const v=arr[i],twOn=(H.g[i]===0||H.g[i]===2);if(v==null||!twOn){st1=0;continue}st1++?x.lineTo(X(i),YL(v)):x.moveTo(X(i),YL(v))}
+        x.stroke();x.globalAlpha=1;
+      };
+      drawL2(H.fw,C.ice);
+      drawL2(H.r3,C.purp);
+      if(!m){x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';x.fillStyle=mute;x.fillText('+2σ',L-8,YL(2));x.fillText('0',L-8,YL(0));x.fillText('-2σ',L-8,YL(-2))}
+    }
     // Date ticks
     x.fillStyle=mute;x.font=`11px ${FM}`;x.textAlign='center';x.textBaseline='top';
     const yr=n>520,step=yr?Math.ceil((+H.d[i1].slice(0,4)-+H.d[i0].slice(0,4)+1)/(m?6:14)):(n>300&&m?2:1);
@@ -3627,12 +3702,16 @@ function tv3Draw(){
   });
   const x=cvBlit(cv,base,h,dpr);
   const j=TV3h==null?i1:TV3h,gid=H.g[j],gn=TV3.gears[gid]?TV3.gears[gid].name:'',gCol=tv3GearCol(gid,C),gTxt=tv3GearTxt(gid,C);
+  const yBot=l2h>0?yL1:yQ1;
   // 滑鼠十字線、交點亮點與浮動操盤卡
   if(TV3h!=null){
     const cx=X(j);
     x.strokeStyle=ink;x.globalAlpha=.42;x.lineWidth=1;x.setLineDash([3,3]);
-    x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,yQ1);x.stroke();x.setLineDash([]);x.globalAlpha=1;
-    [[Y(H.c[j]),gCol],[YK(H.k[j]),H.k[j]<=1?C.purp:H.k[j]<=1.5?C.red:ink],[YB(H.b[j]),C.ice]].forEach(([py,col])=>{
+    x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,yBot);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+    const pts=[[Y(H.c[j]),gCol],[YK(H.k[j]),H.k[j]<=1?C.purp:H.k[j]<=1.5?C.red:ink],[YB(H.b[j]),C.ice]];
+    if(l2h>0&&H.r3[j]!=null)pts.push([YL(H.r3[j]),C.purp]);
+    if(l2h>0&&H.fw[j]!=null)pts.push([YL(H.fw[j]),C.ice]);
+    pts.forEach(([py,col])=>{
       x.beginPath();x.arc(cx,py,3.5,0,Math.PI*2);x.fillStyle=col;x.fill();x.strokeStyle=panel;x.lineWidth=1.4;x.stroke();
     });
     if(!m){
@@ -3640,10 +3719,13 @@ function tv3Draw(){
       const l1a=`${H.d[j]}  ${H.c[j].toLocaleString()}`,l1b=`${gn} · ${H.p1[j].toFixed(1)}x`;
       const l2=`脆度 k ${H.k[j].toFixed(2)}（${H.mm[j].toFixed(1)}%）  寬度 B ${H.b[j].toFixed(1)}%  資金 ${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}`;
       const l3=ev?`${ev.t}：${ev.hint}`:`月線 ${Math.round(H.m20[j]).toLocaleString()} (${gap20>=0?'+':''}${gap20.toFixed(1)}%) · 季線 ${Math.round(H.m60[j]).toLocaleString()} (${gap60>=0?'+':''}${gap60.toFixed(1)}%)`;
+      const hasL2j=l2h>0&&(H.r3[j]!=null||H.fw[j]!=null);
+      const twOn=(gid===0||gid===2);
+      const l4=hasL2j?`二層油門：散戶槓桿 ${H.r3[j]==null?'—':(H.r3[j]>0?'+':'')+H.r3[j].toFixed(2)+'σ'} · 外資20D ${H.fw[j]==null?'—':(H.fw[j]>0?'+':'')+H.fw[j].toFixed(2)+'σ'}${twOn&&H.p2c?` · 底倉派 ${H.p2c[j].toFixed(1)}x`:'（休眠）'}`:'';
       x.font=`600 12px ${FM}`;const w1=x.measureText(l1a).width+14+x.measureText(l1b).width;
-      x.font=`11.5px ${FM}`;const w2=x.measureText(l2).width;
+      x.font=`11.5px ${FM}`;const w2=x.measureText(l2).width,w4=l4?x.measureText(l4).width:0;
       x.font=`11.5px ${F}`;const w3=x.measureText(l3).width;
-      const bwCard=Math.max(w1,w2,w3)+26,bhCard=66;
+      const bwCard=Math.max(w1,w2,w3,w4)+26,bhCard=l4?84:66;
       const onLeft=cx>(L+(w-L-R)*.56);
       const bx=onLeft?Math.max(L+8,cx-bwCard-14):Math.min(w-R-bwCard-8,cx+14);
       const by=pT+24;
@@ -3657,14 +3739,16 @@ function tv3Draw(){
       x.font=`600 12px ${F}`;x.fillStyle=gTxt;x.fillText(l1b,x1b,by+9);
       x.font=`11.5px ${FM}`;x.fillStyle=ink2;x.fillText(l2,bx+12,by+28);
       x.font=`${ev?'600':'400'} 11.5px ${F}`;x.fillStyle=ev?gTxt:mute;x.fillText(l3,bx+12,by+46);
+      if(l4){x.font=`11.5px ${FM}`;x.fillStyle=twOn?C.purpT:mute;x.fillText(l4,bx+12,by+64)}
     }
   }
   if(TV3d&&TV3d[0]!==TV3d[1]){
     const p=Math.min(X(TV3d[0]),X(TV3d[1])),q=Math.max(X(TV3d[0]),X(TV3d[1]));
-    x.fillStyle=ink;x.globalAlpha=.12;x.fillRect(p,pT,q-p,yQ1-pT);x.globalAlpha=1;
+    x.fillStyle=ink;x.globalAlpha=.12;x.fillRect(p,pT,q-p,yBot-pT);x.globalAlpha=1;
   }
   const ro=$('#tv3_ro');
-  if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>`;
+  const l2Ro=l2h>0&&(H.r3[j]!=null||H.fw[j]!=null)?`・散戶 <b>${H.r3[j]==null?'—':(H.r3[j]>0?'+':'')+H.r3[j].toFixed(2)+'σ'}</b>・外資 <b>${H.fw[j]==null?'—':(H.fw[j]>0?'+':'')+H.fw[j].toFixed(2)+'σ'}</b>`:'';
+  if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>${l2Ro}`;
 }
 addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw();if(curV==='trader'&&VC&&$('#fv_cv'))fvDraw()});
 

@@ -3322,7 +3322,7 @@ $('#v-hub').addEventListener('click',async e=>{const b=e.target.closest('button[
   renderOps(m)}catch(err){renderOps('❌ '+err.message)}});
 
 // ---- 盤勢溫度計 v3（Clean V3-Razor：data/thermo_v3.json，每晚 21:00 由 thermo_v3.py 產生）----
-let TV3=null,TV3k='1y',TV3h=null,TV3r=null,TV3d=null,TEopen=false;
+let TV3=null,TV3k='1y',TV3h=null,TV3r=null,TV3d=null,TV3sub=false,TEopen=false;
 const TV3RG=[['6m','近 6 月'],['1y','近 1 年'],['3y','近 3 年'],['10y','近 10 年'],['all','2007 起']];
 const TV3C=()=>({
   bull:css('--te-1')||'#2e9d6b', bullT:css('--te-t1')||'#2e9d6b',
@@ -3345,16 +3345,18 @@ async function thV3(){
   }
   const V=TV3,C=TV3C(),sg=(v,d)=>(v>0?'+':'')+v.toFixed(d),md=s=>+s.slice(5,7)+'/'+ +s.slice(8,10);
   const gc=tv3GearCol(V.gear_id,C),gt=tv3GearTxt(V.gear_id,C);
-  const posLbl=V.pos_pro!==V.pos_1x?`底倉 ${V.pos_1x.toFixed(1)}x（Pro ${V.pos_pro.toFixed(1)}x）`:`建議底倉 ${V.pos_1x.toFixed(1)}x`;
+  const B=V.bear||null,bearOn=!!(B&&B.active&&B.pos<0);
+  const posLbl=bearOn?`底倉 0.0x · 空方 ${B.pos.toFixed(1)}x`:V.pos_pro!==V.pos_1x?`底倉 ${V.pos_1x.toFixed(1)}x（Pro ${V.pos_pro.toFixed(1)}x）`:`建議底倉 ${V.pos_1x.toFixed(1)}x`;
   const oBadge=V.orange&&V.orange.active?`<span class="pill" style="margin-left:8px;background:color-mix(in srgb,${C.warn} 16%,transparent);color:${C.warnT};font-weight:500">橙▼ 警戒中 · 距高點 ${V.orange.dd_pct.toFixed(1)}%</span>`:'';
   const botActive=V.gear_id>=5;
   const botLbl=V.gear_id===5?'斷頭見骨':V.gear_id===7?'紫後站月線':'紫後月線下';
+  const defPos=id=>(V.gear_id===id&&bearOn)?`${B.pos.toFixed(1)}x`:'0.0x';
   const tiles=[
     {id:0,n:'順風常態',p:'1.0x',on:V.gear_id===0,c:C.bull},
     {id:2,n:'順風洗冷',p:'1.5x',on:V.gear_id===2,c:C.cold},
     {id:1,n:'紫後破冰',p:'1.0x',on:V.gear_id===1,c:C.ice},
-    {id:3,n:'逆風防守',p:'0.0x',on:V.gear_id===3,c:C.red},
-    {id:4,n:'斷頭引爆',p:'0.0x',on:V.gear_id===4,c:C.red},
+    {id:3,n:'逆風防守',p:defPos(3),on:V.gear_id===3,c:C.red},
+    {id:4,n:'斷頭引爆',p:defPos(4),on:V.gear_id===4,c:C.red},
     {id:6,n:botActive?botLbl:'見骨築底',p:V.gear_id===7?'0.5x':botActive?'0.0x':'0~0.5x',on:botActive,c:V.gear_id===7?C.cold:C.purp},
   ];
   const tileH=t=>`<span style="padding:8px 6px;border-radius:7px;text-align:center;line-height:1.3;${t.on?`background:${t.c};color:#fff;font-weight:600`:'background:var(--panel2);color:var(--mute)'}"><div style="font-size:13px">${t.n}</div><div class="num" style="font-size:11px;opacity:${t.on?.92:.72}">${t.p}</div></span>`;
@@ -3366,20 +3368,66 @@ async function thV3(){
   const chip=(col,g)=>`<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${col};margin-right:${g||6}px;vertical-align:-1px"></i>`;
   const l2Col=!L2?'var(--mute2)':L2.state==='boost'?C.bull:L2.state==='trim'?C.warn:L2.state==='normal'?C.ice:'var(--mute2)';
   const l2Txt=!L2?'var(--mute)':L2.state==='boost'?C.bullT:L2.state==='trim'?C.warnT:L2.state==='normal'?C.iceT:'var(--mute)';
-  const l2Box=L2?(()=>{
+  const l2Box=(()=>{
+    const fmtS=(v,d)=>v==null?'—':sg(v,d);
+    const vr=B&&B.vr||{},fx=B&&B.fx||{};
+    const bTip=`VR ${vr.value==null?'—':vr.value.toFixed(2)} (${vr.state||'—'}) · USD/TWD ${fx.value==null?'—':fx.value.toFixed(2)} (${fx.ret20==null?'—':fmtS(fx.ret20,1)+'%'})`;
+    // 狀態 C：見骨與紫後築底區（gid 5/6/7）→ 壓縮為極薄一行紫色鎖定條，不佔版面
+    if(V.gear_id>=5&&B){
+      return `<div style="margin-top:10px;padding:8px 14px;border-radius:8px;background:var(--panel2);border-left:3px solid ${C.purp};display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <b style="font-size:13px;color:var(--ink)">第二層鎖定</b>
+          <span class="pill" style="background:color-mix(in srgb,${C.purp} 16%,transparent);color:${C.purpT};font-weight:600;font-size:12px;padding:2px 9px">${B.label}</span>
+          <span class="sub" style="font-size:12.5px">${B.say}</span>
+        </div>
+        <div class="sub num" style="font-size:11.5px;opacity:.78" title="僅供參考，紫後築底期第二層強制鎖死">VR ${vr.value==null?'—':vr.value.toFixed(2)} · 匯率 ${fx.value==null?'—':fx.value.toFixed(2)} (${fx.ret20==null?'—':fmtS(fx.ret20,1)+'%'})</div>
+      </div>`;
+    }
+    // 狀態 B：逆風防守 / 斷頭引爆區（gid 3/4）→ 原位切換為「第二層・逆風空方開關」
+    if((V.gear_id===3||V.gear_id===4)&&B){
+      const bCol=B.state==='short_vr'?C.red:B.state==='short_fx'?C.warn:B.state==='conv_exit'?C.ice:'var(--mute2)';
+      const bTxt=B.state==='short_vr'?C.redT:B.state==='short_fx'?C.warnT:B.state==='conv_exit'?C.iceT:'var(--mute)';
+      const vrCol=vr.value==null?'var(--mute)':vr.value>1.05?C.redT:vr.conv?C.iceT:vr.value>1.00?C.warnT:'var(--ink2)';
+      const fxCol=fx.value==null?'var(--mute)':(fx.above60&&fx.ret20>1)?C.warnT:fx.above60?'var(--ink2)':C.bullT;
+      const staleB=B.stale&&B.stale.length?`<span class="pill" style="margin-left:6px;background:color-mix(in srgb,${C.warn} 16%,transparent);color:${C.warnT};font-size:11px">資料落後：${B.stale.join('、')}</span>`:'';
+      return `<div style="margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--panel2);border-left:3px solid ${bCol};display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center">
+        <div style="flex:1 1 260px;min-width:220px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <b style="font-size:13px;color:var(--ink)">第二層・逆風空方開關</b>
+            <span class="pill num" style="background:color-mix(in srgb,${bCol} 16%,transparent);color:${bTxt};font-weight:600;font-size:12px;padding:2px 9px">${B.label}</span>
+            <span class="pill" style="background:var(--panel);color:var(--mute);font-size:11px;padding:1px 7px" title="第一層非順風，順風油門自動休眠">順風油門：休眠</span>${staleB}
+          </div>
+          <div class="sub" style="font-size:12.5px;margin-top:4px;line-height:1.5">${B.say}</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px">
+          <div>
+            <div class="sub" style="font-size:11.5px">副尺 A・美股恐慌比（VIX / VIX3M）</div>
+            <div class="num"><b style="color:${vrCol}">${vr.value==null?'—':vr.value.toFixed(2)}</b> <span style="color:${vrCol};font-size:12px">${vr.state||'—'}</span></div>
+            <div class="sub num" style="font-size:11px">5D均 ${vr.ma5==null?'—':vr.ma5.toFixed(2)} · 門檻 &gt;1.05 重空${vr.asof?' · '+md(vr.asof):''}</div>
+          </div>
+          <div>
+            <div class="sub" style="font-size:11.5px">副尺 B・臺銀資金匯出（USD/TWD）</div>
+            <div class="num"><b style="color:${fxCol}">${fx.value==null?'—':fx.value.toFixed(2)}</b> <span style="color:${fxCol};font-size:12px">${fx.state||'—'}</span></div>
+            <div class="sub num" style="font-size:11px">20D ${fmtS(fx.ret20,1)}% · 季線 ${fx.ma60==null?'—':fx.ma60.toFixed(2)}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+    // 狀態 A：多頭順風區（gid 0/1/2）→ 顯示原本「第二層・順風油門」，右上角極簡附空方開關待機膠囊
+    if(!L2)return '';
     const rt=L2.retail||{},fg=L2.foreign||{};
     const rs=rt.score,fs=fg.score;
     const rCol=rs==null?'var(--mute)':rs>=84?C.warnT:rs<=16?C.bullT:'var(--ink2)';
     const fCol=fs==null?'var(--mute)':fs<=16?C.bullT:fs>=84?C.warnT:'var(--ink2)';
     const fLbl=fs==null?'—':fs<=16?'大幅賣超(洗盤)':fs<=35?'偏賣':fs>=84?'大幅買超':fs>=65?'偏買':'中性';
-    const fmtS=(v,d)=>v==null?'—':sg(v,d);
     const staleTag=L2.stale&&L2.stale.length?`<span class="pill" style="margin-left:6px;background:color-mix(in srgb,${C.warn} 16%,transparent);color:${C.warnT};font-size:11px">資料落後：${L2.stale.join('、')}</span>`:'';
     const posTag=L2.active?`<span class="sub num" style="margin-left:8px;font-size:12px">底倉派 <b class="u-c-ink">${L2.pos_m2c!=null?L2.pos_m2c.toFixed(1)+'x':'—'}</b> · 高槓桿派 <b class="u-c-ink">${L2.pos_m1!=null?L2.pos_m1.toFixed(1)+'x':'—'}</b></span>`:'';
+    const bearPill=B?`<span class="pill" style="background:var(--panel);color:var(--mute);font-size:11px;padding:1px 7px" title="${bTip}">空方開關：待機</span>`:'';
     return `<div style="margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--panel2);border-left:3px solid ${l2Col};display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center">
       <div style="flex:1 1 260px;min-width:220px">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <b style="font-size:13px;color:var(--ink)">第二層・順風油門</b>
-          <span class="pill" style="background:color-mix(in srgb,${l2Col} 16%,transparent);color:${l2Txt};font-weight:600;font-size:12px;padding:2px 9px">${L2.label}</span>${posTag}${staleTag}
+          <span class="pill" style="background:color-mix(in srgb,${l2Col} 16%,transparent);color:${l2Txt};font-weight:600;font-size:12px;padding:2px 9px">${L2.label}</span>${bearPill}${posTag}${staleTag}
         </div>
         <div class="sub" style="font-size:12.5px;margin-top:4px;line-height:1.5">${L2.say}</div>
       </div>
@@ -3396,7 +3444,7 @@ async function thV3(){
         </div>
       </div>
     </div>`;
-  })():'';
+  })();
   const guide=[
     {id:0,c:C.bull,t:C.bullT,p:'1.0x',desc:'活水順風（L ≥ 0）且槓桿安全（k > 1.5）。底倉抱牢；見 橙▼ 只降高倍槓桿。'},
     {id:2,c:C.cold,t:C.coldT,p:'1.0~1.5x',desc:'順風中寬度洗到 B ≤ 25% 且 k > 2.0。場內有錢、籌碼洗淨，最甜加碼點。'},
@@ -3437,37 +3485,45 @@ async function thV3(){
     ${l2Box}
     <div class="between" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line2);align-items:center;gap:8px;flex-wrap:wrap">
       <div class="sub num" id="tv3_ro" style="min-height:20px"></div>
-      <div class="seg" id="tv3_rg"></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="tv3_sub_btn" style="padding:3px 9px;font-size:12px">${TV3sub?'收合副尺 ▴':'詳細副尺 ▾'}</button>
+        <div class="seg" id="tv3_rg"></div>
+      </div>
     </div>
     <canvas id="tv3_cv" style="width:100%;display:block;margin-top:8px;touch-action:pan-y;cursor:crosshair"></canvas>
     <div class="sub" style="font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px">
-      <span>${chip(C.bull,4)}多頭區</span>
+      <span>${chip(C.bull,4)}多頭</span>
       <span>${chip(C.purp,4)}紫後築底</span>
-      <span>${chip(C.red,4)}逆風 / 斷頭防守</span>
-      <span><b style="color:${C.warnT}">▼</b> 過熱跌5%</span>
-      <span><b style="color:${C.redT}">▼</b> 斷頭引爆</span>
+      <span>${chip(C.red,4)}逆風防守</span>
+      <span><b style="color:${C.warnT}">▼</b> -5%警戒</span>
+      <span><b style="color:${C.redT}">▼</b> 斷頭 / 空-1x</span>
       <span><b style="color:${C.purpT}">▲</b> 見骨平空</span>
-      <span><b style="color:${C.iceT}">◆</b> 破冰翻多</span>
-      <span><b style="color:${C.coldT}">▲</b> 順風洗冷</span>
-      <span><b style="color:${C.bullT}">▲</b> 二層踩1.5x</span>
-      <span><b style="color:${C.warnT}">●</b> 散戶過熱退1x</span>
-      <span><b style="color:var(--th-fund)">◆</b> 國安基金</span>
-      <span class="m-hide">滑過看當日操盤卡・拖曳放大・雙擊還原</span>
+      <span><b style="color:${C.iceT}">◆</b> 破冰</span>
+      <span><b style="color:${C.bullT}">▲</b> 踩1.5x</span>
+      <span><b style="color:var(--th-fund)">◆</b> 國安</span>
+      <span class="m-hide">頂部細帶=二層多空・滑過看當日操盤卡・拖曳放大</span>
     </div>
   </section>
-  <section class="card pad" style="margin-bottom:12px;font-size:14px;line-height:1.6">
-    <div class="between" style="align-items:baseline;margin-bottom:4px">
-      <h2 class="h2" style="font-size:16px">六檔用法與歷史統計</h2>
-      <div class="sub">自 ${V.hist.d[0].slice(0,7)} 起，加權不含息，盤後讀數配隔日收盤進場</div>
-    </div>
+  <details class="card pad" style="margin-bottom:12px;font-size:14px;line-height:1.6">
+    <summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <span class="h2" style="font-size:15px">六檔用法、第二層（順風油門 ⇄ 逆風空方開關）規則與 20 年歷史統計</span>
+      <span class="sub" style="font-size:12.5px">點擊展開說明 ▾</span>
+    </summary>
+    <div class="sub" style="margin:6px 0 8px;font-size:12.5px">自 ${V.hist.d[0].slice(0,7)} 起，加權不含息，盤後讀數配隔日收盤進場</div>
     <div>${guide.map(grow).join('')}</div>
     <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);font-size:13px;color:var(--ink2);line-height:1.65">
-      <b class="u-c-ink">第二層・順風油門雙副尺（0～100 分制；只在第一層順風期開啟，絕不砍破 1.0x 底倉）</b><br>
-      ・<b>副尺 A（散戶槓桿熱度）</b>：融資 20D 增速 ＋ 正二 20D 淨申購率 ＋ 小微台 5D 多空比（1 小台＝5 微台等值合併），換算為 0～100 分熱度。<b>84 分以上</b>表示散戶全面過熱，高槓桿派（1.5x）先退回 1.0x；<b>16 分以下</b>表示浮額乾淨，底倉派可踩 1.5x。<br>
-      ・<b>副尺 B（外資 20D 買賣熱度）</b>：外資近 20 日累計買賣超（佔日均額）換算為 0～100 分——<b>0 分＝外資大幅連賣（砸盤洗盤）、50 分＝中性、100 分＝外資大幅連買追高</b>。順風期掉到 <b>16 分以下</b>且散戶熱度未過熱（≤ 84 分）時，代表外資砸出權值股洗盤低點、底倉派可踩 1.5x；進入非順風期自動休眠不接刀。
+      <b class="u-c-ink">第二層・順風油門雙副尺（只在第一層順風期開啟，絕不砍破 1.0x 底倉）</b><br>
+      ・<b>散戶槓桿熱度（0–100 分）</b>：融資 20D ＋ 正二 20D ＋ 小微台 5D；<b>≥84 分</b>高槓桿派退回 1.0x，<b>≤16 分</b>底倉派可踩 1.5x。<br>
+      ・<b>外資 20D 買賣熱度（0–100 分）</b>：順風期掉到 <b>≤16 分</b>（大幅連賣洗盤）且散戶未過熱（≤84 分）時，底倉派可踩 1.5x。<br><br>
+      <b class="u-c-ink">第二層・逆風空方開關 F1_2R（只在第一層逆風防守／斷頭引爆開啟，不動第一層多方）</b><br>
+      ・<b>美股恐慌比（VIX / VIX3M，嚴格美東前日收盤）</b>：<b>&gt; 1.05 深倒掛</b>＝機構跨市場強平主跌段，空方開關給 <b>-1.0x</b>。<br>
+      ・<b>臺銀資金匯出（USD/TWD 即期）</b>：<b>站上 60 日季線且 20 日貶逾 1%</b>＝外資實質把錢匯出，空方開關給 <b>-0.5x</b>。<br>
+      ・<b>雙層平空防軋空</b>：遇 <b>紫▲見骨（k ≤ 1.0）</b>或 <b>輕倒掛降溫（1.00 &lt; VR ≤ 1.05 且跌破 5 日均線）</b>一律平空歸 0.0x；實證 2007–2026 歷次 8 大空頭 8/8 空單正貢獻、全組合最大回撤比原版更淺。
     </div>
-  </section>`;
+  </details>`;
   seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg);
+  const subBtn=$('#tv3_sub_btn');
+  if(subBtn)subBtn.onclick=()=>{TV3sub=!TV3sub;subBtn.textContent=TV3sub?'收合副尺 ▴':'詳細副尺 ▾';tv3Draw()};
   const cv=$('#tv3_cv'),ix=e=>{const g=tv3Geo(),r=cv.getBoundingClientRect();return Math.max(g.i0,Math.min(g.i1,Math.round(g.i0+(e.clientX-r.left-g.L)/(g.w-g.L-g.R)*(g.i1-g.i0))))};
   cv.onpointermove=e=>{const i=ix(e);if(TV3d)TV3d[1]=i;if(i!==TV3h||TV3d){TV3h=i;requestAnimationFrame(tv3Draw)}};
   cv.onpointerleave=()=>{if(!TV3d){TV3h=null;tv3Draw()}};
@@ -3477,10 +3533,11 @@ async function thV3(){
   tv3Draw();
 }
 function tv3Geo(){
-  const cv=$('#tv3_cv'),w=cv.clientWidth||900,m=w<600,hasL2=!!(TV3.hist&&TV3.hist.r3s&&TV3.hist.fws);
-  const h=hasL2?(m?545:725):(m?440:590),n=TV3.hist.d.length;
+  const cv=$('#tv3_cv'),w=cv.clientWidth||900,m=w<600,hasL2=!!(TV3sub&&TV3.hist&&TV3.hist.r3s&&TV3.hist.fws),hasB=!!(TV3sub&&TV3.hist&&TV3.hist.vr);
+  const r3h=hasL2?(m?40:50):0,fwh=hasL2?(m?28:34):0,brh=hasB?(m?38:48):0;
+  const h=(m?420:540)+(r3h?r3h+18:0)+(fwh?fwh+18:0)+(brh?brh+18:0),n=TV3.hist.d.length;
   const k={'6m':125,'1y':250,'3y':750,'10y':2500}[TV3k],[i0,i1]=TV3r||[k?Math.max(0,n-k):0,n-1];
-  return {cv,w,h,m,L:m?8:58,R:m?8:112,i0,i1,kh:m?64:84,bh:m?42:54,qh:m?28:34,r3h:hasL2?(m?42:52):0,fwh:hasL2?(m?28:36):0,gap:18};
+  return {cv,w,h,m,L:m?8:58,R:m?8:112,i0,i1,kh:m?60:78,bh:m?40:50,qh:m?26:32,r3h,fwh,brh,gap:18};
 }
 function tv3EvMap(V){
   if(V._evm)return V._evm;
@@ -3488,6 +3545,9 @@ function tv3EvMap(V){
   const add=(i,k,t,hint)=>{if(!M.has(i))M.set(i,{k,t,hint})};
   (EV.purple||[]).forEach(i=>add(i,'purple','▲ 見骨','15:00 空單必平，進築底等站月線'));
   (EV.breakice||[]).forEach(i=>add(i,'ice','◆ 破冰','站季線＋B≥50%＋k>2，鎖回 1.0x'));
+  (EV.bear_vr||[]).forEach(i=>add(i,'bvr','▼ 空-1x','美股恐慌深倒掛 VR>1.05，空方開關重空 -1.0x'));
+  (EV.bear_fx||[]).forEach(i=>add(i,'bfx','▼ 匯空','臺銀 USD/TWD 破季線急貶匯出，空方開關 -0.5x'));
+  (EV.bear_exit||[]).forEach(i=>add(i,'bex','● 平空','美股輕倒掛降溫（1.00<VR≤1.05 且 <MA5），提前平空避軋空'));
   (EV.red||[]).forEach(i=>add(i,'red','▼ 斷頭','距追繳 ≤1.5 根，強制賣壓區空手'));
   (EV.green||[]).forEach(i=>add(i,'green','▲ 洗冷','順風中 B≤25% 且 k>2，黃金買點'));
   (EV.orange||[]).forEach(e=>add(e.i,'orange','▼ -5%','過熱自高點回跌 5%，降高倍槓桿'));
@@ -3498,14 +3558,14 @@ function tv3EvMap(V){
 }
 function tv3Draw(){
   if(!TV3||!TV3.hist||!$('#tv3_cv'))return;
-  const H=TV3.hist,EV=TV3.events,g=tv3Geo(),{cv,w,h,m,L,R,i0,i1,kh,bh,qh,r3h,fwh,gap}=g,dpr=devicePixelRatio||1;
+  const H=TV3.hist,EV=TV3.events,g=tv3Geo(),{cv,w,h,m,L,R,i0,i1,kh,bh,qh,r3h,fwh,brh,gap}=g,dpr=devicePixelRatio||1;
   const C=TV3C(),ink=css('--ink'),ink2=css('--ink2'),mute=css('--mute2'),line=css('--line2'),panel=css('--panel')||'#000',lt=thLight();
   const F='"IBM Plex Sans","LXGW WenKai TC","Microsoft JhengHei",sans-serif';
   const FM='"IBM Plex Mono","IBM Plex Sans","Microsoft JhengHei",monospace';
   const n=Math.max(1,i1-i0),X=i=>L+(i-i0)/n*(w-L-R),bw=(w-L-R)/n;
-  const l2Block=r3h?(r3h+gap+fwh+gap):0;
+  const l2Block=(r3h?r3h+gap:0)+(fwh?fwh+gap:0)+(brh?brh+gap:0);
   const pT=12,pB=h-22-l2Block-qh-gap-bh-gap-kh-gap,yK0=pB+gap,yK1=yK0+kh,yB0=yK1+gap,yB1=yB0+bh,yQ0=yB1+gap,yQ1=yQ0+qh;
-  const yR0=yQ1+gap,yR1=yR0+r3h,yF0=yR1+gap,yF1=yF0+fwh;
+  const yR0=yQ1+gap,yR1=yR0+r3h,yF0=r3h?(yR1+gap):yQ1+gap,yF1=yF0+fwh,yBr0=(fwh?yF1:(r3h?yR1:yQ1))+gap,yBr1=yBr0+brh;
   let lo=Infinity,hi=-Infinity,qm=0.5;
   for(let i=i0;i<=i1;i++){lo=Math.min(lo,H.c[i]);hi=Math.max(hi,H.c[i]);qm=Math.max(qm,Math.abs(H.q[i]))}
   const a=Math.log(lo*.95),b=Math.log(hi*1.05),Y=v=>pB-(Math.log(v)-a)/(b-a)*(pB-pT);
@@ -3514,20 +3574,26 @@ function tv3Draw(){
   const zQ=yQ0+qh/2;
   const YR=v=>yR1-Math.max(0,Math.min(100,v))/100*r3h;
   const zF=yF0+fwh/2;
+  const YBr=v=>yBr1-Math.max(0,Math.min(0.65,v-0.75))/0.65*brh;
   const rrect=(x,rx,ry,rw,rh,rr)=>{x.beginPath();x.moveTo(rx+rr,ry);x.arcTo(rx+rw,ry,rx+rw,ry+rh,rr);x.arcTo(rx+rw,ry+rh,rx,ry+rh,rr);x.arcTo(rx,ry+rh,rx,ry,rr);x.arcTo(rx,ry,rx+rw,ry,rr);x.closePath()};
-  const base=cvLayer('tv3v5',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof].join(),w,h,dpr,x=>{
+  const base=cvLayer('tv3v6',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof,TV3sub?1:0].join(),w,h,dpr,x=>{
     const bgCol=[C.bull,C.purp,C.red],bgA=lt?[.11,.13,.12]:[.10,.15,.13];
     for(let i=i0,s=i0;i<=i1;i++)if(i===i1||H.bg[i+1]!==H.bg[s]){
       x.globalAlpha=bgA[H.bg[s]];x.fillStyle=bgCol[H.bg[s]];
       const x0=Math.max(L,X(s)-bw/2),x1=Math.min(w-R,X(i)+bw/2);
       x.fillRect(x0,pT,Math.max(1,x1-x0),pB-pT);s=i+1;
     }
-    // 主圖頂部 4px 順風油門色帶（綠=踩1.5x 期間 / 橘=散戶過熱收1x 期間，一眼掃出區間）
-    if(H.l2f){
-      for(let i=i0,s=i0;i<=i1;i++)if(i===i1||H.l2f[i+1]!==H.l2f[s]){
-        const f=H.l2f[s];
-        if(f===1||f===2){
-          x.globalAlpha=.85;x.fillStyle=f===1?C.bull:C.warn;
+    // 主圖頂部 4px 第二層多空色帶（綠=踩1.5x / 橘=散戶過熱收1x / 淡紅=匯出空-0.5x / 深紅=恐慌重空-1.0x）
+    if(H.l2f||H.bf){
+      const bandOf=idx=>{
+        const bf=H.bf?H.bf[idx]:0,lf=H.l2f?H.l2f[idx]:0;
+        if(bf===2)return 4;if(bf===1)return 3;if(lf===1)return 1;if(lf===2)return 2;return 0;
+      };
+      for(let i=i0,s=i0;i<=i1;i++)if(i===i1||bandOf(i+1)!==bandOf(s)){
+        const bv=bandOf(s);
+        if(bv>0){
+          x.globalAlpha=bv===3?.68:.88;
+          x.fillStyle=bv===1?C.bull:bv===2?C.warn:bv===3?C.warn:C.red;
           const x0=Math.max(L,X(s)-bw/2),x1=Math.min(w-R,X(i)+bw/2);
           x.fillRect(x0,pT,Math.max(2,x1-x0),4);
         }
@@ -3603,6 +3669,12 @@ function tv3Draw(){
         if(i<i0||i>i1)return;const px=X(i),py=Y(H.c[i])-11;
         x.beginPath();x.arc(px,py,4.4,0,Math.PI*2);x.fillStyle=C.warn;x.fill();x.strokeStyle=panel;x.lineWidth=1.2;x.stroke();
       });
+      (EV.bear_vr||[]).forEach(i=>tri(i,5.4,-1,C.red));
+      (EV.bear_fx||[]).forEach(i=>tri(i,4.5,-1,C.warn));
+      (EV.bear_exit||[]).forEach(i=>{
+        if(i<i0||i>i1)return;const px=X(i),py=Y(H.c[i])+11;
+        x.beginPath();x.arc(px,py,4.0,0,Math.PI*2);x.fillStyle=C.ice;x.fill();x.strokeStyle=panel;x.lineWidth=1.2;x.stroke();
+      });
     }
     const nfIdx=[];
     THNF.forEach(([dt])=>{
@@ -3614,6 +3686,9 @@ function tv3Draw(){
     (EV.breakice||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-14,'破冰',C.iceT,-1)});
     (EV.purple||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+14,'見骨',C.purpT,1)});
     if(n<=1200)(EV.red||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-13,'斷頭',C.redT,-1)});
+    if(n<=1200)(EV.bear_vr||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-13,'空-1x',C.redT,-1)});
+    if(n<=900)(EV.bear_fx||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-12,'匯空',C.warnT,-1)});
+    if(n<=900)(EV.bear_exit||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+13,'平空',C.iceT,1)});
     if(n<=1500)(EV.green||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+13,'洗冷',C.coldT,1)});
     if(n<=2600)nfIdx.forEach(s=>tryTag(X(s),Y(H.c[s])+16,'國安',css('--th-fund')||'#2e9e6b',1));
     if(n<=900)(EV.l2_boost||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+14,'加1.5x',C.bullT,1)});
@@ -3738,6 +3813,37 @@ function tv3Draw(){
         x.font=`10.5px ${FM}`;x.textAlign='right';x.fillStyle=mute;x.fillText('50',L-8,zF);
       }
     }
+    // Track 6 (展開詳細副尺才出現): 逆風空方開關 F1_2R — 美股恐慌比 VR 與空單區間
+    if(brh>0){
+      stripHead(yBr0,'逆風空方・美股恐慌比 VR (VIX/VIX3M)','>1.05 重空 -1.0x · 1.00~1.05降溫平空 · 淡橘底=匯出空 -0.5x');
+      for(let i=i0,s=i0;i<=i1;i++)if(i===i1||(H.bf&&H.bf[i+1])!==(H.bf&&H.bf[s])){
+        const bv=H.bf?H.bf[s]:0;
+        if(bv===1||bv===2){
+          x.fillStyle=bv===2?C.red:C.warn;x.globalAlpha=lt?.16:.20;
+          const x0=Math.max(L,X(s)-bw/2),x1=Math.min(w-R,X(i)+bw/2);
+          x.fillRect(x0,yBr0,Math.max(1,x1-x0),brh);
+        }
+        s=i+1;
+      }
+      x.globalAlpha=1;
+      [[1.05,C.redT,'1.05 空-1x'],[1.00,C.warnT,'1.00 倒掛']].forEach(([lv,col,lbl])=>{
+        x.strokeStyle=col;x.globalAlpha=lv===1.05?.72:.45;x.lineWidth=.75;x.setLineDash([3,3]);
+        x.beginPath();x.moveTo(L,YBr(lv));x.lineTo(w-R,YBr(lv));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+        if(!m){x.font=`500 10px ${FM}`;x.textAlign='left';x.textBaseline='middle';x.fillStyle=col;x.fillText(lbl,w-R+6,YBr(lv))}
+      });
+      x.strokeStyle=mute;x.globalAlpha=.45;x.lineWidth=1;x.beginPath();let stB=0;
+      for(let i=i0;i<=i1;i++){const v=H.vr[i];if(v==null){stB=0;continue}stB++?x.lineTo(X(i),YBr(v)):x.moveTo(X(i),YBr(v))}
+      x.stroke();
+      x.globalAlpha=.95;x.lineWidth=1.5;
+      for(let i=i0+1;i<=i1;i++){
+        const v0=H.vr[i-1],v1=H.vr[i],defOn=(H.g[i]===3||H.g[i]===4)&&(H.g[i-1]===3||H.g[i-1]===4);
+        if(v0==null||v1==null||!defOn)continue;
+        x.strokeStyle=v1>1.05?C.red:v1>1.00?C.warn:C.ice;
+        x.beginPath();x.moveTo(X(i-1),YBr(v0));x.lineTo(X(i),YBr(v1));x.stroke();
+      }
+      x.globalAlpha=1;
+      if(!m){x.font=`10.5px ${FM}`;x.textAlign='right';x.textBaseline='middle';x.fillStyle=mute;x.fillText('1.3',L-8,YBr(1.3));x.fillText('1.0',L-8,YBr(1.0));x.fillText('0.8',L-8,YBr(0.8))}
+    }
     // Date ticks
     x.fillStyle=mute;x.font=`11px ${FM}`;x.textAlign='center';x.textBaseline='top';
     const yr=n>520,step=yr?Math.ceil((+H.d[i1].slice(0,4)-+H.d[i0].slice(0,4)+1)/(m?6:14)):(n>300&&m?2:1);
@@ -3749,7 +3855,7 @@ function tv3Draw(){
   });
   const x=cvBlit(cv,base,h,dpr);
   const j=TV3h==null?i1:TV3h,gid=H.g[j],gn=TV3.gears[gid]?TV3.gears[gid].name:'',gCol=tv3GearCol(gid,C),gTxt=tv3GearTxt(gid,C);
-  const yBot=fwh>0?yF1:yQ1;
+  const yBot=brh>0?yBr1:(fwh>0?yF1:yQ1);
   // 滑鼠十字線、交點亮點與浮動操盤卡
   if(TV3h!=null){
     const cx=X(j);
@@ -3757,20 +3863,30 @@ function tv3Draw(){
     x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,yBot);x.stroke();x.setLineDash([]);x.globalAlpha=1;
     const pts=[[Y(H.c[j]),gCol],[YK(H.k[j]),H.k[j]<=1?C.purp:H.k[j]<=1.5?C.red:ink],[YB(H.b[j]),C.ice]];
     if(r3h>0&&H.r3s[j]!=null)pts.push([YR(H.r3s[j]),H.r3s[j]>=84?C.warn:H.r3s[j]<=16?C.bull:C.purp]);
+    if(brh>0&&H.vr&&H.vr[j]!=null)pts.push([YBr(H.vr[j]),H.vr[j]>1.05?C.red:H.vr[j]>1.00?C.warn:C.ice]);
     pts.forEach(([py,col])=>{
       x.beginPath();x.arc(cx,py,3.5,0,Math.PI*2);x.fillStyle=col;x.fill();x.strokeStyle=panel;x.lineWidth=1.4;x.stroke();
     });
     if(!m){
       const ev=tv3EvMap(TV3).get(j),gap20=(H.c[j]/H.m20[j]-1)*100,gap60=(H.c[j]/H.m60[j]-1)*100;
-      const l1a=`${H.d[j]}  ${H.c[j].toLocaleString()}`,l1b=`${gn} · ${H.p1[j].toFixed(1)}x`;
+      const bpj=H.bp?H.bp[j]:0,defOn=(gid===3||gid===4),twOn=(gid===0||gid===2);
+      const posTxt=defOn&&bpj<0?`${bpj.toFixed(1)}x`:`${H.p1[j].toFixed(1)}x`;
+      const l1a=`${H.d[j]}  ${H.c[j].toLocaleString()}`,l1b=`${gn} · ${posTxt}`;
       const l2=`k ${H.k[j].toFixed(2)}(${H.mm[j].toFixed(1)}%)  B ${H.b[j].toFixed(1)}%  資金 ${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}`;
       const l3=ev?`${ev.t}：${ev.hint}`:`月 ${Math.round(H.m20[j]).toLocaleString()}(${gap20>=0?'+':''}${gap20.toFixed(1)}%) · 季 ${Math.round(H.m60[j]).toLocaleString()}(${gap60>=0?'+':''}${gap60.toFixed(1)}%)`;
-      const hasL2j=r3h>0&&(H.r3s[j]!=null||H.fws[j]!=null);
-      const twOn=(gid===0||gid===2);
-      const rK=H.r3k?H.r3k[j]:3,rKTag=rK===1?'(融資)':rK===2?'(2管)':'';
-      const rTxt=H.r3s[j]==null?'—':`${Math.round(H.r3s[j])}分${rKTag}`;
-      const fv=H.fws[j],fTag=fv==null?'—':fv<=16?`連賣${Math.round(fv)}分`:fv>=84?`連買${Math.round(fv)}分`:`${Math.round(fv)}分`;
-      const l4=hasL2j?`散戶 ${rTxt} · 外資 ${fTag}${twOn&&H.p2c?` · 底倉派${H.p2c[j].toFixed(1)}x`:'(休眠)'}`:'';
+      let l4='',l4Col=mute;
+      if(defOn&&H.vr){
+        const vrj=H.vr[j]==null?'—':H.vr[j].toFixed(2),fxj=H.fxr&&H.fxr[j]!=null?`${H.fxr[j]>=0?'+':''}${H.fxr[j].toFixed(1)}%`:'—';
+        const bAct=H.bf&&H.bf[j]===2?'恐慌重空 -1.0x':H.bf&&H.bf[j]===1?'匯出慢空 -0.5x':H.bf&&H.bf[j]===3?'輕倒掛平空 0.0x':'空手觀望 0.0x';
+        l4=`空方開關：VR ${vrj} · 匯20D ${fxj} · ${bAct}`;
+        l4Col=bpj<0?C.redT:H.bf&&H.bf[j]===3?C.iceT:mute;
+      }else if(H.r3s&&H.fws&&(H.r3s[j]!=null||H.fws[j]!=null)){
+        const rK=H.r3k?H.r3k[j]:3,rKTag=rK===1?'(融資)':rK===2?'(2管)':'';
+        const rTxt=H.r3s[j]==null?'—':`${Math.round(H.r3s[j])}分${rKTag}`;
+        const fv=H.fws[j],fTag=fv==null?'—':fv<=16?`連賣${Math.round(fv)}分`:fv>=84?`連買${Math.round(fv)}分`:`${Math.round(fv)}分`;
+        l4=`散戶 ${rTxt} · 外資 ${fTag}${twOn&&H.p2c?` · 底倉派${H.p2c[j].toFixed(1)}x`:'(休眠)'}`;
+        l4Col=twOn?C.purpT:mute;
+      }
       x.font=`600 11.5px ${FM}`;const w1=x.measureText(l1a).width+12+x.measureText(l1b).width;
       x.font=`11px ${FM}`;const w2=x.measureText(l2).width,w4=l4?x.measureText(l4).width:0;
       x.font=`11px ${F}`;const w3=x.measureText(l3).width;
@@ -3791,7 +3907,7 @@ function tv3Draw(){
       x.font=`600 11.5px ${F}`;x.fillStyle=gTxt;x.fillText(l1b,x1b,by+8);
       x.font=`11px ${FM}`;x.fillStyle=ink2;x.fillText(l2,bx+10,by+26);
       x.font=`${ev?'600':'400'} 11px ${F}`;x.fillStyle=ev?gTxt:mute;x.fillText(l3,bx+10,by+43);
-      if(l4){x.font=`11px ${FM}`;x.fillStyle=twOn?C.purpT:mute;x.fillText(l4,bx+10,by+60)}
+      if(l4){x.font=`11px ${FM}`;x.fillStyle=l4Col;x.fillText(l4,bx+10,by+60)}
     }
   }
   if(TV3d&&TV3d[0]!==TV3d[1]){
@@ -3799,10 +3915,18 @@ function tv3Draw(){
     x.fillStyle=ink;x.globalAlpha=.12;x.fillRect(p,pT,q-p,yBot-pT);x.globalAlpha=1;
   }
   const ro=$('#tv3_ro');
-  const fRo=H.fws&&H.fws[j]!=null?(H.fws[j]<=16?`連賣${Math.round(H.fws[j])}分`:H.fws[j]>=84?`連買${Math.round(H.fws[j])}分`:`${Math.round(H.fws[j])}分`):'—';
-  const rKRo=H.r3k?H.r3k[j]:3,rKTagRo=rKRo===1?'(融資)':rKRo===2?'(2管)':'';
-  const l2Ro=r3h>0&&(H.r3s[j]!=null||H.fws[j]!=null)?`・散戶 <b>${H.r3s[j]==null?'—':Math.round(H.r3s[j])+'分'}</b>${rKTagRo}・外資 <b>${fRo}</b>`:'';
-  if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>${l2Ro}`;
+  const bpRo=H.bp?H.bp[j]:0,defRo=(gid===3||gid===4);
+  const posRo=defRo&&bpRo<0?`<b style="color:${C.redT}">${bpRo.toFixed(1)}x</b>`:`${H.p1[j].toFixed(1)}x`;
+  let extraRo='';
+  if(defRo&&H.vr){
+    const vrRo=H.vr[j]==null?'—':H.vr[j].toFixed(2),fxRo=H.fxr&&H.fxr[j]!=null?`${H.fxr[j]>=0?'+':''}${H.fxr[j].toFixed(1)}%`:'—';
+    extraRo=`・VR <b>${vrRo}</b>・匯20D <b>${fxRo}</b>`;
+  }else if(H.r3s&&H.fws&&(H.r3s[j]!=null||H.fws[j]!=null)){
+    const fRo=H.fws[j]!=null?(H.fws[j]<=16?`連賣${Math.round(H.fws[j])}分`:H.fws[j]>=84?`連買${Math.round(H.fws[j])}分`:`${Math.round(H.fws[j])}分`):'—';
+    const rKRo=H.r3k?H.r3k[j]:3,rKTagRo=rKRo===1?'(融資)':rKRo===2?'(2管)':'';
+    extraRo=`・散戶 <b>${H.r3s[j]==null?'—':Math.round(H.r3s[j])+'分'}</b>${rKTagRo}・外資 <b>${fRo}</b>`;
+  }
+  if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${posRo}）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>${extraRo}`;
 }
 addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw();if(curV==='trader'&&VC&&$('#fv_cv'))fvDraw()});
 

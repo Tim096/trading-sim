@@ -773,7 +773,7 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 .fv-dates input[type="date"]{padding:3px 7px;font-size:12px;height:28px;border-radius:6px;background:var(--panel2);color:var(--ink);border:1px solid var(--btn);font-family:'IBM Plex Mono',ui-monospace,monospace}
 .fv-ver{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .fv-ver .btn{padding:3px 9px;font-size:12px;border-radius:6px;line-height:1.4}
-.fv-ro{font-size:12px;color:var(--ink2);min-height:18px;line-height:1.55}
+.fv-ro{font-size:12px;color:var(--ink2);height:20px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){.tr-2{grid-template-columns:1fr}
  .hub .mt-r>summary,div.mt-r{display:flex;flex-wrap:wrap;gap:6px 10px}.mt-r .l1{flex-basis:100%;white-space:normal}.mt-b{padding-left:10px}
  table.iss th:nth-child(3),table.iss td:nth-child(3),table.iss th:nth-child(4),table.iss td:nth-child(4),table.iss th:nth-child(6),table.iss td:nth-child(6){display:none}
@@ -4174,13 +4174,13 @@ async function v11Mount(){
     ${blk(4,'手動轉折空 v3 ＋ 帳外美債',ts.enabled?'手動已開':'手動關閉',ts.enabled?'t-risk':'t-mute',
       `${esc(ts.say||'—')}・溫度計 v3（${esc(tv.asof)}）：<b>${esc(tv.gear)}</b> k=${tv.k==null?'—':tv.k.toFixed(2)}・美債三閘門：<b>${ts.bond_ok?'全開':'關閉'}</b>。`)}
    </div>
-   <div class="u-flex u-aic u-jcsb u-fww u-g8" style="margin-top:4px">
-    <div class="seg" id="v11_tabs" role="tablist" aria-label="v13 期貨檢視模式">
+   <div class="u-flex u-col u-g6" style="margin-top:4px">
+    <div class="seg" id="v11_tabs" role="tablist" aria-label="v13 期貨檢視模式" style="align-self:flex-start">
      <button type="button" data-v11t="eq" aria-pressed="${V11T==='eq'}">① 全世代淨值與回撤 (v5~v13)</button>
      <button type="button" data-v11t="lev" aria-pressed="${V11T==='lev'}">② 每日實際槓桿與出手點（含 L1 空方疊加）</button>
      <button type="button" data-v11t="yr" aria-pressed="${V11T==='yr'}">③ 逐年實績（單利與複利）與五大股災</button>
     </div>
-    <span class="sub num" id="v11_ro">${esc(winStr)}（${B.n_days||'—'} 交易日・紅虛線 = 2025-10-31 開發期截點・滑過圖面看逐日數值）</span>
+    <div class="sub num" id="v11_ro" style="width:100%;height:20px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(winStr)}（${B.n_days||'—'} 交易日・紅虛線 = 2025-10-31 開發期截點・滑過圖面看逐日數值）</div>
    </div>
    <div id="v11_stage" style="width:100%"></div>
    <div class="tbl" style="margin-top:4px"><table><thead><tr>

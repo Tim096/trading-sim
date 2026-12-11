@@ -506,17 +506,29 @@ tr.tr-cx>td{color:var(--mute)}
 .hub details[open]>summary::before{transform:rotate(90deg)}
 .ptree summary::before{content:none}
 .newb{font-size:11px;font-weight:500;padding:0 6px;border-radius:999px;background:var(--now);color:var(--on-now);line-height:16px;display:inline-block;margin-left:4px;vertical-align:1px}
-/* 資料盤點:每列一條時間軸,四種狀態上色 */
-.fgrp{display:flex;flex-direction:column}.fgrp+.fgrp{margin-top:6px}.fgrp .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-bottom:8px}.fgrp .hd h3{margin:0}
-.frow{display:grid;grid-template-columns:minmax(180px,1.1fr) 150px minmax(200px,2fr);gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line2)}
-.frow .nm{font-size:14px;font-weight:500;color:var(--ink);line-height:1.4}.frow .ds{font-size:12px;color:var(--ink2);line-height:1.5}
-.frow .lg{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-@media(max-width:760px){.frow{grid-template-columns:1fr}.frow .lg{white-space:normal;word-break:break-all}}
-/* 資料盤點:一句話狀態 + 一顆全部更新;清單依層級分段,每列 = 名稱・時間軸・到哪天・是否落後・更新鈕,點列看細節 */
+/* 資料盤點:一句話狀態 + 單一主動作 + 即時運作與額度 + 精簡清單 */
 .iv-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
-.iv-status{margin:0;font-size:15px;line-height:1.7;color:var(--ink);max-width:70ch}.iv-status b{font-weight:600;font-variant-numeric:tabular-nums}.iv-status .ok{color:var(--ok)}.iv-status .late{color:var(--bad)}
+.iv-status{margin:0;font-size:15px;line-height:1.7;color:var(--ink);max-width:72ch}.iv-status b{font-weight:600;font-variant-numeric:tabular-nums}.iv-status .ok{color:var(--ok)}.iv-status .late{color:var(--bad)}
 .iv-note{display:block;font-size:13px;color:var(--ink2)}
-.iv-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.iv-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.iv-quota{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border-radius:8px;background:var(--panel2);font-size:12px;color:var(--ink2)}
+.iv-quota.paused{background:color-mix(in srgb,var(--warn, #d97706) 14%,var(--panel2));color:var(--ink)}
+.iv-qbar{width:130px;height:7px;border-radius:999px;background:var(--line);overflow:hidden;flex:none}.iv-qbar i{display:block;height:100%;background:var(--acc);transition:width .3s}.iv-quota.paused .iv-qbar i{background:var(--bad)}
+.iv-live{border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--acc) 5%,var(--panel));display:flex;flex-direction:column;gap:8px}
+.iv-live .lhd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
+.iv-arow{display:grid;grid-template-columns:auto minmax(180px,1.1fr) minmax(200px,1.8fr) auto;gap:6px 12px;align-items:center;padding:7px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line2)}
+.iv-arow .nm{font-size:13px;font-weight:600;color:var(--ink)}.iv-arow .hint{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.iv-arow .tm{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.iv-qnext{font-size:12px;color:var(--ink2);line-height:1.6}
+.iv-fails{border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));border-radius:10px;padding:10px 14px;background:color-mix(in srgb,var(--bad) 6%,var(--panel));display:flex;flex-direction:column;gap:6px}
+.iv-fails .fhd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--bad)}
+.iv-ferr{display:grid;grid-template-columns:minmax(160px,1fr) minmax(180px,2fr) auto;gap:4px 12px;align-items:center;padding:5px 0;border-top:1px solid var(--line2);font-size:12px}
+.iv-ferr .err{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fgrp{display:flex;flex-direction:column}.fgrp+.fgrp{margin-top:8px}.fgrp .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-bottom:6px}.fgrp .hd h3{margin:0;font-size:14px}
+.frow{display:grid;grid-template-columns:64px minmax(180px,1.1fr) 128px minmax(180px,1.8fr) auto;gap:4px 12px;align-items:center;padding:6px 0;border-top:1px solid var(--line2)}
+.frow .nm{font-size:13px;font-weight:500;color:var(--ink);line-height:1.4}.frow .ds{font-size:11px;color:var(--ink2);line-height:1.4}
+.frow .lg{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:11px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media(max-width:760px){.iv-arow,.frow,.iv-ferr{grid-template-columns:1fr}.iv-arow .hint,.frow .lg,.iv-ferr .err{white-space:normal;word-break:break-all}}
 .iv-prog>summary{cursor:pointer;width:fit-content}
 .iv-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .iv-tools input[type=search],.iv-tools select,.iv-tog{font:inherit;font-size:13px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--ink)}
@@ -526,15 +538,15 @@ tr.tr-cx>td{color:var(--mute)}
 .iv-sec summary{list-style:none}.iv-sec summary::-webkit-details-marker{display:none}
 .hub .iv-sec>details>summary{align-items:center;gap:6px 12px;padding:0}.iv-sec>details[open]>summary{margin-bottom:10px}
 .iv-sec>details>summary .rule{flex:1 1 240px;min-width:0}.iv-sec .late{color:var(--bad)}
-.iv-grid,.hub .iv-row>summary.iv-grid{display:grid;grid-template-columns:12px minmax(200px,1.3fr) minmax(140px,1.4fr) 96px 92px 64px;gap:12px;align-items:center}
+.iv-grid,.hub .iv-row>summary.iv-grid{display:grid;grid-template-columns:12px minmax(200px,1.3fr) minmax(140px,1.4fr) 118px 92px 68px;gap:12px;align-items:center}
 .hub .iv-row>summary.iv-grid.miss{grid-template-columns:12px minmax(200px,1.3fr) 84px minmax(0,2.4fr)}
 .iv-row{border-top:1px solid var(--line2)}.hub .iv-row>summary{padding:7px 0}
 .iv-row .nm{font-size:14px;color:var(--ink);line-height:1.5;min-width:0;overflow-wrap:anywhere}.iv-row>summary:hover .nm{color:var(--acc)}
-.iv-row .dt{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.iv-row .dt{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .iv-row .st{font-size:12px;white-space:nowrap}.iv-row .ac{text-align:right}
 .iv-ok{color:var(--ok)}.iv-ok i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
 .iv-why{font-size:12px;color:var(--ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.iv-body{display:flex;flex-direction:column;gap:6px;padding:2px 0 12px 24px;font-size:12px;color:var(--ink2);line-height:1.6;max-width:110ch;overflow-wrap:anywhere}.iv-body .k{color:var(--mute);margin-right:6px}
+.iv-body{display:flex;flex-direction:column;gap:6px;padding:2px 0 12px 24px;font-size:12px;color:var(--ink2);line-height:1.6;max-width:110ch;overflow-wrap:anywhere}.iv-body .k{color:var(--mute);margin-right:6px}.iv-body code{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:1px 5px;border-radius:4px;background:var(--panel2);color:var(--ink)}
 #v-hub .btn.sm{padding:3px 10px;font-size:12px;min-height:0;white-space:nowrap}
 .dbar{position:relative;height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
 .dbar i{position:absolute;top:0;bottom:0}.dbar i.s-have{background:var(--ok)}.dbar i.s-can{background:var(--acc)}.dbar i.s-cant{background:var(--bad);opacity:.75}
@@ -2375,80 +2387,131 @@ function hFactory(H){const F=H.factory;
     <span class="sub u-fw5 u-mt6">最常用的算子</span><div style="display:flex;flex-wrap:wrap;gap:4px">${ops.map(([k,n])=>`<span class="ptype num">${esc(k)} ${n}</span>`).join('')}</div></div></div></section>
  <section class="card pad u-flex u-col u-g6"><h2 class="h2">各家族表達式範例</h2><p class="sub u-m0">每族挑 6 條較短、優先本地有資料的公式;報酬都還沒在我們這邊驗證。</p>${samp}</section>
  <section class="card pad"><details><summary><h2 class="h2">方法論全文</h2><span class="sub">封存文件・公式出處與流程</span></summary><div class="md">${mdh(F.md)}</div></details></section>`}
-// ── 資料盤點(hub.json 的 inventory,來源 research_lab/data/inventory.yaml)──
+// ── 資料盤點(v2:統一重要度排隊總管 + 即時 FinMind 額度 + 失敗浮出 + 輕盈查範圍)──
 const DST={have:['已抓','t-ok'],can:['可抓未抓','t-info'],cant:['抓不到','t-risk'],unk:['未知','t-disp']},DF={fam:'all',late:false,s:''};
-// 抓取啟動與進度(serve.py /api/fetch;鏈的定義在 research-trunk 的 research_lab/data/fetch_chains.json)
-let FS=null,FMSG='',FBUSY='';
-const fT=t=>t?t.slice(5,16):'';
-function fetchCard(){if(!FS)return '<p class="sub u-m0">讀取抓取狀態…</p>';if(FS.error)return `<p class="sub u-m0">讀不到抓取狀態:${esc(FS.error)}</p>`;
- const st=c=>c.running?['t-info','抓取中']:c.done_ts?['t-ok','完成 '+fT(c.done_ts)]:c.last_ts?['t-risk','中斷 '+fT(c.last_ts)]:['t-disp','還沒跑過'];
- const hint={latest:'「全部更新到最新」跑的就是這幾條,多數幾分鐘到一小時。',backfill:'往回補平常沒在用的長歷史,會跑好幾天,和「更新到最新」共用 FinMind 額度。'};
- return Object.entries(FS.groups).map(([g,gl])=>{const xs=FS.chains.filter(c=>c.group===g),run=xs.filter(c=>c.running).length,all=run===xs.length;
-  return `<div class="fgrp"><div class="hd"><h3 class="h2">${esc(gl)}</h3>${g==='latest'?'':`<button type="button" class="btn" data-fetch="${g}" ${all||FBUSY?'disabled':''}>${FBUSY===g?'啟動中…':all?'全部在跑':run?'啟動其餘 '+(xs.length-run)+' 條':'開始'}</button>`}<span class="sub">${esc(hint[g]||'')}</span><span class="sub num">${run} / ${xs.length} 條在跑</span></div>
-   ${xs.map(c=>{const [k,l]=st(c);return `<div class="frow"><div><div class="nm">${esc(c.label)}</div><div class="ds">${esc(c.detail)}</div></div><div><span class="pill ${k}">${esc(l)}</span>${c.running&&c.step?` <span class="sub num">第 ${c.step} / ${c.steps} 步</span>`:''}</div><div class="lg" title="${esc(c.last)}">${c.running&&c.cmd?esc(c.cmd)+'・':''}${esc(c.last||'—')}</div></div>`}).join('')}</div>`}).join('')}
-async function loadFetch(){if(PUB)return;try{FS=await (await fetch('api/fetch?'+Date.now())).json()}catch(e){FS={error:e.message}}const b=$('#fetchbody');if(b)b.innerHTML=fetchCard();paintItemBtns()}
-setInterval(()=>{if(curV==='lab'&&curL==='data'&&!document.hidden)loadFetch()},10000);
-$('#v-hub').addEventListener('click',async e=>{const t=e.target.closest('[data-fetch],[data-fchain]');if(!t)return;e.preventDefault();if(FBUSY)return;
- const g=t.dataset.fetch,cs=t.dataset.fchain;FBUSY=g||cs;FMSG='';paintItemBtns();
- try{const j=await opPost('api/fetch',g?{group:g}:{chains:cs.split(',')});FMSG=`已啟動 ${j.started.length} 條${j.already.length?`、${j.already.length} 條本來就在跑`:''}`}catch(err){FMSG='啟動失敗:'+err.message}
- FBUSY='';await loadFetch()});
-const chainLabel=n=>{const c=FS&&FS.chains&&FS.chains.find(x=>x.name===n);return c?c.label:n};
+const QLBL={1:'Q1 緊急且重要',2:'Q2 重要不緊急',3:'Q3 緊急不重要',4:'Q4 日頻重表',5:'歷史回補'};
+let FS=null,FMSG='',FBUSY='',_fTimer=null;
+const fT=t=>t?String(t).slice(5,16):'';
+const fDur=s=>s==null?'':s<60?`${Math.round(s)}秒`:s<3600?`${Math.floor(s/60)}分${String(Math.round(s%60)).padStart(2,'0')}秒`:`${Math.floor(s/3600)}時${Math.floor((s%3600)/60)}分`;
+const ivTaskMap=()=>new Map((FS&&FS.tasks||[]).map(t=>[t.id,t]));
+const ivActiveMap=()=>new Map((FS&&FS.active||[]).map(a=>[a.task_id,a]));
+const ivQueueSet=()=>new Set((FS&&FS.queue||[]).map(q=>q.id));
+const ivHist=id=>(FS&&FS.history&&FS.history[id])||null;
+const chainLabel=n=>{const t=ivTaskMap().get(n);return t?t.label:n};
+const laneLabel=l=>(FS&&FS.lanes&&FS.lanes[l]?FS.lanes[l].label:l);
 const ivHas=it=>it.seg.some(s=>s.st==='have'),ivUpd=it=>!!((it.chain&&it.chain.length)||it.auto==='live');
 const qChains=(I,q)=>[...new Set(I.items.filter(it=>(it.q||4)===q).flatMap(it=>it.chain||[]))];
-// 多久沒動算落後(天):data = 資料日期對最新交易日;fetched = 事件表與清單,看最後一次抓的日期對今天
-const IV_LIM={data:{D:3,W:9,M:75,Q:190},fetched:{D:4,W:9,M:40,Q:40}};
-// 每份資料實際到哪天:用量到的(FS.fresh,research_lab/data/freshness.py),沒有才退回 inventory.yaml 手寫的 to
+const IV_LIM={data:{D:3,W:9,M:75,Q:190,E:9999},fetched:{D:4,W:9,M:40,Q:40,E:9999}};
 function ivFresh(it){const F=FS&&FS.fresh&&FS.fresh.items?FS.fresh:null,m=F&&F.items[it.name],hv=it.seg.filter(s=>s.st==='have').map(s=>String(s.to)).sort().pop();
  let d=m?m.d:hv;const k=m?m.k:'data';if(!d)return {st:'none'};
- if(m&&k==='fetched'&&it.chain&&FS.chains){const dn=it.chain.map(n=>((FS.chains.find(x=>x.name===n)||{}).done_ts||'').slice(0,10)).sort()[0];if(dn&&dn>d)d=dn}
+ if(m&&k==='fetched'&&it.chain&&FS&&FS.history){const dn=it.chain.map(n=>((FS.history[n]||{}).last_ok_at||'').slice(0,10)).filter(Boolean).sort()[0];if(dn&&dn>d)d=dn}
  if(!m||!ivUpd(it))return {d,k,st:'na'};
- const lag=Math.round((Date.parse(k==='fetched'?F.today:F.ref)-Date.parse(d))/864e5);
- return {d,k,lag,st:lag>IV_LIM[k][it.freq||'D']?'late':'ok'}}
-const ivD=d=>d.slice(0,4)===String(new Date().getFullYear())?d.slice(5):d;
+ const lag=Math.round((Date.parse(k==='fetched'?F.today:F.ref)-Date.parse(d))/864e5),lim=IV_LIM[k][it.freq||'D']??9999;
+ return {d,k,lag,st:lag>lim?'late':'ok'}}
+const ivD=d=>String(d||'').slice(0,4)===String(new Date().getFullYear())?String(d).slice(5):String(d||'');
+const ivStart=it=>{const h=it.seg.filter(s=>s.st==='have').map(s=>String(s.from)).sort();return h[0]?h[0].slice(0,7):''};
 function ivFreshCell(it){const f=ivFresh(it);if(f.st==='none')return '<span class="dt"></span><span class="st"></span>';
- const dt=`<span class="dt" title="${f.k==='fetched'?'事件表或清單:最後一次抓的日期':'資料到這一天'}">${f.k==='fetched'?esc(ivD(f.d))+' 抓':'到 '+esc(ivD(f.d))}</span>`;
+ const s0=ivStart(it),rangeTip=s0?`涵蓋 ${s0} → ${f.d}`:`資料到 ${f.d}`;
+ const dt=`<span class="dt" title="${esc(rangeTip)}">${s0?`<span class="sub">${esc(s0.slice(2))}→</span>`:''}${esc(ivD(f.d))}${f.k==='fetched'?' 抓':''}</span>`;
  return dt+(f.st==='late'?`<span class="st"><span class="pill t-risk">落後 ${f.lag} 天</span></span>`:f.st==='ok'?'<span class="st iv-ok"><i></i>最新</span>':`<span class="st sub">${ivUpd(it)?'':'不更新'}</span>`)}
+function ivItemTag(it){if(!FS||!it.chain||!it.chain.length)return '';
+ const am=ivActiveMap(),qs=ivQueueSet();
+ const act=it.chain.map(id=>am.get(id)).find(Boolean);
+ if(act)return ` <span class="pill t-info" title="${esc(act.progress_hint||act.last_line||'')}">${act.phase==='backfill'?'回補中':'正在抓'}</span>`;
+ if(it.chain.some(id=>qs.has(id)))return ' <span class="pill t-disp">排隊中</span>';
+ const fl=it.chain.map(id=>ivHist(id)).find(h=>h&&h.last_status==='failed');
+ if(fl)return ` <span class="pill t-risk" title="${esc(fl.last_error||'上次執行失敗')}">上次失敗</span>`;
+ return ''}
 function itemBtn(it){if(PUB)return '';
- if(it.auto==='live')return '<span class="sub" title="線上排程每天自動更新,不用按">自動</span>';
- if(!it.chain||!it.chain.length)return '';
- const run=FS&&FS.chains?it.chain.some(n=>{const c=FS.chains.find(x=>x.name===n);return c&&c.running&&c.group!=='backfill'}):false,key=it.chain.join(','),ok=ivFresh(it).st==='ok';
- if(!run&&ivBf(it))return '';   // 補歷史的鏈在跑:名稱旁已經標了,這裡不再重複,也不放按鈕(鏈本來就在跑)
- return `<button type="button" class="btn sm" data-fchain="${esc(key)}" ${run||FBUSY?'disabled':''} title="${run&&ok?'這份已經是最新;同一條抓取鏈還在抓別的資料,跑完才能再按':'跑「'+esc(it.chain.map(chainLabel).join('」「'))+'」整條抓取鏈'}">${FBUSY===key?'啟動…':run&&!ok?'更新中':'更新'}</button>`}
-const ivHit=it=>{const q=DF.s.trim().toLowerCase();return (DF.fam==='all'||it.fam===DF.fam)&&(!q||[it.name,it.ds||'',...it.seg.map(s=>s.where||'')].join(' ').toLowerCase().includes(q))&&(!DF.late||ivFresh(it).st==='late')};
+ const f=ivFresh(it),cs=it.chain||[],am=ivActiveMap(),qs=ivQueueSet();
+ if(it.auto==='live'&&f.st!=='late')return '<span class="sub" title="線上排程自動更新;若落後會顯示補更新鈕">自動</span>';
+ if(!cs.length)return '';
+ const key=cs.join(','),busy=cs.some(id=>am.has(id)||qs.has(id));
+ const lbl=FBUSY===key?'排入…':cs.some(id=>am.has(id))?'抓取中':busy?'排隊中':f.st==='late'?'補更新':'更新';
+ return `<button type="button" class="btn sm" data-ftasks="${esc(key)}" ${busy||FBUSY?'disabled':''} title="只跑「${esc(cs.map(chainLabel).join('、'))}」">${lbl}</button>`}
+function ivFailedTasks(){if(!FS||!FS.tasks)return [];const am=ivActiveMap(),qs=ivQueueSet();
+ return FS.tasks.filter(t=>{const h=ivHist(t.id);return h&&h.last_status==='failed'&&!am.has(t.id)&&!qs.has(t.id)})}
+function ivNeedFixTasks(I){const ids=new Set(ivFailedTasks().map(t=>t.id));
+ if(I)I.items.filter(it=>ivHas(it)&&ivFresh(it).st==='late').forEach(it=>(it.chain||[]).forEach(id=>ids.add(id)));
+ return [...ids]}
+function ivQuotaBar(){if(!FS||!FS.quota||FS.quota.used==null)return '';
+ const q=FS.quota,pct=Math.min(100,Math.round(q.used/Math.max(1,q.limit)*100));
+ const note=q.paused?`額度已達門檻，預計 <b>${esc(q.resume_at||'整點')}</b> 自動續抓${q.wait_sec?`（剩 ${fDur(q.wait_sec)}）`:''}`:
+  q.busy?`日間/尖峰門檻 ${q.cap.toLocaleString()}（自動保留 ${q.day_reserve.toLocaleString()} 給線上）`:`夜間/離峰門檻 ${q.cap.toLocaleString()}（全速）`;
+ return `<div class="iv-quota${q.paused?' paused':''}"><span><b>FinMind 本小時額度</b> <span class="num">${q.used.toLocaleString()} / ${q.limit.toLocaleString()}</span></span>
+  <span class="iv-qbar"><i style="width:${pct}%"></i></span><span>${note}</span><span class="sub num" style="margin-left:auto">量測 ${fT(q.checked_at)}</span></div>`}
+function ivLiveBox(){if(!FS||!FS.running)return '';
+ const act=FS.active||[],q=FS.queue||[],rr=Object.values(FS.run_results||{}),doneN=rr.filter(r=>r.status==='done').length,failN=rr.filter(r=>r.status==='failed').length;
+ const mLbl={all:'全部更新 → 自動續補歷史',latest:'全部更新到最新',daily:'每日排程更新',backfill:'歷史回補'}[FS.mode]||'指定更新';
+ const rows=act.length?act.map(a=>`<div class="iv-arow">
+  <span class="pill ${a.waiting_quota?'t-disp':'t-info'}">${esc(QLBL[a.q]||'Q'+a.q)}</span>
+  <div><div class="nm">${esc(a.label)}</div><div class="sub">${esc(laneLabel(a.lane))}・第 ${a.cmd_idx||1}/${a.cmd_total||1} 步</div></div>
+  <div class="hint" title="${esc(a.last_line||'')}">${esc(a.progress_hint||a.last_line||'執行中…')}</div>
+  <span class="tm">${fDur(a.elapsed_s)}</span></div>`).join(''):'<div class="sub">切換任務中…</div>';
+ const nextTxt=q.length?`<div class="iv-qnext"><b>接下來排隊（${q.length} 個，依重要度）：</b>${q.slice(0,6).map((x,i)=>`${i+1}. ${esc(x.label)}`).join(' → ')}${q.length>6?` …等 ${q.length} 個`:''}</div>`:
+  (FS.auto_backfill?'<div class="iv-qnext">目前已在最後階段。</div>':'');
+ return `<div class="iv-live"><div class="lhd"><span>現在正在更新（${esc(mLbl)}）</span><span class="sub num">已完成 ${doneN}${failN?`・失敗 ${failN}`:''}・剩餘佇列 ${q.length}・啟動於 ${fT(FS.started_at)}</span></div>${rows}${nextTxt}</div>`}
+function ivFailBox(){if(PUB||!FS)return '';const fs=ivFailedTasks();if(!fs.length)return '';
+ const allKey=fs.map(t=>t.id).join(',');
+ return `<div class="iv-fails"><div class="fhd"><span>上次未成功的任務（${fs.length} 個）</span><button type="button" class="btn sm" data-ftasks="${esc(allKey)}" ${FBUSY?'disabled':''}>全部重試</button></div>
+  ${fs.map(t=>{const h=ivHist(t.id)||{};return `<div class="iv-ferr"><b>${esc(t.label)}</b><span class="err" title="${esc(h.last_error||h.last_line||'')}">${fT(h.last_fail_at)}・${esc(h.last_error||h.last_line||'執行失敗')}</span><button type="button" class="btn sm" data-ftasks="${esc(t.id)}" ${FBUSY?'disabled':''}>重試</button></div>`}).join('')}</div>`}
+function fetchCard(){if(!FS)return '<p class="sub u-m0">讀取狀態…</p>';if(FS.error)return `<p class="sub u-m0">讀不到狀態:${esc(FS.error)}</p>`;
+ const am=ivActiveMap(),qs=ivQueueSet(),tasks=FS.tasks||[];
+ const grps=[['latest','更新到最新（依 Q1 → Q2 → Q3 → Q4 排隊；FinMind 嚴格單線不互搶）'],['backfill','歷史回補（全部最新跑完後自動接力，吃滿每小時剩餘額度）']];
+ return grps.map(([ph,title])=>{const xs=tasks.filter(t=>t.phase===ph);
+  return `<div class="fgrp"><div class="hd"><h3 class="h2">${esc(title)}</h3><span class="sub num">${xs.length} 個任務</span></div>
+   ${xs.map(t=>{const a=am.get(t.id),inQ=qs.has(t.id),h=ivHist(t.id);
+    const [pk,pl]=a?['t-info','正在抓 '+fDur(a.elapsed_s)]:inQ?['t-disp','排隊中']:h&&h.last_status==='failed'?['t-risk','失敗 '+fT(h.last_fail_at)]:h&&h.last_ok_at?['t-ok','完成 '+fT(h.last_ok_at)]:['t-disp','未跑過'];
+    const msg=a?(a.progress_hint||a.last_line):h?(h.last_error||h.last_line):t.detail;
+    return `<div class="frow"><span class="pill ${t.q<=2?'t-ok':t.q===5?'t-disp':''}">${t.q===5?'回補':'Q'+t.q}</span>
+     <div><div class="nm">${esc(t.label)}</div><div class="ds">${esc(laneLabel(t.lane))}・${esc(t.est_req||'')}</div></div>
+     <div><span class="pill ${pk}">${esc(pl)}</span></div>
+     <div class="lg" title="${esc(msg||'')}">${esc(msg||'—')}</div>
+     <button type="button" class="btn sm" data-ftasks="${esc(t.id)}" ${a||inQ||FBUSY?'disabled':''}>跑這項</button></div>`}).join('')}</div>`}).join('')}
+const ivHit=it=>{const q=DF.s.trim().toLowerCase();return (DF.fam==='all'||it.fam===DF.fam)&&(!q||[it.name,it.use||'',it.ds||'',...it.seg.map(s=>(s.where||'')+' '+(s.note||''))].join(' ').toLowerCase().includes(q))&&(!DF.late||ivFresh(it).st==='late')};
 const ivLate=xs=>xs.filter(it=>ivFresh(it).st==='late').length;
 function ivStatus(I){const F=FS&&FS.fresh,have=I.items.filter(ivHas);
  if(PUB||!F||!F.ref)return `<p class="iv-status">已有 <b>${have.length}</b> 份資料,還沒有的 <b>${I.items.length-have.length}</b> 份。</p>`;
- const late=ivLate(have),ok=have.filter(it=>ivFresh(it).st==='ok').length;
- return `<p class="iv-status">最新交易日 <b>${esc(F.ref)}</b>。會更新的 <b>${ok+late}</b> 份資料裡,<b class="ok">${ok} 份最新</b>${late?`、<b class="late">${late} 份落後</b>`:',沒有落後的'}。${ivBackNote()}</p>`}
-// 「最新」只表示資料已經到最新一天。往回補歷史的鏈是另一件事:它在補更早的日期,會跑好幾天,不影響最新一天
-const ivRun=g=>FS&&FS.chains?FS.chains.filter(c=>c.group===g&&c.running):[];
-function ivBackNote(){const b=ivRun('backfill'),l=ivRun('latest');
- return (l.length?`<span class="iv-note">正在更新:${esc(l.map(c=>c.label).join('、'))}。</span>`:'')+(b.length?`<span class="iv-note">另外有 ${b.length} 條在往回補更早的歷史(${esc(b.map(c=>c.label).join('、'))}),會跑好幾天,不影響最新一天。</span>`:'')}
-const ivBf=it=>FS&&FS.chains&&(it.chain||[]).some(n=>{const c=FS.chains.find(x=>x.name===n);return c&&c.group==='backfill'&&c.running})?' <span class="pill t-disp">往回補歷史中</span>':'';
-function ivAct(){if(PUB)return '';const xs=FS&&FS.chains?FS.chains.filter(c=>c.group==='latest'):[],run=xs.filter(c=>c.running).length,all=xs.length&&run===xs.length;
- return `${FMSG?`<span class="sub">${esc(FMSG)}</span>`:''}<button type="button" class="btn pri" data-fetch="latest" ${FBUSY||all?'disabled':''}>${FBUSY==='latest'?'啟動中…':all?'更新中…':run?'全部更新(其餘 '+(xs.length-run)+' 條)':'全部更新到最新'}</button>`}
-function ivProg(){if(!FS)return '抓取進度:讀取中…';if(FS.error)return '抓取進度:讀不到('+esc(FS.error)+')';
- const xs=FS.chains.filter(c=>c.group==='latest'),run=xs.filter(c=>c.running).length,bad=xs.filter(c=>!c.running&&!c.done_ts&&c.last_ts).length,last=xs.map(c=>c.done_ts).filter(Boolean).sort().pop(),bk=FS.chains.filter(c=>c.group==='backfill'),br=bk.filter(c=>c.running).length;
- return `抓取進度:更新到最新 ${run?`${run} / ${xs.length} 條在跑`:`都跑完了(${fT(last)||'—'})`}${bad?`、${bad} 條中斷`:''}・補歷史 ${br?`${br} / ${bk.length} 條在跑`:'沒在跑'}${FS.fresh&&FS.fresh.time?`・日期量測於 ${FS.fresh.time.slice(11,16)}`:''}`}
+ const late=ivLate(have),ok=have.filter(it=>ivFresh(it).st==='ok').length,fails=ivFailedTasks().length;
+ return `<p class="iv-status">最新交易日 <b>${esc(F.ref)}</b>。可更新的 <b>${ok+late}</b> 份資料裡,<b class="ok">${ok} 份最新</b>${late?`、<b class="late">${late} 份落後</b>`:',沒有落後的'}${fails?`、<b class="late">${fails} 個任務上次失敗</b>`:''}。</p>`}
+function ivAct(I){if(PUB)return '';const run=!!(FS&&FS.running),fix=ivNeedFixTasks(I);
+ const msg=FMSG?`<span class="sub">${esc(FMSG)}</span>`:'';
+ if(run)return `${msg}${fix.length?`<button type="button" class="btn" data-ftasks="${esc(fix.join(','))}" ${FBUSY?'disabled':''} title="高優先插隊補抓落後或失敗項目">補落後 (${fix.length})</button>`:''}<button type="button" class="btn danger" data-fstop ${FBUSY?'disabled':''}>${FBUSY==='stop'?'停止中…':'停止更新'}</button>`;
+ return `${msg}<button type="button" class="btn pri" data-fmode="all" ${FBUSY?'disabled':''}>${FBUSY==='all'?'啟動中…':'全部更新（依重要度 → 續補歷史）'}</button>
+  <button type="button" class="btn" data-fmode="latest" ${FBUSY?'disabled':''}>${FBUSY==='latest'?'啟動中…':'只更新到最新'}</button>
+  ${fix.length?`<button type="button" class="btn" data-ftasks="${esc(fix.join(','))}" ${FBUSY?'disabled':''}>只補落後與失敗 (${fix.length})</button>`:''}`}
+function ivProg(){if(!FS)return '完整順序與紀錄:讀取中…';if(FS.error)return '完整順序與紀錄:讀不到('+esc(FS.error)+')';
+ const n=(FS.tasks||[]).length,act=(FS.active||[]).length,q=(FS.queue||[]).length,ft=FS.fresh&&FS.fresh.time?FS.fresh.time.slice(11,16):'';
+ return `完整更新順序與紀錄（共 ${n} 個任務${act?`・${act} 執行中・${q} 排隊中`:FS.finished_at?`・上次結束 ${fT(FS.finished_at)}`:''}${ft?`・鮮度量測 ${ft}`:''}）`}
 function ivLateBtn(I){const n=ivLate(I.items.filter(ivHas));return `<button type="button" class="iv-tog" data-ivlate aria-pressed="${DF.late}" ${n||DF.late?'':'disabled'}>只看落後 ${n}</button>`}
 function ivTierCount(xs){const l=ivLate(xs);return `${xs.length} 份${l?`・<span class="late">${l} 份落後</span>`:''}`}
-function ivTierBtn(I,q){if(PUB)return '';const cs=qChains(I,q);if(!cs.length)return '';const key=cs.join(','),run=FS&&FS.chains?cs.filter(n=>(FS.chains.find(x=>x.name===n)||{}).running).length:0;
- return `<button type="button" class="btn sm" data-fchain="${esc(key)}" ${FBUSY||run===cs.length?'disabled':''} title="跑這一級用到的 ${cs.length} 條抓取鏈">${FBUSY===key?'啟動…':run===cs.length?'更新中':'更新這一級'}</button>`}
-// 每 10 秒抓取狀態回來時只換會變的格子(日期、落後、按鈕、計數),不重畫清單,展開中的細節不會被收起來
+function ivTierBtn(I,q){if(PUB)return '';const cs=qChains(I,q);if(!cs.length)return '';const key=cs.join(','),am=ivActiveMap(),qs=ivQueueSet(),busy=cs.every(id=>am.has(id)||qs.has(id));
+ return `<button type="button" class="btn sm" data-ftasks="${esc(key)}" ${FBUSY||busy?'disabled':''} title="依序跑這一級用到的 ${cs.length} 個任務">${FBUSY===key?'排入…':busy?'進行中':'更新這一級'}</button>`}
 function paintItemBtns(){if(!HUB||!HUB.inventory)return;const I=HUB.inventory,m=new Map(I.items.map(it=>[it.name,it])),put=(id,h)=>{const el=$(id);if(el)el.innerHTML=h};
- put('#ivstatus',ivStatus(I));put('#ivact',ivAct());put('#ivprog',ivProg());put('#ivlate',ivLateBtn(I));
+ put('#ivstatus',ivStatus(I));put('#ivact',ivAct(I));put('#ivquota',ivQuotaBar());put('#ivlive',ivLiveBox());put('#ivfails',ivFailBox());put('#ivprog',ivProg());put('#ivlate',ivLateBtn(I));
+ const fb=$('#fetchbody');if(fb)fb.innerHTML=fetchCard();
  document.querySelectorAll('#dlist [data-fr]').forEach(el=>{const it=m.get(el.dataset.fr);if(it)el.innerHTML=ivFreshCell(it)});
  document.querySelectorAll('#dlist [data-upd]').forEach(el=>{const it=m.get(el.dataset.upd);if(it)el.innerHTML=itemBtn(it)});
- document.querySelectorAll('#dlist [data-bf]').forEach(el=>{const it=m.get(el.dataset.bf);if(it)el.innerHTML=ivBf(it)});
+ document.querySelectorAll('#dlist [data-bf]').forEach(el=>{const it=m.get(el.dataset.bf);if(it)el.innerHTML=ivItemTag(it)});
  document.querySelectorAll('#dlist [data-tq]').forEach(el=>{const q=+el.dataset.tq;el.innerHTML=ivTierCount(I.items.filter(it=>ivHas(it)&&(it.q||4)===q&&ivHit(it)))});
  document.querySelectorAll('#dlist [data-tb]').forEach(el=>{el.innerHTML=ivTierBtn(I,+el.dataset.tb)})}
+async function loadFetch(){if(PUB)return;try{FS=await (await fetch('api/fetch?'+Date.now())).json()}catch(e){FS={error:e.message}}paintItemBtns();schedFetchPoll()}
+function schedFetchPoll(){clearTimeout(_fTimer);if(PUB)return;_fTimer=setTimeout(()=>{if(curV==='lab'&&curL==='data'&&!document.hidden)loadFetch();else schedFetchPoll()},FS&&FS.running?3000:15000)}
+schedFetchPoll();
+$('#v-hub').addEventListener('click',async e=>{const t=e.target.closest('[data-fmode],[data-ftasks],[data-fstop]');if(!t)return;e.preventDefault();if(FBUSY)return;
+ const stop=t.hasAttribute('data-fstop'),mode=t.dataset.fmode,ts=t.dataset.ftasks;
+ FBUSY=stop?'stop':(mode||ts);FMSG='';paintItemBtns();
+ try{const body=stop?{action:'stop'}:mode?{mode}:{tasks:ts.split(',')};const j=await opPost('api/fetch',body);
+  FMSG=stop?'已停止所有抓取':j.action==='enqueued'?`已排入 ${j.count} 個任務(高優先會先跑)`:`已啟動 ${j.count} 個任務(依重要度排隊)`}catch(err){FMSG='操作失敗:'+err.message}
+ FBUSY='';await loadFetch()});
 function hData(H){const I=H.inventory;
  if(!I)return `<section class="card pad"><div class="md">${H.data_md?mdh(H.data_md):'還沒有資料盤點(research_lab/data/inventory.yaml)。'}</div></section>`;
  const SW={have:'var(--ok)',can:'var(--acc)',cant:'var(--bad)',unk:'repeating-linear-gradient(45deg,var(--mute2) 0 3px,transparent 3px 6px)'};
- return `<section class="card pad u-flex u-col u-g14">
-  <div class="iv-head"><div id="ivstatus">${ivStatus(I)}</div><div class="iv-act" id="ivact">${ivAct()}</div></div>
-  ${PUB?'':`<details class="iv-prog"><summary class="sub" id="ivprog">${ivProg()}</summary><div id="fetchbody" class="u-mt10">${fetchCard()}</div></details>`}
-  <div class="iv-tools"><input type="search" data-ivs placeholder="找資料:名稱、來源、檔案位置" value="${esc(DF.s)}" aria-label="搜尋資料"><span id="ivlate">${ivLateBtn(I)}</span>
+ return `<section class="card pad u-flex u-col u-g12">
+  <div class="iv-head"><div id="ivstatus">${ivStatus(I)}</div><div class="iv-act" id="ivact">${ivAct(I)}</div></div>
+  ${PUB?'':`<div id="ivquota">${ivQuotaBar()}</div><div id="ivlive">${ivLiveBox()}</div><div id="ivfails">${ivFailBox()}</div>
+  <details class="iv-prog"><summary class="sub" id="ivprog">${ivProg()}</summary><div id="fetchbody" class="u-mt10">${fetchCard()}</div></details>`}
+  <div class="iv-tools"><input type="search" data-ivs placeholder="找資料:名稱、用途、來源、路徑（研究快速查範圍）" value="${esc(DF.s)}" aria-label="搜尋資料"><span id="ivlate">${ivLateBtn(I)}</span>
    <select data-ivfam aria-label="分類"><option value="all">全部分類</option>${I.families.map(f=>`<option value="${esc(f.id)}"${DF.fam===f.id?' selected':''}>${esc(f.name)}</option>`).join('')}</select>
    <span class="iv-leg">${Object.entries(DST).map(([k,[l]])=>`<span><i style="background:${SW[k]}"></i>${l}</span>`).join('')}</span></div></section>
  <div id="dlist" class="u-flex u-col u-g12">${dataList(I)}</div>
@@ -2458,12 +2521,13 @@ function dataList(I){const t0=Date.parse(I.axis[0]),t1=Date.parse(I.axis[1]),x=d
  const ticks=yrs.map(y=>`<b style="left:${x(y+'-01-01')}%"></b>`).join('');
  const axis=`<div class="iv-grid axis" aria-hidden="true"><span></span><span></span><div class="dax">${yrs.map(y=>`<span style="left:${x(y+'-01-01')}%">${y}</span>`).join('')}</div><span></span><span></span><span></span></div>`;
  const sorted=it=>[...it.seg].sort((a,b)=>String(a.from)<String(b.from)?-1:1);
- const segTxt=segs=>`<div class="dseg">${segs.map(s=>`<div><span class="pill ${DST[s.st][1]}">${DST[s.st][0]}</span> <span class="num">${esc(ym(s.from))} → ${esc(ym(s.to))}</span>${s.where?` ${esc(s.where)}`:''}${s.note?`・${esc(s.note)}`:''}</div>`).join('')}</div>`;
- const body=(it,segs)=>`<div class="iv-body">${it.use?`<div><span class="k">用途</span>${esc(it.use)}</div>`:''}${it.ds?`<div><span class="k">來源</span>${esc(it.ds)}${it.src_first?`(最早 ${esc(it.src_first)})`:''}</div>`:''}
-   ${ivHas(it)?`<div><span class="k">更新</span>${it.auto==='live'?'線上排程每天自動更新':it.chain&&it.chain.length?`按「更新」會跑「${esc(it.chain.map(chainLabel).join('」「'))}」整條抓取鏈,同一條鏈的其他資料一起更新`:'沒有一鍵更新(手動下載、一次性清單,或來源已停)'}</div>`:''}${segTxt(segs)}</div>`;
+ const segTxt=segs=>`<div class="dseg">${segs.map(s=>`<div><span class="pill ${DST[s.st][1]}">${DST[s.st][0]}</span> <span class="num">${esc(ym(s.from))} → ${esc(ym(s.to))}</span>${s.where?` <code>${esc(s.where)}</code>`:''}${s.note?`・${esc(s.note)}`:''}</div>`).join('')}</div>`;
+ const body=(it,segs)=>{const cs=it.chain||[],histTxt=cs.map(id=>{const h=ivHist(id);return h?`${chainLabel(id)}:${h.last_status==='done'?'成功 '+fT(h.last_ok_at):h.last_status==='failed'?'失敗 '+fT(h.last_fail_at)+' ('+(h.last_error||'')+')':h.last_status}`:chainLabel(id)}).join('；');
+  return `<div class="iv-body">${it.use?`<div><span class="k">用途</span>${esc(it.use)}</div>`:''}${it.ds?`<div><span class="k">來源</span>${esc(it.ds)}${it.src_first?`（最早 ${esc(it.src_first)}）`:''}</div>`:''}
+   ${ivHas(it)?`<div><span class="k">更新</span>${it.auto==='live'?'線上排程自動更新（落後時可按「補更新」觸發線上補漏）':cs.length?esc(histTxt):'沒有一鍵更新（手動下載、一次性清單或來源已停）'}</div>`:''}${segTxt(segs)}</div>`};
  const row=it=>{const segs=sorted(it);
   const bar=segs.map(s=>{const a=x(s.from),w=Math.max(x(s.to)-a,.8);return `<i class="s-${s.st}" style="left:${a}%;width:${w}%" title="${esc(DST[s.st][0])} ${esc(ym(s.from))} → ${esc(ym(s.to))}"></i>`}).join('');
-  return `<details class="iv-row"><summary class="iv-grid"><span class="nm">${esc(it.name)}<span data-bf="${esc(it.name)}">${ivBf(it)}</span></span>
+  return `<details class="iv-row"><summary class="iv-grid"><span class="nm">${esc(it.name)}<span data-bf="${esc(it.name)}">${ivItemTag(it)}</span></span>
    <div class="dbar">${bar}${ticks}</div><span data-fr="${esc(it.name)}" style="display:contents">${ivFreshCell(it)}</span><span class="ac" data-upd="${esc(it.name)}">${itemBtn(it)}</span></summary>${body(it,segs)}</details>`};
  const miss=it=>{const segs=sorted(it),g=segs[segs.length-1];
   return `<details class="iv-row"><summary class="iv-grid miss"><span class="nm">${esc(it.name)}</span><span><span class="pill ${DST[g.st][1]}">${DST[g.st][0]}</span></span><span class="iv-why">${esc(g.note||'')}</span></summary>${body(it,segs)}</details>`};

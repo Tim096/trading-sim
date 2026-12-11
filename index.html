@@ -3800,7 +3800,7 @@ function tv3Draw(){
   }
   const ro=$('#tv3_ro');
   const fRo=H.fws&&H.fws[j]!=null?(H.fws[j]<=16?`連賣${Math.round(H.fws[j])}分`:H.fws[j]>=84?`連買${Math.round(H.fws[j])}分`:`${Math.round(H.fws[j])}分`):'—';
-  const rKRo=H.r3k?H.r3k[j]:3,rKTagRo=rKRo===1?'(融資)':rKRo===2?'(融資+正二)':'';
+  const rKRo=H.r3k?H.r3k[j]:3,rKTagRo=rKRo===1?'(融資)':rKRo===2?'(2管)':'';
   const l2Ro=r3h>0&&(H.r3s[j]!=null||H.fws[j]!=null)?`・散戶 <b>${H.r3s[j]==null?'—':Math.round(H.r3s[j])+'分'}</b>${rKTagRo}・外資 <b>${fRo}</b>`:'';
   if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>${l2Ro}`;
 }

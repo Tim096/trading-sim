@@ -3767,7 +3767,8 @@ function tv3Draw(){
       const l3=ev?`${ev.t}：${ev.hint}`:`月 ${Math.round(H.m20[j]).toLocaleString()}(${gap20>=0?'+':''}${gap20.toFixed(1)}%) · 季 ${Math.round(H.m60[j]).toLocaleString()}(${gap60>=0?'+':''}${gap60.toFixed(1)}%)`;
       const hasL2j=r3h>0&&(H.r3s[j]!=null||H.fws[j]!=null);
       const twOn=(gid===0||gid===2);
-      const rTxt=H.r3s[j]==null?'—':`${Math.round(H.r3s[j])}分`;
+      const rK=H.r3k?H.r3k[j]:3,rKTag=rK===1?'(融資)':rK===2?'(2管)':'';
+      const rTxt=H.r3s[j]==null?'—':`${Math.round(H.r3s[j])}分${rKTag}`;
       const fv=H.fws[j],fTag=fv==null?'—':fv<=16?`連賣${Math.round(fv)}分`:fv>=84?`連買${Math.round(fv)}分`:`${Math.round(fv)}分`;
       const l4=hasL2j?`散戶 ${rTxt} · 外資 ${fTag}${twOn&&H.p2c?` · 底倉派${H.p2c[j].toFixed(1)}x`:'(休眠)'}`:'';
       x.font=`600 11.5px ${FM}`;const w1=x.measureText(l1a).width+12+x.measureText(l1b).width;
@@ -3799,7 +3800,8 @@ function tv3Draw(){
   }
   const ro=$('#tv3_ro');
   const fRo=H.fws&&H.fws[j]!=null?(H.fws[j]<=16?`連賣${Math.round(H.fws[j])}分`:H.fws[j]>=84?`連買${Math.round(H.fws[j])}分`:`${Math.round(H.fws[j])}分`):'—';
-  const l2Ro=r3h>0&&(H.r3s[j]!=null||H.fws[j]!=null)?`・散戶 <b>${H.r3s[j]==null?'—':Math.round(H.r3s[j])+'分'}</b>・外資 <b>${fRo}</b>`:'';
+  const rKRo=H.r3k?H.r3k[j]:3,rKTagRo=rKRo===1?'(融資)':rKRo===2?'(融資+正二)':'';
+  const l2Ro=r3h>0&&(H.r3s[j]!=null||H.fws[j]!=null)?`・散戶 <b>${H.r3s[j]==null?'—':Math.round(H.r3s[j])+'分'}</b>${rKTagRo}・外資 <b>${fRo}</b>`:'';
   if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b>（${H.p1[j].toFixed(1)}x）・k <b>${H.k[j].toFixed(2)}</b> (${H.mm[j].toFixed(1)}%)・寬度 <b>${H.b[j].toFixed(1)}%</b>・資金 <b>${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}</b>${l2Ro}`;
 }
 addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw();if(curV==='trader'&&VC&&$('#fv_cv'))fvDraw()});

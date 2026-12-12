@@ -3634,6 +3634,7 @@ async function thV3(){
       <span><b style="color:${C.iceT}">◆</b>破冰</span>
       <span><b style="color:${C.redT}">▼</b>空單</span>
       <span><b style="color:${C.bullT}">▲</b>加碼</span>
+      <span><b style="color:${C.warnT}">◇</b>水空/<b style="color:${C.bullT}">◇</b>水多(水龍頭觀察)</span>
       <span class="m-hide">下軌＝合併後最終倉位（綠多／紅空）・滑過看當日完整操盤卡・拖曳放大</span>
     </div>
   </section>
@@ -3691,6 +3692,8 @@ function tv3EvMap(V){
   (EV.bear_vr||[]).forEach(i=>add(i,'bvr','▼ 空-1x','美股恐慌深倒掛 VR>1.05，空方開關重空 -1.0x'));
   (EV.bear_fx||[]).forEach(i=>add(i,'bfx','▼ 匯空','臺銀 USD/TWD 破季線急貶匯出，空方開關 -0.5x'));
   (EV.bear_exit||[]).forEach(i=>add(i,'bex','● 平空','美股輕倒掛降溫（1.00<VR≤1.05 且 <MA5），提前平空避軋空'));
+  (EV.tap_bear||[]).forEach(i=>add(i,'tbear','◇ 水空','美國10Y實質利率季升 >+0.40% 且逆風破月線（觀察候選，不改實單）'));
+  (EV.tap_bull||[]).forEach(i=>add(i,'tbull','◇ 水多','美國10Y實質利率急跌 <-0.40% 或見骨轉跌（觀察試單，不改實單）'));
   (EV.red||[]).forEach(i=>add(i,'red','▼ 斷頭','距追繳 ≤1.5 根，強制賣壓區空手'));
   (EV.green||[]).forEach(i=>add(i,'green','▲ 洗冷','順風中 B≤25% 且 k>2，黃金買點'));
   (EV.orange||[]).forEach(e=>add(e.i,'orange','▼ -5%','過熱自高點回跌 5%，降高倍槓桿'));
@@ -3829,6 +3832,16 @@ function tv3Draw(){
     if(n<=1200)(EV.bear_vr||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-13,'空-1x',C.redT,-1)});
     if(n<=900)(EV.bear_fx||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-12,'匯空',C.warnT,-1)});
     if(n<=900)(EV.l2_boost||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+14,'加1.5x',C.bullT,1)});
+    const hdia=(i,col,dy)=>{
+      if(i<i0||i>i1)return;const px=X(i),py=Y(H.c[i])+dy,r=4.6;
+      x.beginPath();x.moveTo(px,py-r);x.lineTo(px+r,py);x.lineTo(px,py+r);x.lineTo(px-r,py);x.closePath();
+      x.fillStyle=panel;x.fill();x.strokeStyle=col;x.lineWidth=1.7;x.stroke();
+      regBox(px,py,6,6);
+    };
+    if(n<=1500){
+      (EV.tap_bear||[]).forEach(i=>{hdia(i,C.warn,-11);if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-19,'水空',C.warnT,-1)});
+      (EV.tap_bull||[]).forEach(i=>{hdia(i,C.bull,11);if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+19,'水多',C.bullT,1)});
+    }
     if(TV3all){
       if(n<=1200)(EV.red||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-13,'斷頭',C.redT,-1)});
       if(n<=900)(EV.bear_exit||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+13,'平空',C.iceT,1)});

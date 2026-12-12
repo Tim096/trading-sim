@@ -616,6 +616,12 @@ tr.tr-cx>td{color:var(--mute)}
 .iv-quota{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border-radius:8px;background:var(--panel2);font-size:12px;color:var(--ink2)}
 .iv-quota.paused{background:color-mix(in srgb,var(--warn, #d97706) 14%,var(--panel2));color:var(--ink)}
 .iv-qbar{width:130px;height:7px;border-radius:999px;background:var(--line);overflow:hidden;flex:none}.iv-qbar i{display:block;height:100%;background:var(--acc);transition:width .3s}.iv-quota.paused .iv-qbar i{background:var(--bad)}
+.iv-qctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line2);font-size:12px;color:var(--ink2)}
+.iv-qctl label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.iv-qctl input[type=number],.iv-qctl select{font:inherit;font-size:12px;height:28px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.iv-qctl input[type=number]{width:76px;text-align:right;font-family:var(--mono)}
+.iv-qctl .iv-qpresets{display:inline-flex;flex-wrap:wrap;gap:4px}
+.iv-qctl:empty{display:none}
 .iv-live{border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--acc) 5%,var(--panel));display:flex;flex-direction:column;gap:8px}
 .iv-live .lhd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
 .iv-arow{display:grid;grid-template-columns:auto minmax(180px,1.1fr) minmax(200px,1.8fr) auto;gap:6px 12px;align-items:center;padding:7px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line2)}
@@ -1282,21 +1288,75 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 .tl-leg i{display:inline-block;width:10px;height:10px;background:var(--lc);margin-right:5px;vertical-align:-1px}
 .hb-f{display:flex;flex-direction:column;gap:10px}.hb-f .seg{flex-wrap:wrap;align-self:flex-start;max-width:100%}
 .hb-more{margin:10px 0 4px}
-.pc-grid{display:grid;grid-template-columns:clamp(212px,19%,270px) minmax(0,1fr);gap:22px;border-top:1px solid var(--line)}
-.pc-side{padding:10px 16px 0 0;border-right:1px solid var(--line2)}
-.pc-side b{display:block;font-size:15px;padding:8px 0}
-.pc-side .sub{font-size:12px}
-.pc-facet{margin-bottom:10px}
-@media(min-width:981px){
- .pc-side{display:flex;flex-direction:column}
- .pc-side .pc-facet:last-child{order:-1}
- .pc-side .pc-facet:last-child select{display:block;width:100%;height:38px}
- .pc-side .pc-facet:last-child button{display:none}
+.pc-grid{display:flex;flex-direction:column;min-width:0}
+.pc-side{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
+.pc-facet{min-width:0}.pc-facet select{width:100%;height:38px;font-size:14px}
+.pc-side #pmdist{margin-left:auto}
+#pheat{--cool:#182e43;--hot:#55dfca;--num:#fff;--hnum:#000}
+:root[data-theme=light] #pheat{--cool:#e6f3fa;--hot:#00695f;--num:#000;--hnum:#fff}
+#pheat>summary{align-items:center;gap:7px 12px}
+#pheat>summary b{font-size:15px}
+#pheat>summary .sub{font-size:13px}
+.ph-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(308px,31%,445px);gap:18px;padding-bottom:10px}
+.ph-band{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:13px;color:var(--mute);padding:0 2px 5px}
+.ph-band button{font-size:14px}
+.ph-band i{display:inline-block;width:80px;height:8px;background:linear-gradient(to right,var(--cool),var(--hot));margin:0 7px}
+.ph-wrap{overflow:auto;max-height:max(380px,64vh);scroll-padding:52px 0 0 112px;scrollbar-width:thin}
+.ph-wrap table{border-collapse:separate;border-spacing:3px;table-layout:fixed;min-width:570px}
+.ph-wrap :is(th,td){text-align:center;padding:0;border:0;background:var(--panel);font-size:13px}
+.ph-wrap tr>th:first-child{position:sticky;left:0;top:auto;z-index:1;width:110px;text-align:right;padding-right:7px}
+.ph-wrap thead tr>th:first-child{top:0;z-index:3}
+.ph-wrap button{cursor:pointer;border:none;background:none;width:100%;padding:0;line-height:1.3}
+.ph-wrap th button{font-size:13px;color:var(--ink2);min-height:26px;text-align:inherit}
+.ph-wrap thead th button{min-height:41px}
+.ph-wrap th button:is(:hover,[aria-pressed=true]){color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.ph-wrap td button{font:600 14px var(--mono);height:clamp(24px,2.8vh,30px);background:color-mix(in srgb,var(--hot) var(--heat),var(--cool));color:var(--num);border-radius:2px;display:block}
+.ph-wrap td button.ph-hi{color:var(--hnum)}
+.ph-wrap td button.ph-zero{background:var(--panel2);color:var(--mute)}
+.ph-wrap td button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);outline:1px solid var(--acc)}
+.ph-wrap td button:hover,.ph-wrap button:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.ph-peek{border-left:1px solid var(--line);padding:0 0 0 18px;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.ph-peek .ph-num{font-size:26px;color:var(--acc)}
+.ph-peek .ph-note{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.ph-peek .ph-note .link{margin-left:auto;font-size:14px}
+.ph-detail{flex:1 1 0;height:0;contain:size;overflow:auto;scrollbar-width:thin;padding:12px 6px 6px 0}
+.ph-detail h3{font-size:16px;line-height:1.55;margin:8px 0}
+.ph-detail .ph-label{font-size:13px;display:block;color:var(--mute);margin-top:8px}
+.ph-detail .num{font-size:13px;color:var(--mute)}
+.ph-detail .ph-extra{display:block;margin-top:12px;padding:12px 0 0;border-top:1px solid var(--line2);width:100%;text-align:left;color:var(--ink2);font-size:14px}
+.ph-detail button.ph-extra:hover{color:var(--acc)}
+.pc-grid :is(.pc-head,.part),#pheat{scroll-margin-top:calc(var(--top-h) + 18px)}
+@media(max-width:1050px){
+ .ph-grid{display:block}
+ .ph-peek{border:0;padding:6px 0 0}
+ .ph-peek .ph-title,.ph-detail{display:none}
+ .ph-wrap{max-height:46vh}
+ .ph-wrap td button,.ph-wrap tbody th button{height:36px}
+ .ph-wrap th button{font-size:12px}
+ .ph-wrap tr>th:first-child{width:101px}
+ .ph-wrap table{min-width:560px}
+ .pc-side{gap:7px}
+ .pc-facet{flex:1}
+ .pc-facet select{height:42px;font-size:13px;padding:3px}
+ .pc-side #pmdist{flex:1 0 100%;margin:0;min-width:0}
+ .ph-band button{min-height:36px}
+ .ph-band i{width:32px;margin-inline:3px}
+ .ph-band,.ph-band button{font-size:12px}
+ #pheat>summary{padding-block:4px;gap:4px}
+ #pheat>summary .sub{font-size:12px}
+ .pc-side #pmdist:not([open]){flex:0 0 auto;margin-left:0}
+ #pmdist:not([open]) summary .sub{display:none}
+ #pmdist:not([open]) summary{font-size:12px;gap:3px}
+ .pc-side{gap:3px}
+ .pc-facet select{padding:1px;font-size:12px}
+ .hub .hb-f .lab-hero .sub{font-size:12px}
+ .hub .hb-f .lab-hero{gap:4px}
+ .hub .hb-f .lab-filter .seg button{min-height:40px}
 }
-.pc-facet select{display:none}
-.pc-facet button{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;cursor:pointer;min-height:32px;border:0;padding:4px 8px;color:var(--ink2);font-size:13px;text-align:left;font-weight:530;background:linear-gradient(to right,var(--line2) var(--n),transparent var(--n)) no-repeat bottom left/100% 2px}
-.pc-facet button:hover,.pc-facet button[aria-pressed=true]{background-color:var(--panel2);color:var(--acc);box-shadow:inset 2px 0 var(--acc)}
-.pc-facet button:disabled{color:var(--mute);cursor:default}
+.ph-wrap td button.ph-mid{color:var(--hnum)}
+:root[data-theme=light] .ph-wrap td button.ph-mid{color:var(--num)}
+#pheat .ph-wrap td button[aria-pressed=true]{color:var(--on-acc)}
+.pc-side #pmdist[open]{flex:1 0 100%;min-width:0}
 .pc-head,.pc-actions,.pc-evidence{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap}
 .pc-head{padding:10px 0;border-bottom:1px solid var(--line2);justify-content:space-between}
 .pc-actions{margin-left:auto}.pc-actions .link,.hb-f .part .link{font-size:13px;padding:6px 0}
@@ -1331,10 +1391,6 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 #pc-copy{background:var(--panel);color:var(--ink);border:1px solid var(--line);width:min(90vw,560px)}
 #pc-copy textarea{width:100%;height:180px;margin:12px 0}
 @media(max-width:980px){
- .pc-grid{display:block}.pc-side{display:flex;gap:8px;padding:8px 0 0;border:0}
- .pc-side .sub,.pc-facet b,.pc-facet button{display:none}
- .pc-facet{flex:1;min-width:0;margin:0}
- .pc-facet select{display:block;width:100%;height:42px}
  .pc-head{gap:4px}.pc-actions{margin:0;gap:4px 12px}
  .pc-actions .link,.pc-actions .seg button,#plist .pc-evidence .link,.pc-evidence summary{min-height:40px;padding:8px 0}
  .pc-actions .seg button{padding-inline:7px}
@@ -1439,6 +1495,11 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 .lab-sum b{font-size:17px;color:var(--ink);font-weight:550}
 .lab-wait{color:var(--acc);font-weight:600}
 #obanner{overflow-wrap:anywhere}
+#obanner .lab-hero{column-gap:10px}
+#obanner [data-org-jump]{font-size:14px;white-space:nowrap;margin-left:auto;min-height:36px}
+#obanner .lab-hero>.sub{order:1}
+#org-net{scroll-margin-top:calc(var(--top-h) + 12px)}
+@media(min-width:920px){#obanner [data-org-jump]{order:2}}
 #olive{gap:0}
 #olive .oart{border:0;border-top:1px solid var(--line2);padding:2px;border-radius:0}
 [data-view=lab] .lab-sum .stat{background:none;padding:0;border:none;opacity:1}
@@ -1772,6 +1833,43 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
  #scheme summary{line-height:1.6;padding-block:8px}
  #v-monitor .mh-chips button{min-height:40px;font-size:13px}
  #board .sname b{font-size:14px}#board .b-td,#board .b-cm{font-size:14px}
+}
+.lab-picker{align-items:center}
+#org-flat .org-links{display:grid;grid-template-columns:minmax(80px,18%) 1fr 1fr;gap:12px;border-bottom:1px solid var(--line2);padding:9px 0;align-items:center}
+.org-links button{text-align:left}
+#org-net .og-frame{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,24vw,360px);border-block:1px solid var(--line)}
+.og-map{position:relative;height:clamp(355px,30vw,470px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;
+ background:radial-gradient(var(--line2) .8px,transparent 1px) 50% / 20px 20px,var(--bg)}
+.og-map:active{cursor:grabbing}
+.og-map canvas{position:absolute;inset:0;display:block}
+.og-map .og-point{position:absolute;top:0;left:0;transform:translate(-50%,-18px);background:none;border:0;padding:35px 0 0;min-width:48px;cursor:pointer;color:var(--ink);font-size:14px}
+.og-point span{display:inline-block;font-weight:700;background:var(--bg);padding:0 5px;line-height:1.65;white-space:nowrap;border-bottom:2px solid transparent}
+.og-point:is([aria-pressed=true],:hover,:focus-visible) span{color:var(--acc);border-color:currentColor}
+.og-point.quiet span{color:var(--mute)}
+.og-panel{padding:16px 0 12px 20px;border-left:1px solid var(--line);overflow-wrap:anywhere}
+.og-panel h3{font-size:19px;margin:0 0 4px}
+.og-panel p{margin:5px 0 10px;color:var(--ink2);line-height:1.6}
+.og-panel .og-task{font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:8px}
+.og-panel .og-transfer{display:grid;grid-template-columns:48px 1fr;gap:6px;align-items:baseline;border-top:1px solid var(--line2);padding-block:5px}
+.og-transfer b{color:var(--flow);font-weight:700}
+.og-transfer button{color:var(--ink);border:0;background:none;cursor:pointer;padding:3px 5px}
+.og-transfer button:hover{color:var(--acc)}
+.og-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);padding-block:8px}
+.og-actions strong{color:var(--ink)}
+.og-actions label{margin-left:auto;display:flex;align-items:center;gap:5px}
+.og-actions input{width:95px;accent-color:var(--acc)}
+@media(max-width:920px){
+ #org-net .og-frame{display:block}
+ .og-panel{border-left:none;border-top:1px solid var(--line);padding:12px 0}
+ .og-panel button{min-height:39px}.lab-picker .seg button{min-height:40px}
+ .og-actions label{margin-left:0}
+}
+@media(max-width:620px){
+ .og-map{height:422px}.og-map .og-point{font-size:12px}
+ .og-point span{padding:0 2px}
+ .og-actions{gap:4px 10px}.og-actions .btn{min-height:38px}
+ .og-actions input{width:72px}
+ #org-flat .org-links{grid-template-columns:74px 1fr 1fr;gap:8px;font-size:13px}
 }
 /* 說明、可操作項目、主要讀值。正黑體與 Consolas 需超過 500 才會切換粗體。 */
 p,.md li,.page-deck,.zh p{font-weight:530}
@@ -3098,6 +3196,7 @@ const HUB_T={};async function loadHub(k){const ks=HK[k]||'';if(HUB&&!HUB.error&&
  HUB=Object.assign(HUB||{},j);HUB_T[ks]=Date.now();return HUB}
 let hubID=0;
 function viewLoading(){
+ labGraphDrop();
  ++hubID;++capID;
  document.body.dataset.view=curV;document.body.dataset.lab=curL;
  $('#v-hub').innerHTML=curV==='monitor'?'':'<div class="pad sub" role="status">讀取資料中…</div>'}
@@ -3472,6 +3571,7 @@ function drawPlan(){const box=$('#pllist'),P=HUB&&HUB.plan;if(!box||!P)return;co
  document.querySelectorAll('#plmo button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.plmo===PL.mo));const pp=$('#plprio');if(pp)pp.setAttribute('aria-pressed',PL.prio)}
 $('#v-hub').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||curV!=='lab')return;
  if(d.id==='pmdist')return drawPartsMap();
+ if(d.id==='pheat')return drawPartsHeat(PX.find({q:PF.q,probe:PF.probe,key:PF.key,type:PF.type,line:PF.line}));
  if(d.dataset.leaf!=null&&!d.dataset.n)return pLeafFill(d);
  if(d.id==='plarcd'&&!d.dataset.done){d.dataset.done=1;$('#plarc').innerHTML=HUB.plan.archive.map((b,i)=>b.k!=='sec'?`<div class="md">${mdh(b.raw)}</div>`:`<details class="pl-i" data-pla="${i}"><summary><span class="num">${b.date?b.date.slice(5):'—'}</span><span class="pl-tt"><b>${esc(b.title)}</b></span></summary><div class="pl-b"></div></details>`).join('');return}
  if(d.dataset.pl!=null||d.dataset.pla!=null){const box=d.querySelector(':scope>.pl-b');if(!box||box.dataset.done)return;const b=d.dataset.pl!=null?HUB.plan.basket[+d.dataset.pl]:HUB.plan.archive[+d.dataset.pla];box.innerHTML=`<div class="md">${mdh(b.raw)}</div>`;box.dataset.done=1}},true);
@@ -3497,6 +3597,13 @@ $('#v-hub').addEventListener('click',e=>{if(curV!=='lab')return;const t=e.target
   const d=document.querySelectorAll('.rn-l>.rn-r')[+x.dataset.runto];
   if(d&&!d.hidden){d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:'start'})}return}
  if(curL==='parts'){
+  if((x=t.closest('[data-ph-jump]')))return jumpParts(+x.dataset.phJump);
+  if((x=t.closest('[data-heat]'))){
+   const i=+x.dataset.heat,topic=PX.topics[Math.floor(i/PX.uses.length)],use=PX.uses[i%PX.uses.length];
+   const same=x.id!=='ph-max'&&topic===PF.topic&&use===PF.use;
+   PF.topic=same?'':topic;PF.use=same?'':use;pxTree=false;
+   drawParts();if(!same&&matchMedia('(max-width:1050px)').matches){$('#pheat').open=false;jumpParts(0)}
+   return}
   if((x=t.closest('[data-pcopy]')))return copyParts(x,PX.byKey.get(x.dataset.pcopy));
   if(t.id==='pexport')return exportParts();
   if((x=t.closest('[data-pmg]'))){const k=x.dataset.pmg,s=x.dataset.pms||'all',same=PF[pmDim]===k&&PF.status===s;
@@ -3525,24 +3632,81 @@ $('#v-hub').addEventListener('input',e=>{
  else if(id==='rpq'){RF.probe=null;RF.q=e.target.value;rpApply()}
  else if(id==='run-q'||id==='run-st')filterRuns();
  else if(id==='factor-q'||id==='factor-st')filterSamples()});
+function partsHeatmap(){
+ const heading=(dim,k)=>`<button type="button" data-pfacet="${dim}" data-v="${escQ(k)}">${esc(k).replace('與','<br>')}</button>`;
+ return `<details id="pheat"${PF.q||PF.key||PF.probe||PF.type||PF.line||pxTree?'':' open'}>
+  <summary><b>主題 × 用途熱圖</b><span class="sub">點數字看交集 · 點標題篩單軸</span></summary>
+  <div class="ph-grid"><div>
+    <div class="ph-band"><span>最多 <button type="button" id="ph-max" class="link"></button></span><span>0<i></i><span id="ph-scale"></span> 條</span></div>
+    <div class="ph-wrap"><table aria-label="主題與用途的零件數，分類可重疊，跨格不可加總">
+     <thead><tr><th scope="col">主題／用途</th>${PX.uses.map(u=>`<th scope="col">${heading('use',u)}</th>`).join('')}</tr></thead>
+     <tbody>${PX.topics.map((t,i)=>`<tr><th scope="row">${heading('topic',t).replace('<br>','與')}</th>
+     ${PX.uses.map((u,j)=>`<td><button type="button" tabindex="-1" data-heat="${i*PX.uses.length+j}"></button></td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+   </div>
+   <aside class="ph-peek"></aside>
+  </div></details>`}
+function drawPartsHeat(rows){
+ const heat=$('#pheat');if(!heat?.open)return;
+ const {topics,uses}=PX,width=uses.length,counts=new Uint32Array(width*topics.length);
+ // 熱圖固定其餘條件，主題、用途只標選取格。兩軸皆採多重標籤。
+ for(const {p,topics:ts,uses:us} of rows){
+  if((PF.status!=='all'&&PF.status!==p.status)||(PF.neg&&!p.negative))continue;
+  for(const t of ts){const start=topics.indexOf(t)*width;for(const u of us)counts[start+uses.indexOf(u)]++}}
+ const max=Math.max(...counts),iMax=counts.indexOf(max),peak=$('#ph-max');
+ peak.hidden=!max;peak.parentElement.hidden=!max;peak.dataset.heat=iMax;
+ peak.textContent=topics[Math.floor(iMax/width)]+' × '+uses[iMax%width]+' · '+max+' 條';
+ $('#ph-scale').textContent=max;
+ const ti=topics.indexOf(PF.topic),ui=uses.indexOf(PF.use);
+ const focus=(ti>=0||ui>=0)?Math.max(0,ti)*width+Math.max(0,ui):0;
+ heat.querySelectorAll('th button').forEach(btn=>btn.setAttribute('aria-pressed',PF[btn.dataset.pfacet]===btn.dataset.v));
+ heat.querySelectorAll('td button').forEach((btn,i)=>{
+  const n=counts[i],v=max?n/max:0,t=Math.floor(i/width),u=i%width;
+  btn.tabIndex=i===focus?0:-1;
+  btn.setAttribute('aria-pressed',t===ti&&u===ui);
+  btn.setAttribute('aria-label',topics[t]+' × '+uses[u]+'，'+n+' 條');
+  btn.className=n===0?'ph-zero':v>=.82?'ph-hi':v>=.465?'ph-mid':'';
+  btn.style.setProperty('--heat',(v*100).toFixed(2)+'%');btn.textContent=n});
+ const n=pxResults.length,peek=heat.querySelector('.ph-peek'),p=pxResults[0]?.p;
+ peek.innerHTML=`<div class="ph-title"><b>${esc(PF.topic||'全部主題')} × ${esc(PF.use||'全部用途')}</b></div>
+  <div class="ph-note"><b class="num ph-num">${n}</b> 條 <span class="sub">含 ${pxResults.filter(r=>r.p.negative).length} 條負面</span>
+  <button type="button" class="link" data-ph-jump="0">看完整清單 ↓</button></div>
+  <div class="ph-detail">${!p?'沒有符合的零件，請改選其他格或清除篩選。':`
+    <span class="sub">首筆預覽 · ${PSN[p.status]} · ${esc(p.type)}</span>
+    <h3>${pInline(p.text)}</h3><span class="num">${esc(pxResults[0].key)}</span>
+    ${p.mag?`<strong class="ph-label">量值</strong>${pInline(p.mag)}`:''}
+    ${p.gap?`<strong class="ph-label">限制</strong>${pInline(p.gap)}`:''}
+    ${pxResults.slice(1,4).map((r,i)=>`<button type="button" class="link ph-extra" data-ph-jump="${i+1}"><span class="num">${esc(r.p.id)} · ${PSN[r.p.status]} ↓</span><br>${pInline(r.p.text)}</button>`).join('')}`}</div>`}
+function jumpParts(i){
+ if(pxTree){pxTree=false;drawParts()}
+ const target=i?document.querySelectorAll('#plist .part')[i]:$('.pc-head');
+ if(!target)return;target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
+$('#v-hub').addEventListener('keydown',e=>{
+ const btn=e.target.closest('#pheat td button');if(!btn)return;
+ const n=PX.uses.length,i=+btn.dataset.heat;
+ const delta={ArrowUp:-n,ArrowDown:n,ArrowLeft:-1,ArrowRight:1,Home:-(i%n),End:n-1-i%n}[e.key];
+ if(delta==null)return;e.preventDefault();
+ const to=$('#pheat td [data-heat="'+(i+delta)+'"]');if(to){btn.tabIndex=-1;to.tabIndex=0;to.focus()}});
 function hParts(H){
  setupParts(H.parts);
- const facet=(dim,title,list)=>`<div class="pc-facet"><b>${title}</b><select data-psel="${dim}" aria-label="${title}"><option value="">全部${title}</option>${list.map(k=>`<option value="${escQ(k)}">${esc(k)}</option>`).join('')}</select>${list.map(k=>`<button type="button" data-pfacet="${dim}" data-v="${escQ(k)}">${esc(k)}<span class="num"></span></button>`).join('')}</div>`;
+ const facet=(dim,title,list)=>`<div class="pc-facet"><select data-psel="${dim}" aria-label="${title}"><option value="">全部${title}</option>${list.map(k=>`<option value="${escQ(k)}">${esc(k)}</option>`).join('')}</select></div>`;
  return `<section class="card pad hb-f">
-  <div class="lab-hero"><h2>研究零件庫</h2><span class="sub">${PX.auto?'自動分類可重疊。':'分類索引暫時無法載入，仍可搜尋原始欄位。'}負面發現也能通過驗證。</span></div>
+  <div class="lab-hero"><h2>研究零件庫</h2><span class="sub">${PX.auto?'自動分類重疊，勿加總。':'分類索引暫時無法載入，仍可搜尋原始欄位。'}負面也可獲確認。</span></div>
   <div class="lab-filter">
    <input type="search" id="pq" placeholder="搜尋現象、數字或編號，如「融資 斷頭」" value="${escQ(PF.q)}" aria-label="搜尋零件">
    <div class="seg">${['all',...PST].map(s=>`<button type="button" class="st-${s}" data-grp="status" data-v="${s}">${s==='all'?'全部':PSN[s]} <span class="num"></span></button>`).join('')}
     <button type="button" id="pneg">只看負面 <span class="num"></span></button></div>
   </div>
+  <div class="pc-side">${PX.auto?facet('topic','研究主題',PX.topics)+facet('use','用途',PX.uses):''}
   <details class="hb-top" id="pmdist"><summary><b>原分類與全庫分布</b><span class="sub">${new Set(H.parts.map(p=>p.type)).size} 種類型 · ${new Set(H.parts.map(p=>p.tree[0])).size} 條研究線</span></summary>
    <div class="pc-origin"><label>原始類型<select data-psel="type" id="pm-type"></select></label><label>研究線<select data-psel="line" id="pm-line"></select></label></div>
    <p class="sub">打平、只差成本與負面發現都可供反向操作、過濾或風險警示。點圖中的名稱或數字會改查全庫對應項目。</p>
    <div class="seg" id="pmdim"><button type="button" data-pmdim="type" aria-pressed="${pmDim==='type'}">依類型</button><button type="button" data-pmdim="line" aria-pressed="${pmDim==='line'}">依研究線</button></div>
    <div class="pm-box" id="pmbox" role="group" aria-label="全庫分布"></div></details>
+  </div>
   <div class="pc-grid">
-   ${PX.auto?`<aside class="pc-side">${facet('topic','研究主題',PX.topics)}${facet('use','用途',PX.uses)}</aside>`:''}
-   <div ${PX.auto?'':'style="grid-column:1/-1"'}>
+   ${PX.auto?partsHeatmap():''}
+   <div>
     <div class="pc-head"><div id="pcount" role="status"></div>
      <div class="pc-actions">
       <div class="seg"><button type="button" data-pview="list">清單</button><button type="button" data-pview="tree">原樹狀</button></div>
@@ -3580,6 +3744,7 @@ function drawParts(){
   for(const o of el.options)if(o.value)o.textContent=o.value+' · '+(counts[dim].get(o.value)||0)});
  document.querySelectorAll('[data-pview]').forEach(el=>el.setAttribute('aria-pressed',(el.dataset.pview==='tree')===pxTree));
  if($('#pmdist').open)drawPartsMap();
+ if(PX.auto)drawPartsHeat(rows);
  const n=pxResults.length,active=['topic','use','type','line','probe','key'].filter(k=>PF[k]);
  $('#pexport').disabled=!n;
  $('#pcount').innerHTML=`<b class="num">${n}</b> / ${PX.rows.length} 條${PX.auto&&!pxTree?` · ${q.trim()?'相關度':'開題日新到舊'}`:''} `+
@@ -3707,12 +3872,37 @@ function ivFailedTasks(){if(!FS||!FS.tasks)return [];const am=ivActiveMap(),qs=i
 function ivNeedFixTasks(I){const ids=new Set(ivFailedTasks().map(t=>t.id));
  if(I)I.items.filter(it=>ivHas(it)&&ivFresh(it).st==='late').forEach(it=>(it.chain||[]).forEach(id=>ids.add(id)));
  return [...ids]}
+function ivRateTxt(r){const n=Number(r||0);return n<=0?'全速 (無延遲)':`${n.toLocaleString()}/時`}
 function ivQuotaBar(){if(!FS||!FS.quota||FS.quota.used==null)return '';
  const q=FS.quota,pct=Math.min(100,Math.round(q.used/Math.max(1,q.limit)*100));
- const note=q.paused?`額度已達門檻，預計 <b>${esc(q.resume_at||'整點')}</b> 自動續抓${q.wait_sec?`（剩 ${fDur(q.wait_sec)}）`:''}`:
-  q.busy?`日間/尖峰門檻 ${q.cap.toLocaleString()}（自動保留 ${q.day_reserve.toLocaleString()} 給線上）`:`夜間/離峰門檻 ${q.cap.toLocaleString()}（全速）`;
+ const res=q.reserve!=null?q.reserve:Math.max(0,(q.limit||6000)-(q.cap||0));
+ const modeTxt=q.manual_cap!=null?`手動分配上限 ${q.cap.toLocaleString()}（留 ${res.toLocaleString()} 給線上）`:
+  (q.busy?`日間自動上限 ${q.cap.toLocaleString()}（留 ${res.toLocaleString()} 給線上）`:`夜間自動上限 ${q.cap.toLocaleString()}（留 ${res.toLocaleString()} 給線上）`);
+ const spdTxt=`${ivRateTxt(q.rate)}・${q.workers||8} 線`;
+ const note=q.paused?`已達目前上限 ${q.cap.toLocaleString()}（留 ${res.toLocaleString()}），預計 <b>${esc(q.resume_at||'整點')}</b> 自動續抓${q.wait_sec?`（剩 ${fDur(q.wait_sec)}）`:''} — 可調高上限立即續抓`:
+  `${modeTxt}・${spdTxt}`;
  return `<div class="iv-quota${q.paused?' paused':''}"><span><b>FinMind 本小時額度</b> <span class="num">${q.used.toLocaleString()} / ${q.limit.toLocaleString()}</span></span>
   <span class="iv-qbar"><i style="width:${pct}%"></i></span><span>${note}</span><span class="sub num" style="margin-left:auto">量測 ${fT(q.checked_at)}</span></div>`}
+let _qDirty=false,_qMsg='';
+function ivQuotaCtlHtml(){if(PUB||!FS||!FS.quota)return '';
+ const q=FS.quota,lim=q.limit||6000,cap=q.cap??lim,res=Math.max(0,lim-cap),rate=q.rate??0,wk=q.workers??8;
+ const rOpts=[[0,'全速（無延遲）'],[36000,'36,000 / 時（10 次/秒）'],[18000,'18,000 / 時（5 次/秒）'],[5600,'5,600 / 時（均攤）'],[3000,'3,000 / 時（低速）']];
+ const hasStd=rOpts.some(([v])=>v===Number(rate));
+ return `<span class="sub"><b>分配上限</b></span>
+  <label>本小時可用 <input type="number" id="fq-cap" min="0" max="${lim}" step="50" value="${cap}"> <span id="fq-res" class="sub num">（留 ${res.toLocaleString()} 給線上）</span></label>
+  <span class="iv-qpresets">
+   <button type="button" class="btn sm${q.manual_cap==null?' pri':''}" data-qpreset="auto" title="恢復自動：平日 07–23 點留 1,200、夜間 5,850">自動</button>
+   <button type="button" class="btn sm${q.manual_cap===Math.max(0,lim-1200)?' pri':''}" data-qpreset="${Math.max(0,lim-1200)}">留 1,200</button>
+   <button type="button" class="btn sm${q.manual_cap===Math.max(0,lim-500)?' pri':''}" data-qpreset="${Math.max(0,lim-500)}">留 500</button>
+   <button type="button" class="btn sm${q.manual_cap===Math.max(0,lim-50)?' pri':''}" data-qpreset="${Math.max(0,lim-50)}">滿額 ${Math.max(0,lim-50).toLocaleString()}</button>
+  </span>
+  <label>速度 <select id="fq-rate">${rOpts.map(([v,l])=>`<option value="${v}"${Number(rate)===v?' selected':''}>${l}</option>`).join('')}${hasStd?'':`<option value="${Number(rate)}" selected>${Number(rate).toLocaleString()} / 時</option>`}</select></label>
+  <label>併發 <input type="number" id="fq-workers" min="1" max="16" step="1" value="${wk}" style="width:54px"> 線</label>
+  <button type="button" class="btn sm pri" id="fq-apply">套用</button>
+  <span id="fq-msg" class="sub">${esc(_qMsg)}</span>`}
+function paintQuotaCtl(){const el=$('#ivqctl');if(!el||PUB||!FS||!FS.quota)return;
+ if(_qDirty||el.contains(document.activeElement))return;
+ setH(el,ivQuotaCtlHtml())}
 function ivLiveBox(){if(!FS||!FS.running)return '';
  const act=FS.active||[],q=FS.queue||[],rr=Object.values(FS.run_results||{}),doneN=rr.filter(r=>r.status==='done').length,skipN=rr.filter(r=>r.status==='skipped').length,failN=rr.filter(r=>r.status==='failed').length;
  const mLbl={all:'全部更新 → 自動續補歷史',latest:'全部更新到最新',daily:'每日排程更新',backfill:'歷史回補'}[FS.mode]||'指定更新';
@@ -3771,7 +3961,7 @@ function ivTierCount(xs){const l=ivLate(xs);return `${xs.length} 份${l?`・<spa
 function ivTierBtn(I,q){if(PUB)return '';const cs=qChains(I,q);if(!cs.length)return '';const key=cs.join(','),am=ivActiveMap(),qs=ivQueueSet(),busy=cs.every(id=>am.has(id)||qs.has(id));
  return `<button type="button" class="btn sm" data-ftasks="${esc(key)}" ${FBUSY||busy?'disabled':''} title="依序跑這一級用到的 ${cs.length} 個任務">${FBUSY===key?'排入…':busy?'進行中':'更新這一級'}</button>`}
 function paintItemBtns(){if(!HUB||!HUB.inventory||!$('#dlist'))return;const I=HUB.inventory,m=new Map(I.items.map(it=>[it.name,it])),put=(id,h)=>setH($(id),h);
- put('#ivstatus',ivStatus(I));put('#ivact',ivAct(I));put('#ivquota',ivQuotaBar());put('#ivlive',ivLiveBox());put('#ivfails',ivFailBox());put('#ivprog',ivProg());put('#ivlate',ivLateBtn(I));
+ put('#ivstatus',ivStatus(I));put('#ivact',ivAct(I));put('#ivquota',ivQuotaBar());paintQuotaCtl();put('#ivlive',ivLiveBox());put('#ivfails',ivFailBox());put('#ivprog',ivProg());put('#ivlate',ivLateBtn(I));
  put('#fetchbody',fetchCard());
  // 只看落後時，更新完成的項目應從結果消失。清單不變則只刷新有變的狀態。
  if(DF.late){
@@ -3786,18 +3976,31 @@ function paintItemBtns(){if(!HUB||!HUB.inventory||!$('#dlist'))return;const I=HU
 async function loadFetch(){if(PUB)return;try{FS=await (await fetch('api/fetch?'+Date.now())).json()}catch(e){FS={error:e.message}}paintItemBtns();schedFetchPoll()}
 function schedFetchPoll(){clearTimeout(_fTimer);if(PUB)return;_fTimer=setTimeout(()=>{if(curV==='lab'&&curL==='data'&&!document.hidden)loadFetch();else schedFetchPoll()},FS&&FS.running?3000:15000)}
 schedFetchPoll();
-$('#v-hub').addEventListener('click',async e=>{const t=e.target.closest('[data-fmode],[data-ftasks],[data-fstop]');if(!t)return;e.preventDefault();if(FBUSY)return;
+$('#v-hub').addEventListener('click',async e=>{const qp=e.target.closest('[data-qpreset],#fq-apply');if(qp){e.preventDefault();if(!FS||!FS.quota)return;
+  const lim=FS.quota.limit||6000,rate=Number($('#fq-rate')?.value??FS.quota.rate??0),workers=Math.min(16,Math.max(1,parseInt($('#fq-workers')?.value??FS.quota.workers??8,10)||8));
+  let mcap=FS.quota.manual_cap;
+  if(qp.id==='fq-apply'){const v=parseInt($('#fq-cap')?.value??lim,10);mcap=Number.isFinite(v)?Math.max(0,Math.min(lim,v)):lim}
+  else{const p=qp.dataset.qpreset;mcap=p==='auto'?null:Math.max(0,Math.min(lim,parseInt(p,10)))}
+  _qDirty=false;_qMsg='套用中…';setH($('#fq-msg'),esc(_qMsg));
+  try{const r=await opPost('api/fetch',{action:'set_quota',manual_cap:mcap,rate,workers});
+   _qMsg=`已套用：上限 ${r.cap.toLocaleString()}・${ivRateTxt(r.finmind_quota.rate)}・${r.finmind_quota.workers} 線`}catch(err){_qMsg='設定失敗:'+err.message}
+  await loadFetch();return}
+ const t=e.target.closest('[data-fmode],[data-ftasks],[data-fstop]');if(!t)return;e.preventDefault();if(FBUSY)return;
  const stop=t.hasAttribute('data-fstop'),mode=t.dataset.fmode,ts=t.dataset.ftasks;
  FBUSY=stop?'stop':(mode||ts);FMSG='';paintItemBtns();
  try{const body=stop?{action:'stop'}:mode?{mode}:{tasks:ts.split(',')};const j=await opPost('api/fetch',body);
   FMSG=stop?'已停止所有抓取':j.action==='enqueued'?`已排入 ${j.count} 個任務(高優先會先跑)`:`已啟動 ${j.count} 個任務(依重要度排隊)`}catch(err){FMSG='操作失敗:'+err.message}
  FBUSY='';await loadFetch()});
+$('#v-hub').addEventListener('input',e=>{if(e.target.id==='fq-cap'){_qDirty=true;const lim=(FS&&FS.quota&&FS.quota.limit)||6000,v=Math.max(0,Math.min(lim,parseInt(e.target.value,10)||0));setH($('#fq-res'),`（留 ${(lim-v).toLocaleString()} 給線上）`)}
+ else if(e.target.id==='fq-workers')_qDirty=true});
+$('#v-hub').addEventListener('change',e=>{if(e.target.id==='fq-rate')_qDirty=true});
+$('#v-hub').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('#ivqctl')){e.preventDefault();$('#fq-apply')?.click()}});
 function hData(H){const I=H.inventory;
  if(!I)return `<section class="card pad"><div class="md">${H.data_md?mdh(H.data_md):'還沒有資料盤點(research_lab/data/inventory.yaml)。'}</div></section>`;
  const SW={have:'var(--ok)',can:'var(--acc)',cant:'var(--bad)',unk:'repeating-linear-gradient(45deg,var(--mute2) 0 3px,transparent 3px 6px)'};
  return `<section class="card pad u-flex u-col u-g12">
   <div class="iv-head"><div id="ivstatus">${ivStatus(I)}</div><div class="iv-act" id="ivact">${ivAct(I)}</div></div>
-  ${PUB?'':`<div id="ivquota">${ivQuotaBar()}</div><div id="ivlive">${ivLiveBox()}</div><div id="ivfails">${ivFailBox()}</div>
+  ${PUB?'':`<div id="ivquota">${ivQuotaBar()}</div><div id="ivqctl" class="iv-qctl">${ivQuotaCtlHtml()}</div><div id="ivlive">${ivLiveBox()}</div><div id="ivfails">${ivFailBox()}</div>
   <details class="iv-prog"><summary class="sub" id="ivprog">${ivProg()}</summary><div id="fetchbody" class="u-mt10">${fetchCard()}</div></details>`}
   <div class="iv-tools"><input type="search" data-ivs placeholder="搜尋名稱、用途、來源、路徑…" value="${escQ(DF.s)}" aria-label="搜尋資料"><span id="ivlate">${ivLateBtn(I)}</span>
    <select data-ivfam aria-label="分類"><option value="all">全部分類</option>${I.families.map(f=>`<option value="${esc(f.id)}"${DF.fam===f.id?' selected':''}>${esc(f.name)}</option>`).join('')}</select>
@@ -6201,6 +6404,12 @@ function oNode(A,r,g){const h=A.health[r.id],[hc,hl]=oHealth(h),lv=roleLive(r.id
   <span class="og">${esc(g||'')}</span><span class="onm"><span class="sdot ${hc==='idle'?'':hc}" title="${esc(hl)}"></span><b>${esc(r.name)}</b></span><span class="oph">${esc(ph)}</span>
   <span class="onw">${cur&&cur.task?`${ast(cur.state)} ${esc(cur.task)}`:'<span class="mute">—</span>'}</span>
   <span class="num r oe">${esc(r.engine||'')}</span><span class="num r oe">${j&&j.n?j.n:'—'}</span><span class="num r">${h&&h.runs?h.done:'—'}</span><span class="num r"${bad?' style="color:var(--bad)"':''}>${h&&h.runs?bad:'—'}</span></div>`}
+$('#v-hub').addEventListener('click',e=>{
+ if(!e.target.closest('[data-org-jump]'))return;
+ const net=$('#org-net');
+ net.querySelector('.lab-picker button[aria-pressed="true"]')?.focus({preventScroll:true});
+ net.scrollIntoView({block:'start'})
+});
 function oBanner(){const act=(LIVE&&LIVE.active)||[];
  if(!LIVE)return '<p class="lede">尚未取得研究狀態。</p>';
  if(!act.length)return `<p class="lede">目前沒有進行中的研究。說「燒 token」或「研究 X」就會開始一輪。狀態更新於 ${esc(LIVE.updated)}</p>`;
@@ -6215,7 +6424,9 @@ function oBanner(){const act=(LIVE&&LIVE.active)||[];
    ${issues.length?`<span class="pill t-risk">有失敗或退件 · ${esc(issues.join('、'))}</span>`:''}</summary>
    ${Object.values(st).some(Boolean)?steps(st,r.involvement):''}
    <p class="sub">${esc(r.involvement)}・${esc(r.mode==='burn'?'燒 token':r.mode==='lead'?'你主導':'研究題目')}・規模 ${esc(r.scale)}・${esc(r.run_id)}</p></details>`};
- return `<div class="lab-hero"><h2>${waiting.length?`${waiting.length} 項研究等你裁決`:'研究進度'}</h2><span class="sub">共 ${act.length} 項 · ${other.length} 項記為進行中 · ${esc(LIVE.updated)} 更新</span></div>
+ return `<div class="lab-hero"><h2>${waiting.length?`${waiting.length} 項研究等你裁決`:'研究進度'}</h2>
+  <button type="button" class="link" data-org-jump aria-controls="org-net">角色交接 ↓</button>
+  <span class="sub">共 ${act.length} 項 · ${other.length} 項記為進行中 · ${esc(LIVE.updated)} 更新</span></div>
   ${waiting.length?'<span class="sub">在 Claude 對話回覆裁決後繼續。點題目看各階段進度。</span>':''}
   <div>${waiting.concat(staged).map(card).join('')}${rest.length?`<details class="extra-runs"><summary><b>其他登錄中的研究 ${rest.length} 個</b><span class="sub">未記階段，無法據此確認執行狀態。展開看題目與來源</span></summary>${rest.map(card).join('')}</details>`:''}</div>`}
 // 各組交卷(即時):agency_live.json 每個任務的 artifact;全文走 serve.py /api/agency_artifact,展開才抓。介入框 target=live:<角色>:<任務>
@@ -6312,9 +6523,86 @@ function oSel(A,id){const O=A.org,r=oRole(O,id);if(!r)return '';
  <details><summary><b>你對這組的指示</b><span class="sub">${tc.length} 筆</span></summary>${tc.map(t=>`<div class="oerr"><span class="pill ${t.status==='applied'?'t-ok':'t-disp'}">${t.status==='applied'?'已併入':'待核可'}</span><span>${esc(t.text)}</span><span class="meta">${esc(t.ts)}・${esc(t.gate||'')}</span></div>`).join('')||'<p class="sub">還沒有。用下面的建議框,或在關卡回覆時說「架構實驗組下次…」。</p>'}</details>
  <div><b class="u-f13">給這組建議</b>${sugBox('role:'+id,'例:'+r.name+'下次要先…')}</div>
  <details><summary><b>角色定義全文</b><span class="sub">${esc(d.path||r.agent_file)}・${esc(d.mtime||'')}</span></summary><div class="md">${mdh((d.md||'').replace(/^---\r?\n[\s\S]*?\r?\n---\s*\r?\n/,'').replace(/^\s*# .*\r?\n/,''))}</div></details></section>`}
+// 只有私人研究頁以 3D 開啟時才載入 WebGL。平面與載入失敗都保留完整清單。
+let labGraph=null,labGeneration=0;
+function labGraphCurrent(){return labGraph}
+function labGraphRefresh(){labGraph?.refresh?.()}
+function labGraphDrop(){
+ labGeneration++;
+ const old=labGraph;labGraph=null;old?.dispose();
+}
+function labGraphSlot(k){
+ if(PUB)return '';
+ const org=k==='org';
+ return `<div class="hd lab-picker"><h2 class="h2">${org?'角色交接':'研究飛輪'}</h2>
+   <div class="seg" role="group" aria-label="${org?'角色交接':'研究飛輪'}顯示方式">
+     <button type="button" id="lab-flat" aria-pressed="true">${org?'交接清單':'平面圖'}</button>
+     <button type="button" id="lab-3d" aria-pressed="false">${org?'3D 關係圖':'3D 飛輪'}</button>
+   </div></div>
+   <div id="lab-status" role="status" class="sub" hidden></div><div id="lab-scene" hidden></div>`
+}
+function labGraphSetup(k,A){
+ const root=$('#lab-scene');
+ if(PUB||!root||!A)return;
+ const flat=$('#lab-flat'),space=$('#lab-3d'),plane=$(k==='org'?'#org-flat':'#run-flat'),status=$('#lab-status');
+ const pref='lab3d:'+k;
+ function show(use,message=''){
+  flat.setAttribute('aria-pressed',!use);space.setAttribute('aria-pressed',use);
+  root.hidden=!use;if(plane)plane.hidden=use;
+  status.hidden=!message;status.textContent=message
+ }
+ async function open(use){
+  labGraphDrop();root.replaceChildren();show(false);
+  if(!use)return;
+  const turn=labGeneration,stale=()=>turn!==labGeneration||!root.isConnected;
+  const fail=()=>{if(stale())return;
+   labGraphDrop();root.replaceChildren();show(false,'無法顯示 3D，已切回平面。請確認瀏覽器支援 WebGL 2，或再試一次。')};
+  try{
+   const gl=document.createElement('canvas').getContext('webgl2');
+   if(!gl)return fail();
+   gl.getExtension('WEBGL_lose_context')?.loseContext();
+   show(false,'正在載入 3D 圖…');
+   const [THREE,mod]=await Promise.all([import('./three-r187.min.js'),k==='org'?import('./org_graph.js'):import('./run_graph.js')]);
+   if(stale())return;
+   show(true);
+   const graph=mod.mount(root,THREE,{agency:A,fail,roleLive,oHealth,ast,esc,escQ});
+   if(stale())graph?.dispose();else labGraph=graph
+  }catch{fail()}
+ }
+ function select(use){
+  if((use&&labGraph)||(!use&&root.hidden&&status.hidden))return;
+  try{localStorage.setItem(pref,use?'3d':'flat')}catch{}
+  open(use)
+ }
+ flat.onclick=()=>select(false);space.onclick=()=>select(true);
+ root.addEventListener('webglcontextlost',e=>{
+  if(!root.contains(e.target)||!root.isConnected||root.hidden)return;
+  e.preventDefault();open(false);show(false,'瀏覽器中斷 3D 顯示，已切回平面。')
+ },true);
+ let use=true;try{use=localStorage.getItem(pref)!=='flat'}catch{}
+ open(use)
+}
+$('#theme').addEventListener('click',labGraphRefresh);
+function orgHandoffs(A){
+ const O=A.org,roles=[O.commander,O.pm,...O.teams,O.judge],name=id=>id==='pm'?'研究線 PM':roles.find(r=>r.id===id)?.name||id;
+ const links=(id,to)=>O.handoffs.filter(([a,b])=>(to?a:b)===id).map(([a,b])=>to?b:a).map(peer=>peer===id?'自行交接':esc(name(peer))).join('、')||'—';
+ return `<div id="org-flat"><p class="sub">${O.handoffs.length} 條交接規則 · 點角色看任務與紀錄</p>
+  <div class="org-links"><b>角色</b><b>接收自</b><b>交給</b></div>
+  ${roles.map(r=>`<div class="org-links">${r===O.judge?`<b>${esc(r.name)}</b>`:`<button class="link" type="button" data-org-info="${escQ(r.id)}">${esc(name(r.id))}</button>`}
+   <span>${links(r.id,false)}</span><span>${links(r.id,true)}</span></div>`).join('')}
+  <p class="sub">${esc(O.judge.name)} · ${esc(O.judge.mission)}</p></div>`
+}
+$('#v-hub').addEventListener('click',e=>{
+ const id=e.target.closest('[data-org-info]')?.dataset.orgInfo;
+ if(!id||curV!=='lab'||curL!=='org')return;
+ const box=$('#orgsel');
+ if(ORGSEL===id||[...box.querySelectorAll('textarea')].some(t=>t.value))box.scrollIntoView({block:'nearest'});
+ else oPick(id)
+});
 function hOrg(H){const A=H.agency;if(A)A.toolbox_md=H.toolbox_md||A.toolbox_md;
  if(!A)return '<section class="card pad"><h2 class="h2">研究所還沒有組織資料</h2><p class="lede">在 research-trunk 建立 research_lab/agency/org.yaml 後執行 publish_hub.py。</p></section>';
  return `<section class="card pad u-flex u-col u-g12"><div id="obanner" class="u-flex u-col u-g10">${oBanner()}</div></section>
+ <section class="card pad u-flex u-col u-g10" id="org-net">${labGraphSlot('org')}${orgHandoffs(A)}</section>
  <section class="card pad u-flex u-col u-g10"><div class="hd"><h2 class="h2">各組交卷</h2><span class="sub">每 5 秒更新</span></div><div id="olive" class="u-flex u-col u-g8">${oLive()}</div></section>
  <section class="card pad" style="display:flex;flex-direction:column;gap:16px"><div class="hd"><h2 class="h2">研究團隊</h2>
   <div class="legend"><span><b class="sdot ok"></b>健康</span><span><b class="sdot warn"></b>有狀況</span><span><b class="sdot bad"></b>問題多</span><span><b class="sdot"></b>尚未出勤</span><span>點角色看細節</span></div></div>
@@ -6372,10 +6660,11 @@ function hRuns(H){const rs=(H.agency&&H.agency.runs)||[];
     ${axes.map(([k,l,m])=>{const n=r.counts?.[k]||0;return r.added?`<span>${n}<i style="height:${n/m*34}px"></i></span>`:'<span>—</span>'}).join('')}${esc(labelDay)}</button>`}).join('')}</div></div>`;
  return `<section class="card pad u-flex u-col u-g14">${head}
   <div class="lab-sum">共 ${rs.length} 輪 · 已收尾 ${closed.length} 輪合計 ${ADDL.slice(0,4).map(([k,l])=>`<span>${l} <b>+${tot[k]}</b></span>`).join('')}<span>籃子淨增 <b>${signed(net(tot))}</b></span></div>
- ${history}
  <div class="lab-filter"><input id="run-q" type="search" aria-label="搜尋研究飛輪" placeholder="搜尋題目、日期、研究編號…">
  <select id="run-st" aria-label="研究飛輪狀態"><option value="">全部狀態</option>${[...new Set(rs.map(r=>r.status))].map(k=>`<option value="${escQ(k)}">${esc(ST[k]?.[1]||k)} · ${rs.filter(r=>r.status===k).length}</option>`).join('')}</select>
  <span class="sub" id="run-count" role="status"></span><button type="button" class="link" id="run-reset" hidden>清除篩選</button></div>
+ ${labGraphSlot('runs')}
+ <div id="run-flat">${history}</div>
  <div class="rn-l">${rs.map((r,ri)=>{const c=r.counts||{},w=r.waste||{},a=r.added||{},s=ST[r.status]||['',r.status];
   return `<details class="rn-r"${r===latest?' open':''}><summary><span class="num">${esc((r.started||'').slice(5,10))}</span><span class="pill ${s[0]}">${s[1]}${r.gate?' '+esc(r.gate):''}</span><b>${r===latest?'<span class="lab-wait">最近完成　</span>':''}${esc(r.goal)}</b>
    <span class="num sub">${r.added?`零件 +${c.parts||0}・報告 +${c.reports||0}・點子 +${c.ideas||0}・籃子淨增 ${signed(net(c))}`:'還沒收尾'}</span><span class="num sub">規模 ${esc(r.scale)}</span></summary><div class="runcard ${r.status==='waiting_user'?'waiting':''}">
@@ -6399,13 +6688,15 @@ function filterRuns(){
   document.querySelector('.rn-series [data-runto="'+i+'"]').disabled=d.hidden;
   if(!d.hidden)n++});
  $('#run-count').textContent=s||q?`顯示 ${n} / ${rs.length} 輪`:'';
- $('#run-reset').hidden=!s&&!q}
+ $('#run-reset').hidden=!s&&!q;
+ labGraphRefresh()}
 async function refreshOrg(){if(curV!=='lab'||curL!=='org'||document.hidden||!HUB||!HUB.agency)return;await loadLive();
  const b=$('#obanner'),c=$('#ochart');if(!b||!c)return;
  const expanded=new Set([...b.querySelectorAll('details[open]')].map(d=>d.dataset.work));
  setH(b,oBanner());
  b.querySelectorAll('details').forEach(d=>{if(expanded.has(d.dataset.work))d.open=true});
  drawLive();
+ labGraph?.live?.();
  if(c.contains(document.activeElement)||[...c.querySelectorAll('textarea')].some(t=>t.value))return;
  setH(c,oChart(HUB.agency))}
 setInterval(refreshOrg,5000);
@@ -6415,6 +6706,7 @@ async function renderHub(){
  const id=++hubID,v=curV,k=v==='lab'?curL:v,org=k==='org'||k==='runs',box=$('#v-hub'),moved=()=>id!==hubID||v!==curV||(v==='lab'&&k!==curL);
  const [H]=await Promise.all([loadHub(k),k==='parts'?loadPartsIndex():null,org?loadLive():null,org||k==='decide'?loadInbox():null]);
  if(moved())return;
+ labGraphDrop();
  if(H.error){box.innerHTML='<section class="card pad"><h2 class="h2">讀不到 data/hub.json</h2><p class="sub">在 research-trunk 執行 python research_lab/hub/publish_hub.py 發佈研究資料。</p></section>';return}
  const views={strategies:hStrat,org:hOrg,runs:hRuns,parts:hParts,reports:hReports,factory:hFactory,data:hData,plan:hPlan,method:H=>`<section class="card pad"><div class="md">${mdh(H.method_md)}</div></section>`,decide:hDecide};
  if(k==='decide')dBadge();
@@ -6424,6 +6716,7 @@ async function renderHub(){
  if(v==='lab')seg($('#ltabs'),LT,curL,setL);
  if(k==='plan'||k==='method')labSections();
  if(k==='runs')wireRunHistory();
+ if(org)labGraphSetup(k,H.agency);
  if(k==='plan')seg($('#ptabs'),[['user','我提出的'],['ai','研究所提出的']],curP,p=>{curP=p;renderHub()});
  if(k==='data')loadFetch();if(k==='parts')drawParts();if(k==='reports'||k==='org')wireReports();if(k==='reports')rpApply();if(k==='plan')drawPlan();if(k==='strategies'){fitNotes();svDraw(H);v11Mount()}}
 const oPick=id=>{ORGSEL=ORGSEL===id?null:id;document.querySelectorAll('#ochart .onode[data-role]').forEach(n=>n.classList.toggle('sel',n.dataset.role===ORGSEL));
@@ -6562,7 +6855,10 @@ $('#v-hub').addEventListener('click',async e=>{const lp=e.target.closest('[data-
  const sm=e.target.closest('.sc-more');if(sm){const o=sm.parentElement.classList.toggle('open');sm.setAttribute('aria-expanded',o);sm.textContent=o?'收合':'展開全文';return}
 });
 $('#v-hub').addEventListener('change',e=>{if(e.target.dataset.psel){PF[e.target.dataset.psel]=e.target.value;drawParts()}});
-$('#v-hub').addEventListener('input',e=>{if(e.target.id==='pq'){PF.q=e.target.value;drawParts()}});
+$('#v-hub').addEventListener('input',e=>{if(e.target.id==='pq'){
+ PF.q=e.target.value;
+ if($('#pheat')&&PF.q)$('#pheat').open=false;
+ drawParts()}});
 const firstView=setV((()=>{try{return localStorage.getItem('vtab')}catch(e){return null}})()||'monitor');
 if(!PUB&&curV!=='decide'){
  const badge=()=>Promise.all([loadHub('decide'),loadInbox()]).then(dBadge).catch(()=>{});

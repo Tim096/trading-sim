@@ -738,7 +738,29 @@ tr.tr-cx>td{color:var(--mute)}
 .dc-tools label{display:flex;align-items:center;gap:5px;cursor:pointer}
 .dc-tools output,.cfg-tools output{margin-left:auto;color:var(--ink2);font-size:13px}
 .dc-list,.cfg-list{scroll-margin-top:calc(var(--top-h) + 62px)}
-@media(min-width:1050px){.dc-body{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.dc-o{grid-template-columns:minmax(148px,30%) 1fr}}
+.hub:has(.dc-list)>span.sub:first-child{order:1}
+.dc-hero h2{font-size:23px;font-weight:600}.dc-hero details>summary{font-size:14px;cursor:pointer}
+.dc-list{display:grid;grid-template-columns:minmax(290px,33%) minmax(0,1fr);align-items:start}
+.dc-focus{padding:20px 26px;min-width:0}
+.dc-focus .dc:not(.current),.dc-g:not(:has(.current)),.dc-index>div:not(:has(button:not([hidden]))),#dc-toggle{display:none}
+.dc-focus .dc-g{margin:0}.dc-focus .dc{display:block;border:0;padding:0}.dc-focus .dc-n{float:right;color:var(--acc);margin-left:10px}
+.dc-focus h4{font-size:20px;line-height:1.45}
+.dc-focus .dc-ev,.dc-focus .dc-o>span{font-size:15px}
+.dc-focus .dc-o{grid-template-columns:minmax(146px,28%) minmax(0,1fr);border-top:1px solid var(--line2);padding-top:9px}
+.dc-focus .dc-o .btn{white-space:normal;line-height:1.45;text-align:center}
+.dc-focus .dc-opts{margin-top:10px}.dc-focus .dc-note{max-width:none;font-size:15px;margin-top:8px}
+.dc-index{position:sticky;top:calc(var(--top-h) + 62px);overflow:auto;max-height:clamp(280px,calc(100dvh - var(--top-h) - 95px),680px);background:var(--panel2);border-right:1px solid var(--line);scrollbar-width:thin}
+.dc-index h3{font-weight:500;font-size:13px;color:var(--mute);margin:0;padding:15px 15px 6px}
+.dc-index button{display:grid;grid-template-columns:2em 1fr auto;gap:4px;align-items:baseline;text-align:left;width:100%;color:var(--ink2);font:inherit;font-size:15px;line-height:1.55;cursor:pointer;padding:12px 14px;background:none;border:0;border-bottom:1px solid var(--line2)}
+.dc-index button:hover{background:var(--hover)}.dc-index button:focus-visible{outline-offset:-3px}
+.dc-index .num,.dc-index small{font-size:12px;color:var(--mute)}
+.dc-index button[aria-current=true]{background:color-mix(in srgb,var(--acc) 10%,var(--panel));box-shadow:inset 3px 0 var(--acc);color:var(--ink);font-weight:600}
+.dc-index button[aria-current=true] .num{color:var(--acc)}
+@media(max-width:850px){
+ .dc-list{display:block}.dc-focus{padding:14px}.dc-focus h4{font-size:18px}.dc-focus .dc-o{grid-template-columns:minmax(0,1fr)}
+ #dc-toggle{display:flex;width:100%;justify-content:space-between;min-height:42px;position:sticky;top:calc(var(--top-h) + 92px);z-index:3;background:var(--panel2)}#dc-toggle:after{content:'▾'}
+ #dc-toggle[aria-expanded=false]+.dc-index{display:none}.dc-index{position:relative;top:auto;border:0;max-height:48vh}
+}
 @media(max-width:760px){
  .dc-tools,.cfg-tools{gap:6px;padding:6px 0}
  .dc-tools input[type=search],.dc-tools select{flex:1 1 calc(50% - 4px);min-width:0;width:0}
@@ -811,16 +833,29 @@ tr.tr-cx>td{color:var(--mute)}
 .cfg-list .cfg-c{flex-wrap:wrap}
 .ops-reboot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
 .ops-reboot .lede{flex:1 1 24rem}
-@media(min-width:1120px){
- .ops-main{grid-template-columns:repeat(3,minmax(0,1fr))}
- .ops-main .ops-money{grid-area:1/3/3/4}
- .ops-main .ops-holiday{grid-column:span 2;flex-direction:row;align-items:center;flex-wrap:wrap}
+@media(min-width:960px){
+ .ops.ops-main{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+ .ops-main .ops-holiday{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
  .ops-holiday>.sub:last-child{flex-basis:100%}
+ .cfg-list>.ops{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+ .cfg-list>.ops .card{background:none;border:0;border-radius:0;border-top:1px solid var(--line);box-shadow:none}
+ .cfg-list>.ops .card:nth-child(2n){border-left:1px solid var(--line)}
 }
+.ops-main .ops-service{gap:16px}
+.ops-service>section+section{border-top:1px solid var(--line);padding-top:15px}
+.ops-service .hd{margin:0;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.ops-service .hd .btn{margin-left:auto}
+.ops-service .proc br{display:none}.ops-service .proc small{margin-left:8px}
+.ops-main .ops-service p{margin-top:7px;line-height:1.6;font-size:14px}
+.ops-money .proc>div>small{font-size:15px;color:var(--ink)}
+.ops-money .row{padding-top:14px;border-top:1px solid var(--line)}
+.ops-main .h2,.cfg-list .h2{font-size:17px}
+@media(max-width:959px){.ops.ops-main{grid-template-columns:1fr}.ops-service .row{margin-top:10px}}
+@media(max-width:620px){.ops-service .hd .btn{margin:2px 0;width:100%}.ops-service .proc br{display:block}.ops-service .proc small{margin:0}.ops-service .hd{margin-bottom:6px}}
 @media(max-width:760px){.ops-main{grid-template-columns:1fr}.cfg-list .cfg-r{grid-template-columns:minmax(0,1fr)}.cfg-tools input{flex:1 1 140px}}
 .ops .card{display:flex;flex-direction:column;gap:14px}
 .status-hero{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.status-hero .big{font-size:20px;font-weight:500}
+.status-hero .big{font-size:23px;font-weight:600}.status-hero .sub{font-size:14px}
 .proc{display:flex;flex-direction:column}
 .proc div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2);font-size:14px}
 .proc div:last-child{border-bottom:0}
@@ -877,11 +912,26 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 .iss-p{display:inline-grid;grid-auto-flow:column;gap:1px;vertical-align:middle}.iss-p i{width:7px;height:13px;background:var(--line)}.iss-p i.on{background:var(--k)}
 .tr-2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
 .hub #tr-nav{margin:-8px 0}.tr-hero .tr-head{font-weight:600}
-.tr-hero .tr-kpis{gap:0;border-top:1px solid var(--line);grid-template-columns:repeat(4,minmax(0,1fr))}
-.tr-hero .tr-kpi{background:none;border:0;padding:10px 12px 0 0;overflow-wrap:anywhere}
-.tr-meta b,.tr-kpi .v{font-family:var(--mono)}
-@media(max-width:760px){.tr-hero .tr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tr-meta .tr-upd{margin-left:0}}
-@media(max-width:360px){.tr-sec .scards{grid-template-columns:1fr}}
+.tr-hero .tr-head{font-size:clamp(21px,1.68vw,25px)}
+.tr-hero .tr-meta{font-size:14px}.tr-hero .tr-upd{margin-left:0}
+.tr-hero .tr-kpis{grid-template-columns:minmax(0,1fr);gap:0}
+.tr-hero .tr-kpi{display:grid;grid-template-columns:1fr 1fr 2fr;align-items:center;gap:8px;background:none;border:0;border-radius:0;padding:8px 0;overflow-wrap:anywhere}
+.tr-kpi+.tr-kpi{border-top:1px solid var(--line2)}
+.tr-kpi .v{font-family:var(--mono);font-size:17px;text-align:right;padding-right:6px}
+.tr-kpi .l,.tr-kpi .n{font-size:13px}
+.tr-reviews .tr-verdict{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px;align-items:baseline;font-size:15px;line-height:1.55;font-weight:500}
+.tr-verdict b{color:var(--k,var(--ink2));font-weight:500}
+.tr-reviews .tr-pts{padding:2px 0 15px 1.3em;font-size:14px}
+.tr-pair{display:grid;gap:16px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.tr-pair .mt-r>summary,.tr-pair div.mt-r{display:flex;flex-wrap:wrap;gap:6px 10px;padding:12px}
+.tr-pair .mt-r .l1{flex-basis:100%;white-space:normal;overflow-wrap:anywhere}
+.tr-pair .mt-r[open] .l1{display:none}.tr-pair .mt-b{padding-left:12px;overflow-wrap:anywhere}
+@media(min-width:960px){
+ .hub .tr-hero:has(.tr-kpis){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px 28px}
+ .tr-hero .tr-kpis{grid-column:2;grid-row:1/span 4;border-left:1px solid var(--line);padding-left:20px}
+}
+@media(max-width:959px){.tr-pair{grid-template-columns:minmax(0,1fr)}.tr-hero .tr-kpis{border-top:1px solid var(--line)}}
+@media(max-width:520px){.tr-reviews .tr-verdict{display:block}.tr-verdict b{display:block;margin-bottom:3px}.tr-hero .tr-kpi{grid-template-columns:1fr 1.1fr 1.55fr}}
 .hub details.cfgd{border:0}.cfgd>summary{padding:0;gap:18px;align-items:baseline}.cfgd>summary b{font-weight:500}.cfgb{padding-top:14px}
 /* 期貨設定重構:即時雙軌診斷 + 主力決策卡 + 收合深度區 */
 .fv-hero{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
@@ -928,7 +978,21 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 
 /* ---- 策略看板:卡片 → 比較表 ---- */
 /* ---- 策略看板:先看圖(地圖 → 績效 → 逐年與相關 → 往前記),逐年數字表收在最下面 ---- */
-.sv-lede{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sv-lede{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(250px,1fr);align-items:center;gap:12px 32px}
+.sv-compare{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.4}
+.sv-compare caption{text-align:left;text-wrap:balance;color:var(--ink);font-size:19px;font-weight:600;padding-bottom:8px}
+.sv-compare caption .sub{display:block;font-weight:400;margin-top:4px}
+.sv-compare :is(td,th){text-align:right;padding:6px 3px;vertical-align:middle;border-bottom:1px solid var(--line2);font-weight:500}
+.sv-compare tr:last-child td,.sv-compare tr:last-child th[scope=row]{border:0}
+.sv-compare tr :first-child{text-align:left}
+.sv-compare thead{color:var(--mute);font-size:13px}
+.sv-compare tbody tr:hover{background:var(--panel2)}
+.sv-compare td:nth-child(2){width:37%;color:var(--acc)}
+.sv-bench{display:flex;align-items:center;gap:10px;justify-content:end}
+.sv-bench i{position:relative;flex:1;height:6px;background:var(--line2);margin-left:8px}
+.sv-bench i:after{content:'';display:block;position:absolute;background:var(--acc);inset:0 var(--r) 0 var(--l)}
+.sv-notes{border-left:1px solid var(--line);padding-left:24px;display:grid;gap:14px}
+.sv-snapshot{padding-bottom:12px;border-bottom:1px solid var(--line)}
 .sv-snapshot,.sv-research{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px}
 .sv-snapshot b{font-size:17px;color:var(--ink)}
 .sv-snapshot .sub{margin-left:auto}
@@ -944,11 +1008,33 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 #v11_legend{white-space:pre-line;line-height:1.5}
 :root[data-theme="light"] #v11-board :is(#v11_ro b,.tbl :is(td,th)[style*="color:"]){filter:brightness(.57)}
 :root:not([data-theme="light"]) #v11-board #v11_ro b{filter:brightness(1.25)}
-@media (max-width:760px){.sv-lede .sv-q{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}.sv-q>.sub{grid-column:1/-1}.sv-lede .sv-q p{font-size:14px;text-align:right}}
+@media(max-width:900px){
+ .sv-lede{grid-template-columns:minmax(0,1fr);gap:12px}
+ .sv-notes{padding:0;border:0;gap:7px}
+ .sv-lede .sv-q{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}.sv-q>.sub{grid-column:1/-1}.sv-lede .sv-q p{font-size:14px;text-align:right}
+}
+@media(max-width:520px){
+ .sv-compare td:nth-child(2){width:auto}.sv-bench i{display:none}.sv-compare{font-size:13px}.sv-compare thead{font-size:12px}
+ .sv-compare :is(td,th){padding:5px 1px}.sv-compare caption{font-size:17px}
+}
 .sv-heat tbody th,.sv-corr tbody th{position:sticky;left:0;background:var(--panel)}
 #v11-board .tbl td:first-child,#v11-board .tbl th:first-child{white-space:normal;min-width:6em;max-width:12em}
 .sv-fr .t{overflow-wrap:anywhere}
-.tv3-lamp{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:var(--panel2);border:1px solid var(--line2);font-size:13px}
+.tv3-head{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:18px 38px}
+.tv3-rules{font-size:14px;margin-top:13px;line-height:1.6}
+.tv3-rules h3{color:var(--mute);font-size:13px;margin:0;font-weight:500}
+.tv3-rules>div{border-top:1px solid var(--line2);margin-top:6px;padding-top:6px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.35fr);gap:7px}
+.tv3-rules>div span{color:var(--acc)}
+.tv3-rules>div b{font-weight:500}
+.tv3-rules>div em{color:var(--ink2);font-style:normal}
+.tv3-lamp{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.tv3-lamp b{margin-left:auto;text-align:right}
+#tv3_det_btn{width:100%;min-height:32px;justify-content:center;margin-top:10px}
+#tv3_ro{line-height:1.7}
+@media(max-width:850px){
+ .tv3-head{grid-template-columns:minmax(0,1fr);gap:8px}
+ .tv3-rules{font-size:13px}
+}
 .tv3-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .tv3-key{font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
 .th-archive{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
@@ -968,17 +1054,14 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
  #v11-board .fv-dates{display:flex;width:100%;gap:4px}
  #v11-board .fv-dates input{min-width:0;width:0;flex:1;height:36px;padding-inline:2px}
  #v11-board .fv-dates span:first-child{display:none}
- #tv3_lamps{width:100%;flex-direction:column;gap:0!important}
- .tv3-lamp{border:0;border-bottom:1px solid var(--line2);padding:3px 0;background:none}
- .tv3-lamp b{margin-left:auto;text-align:right}
+ .tv3-lamp{padding:4px 0}
  #tv3_det_box>div{max-width:100%;overflow-wrap:anywhere}
  #tv3_det_box>div>div{min-width:0;white-space:normal!important}
  .tv3-tools{width:100%;display:grid;grid-template-columns:1fr 1fr}
  .tv3-tools #tv3_rg{grid-column:1/-1;grid-row:1}
- #tv3_det_btn{width:100%}
  .tv3-key{gap:3px 8px}
 }
-.sv-q{padding:2px 20px;border-left:1px solid var(--line2);display:flex;flex-direction:column;gap:4px;min-width:0}.sv-q:first-child{border-left:0;padding-left:0}
+.sv-q{display:flex;flex-direction:column;gap:4px;min-width:0}.sv-q+.sv-q{border-top:1px solid var(--line2);padding-top:9px}
 .sv-q h3{margin:0;font-size:12px;font-weight:400;color:var(--mute)}.sv-q p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}.sv-q p b{font-weight:500}.sv-q p .num{color:var(--ink2);margin-right:8px}.sv-q .sub{line-height:1.5}
 .sv-sec{display:flex;flex-direction:column;gap:12px}.sv-sec>p.sub{margin:0;max-width:110ch}
 .sv-mapg{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr);gap:22px;align-items:start}
@@ -1027,7 +1110,7 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 .hub details.sv-old>summary{font-size:15px;padding:12px 2px}.sv-old>.stg-nav{margin:4px 0 12px}.sv-old>section{margin-bottom:16px}
 .hub details.sv-none{border:0}.hub details.sv-none:last-of-type{border:0}.sv-none>summary{padding:2px;font-size:12px;color:var(--mute)}.sv-none ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--ink2);columns:2 320px}
 @media (max-width:900px){.sv-mapg,.sv-two{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){.sv-lede{grid-template-columns:1fr;gap:12px}.sv-q{border-left:0;padding:0}.sv-fr{grid-template-columns:1fr;gap:4px}.sv-fr .t{white-space:normal}.sv-ch{--h:200px}.sv-heat,.sv-corr{font-size:12px}.sv-heat td,.sv-corr td,.sv-heat th,.sv-corr th{padding:3px}}
+@media (max-width:760px){.sv-fr{grid-template-columns:1fr;gap:4px}.sv-fr .t{white-space:normal}.sv-ch{--h:200px}.sv-heat,.sv-corr{font-size:12px}.sv-heat td,.sv-corr td,.sv-heat th,.sv-corr th{padding:3px}}
 .sg{border-top:1px solid var(--line)}
 .sg-h,.hub .sg-r>summary{display:grid;grid-template-columns:1em minmax(200px,1.3fr) 4.2em 4.6em 4.6em auto minmax(0,1.6fr);gap:14px;align-items:baseline;padding:9px 6px}
 .sg-h{font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}.sg-h::before{content:''}
@@ -1114,21 +1197,20 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 .st-confirmed{--sc:var(--t-ok-fg)}.st-testing{--sc:var(--t-disp-fg)}.st-new{--sc:var(--t-info-fg)}.st-refuted{--sc:var(--t-risk-fg)}
 .hb-top{display:flex;flex-direction:column;gap:12px}.hb-top>p{margin:0}
 .pm-hd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.pm-box{position:relative;height:300px;background:var(--bg)}
-.pm-t{position:absolute;padding:1px;display:flex;flex-direction:column;gap:2px;min-width:0;min-height:0;transition:opacity .15s}
-.pm-t button{font:inherit;border:0;cursor:pointer;min-width:0;min-height:0;padding:0}
-.pm-h{flex:none;display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:2px 6px!important;font-size:12px!important;line-height:18px;color:var(--ink);background:var(--panel2);text-align:left;overflow:hidden}
-.pm-h b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pm-h span{color:var(--mute);font-size:11px}
-.pm-h:hover{background:var(--line2)}
-.pm-s{flex:1;display:flex;gap:2px;min-height:0}
-.pm-s button{background:var(--sc);color:var(--bg);font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:11px!important;overflow:hidden;white-space:nowrap}
-.pm-s button:hover{filter:brightness(1.12)}
-.pm-t.sm .pm-h{display:none}
-.pm-box.has-sel .pm-t:not(.on){opacity:.32}.pm-box.has-sel .pm-t.on.st .pm-s button:not(.on){opacity:.32}
-.pm-t.on .pm-h{background:var(--acc);color:var(--bg)}.pm-t.on .pm-h span{color:inherit}
-.pm-leg,.tl-leg{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12px;color:var(--ink3)}
-.pm-leg i,.tl-leg i{display:inline-block;width:10px;height:10px;background:var(--sc,var(--lc));margin-right:5px;vertical-align:-1px}
-.pm-leg .sub{margin-left:auto}
+.pm-box{overflow-y:auto;max-height:392px}
+.pm-grid{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,minmax(72px,8%));align-items:center;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.pm-grid.labels{position:sticky;z-index:1;top:0;background:var(--panel);font-size:13px;text-align:center;padding:5px 0;color:var(--ink2)}
+.pm-grid.labels b{color:var(--sc);display:block}
+.pm-grid button{padding:4px;min-height:36px;cursor:pointer;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;background:none;border:0;color:var(--sc,var(--ink))}
+.pm-grid button:disabled{color:var(--mute);cursor:default}
+.pm-grid button:not(:disabled):hover,.pm-grid button[aria-pressed=true]{background:var(--hover);box-shadow:inset 0 -2px var(--acc)}
+.pm-grid .pm-name{display:grid;grid-template-columns:minmax(9em,28%) 1fr 4em;text-align:left;gap:12px;align-items:center;padding:4px 8px 4px 2px;overflow-wrap:anywhere}
+.pm-name strong{text-align:right}
+.pm-scale,.pm-stack{display:flex;justify-content:space-between}
+.pm-stack{height:10px;justify-content:flex-start;background:var(--panel2)}
+.pm-stack i{background:var(--sc)}
+.tl-leg{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12px;color:var(--ink3)}
+.tl-leg i{display:inline-block;width:10px;height:10px;background:var(--lc);margin-right:5px;vertical-align:-1px}
 .hb-f{display:flex;flex-direction:column;gap:10px}.hb-f .seg{flex-wrap:wrap;align-self:flex-start;max-width:100%}
 .hb-more{margin:10px 0 4px}
 .tl{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
@@ -1174,12 +1256,17 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 .pl-b{padding:2px 6px 18px calc(4.2em + 30px)}
 .hub details.pl-arc{border:0}.pl-arc>summary{padding:0}.pl-arc[open]>summary{margin-bottom:10px}
 @media (max-width:760px){
- .pm-box{height:440px}.pm-leg .sub{margin-left:0;width:100%}
+ .pm-grid{grid-template-columns:minmax(0,1fr) repeat(4,14%)}
+ .pm-grid .pm-name{grid-template-columns:1fr auto;gap:4px;font-size:13px;padding:4px 5px 4px 0}
+ .pm-grid .pm-stack,.pm-grid .pm-scale{grid-column:1/-1;grid-row:2;height:6px}
+ .pm-grid .pm-scale{font-size:11px;height:auto}
+ .pm-grid.labels{font-size:12px}
+ .pm-grid button{font-size:13px;padding:0;min-height:44px}
  .tl-c{padding:0 2px}.rp-q{max-width:none!important;margin-left:0}
  .hub .pl-i>summary{grid-template-columns:1em minmax(0,1fr)}.pl-i>summary>.num{grid-column:2;font-size:12px}.pl-tt,.pl-ds{grid-column:2}
  .pl-b{padding-left:6px}.pl-bar{flex-wrap:wrap}.pl-bar button{min-height:40px}.tl-leg button{min-height:36px}
 }
-@media (prefers-reduced-motion:reduce){.pm-t,.tl-c,.pl-bar button{transition:none}}
+@media (prefers-reduced-motion:reduce){.tl-c,.pl-bar button{transition:none}}
 /* 長頁段落與研究所查找 */
 .section-nav{position:sticky;top:var(--top-h);z-index:6;display:flex;align-items:center;gap:8px;padding:5px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .section-nav select{width:min(100%,28rem);min-width:0;font:inherit;height:35px;background:var(--panel);color:var(--ink)}
@@ -1199,15 +1286,86 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 .lab-filter .seg button,.hb-top .seg button{font-size:13px;min-height:34px}
 .hub .hb-f{gap:12px}
 .hub .hb-top{gap:8px}
-.hub .pm-box{height:226px}
-.pm-h .num{flex-shrink:0}
-.pm-s button{container-type:size}
-@container (width < 32px) or (height < 20px){.pm-s button span{display:none}}
-@media(min-width:761px){
- [data-view="lab"][data-lab="method"] .hub>:is(#labSections,section){
-  width:min(100%,880px);align-self:center}
- [data-view="lab"][data-lab="method"] .hub>section{padding:20px clamp(18px,4vw,56px)}
- [data-view="lab"][data-lab="method"] .hub>section>.md{max-width:none;font-size:16px}
+.lab-hero,.lab-sum{display:flex;gap:6px 18px;align-items:baseline;flex-wrap:wrap}
+.lab-hero h2,[data-view=lab] .hub>.card>.md>h1,[data-view=lab] .pl-sec>.h2{margin:0;font-size:clamp(22px,1.8vw,25px);font-weight:650;color:var(--ink);line-height:1.4}
+.lab-hero .sub{font-size:14px}
+.lab-sum{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.lab-sum b{font-size:17px;color:var(--ink);font-weight:550}
+.lab-wait{color:var(--acc);font-weight:600}
+#obanner{overflow-wrap:anywhere}
+#olive{gap:0}
+#olive .oart{border:0;border-top:1px solid var(--line2);padding:2px;border-radius:0}
+[data-view=lab] .lab-sum .stat{background:none;padding:0;border:none;opacity:1}
+[data-view=lab][data-lab=plan] .hub>.card>.md:has(h2[data-split]){margin:auto;max-width:min(100%,88ch)}
+[data-view=lab][data-lab=plan] .pl-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:0 32px}
+.iv-behind small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:3px}
+#obanner details[data-work]>summary{display:grid;grid-template-columns:12px 7em minmax(0,1fr) auto;padding:13px 0}
+#obanner details[data-work]>summary b{font-size:16px;font-weight:550}
+#obanner details[data-work]>summary:hover,.iv-behind button:hover{background:var(--hover)}
+#obanner details[data-work]>summary .pill{grid-column:3/-1;justify-self:start}
+#obanner .extra-runs{border-bottom:0}
+[data-view=lab] .hub .rn-r>summary b,[data-view=lab] .hub .rp-r>summary b{font-size:15px;white-space:normal;overflow-wrap:anywhere}
+[data-view=lab] .hub .rn-r>summary{grid-template-columns:12px 3.5em auto minmax(0,1fr) auto;gap:4px 10px;padding-block:12px}
+[data-view=lab] .rn-r>summary .sub:nth-last-child(2){grid-column:4;grid-row:2;font-size:13px}
+[data-view=lab] .rn-r>summary .sub:last-child{grid-column:5;grid-row:1}
+[data-view=lab] .rn-r .lab-sum .zero b{color:var(--mute);font-size:14px}
+[data-view=lab] .rn-r .lab-sum .bad b{color:var(--bad)}
+[data-view=lab] .hub .rp-feature>summary{border-left:3px solid var(--acc);padding:14px 12px;background:var(--panel2)}
+[data-view=lab] .hub .rp-feature>summary>b{font-size:19px;font-weight:600;line-height:1.55}
+.rp-note{grid-column:3/-1;display:grid;gap:9px;max-width:76ch;overflow-wrap:anywhere;font-size:16px;line-height:1.7;white-space:pre-line}
+.rp-note .lab-wait{font-size:13px}
+.rp-study{font-size:14px;color:var(--ink2)}
+.rp-feature[open] .rp-note{display:none}
+.factor-share{height:12px;display:flex;gap:2px}
+.factor-share i,.factor-level span:before{background:var(--acc)}
+.factor-share i:nth-child(2),.factor-level span:nth-child(2):before{background:var(--t-info-fg)}
+.factor-share i:nth-child(3),.factor-level span:nth-child(3):before{background:var(--mute2)}
+.factor-share i:nth-child(4),.factor-level span:nth-child(4):before{background:var(--line)}
+.factor-level span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px}
+.factor-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+#ivstatus{flex-basis:100%}
+.iv-behind{max-height:min(420px,52vh);overflow-y:auto;margin-top:10px}
+.iv-behind button{display:grid;width:100%;grid-template-columns:1fr auto 8em;gap:6px 18px;align-items:baseline;color:var(--ink2);font:inherit;text-align:left;padding:9px 2px;font-size:14px;background:none;border:none;border-top:1px solid var(--line2);cursor:pointer}
+.iv-behind b{font-size:16px;overflow-wrap:anywhere}
+.iv-behind b span:after{content:" ›";color:var(--acc)}
+.iv-behind strong{color:var(--bad);text-align:right}
+[data-view=lab] .pl-nt b{font-size:17px;font-weight:600;overflow-wrap:anywhere}
+[data-view=lab] .pl-what,[data-view=lab] .pl-kv{font-size:15px}
+[data-view=lab] .pl-nb details{border:none;font-size:14px}
+[data-view=lab] .pl-nb summary{color:var(--acc);padding:4px 0}
+[data-view=lab][data-lab=plan] .hub>.card>.md>h2,[data-view=lab][data-lab=method] .hub .md h2{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:19px}
+[data-view=lab][data-lab=plan] .md h2 small,[data-view=lab][data-lab=plan] .md h2 span{display:block;font-size:14px;color:var(--mute);font-weight:500;margin:4px 0}
+[data-view=lab][data-lab=plan] .md h2 span{font-size:15px;color:var(--acc)}
+[data-view=lab] .hub .md li+li{margin-top:8px}
+[data-view=lab] .hub .md :is(ul,ol){padding-left:1.6em}
+[data-view=lab][data-lab=method] .hub .md h2:first-of-type+p{font-size:18px;color:var(--acc)}
+.method-toc{display:none}
+@media(min-width:960px){
+ [data-view=lab][data-lab=method] .hub{display:grid;grid-template-columns:minmax(240px,24%) minmax(0,860px);justify-content:center;align-items:start;gap:18px 32px}
+ [data-view=lab][data-lab=method] .hub>.hd{grid-column:1/-1}
+ [data-view=lab][data-lab=method] .hub>section{padding:24px clamp(20px,3vw,40px)}
+ [data-view=lab][data-lab=method] .hub>section>.md{max-width:none;font-size:16px;line-height:1.9}
+ [data-view=lab][data-lab=method] #labSections{margin:0;border:0;max-height:calc(100dvh - var(--top-h) - 16px);overflow-y:auto}
+ [data-view=lab][data-lab=method] #labSections select{display:none}
+ .method-toc{display:grid;counter-reset:chapter}
+ .method-toc b{font-size:16px;margin-bottom:12px}
+ .method-toc button{display:flex;gap:12px;counter-increment:chapter;border:0;border-top:1px solid var(--line2);font:inherit;font-size:15px;text-align:left;padding:10px 0;line-height:1.55;background:none;cursor:pointer;color:var(--ink2)}
+ .method-toc button:before{content:counter(chapter,decimal-leading-zero);color:var(--acc)}
+ .method-toc button:hover{background:var(--hover)}
+}
+@media(max-width:760px){
+ #obanner details[data-work]>summary{grid-template-columns:10px 1fr auto;gap:4px 8px}
+ #obanner details[data-work]>summary b,#obanner details[data-work]>summary .pill{grid-column:2/-1}
+ #obanner details[data-work]>summary .sub:last-of-type{grid-column:3;grid-row:1}
+ [data-view=lab] .hub .rn-r>summary{grid-template-columns:12px auto auto 1fr;gap:6px}
+ [data-view=lab] .rn-r>summary .sub:last-child{grid-column:4;text-align:right}
+ [data-view=lab] .rn-r>summary .sub:nth-last-child(2),[data-view=lab] .rn-r>summary b,.rp-note{grid-column:2/-1;grid-row:auto}
+ [data-view=lab] .hub .rp-feature>summary{padding:10px 4px}
+ [data-view=lab] .hub .rp-feature>summary>b{grid-column:2/-1;grid-row:2;font-size:17px}
+ [data-view=lab] .hub .rp-feature>summary .newb{grid-row:1;grid-column:3;justify-self:start}
+ .rp-note{font-size:15px}
+ .iv-behind button{grid-template-columns:1fr auto}
+ .iv-behind b{grid-column:1/-1}
 }
 .hub .ptree summary{justify-content:flex-start;align-items:baseline;gap:8px}
 .ptree summary>.num{margin-left:auto}
@@ -1240,7 +1398,6 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
  .hub .hb-f .lab-filter .seg button{padding:4px 1px;line-height:1.3;font-size:12px;white-space:normal;border:0}
  .hb-f .lab-filter .seg button[aria-pressed="false"]{background:var(--panel2);color:var(--ink2)}
  .hub .lab-filter .seg button{padding-inline:8px;min-height:38px}
- .hub .pm-box{height:300px}
  .hub .rp-r>summary{grid-template-columns:1em 3em minmax(0,1fr) auto;gap:6px}
  .hub .rp-r[open]>summary>.sub,.hub .rp-r[open]>summary>.sl{grid-column:2/-1;display:block;text-align:left}
  .hub .rn-r>summary{gap:6px}
@@ -1270,6 +1427,105 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 @media (max-width:760px){.th-score{grid-template-columns:minmax(0,1fr)}
  .sg-b,.sg-b>div{grid-template-columns:minmax(0,1fr)}.md li,.md strong{overflow-wrap:anywhere}
  .sv-lk,.stg-nav a,.sv-none>summary{min-height:32px;align-items:center}.stg-nav a{display:inline-flex}.sv-dot{min-height:28px}.more .link{padding:8px 0}}
+/* 編排層級與互動 */
+.page-title,.zh h2{margin:0;font-size:24px;line-height:1.35;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.page-deck,.zh p{margin:0;font-size:15px;line-height:1.6;color:var(--ink3)}
+.zh{margin:26px 0 4px;gap:6px 18px}.zh p{font-size:14px}
+.h2,.panel>h3,.ph h3{font-size:17px;font-weight:600;color:var(--ink)}
+.brand{font-size:16px}.tabs button{font-size:15px}.tabs button[aria-pressed="true"],.ptabs button[aria-selected="true"]{font-weight:600}
+.ptabs button{font-size:15px}.seg button{font-size:13px;min-height:32px}
+:root .seg button[aria-pressed=true],:root[data-theme="light"] .seg button[aria-pressed=true]{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -2px var(--acc)}
+.tbl th{font-size:13px;padding-block:10px}.tbl td{font-variant-numeric:tabular-nums}
+#v-monitor .desk-overview{order:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(365px,29%);margin-top:18px;border-block:1px solid var(--line);background:var(--panel)}
+#v-monitor .mhero{gap:0;margin:0;padding:16px 24px;min-width:0;border:none}
+.desk-date,.desk-summary,.desk-period{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px}
+.desk-date{font-size:15px;color:var(--ink2)}.desk-date b{font-size:17px}.desk-date.quiet,.desk-period{color:var(--mute);font-size:14px}.desk-date.quiet b{font-size:14px}
+.desk-summary{margin-top:16px}.desk-summary h1{display:flex;align-items:baseline;gap:16px}
+.desk-summary .mh-big{font-size:34px;letter-spacing:-.035em;margin:0}
+.desk-summary h1 .mh-big.empty{font:inherit;color:var(--mute)}
+.desk-gap{font-size:16px;color:var(--ink2)}.desk-gap b{font-size:18px}
+.desk-period{align-items:center}.desk-period button{margin-left:auto;min-height:30px;font-size:14px}
+.desk-plot,.desk-note{display:block;text-align:left;padding:0;background:none;color:inherit;border:0;cursor:pointer;font:inherit}
+.desk-plot{width:100%;flex:1;display:flex;flex-direction:column;padding:5px 90px 30px 48px}
+.desk-chart{display:block;position:relative;min-height:174px;flex:1}
+.desk-chart svg,.desk-tick{position:absolute;width:100%;left:0}
+.desk-chart svg{height:100%;overflow:visible;top:0}
+.desk-tick{color:var(--mute);text-indent:-44px;font-size:12px;line-height:0;border-top:1px solid var(--line2);pointer-events:none}
+.desk-tick.zero{border-color:var(--line)}
+.desk-axis{position:absolute;top:100%;display:flex;justify-content:space-between;width:100%;color:var(--mute);font-size:13px}
+.desk-dot,.desk-tail{position:absolute;pointer-events:none}
+.desk-dot{transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px var(--panel)}
+.desk-tail{left:calc(100% + 14px);transform:translateY(-50%);font-size:14px;font-weight:600;line-height:1.3}
+.desk-tail strong{display:block;font-size:17px;letter-spacing:-.01em}
+.desk-note{font-size:13px;color:var(--mute);text-wrap:balance}.desk-note:hover{text-decoration:underline;color:var(--ink)}
+@media(min-width:761px){.desk-chip-title{display:none}}
+@media(min-width:761px) and (max-width:1335px){.topbar-in{gap:7px}.tabs button{font-size:14px;padding-inline:5px}}
+@media(min-width:761px) and (max-width:920px){.tabs button{font-size:13px;padding-inline:3px}}
+.desk-overview .att{position:static;display:flex;gap:0;padding:14px 20px;min-width:0;border-left:1px solid var(--line)}
+#v-monitor .att .panel{margin:0;border:0;padding:0}.att h3{font-size:17px;margin-bottom:8px}
+.att .rm{gap:5px;padding-block:9px}.rm .row{font-size:14px;flex-wrap:wrap;gap:4px}.rm .mbar{height:4px}
+#v-monitor #alerts{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#alertlist{max-height:165px;overflow:auto;scrollbar-width:thin}.att .mh-flow{width:100%;max-width:none;margin:12px 0 0;min-height:40px;border:0}
+#v-monitor .main{gap:20px}.main .ph{padding:10px 16px}.main .ph .s,.main .ph summary{font-size:14px}
+#scheme{margin-left:auto;min-width:0;max-width:100%}#scheme summary{cursor:pointer;color:var(--ink2);padding:4px 0}
+#scheme summary b{color:var(--ink)}#scheme summary:hover,#scheme summary::marker{color:var(--acc)}
+#scheme[open]{width:100%}#ig_seg{margin-top:8px;display:grid;grid-template-columns:1fr}
+#ig_seg button{text-align:left;padding:7px 10px;font-size:14px}
+#board .sname b{font-size:15px}#board .sname .b-desc{white-space:normal;line-height:1.5}
+#board .b-td,#board .b-cm{font-size:16px}.board tr.s>td{padding-block:13px}
+.main .quotes{margin:0;padding:12px 16px 0}.quotes .ribhead{font-size:17px}.quotes summary,.ribbon .l,.mk .v small{font-size:13px}
+#perf .kv{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);gap:4px 16px}
+#perf .kv>div{padding:0 0 14px}#perf .kv .l{font-size:14px}#perf .kv .v{font-size:19px}
+#perf .sidep .ph,#engine .ph{padding-block:16px}.zone .pbody{gap:18px}
+#v-monitor :is(.cfg,.note,.todo,.sub){font-size:14px;line-height:1.65}
+#v-monitor .tbl td{font-size:14px;padding-block:10px}
+#positions .ptabs,#perf .ptabs{padding-inline:10px}#positions .ptabs button,#perf .ptabs button{min-height:44px}
+#today .dayhead,#engine .ph{row-gap:8px}#today .dayhead h1{font-size:22px}
+#today .more,#today .upd,#log{font-size:14px}
+@media(min-width:1310px){
+ #v-monitor .main{grid-template-columns:minmax(0,1fr) minmax(365px,29%)}
+ .quotes .ribbon{grid-template-columns:minmax(0,1fr)}
+ .quotes .mk{grid-column:1/-1;border-left:none;border-top:1px solid var(--line2);margin:0;padding:10px 16px}
+ .quotes .mk:has(.ch){display:grid;grid-template-columns:minmax(0,1fr) 39%;gap:1px 12px}
+ .quotes .mk .ch{grid-column:2;grid-row:1/4;margin:auto 0}.quotes .mk .v{font-size:17px}
+ .quotes .mk .l{font-size:12px}.quotes .mk svg text{font-size:16px}
+}
+@media(max-width:1309px){
+ #v-monitor .main{grid-template-columns:minmax(0,1fr)}.desk-date,.desk-summary{column-gap:12px}
+}
+@media(max-width:925px){
+ #v-monitor .desk-overview{grid-template-columns:minmax(0,1fr)}
+ .desk-overview .att{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;border-left:0;border-top:1px solid var(--line)}
+ #v-monitor #alerts{margin:0;padding:0;border:0}.att .mh-flow{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .page-title,.zh h2{font-size:22px}.zh p{font-size:13px}.zh{margin:20px 0 0}
+ .topbar-in{padding:2px 0;gap:1px 6px}.topbar .health,.topbar #theme,.topbar #refresh,.topbar #quickOpen{border-color:transparent;background:none}
+ .topbar .health{padding-left:0}.topbar #quickOpen{padding-right:0}
+ @media(max-width:370px){#hb_txt::before{content:"監看 ";font-family:var(--sans,system-ui)}.topbar .health{padding-right:0}.topbar .right{gap:2px}}
+ @media(max-width:329px){.topbar .right{flex-wrap:wrap}}
+ .seg button,.main .quotes summary,.desk-period button,.desk-note,#scheme summary{min-height:40px}
+ .main .quotes summary,#scheme summary{line-height:38px;padding:0}
+ #v-monitor .desk-overview{margin:0 -14px;border-top:0}
+ #v-monitor .mhero{padding:14px;gap:0}.desk-summary{margin-top:10px;gap:4px 12px}
+ .desk-date,.desk-date.quiet{font-size:13px;gap:2px 14px}.desk-date>span:first-child{width:100%}
+ .desk-date b,.desk-date.quiet b,.desk-gap,.desk-period,.desk-period button{font-size:14px}
+ .desk-gap b{font-size:15px}.desk-summary .mh-big{font-size:29px}
+ .desk-period{gap:0 8px;font-size:13px}.desk-plot{padding:0 76px 22px 38px}.desk-tick{text-indent:-38px;font-size:11px}
+ .desk-chart{min-height:154px}.desk-tail{left:calc(100% + 8px);font-size:13px}.desk-tail strong{font-size:15px}
+ .desk-axis,.desk-note{font-size:12px}.desk-note{margin-bottom:4px}
+ .desk-overview .att{display:flex;padding:12px 14px}.att h3{font-size:16px}.att .rm{min-height:44px}
+ #v-monitor #alerts{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+ .main .quotes{margin:0 -14px;border-inline:0}.main .ph{padding:8px 14px}#scheme{margin-left:0}
+ #v-monitor .ptabs button{font-size:14px}.desk-overview .mh-chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .desk-chip-title{color:var(--mute);font-size:13px;margin-top:6px}
+ #v-monitor .mh-chips button{flex-direction:column;align-items:flex-start;padding:4px 0;gap:0}
+ .mh-chips button b{font-size:14px}.desk-date.quiet>span:first-child{width:auto}
+ @media(min-width:355px){.rgx .desk-overview .mh-chips{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 6px}}
+ #scheme summary{line-height:1.6;padding-block:8px}
+ #v-monitor .mh-chips button{min-height:40px;font-size:13px}
+ #board .sname b{font-size:14px}#board .b-td,#board .b-cm{font-size:14px}
+}
 </style>
 <script>window.CTS_PUBLIC=1</script></head>
 <body>
@@ -1297,12 +1553,14 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 <div class="pubnote" id="pubnote" hidden>公開快照,每個交易日 21:00 更新:全部是策略理論部位,實單與帳戶資訊已遮蔽</div>
 
 <div id="v-monitor">
-<section class="mhero" id="mhero" aria-label="今天損益"></section>
-<!-- 四大指數、漲跌家數與風險提示 -->
-<section class="day quotes" aria-label="大盤狀況">
-  <div class="ribhead u-mt0" id="market"><b>大盤狀況</b><details><summary>時段與報價來源</summary><span class="sub" id="mk_t"></span></details></div>
-  <div class="ribbon"><div id="mkstrip" style="display:contents"></div><button type="button" class="mk roll priv" id="rollCell" title="看完整轉倉資訊"></button><button type="button" class="mk roll priv" id="futEqCell" title="看兩個期貨帳戶的即時權益與倉位"></button></div>
-</section>
+<div class="desk-overview">
+  <section class="mhero" id="mhero" aria-label="合體損益與累積走勢"></section>
+  <aside class="att">
+    <section class="panel" aria-label="風險水位"><h3>風險水位 <span class="s u-mla" id="riskStamp">理論部位</span></h3><div id="risks"></div></section>
+    <section class="panel" id="alerts" aria-label="盤中警示"><h3>盤中警示 <span class="cnt num" id="alertn">0</span><span class="s u-mla">依規則處理・依類型收合</span></h3><div id="alertlist"></div></section>
+    <button type="button" class="mh-flow priv" id="mh_flow" title="看每日流程"></button>
+  </aside>
+</div>
 
 <!-- ============ 今天:時間軸 + 大盤 ============ -->
 <section class="day" id="today" aria-label="今天">
@@ -1327,7 +1585,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 
 <!-- ============ 績效與配置 ============ -->
 <section class="zone" id="perf" aria-label="績效與配置">
-  <div class="zh"><h2>績效與配置</h2><p>長期看,短期雜訊很大</p></div>
+  <div class="zh"><h2>績效與配置</h2><p id="perfDates"></p></div>
   <div class="two">
     <div class="panel">
       <div class="ptabs" id="perfTabs" role="tablist">
@@ -1335,6 +1593,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
       </div>
       <div class="pbody" data-pane="eq">
         <div class="kv" id="kpis"></div>
+        <div class="sub" id="chartDates"></div>
         <div class="between"><div class="legend" id="legend"></div><div class="seg" id="ranges"></div></div>
         <div id="chart"></div>
         <div class="u-flex u-col u-g6">
@@ -1377,20 +1636,26 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 </section>
 
 <!-- ============ 策略 + 注意 ============ -->
-<div class="zh" id="strategies"><h2>策略</h2><p id="boardAsOf">當日損益、累積、部位與下一個動作</p></div>
+<div class="zh" id="strategies"><h2>策略與行情</h2><p id="boardAsOf">當日損益、累積、部位與下一個動作</p></div>
 <div class="main">
   <section class="panel" aria-label="策略總表">
-    <div class="ph"><span class="s">點列展開明細。切換分配方案會同步更新績效與配置。</span><div class="tools"><div class="seg" id="ig_seg" aria-label="分配方案"></div></div></div>
+    <div class="ph">
+      <span class="s">點選策略看明細</span>
+      <details id="scheme"><summary>分配方案　<b id="schemeName"></b></summary>
+        <div class="s">切換方案會同步更新合體績效與配置。</div>
+        <div class="seg" id="ig_seg" aria-label="分配方案"></div>
+      </details>
+    </div>
     <div class="boardwrap"><table class="board">
       <colgroup><col style="width:25%"><col style="width:10%"><col style="width:11%"><col style="width:13%"><col style="width:13%"><col style="width:18%"><col style="width:10%"></colgroup>
       <thead><tr><th style="padding-left:20px">策略</th><th class="r">當日</th><th class="r" id="b_cumh">累積</th><th id="b_sph">走勢</th><th>部位</th><th>下一個動作（規則）</th><th class="r" style="padding-right:20px">分配</th></tr></thead>
       <tbody id="board"></tbody>
     </table></div>
   </section>
-  <aside class="att">
-    <section class="panel" aria-label="風險水位"><h3>風險水位 <span class="s u-mla">理論部位・即時</span></h3><div id="risks"></div></section>
-    <section class="panel" id="alerts" aria-label="盤中警示"><h3>盤中警示 <span class="cnt num" id="alertn">0</span><span class="s u-mla">依規則處理・依類型收合</span></h3><div id="alertlist"></div></section>
-  </aside>
+  <section class="day quotes" aria-label="大盤狀況">
+    <div class="ribhead u-mt0" id="market"><b>大盤狀況</b><details><summary>時段與報價來源</summary><span class="sub" id="mk_t"></span></details></div>
+    <div class="ribbon"><div id="mkstrip" style="display:contents"></div><button type="button" class="mk roll priv" id="rollCell" title="看完整轉倉資訊"></button><button type="button" class="mk roll priv" id="futEqCell" title="看兩個期貨帳戶的即時權益與倉位"></button></div>
+  </section>
 </div>
 
 <!-- 各策略明細:頁面載入後搬進上面策略總表的展開列 -->
@@ -1452,7 +1717,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 
 <!-- ============ 部位與委託 ============ -->
 <section class="zone" id="positions" aria-label="部位與委託">
-  <div class="zh"><h2>部位與委託</h2><p>手上有什麼、今天下了什麼單</p></div>
+  <div class="zh"><h2>部位與委託</h2><p id="positionDate"></p></div>
   <div class="panel">
     <div class="ptabs" id="posTabs" role="tablist">
       <button type="button" role="tab" data-k="holdings">隔夜部位 <em id="pt_hold"></em></button><button type="button" role="tab" data-k="orders">策略委託 <em id="pt_ord"></em></button><button type="button" role="tab" data-k="fut">期貨淨單</button><button type="button" role="tab" data-k="rvs" class="priv">實單 vs 理論 <span class="lock" title="公開快照會隱藏">私密</span></button><button type="button" role="tab" data-k="roll" class="priv">轉倉價差 <span class="lock" title="公開快照會隱藏">私密</span></button>
@@ -1460,7 +1725,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 
     <section id="holdings" class="pbody" data-pane="holdings" aria-label="隔夜部位">
       <div class="between">
-        <div class="u-flex u-aic u-g12 u-fww"><h2 class="h2">隔夜部位</h2><span class="tag t-disp">處置</span><span class="sub">持有中=即時評價;已出場=今早 09:00 結算</span></div>
+        <div class="u-flex u-aic u-g12 u-fww"><h2 class="h2">隔夜部位</h2><span class="tag t-disp">處置</span><span class="sub">持有中依快照評價，已出場按當日 09:00 結算</span></div>
         <span class="sub" id="hold_sum"></span>
       </div>
       <div class="tbl scroll"><table id="ov"><thead><tr><th>零件</th><th>標的</th><th>進場日</th><th class="r">進場</th><th class="r">出場 / 現價</th><th>狀態</th><th class="r">報酬</th></tr></thead><tbody class="num"></tbody></table></div>
@@ -1503,7 +1768,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 
 <!-- ============ 系統(常駐展開)============ -->
 <section class="panel foot" id="engine" aria-label="引擎健康與事件紀錄">
-  <div class="ph m-fold"><h3>系統:引擎健康與事件紀錄</h3><span class="s">今天全部事件,最新在上</span><div class="tools u-f12 u-g6" id="eng_state"></div></div>
+  <div class="ph m-fold"><h3>系統:引擎健康與事件紀錄</h3><span class="s">所選日全部事件，最新在上</span><div class="tools u-f12 u-g6" id="eng_state"></div></div>
   <div class="pbody" style="padding-top:0">
     <div class="hgrid" id="health"></div>
     <div class="list" id="log"></div>
@@ -1625,19 +1890,24 @@ function session(){const now=new Date(),hm=now.toTimeString().slice(0,5),mins=no
  return hm}
 
 // ---- equity chart + daily bars ----
+// 缺報日斷開走勢，之後從上一筆有效淨值繼續累計。
+function equitySeries(rows,k){let e=1;return [0,...rows.map(r=>r[k]==null?null:(e*=1+r[k])-1)]}
+function equityPath(values,X,Y){
+ return values.map((v,i)=>v==null?'':(i&&values[i-1]!=null?'L':'M')+X(i)+' '+Y(v)+(values[i-1]==null&&values[i+1]==null?'h.1':'')).join(' ')}
+const hasPair=r=>r.combo!=null&&r.b0050!=null;
 function chart(rows){const W=800,H=250,box=$('#chart');
  const keys=[['b0050','--mute2','0050 基準',1.5,''],['combo','--c-all','合體(依方案)',2.25,''],['rgmc','--c-rg','RGMC',1.4,'6 4'],['dispo','--c-dp','處置股',1.4,'6 4'],['v41','--c-v4','期貨',1.4,'6 4'],['txn','--c-txn','TXN',1.4,'6 4'],['l1','--c-l1','L1',1.4,'6 4'],['l4','--c-l4','L4',1.4,'6 4']].filter(k=>!(k[0]==='rgmc'&&RGX()));
- if(!rows.length){box.innerHTML='<div class="sub">尚無資料</div>';$('#bars').innerHTML='';return}
- const ser={};keys.forEach(([k])=>{let e=1;ser[k]=[0,...rows.map(r=>(e*=1+(r[k]||0))-1)]});
+ if(!rows.length){box.innerHTML='<div class="sub">尚無績效紀錄</div>';$('#bars').innerHTML=$('#legend').innerHTML='';$('#rangeDays').textContent=0;$('#winrate').textContent='—';return}
+ const ser={};keys.forEach(([k])=>{let e=1;ser[k]=['combo','b0050'].includes(k)?equitySeries(rows,k):[0,...rows.map(r=>(e*=1+(r[k]||0))-1)]});
  const all=Object.values(ser).flat();let lo=Math.min(...all),hi=Math.max(...all);const pd=(hi-lo)*0.08||0.005;lo-=pd;hi+=pd;
  const n=rows.length,X=i=>(i/n*W).toFixed(1),Y=v=>(H-(v-lo)/(hi-lo)*H).toFixed(1);
  let g='',ticks='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g+=`M0 ${Y(v)} H${W} `;ticks+=`<div class="num" style="position:absolute;left:0;width:52px;top:${((1-k/4)*250/270*100+10/270*100).toFixed(2)}%;transform:translateY(-50%);font-size:11px;color:var(--mute2)">${pct(v,1)}</div>`}
  let paths=`<path d="${g}" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/>`;
  if(lo<0&&hi>0)paths+=`<path d="M0 ${Y(0)} H${W}" stroke="var(--btn)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`;
- const cp=ser.combo.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
- paths+=`<path d="${cp} L${X(n)} ${H} L0 ${H} Z" fill="var(--c-all)" fill-opacity=".08"/>`;
- keys.slice().reverse().forEach(([k,c,,w,da])=>paths+=`<path d="${ser[k].map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ')}" stroke="var(${c})" stroke-width="${w}" ${da?`stroke-dasharray="${da}"`:''} vector-effect="non-scaling-stroke" fill="none"/>`);
- HV.eq={x:ser.combo.map((_,i)=>i/n),y:ser.combo.map(v=>+Y(v)/H),tip:i=>`<div class="sub">${i?rows[i-1].d+' 收盤':'起點'}</div>`+keys.map(([k,c,l])=>`<div class="r"><span><i style="background:var(${c})"></i>${l}</span><b class="num ${cls(ser[k][i])}">${pct(ser[k][i])}</b></div>`).join('')};
+ if(!ser.combo.includes(null)){const cp=equityPath(ser.combo,X,Y);
+ paths+=`<path d="${cp} L${X(n)} ${H} L0 ${H} Z" fill="var(--c-all)" fill-opacity=".08"/>`;}
+ keys.slice().reverse().forEach(([k,c,,w,da])=>paths+=`<path d="${equityPath(ser[k],X,Y)}" stroke="var(${c})" stroke-width="${w}" stroke-linecap="round" ${da?`stroke-dasharray="${da}"`:''} vector-effect="non-scaling-stroke" fill="none"/>`);
+ HV.eq={x:ser.combo.map((_,i)=>i/n),y:ser.combo.map(v=>v==null?null:+Y(v)/H),tip:i=>`<div class="sub">${i?rows[i-1].d+(rows[i-1].final?' 收盤':' 暫估'):'起點'}</div>`+keys.map(([k,c,l])=>`<div class="r"><span><i style="background:var(${c})"></i>${l}</span><b class="num ${cls(ser[k][i])}">${pct(ser[k][i])}</b></div>`).join('')};
  HV.bars={x:rows.map((_,i)=>(i+.5)/n),tip:i=>`<div class="sub">${rows[i].d}</div>合體當日 <b class="num ${cls(rows[i].combo)}">${pct(rows[i].combo)}</b>`+(rows[i].b0050!=null?`<div class="sub">0050 <span class="num ${cls(rows[i].b0050)}">${pct(rows[i].b0050)}</span></div>`:'')};
  box.innerHTML=`<div style="position:relative;height:270px">${ticks}<svg data-hv="eq" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="累積績效曲線" style="position:absolute;left:58px;top:10px;height:250px;width:calc(100% - 58px);overflow:visible">${paths}</svg></div>`;
  $('#legend').innerHTML=keys.map(([k,c,l,,da])=>`<span><i style="background:${da?'none':`var(${c})`};${da?`border-top:2px dashed var(${c});height:0`:''}"></i>${l} <span class="num ${cls(ser[k][n])}">${pct(ser[k][n])}</span></span>`).join('');
@@ -1646,7 +1916,7 @@ function chart(rows){const W=800,H=250,box=$('#chart');
  v.forEach((x,i)=>{const x0=(i*bw+bw*.18).toFixed(1),x1=((i+1)*bw-bw*.18).toFixed(1),y=(36-x/m*32).toFixed(1),s=`M${x0} 36 V${y} H${x1} V36 Z `;x>=0?pos+=s:neg+=s});
  const lab=n>6?[rows[0].d,rows[Math.floor(n/2)].d,rows[n-1].d]:[rows[0].d,rows[n-1].d];
  $('#bars').innerHTML=`<div style="padding-left:58px"><svg data-hv="bars" viewBox="0 0 ${W} 72" preserveAspectRatio="none" role="img" aria-label="合體每日報酬" style="width:100%;height:72px;background:var(--card2);border-radius:6px"><path d="M0 36 H${W}" stroke="var(--btn)" vector-effect="non-scaling-stroke"/><path d="${pos||'M0 0'}" fill="var(--up)"/><path d="${neg||'M0 0'}" fill="var(--dn)"/></svg><div class="num" style="display:flex;justify-content:space-between;font-size:11px;color:var(--mute2)">${lab.map(d=>`<span>${d.slice(5)}</span>`).join('')}</div></div>`;
- $('#rangeDays').textContent=n;{const b=rows.filter(r=>r.b0050!=null);$('#winrate').textContent=b.length?`${b.filter(r=>r.combo>r.b0050).length}/${b.length} 天(${Math.round(b.filter(r=>r.combo>r.b0050).length/b.length*100)}%)`:'—'}
+ $('#rangeDays').textContent=n;{const b=rows.filter(hasPair);$('#winrate').textContent=b.length?`${b.filter(r=>r.combo>r.b0050).length}/${b.length} 天(${Math.round(b.filter(r=>r.combo>r.b0050).length/b.length*100)}%)`:'—'}
  return ser}
 
 function maxDD(arr){let e=1,pk=1,dd=0;arr.forEach(r=>{e*=1+(r||0);pk=Math.max(pk,e);dd=Math.min(dd,e/pk-1)});return dd}
@@ -1812,13 +2082,17 @@ function render(){
  const LO=liveOld(),rowsAll=days.filter(d=>!((MS&&MS.closed_days)||[]).includes(d)).map(d=>{const o=(IG&&IG.recent&&IG.recent[d])||(d===today?{RGMC:LO.rgmc,DISPO:LO.dispo,V41:LO.v41,live:1}:{}),r={d,...H[d],b0050:(bench.ret||{})[d],rgmc:o.RGMC??null,stack3:o.STACK3??null,dispo:o.DISPO??null,v41:o.V41??null,live:!!o.live};if(HEDGE()&&r.l4!=null)r.l4=r.l4+(r.l4h||0);r.combo=comboOf(r);return r});const rows=range==='5'?rowsAll.slice(-5):range==='20'?rowsAll.slice(-20):rowsAll;
  seg($('#ranges'),[['5','近 5 日'],['20','近 20 日'],['ALL','全部']],range,k=>{range=k;render()});
  const ser=chart(rows);
- let eq=1,eb=1;$('#hist tbody').innerHTML=rowsAll.map(r=>{eq*=1+r.combo;eb*=1+(r.b0050||0);const ex=r.b0050==null?null:r.combo-r.b0050;return `<tr><td>${r.d}${r.final?'':' <span class="pill t-info" style="font-size:11px;padding:1px 6px">進行中</span>'}</td><td class="r c-rg ${cls(r.rgmc)}">${pct(r.rgmc)}</td><td class="r ${cls(r.dispo)}">${pct(r.dispo)}</td><td class="r ${cls(r.v41)}">${pct(r.v41)}</td><td class="r ${cls(r.txn)}">${pct(r.txn)}</td><td class="r ${cls(r.l1)}">${pct(r.l1)}</td><td class="r ${cls(r.l4)}">${pct(r.l4)}</td><td class="r ${cls(r.combo)}"><b>${pct(r.combo)}</b></td><td class="r ${cls(r.b0050)}">${pct(r.b0050)}</td><td class="r ${cls(ex)}">${pct(ex)}</td><td class="r ${cls(eq-1)}">${pct(eq-1)}</td><td class="r ${cls(eb-1)}">${pct(eb-1)}</td></tr>`}).reverse().join('');
+ $('#positionDate').textContent='所選日 '+selDay+'・持倉快照 '+today;
+ $('#perfDates').textContent=rowsAll.length?'全期 '+rowsAll[0].d+' 至 '+rowsAll.at(-1).d+'・短期波動較大':'尚無紀錄';
+ $('#chartDates').textContent=rows.length?'圖表區間 '+rows[0].d+' 至 '+rows.at(-1).d+'・上方統計為全期，曲線按區間重新累積。':'';
+ let eq=1,eb=1;$('#hist tbody').innerHTML=rowsAll.map(r=>{eq*=1+r.combo;eb*=1+(r.b0050||0);const ex=hasPair(r)?r.combo-r.b0050:null;return `<tr><td>${r.d}${r.final?'':' <span class="pill t-info" style="font-size:11px;padding:1px 6px">進行中</span>'}</td><td class="r c-rg ${cls(r.rgmc)}">${pct(r.rgmc)}</td><td class="r ${cls(r.dispo)}">${pct(r.dispo)}</td><td class="r ${cls(r.v41)}">${pct(r.v41)}</td><td class="r ${cls(r.txn)}">${pct(r.txn)}</td><td class="r ${cls(r.l1)}">${pct(r.l1)}</td><td class="r ${cls(r.l4)}">${pct(r.l4)}</td><td class="r ${cls(r.combo)}"><b>${pct(r.combo)}</b></td><td class="r ${cls(r.b0050)}">${pct(r.b0050)}</td><td class="r ${cls(ex)}">${pct(ex)}</td><td class="r ${cls(eq-1)}">${r.combo==null?'—':pct(eq-1)}</td><td class="r ${cls(eb-1)}">${r.b0050==null?'—':pct(eb-1)}</td></tr>`}).reverse().join('');
  // KPIs
  const cumAll=rowsAll.reduce((e,r)=>e*(1+(r.combo||0)),1)-1;
  const ovOpen=state.overnight_open||[];const txo=ovOpen.find(o=>o.kind==='TXN'&&o.date===today);
  const hr=rowsAll.find(r=>r.d===selDay)||{},est=hr.live?'盤中暫估':'';
- const cum0=rowsAll.reduce((e,r)=>e*(1+(r.b0050||0)),1)-1,wb=rowsAll.filter(r=>r.b0050!=null),wn=wb.filter(r=>r.combo>r.b0050).length;
- $('#kpis').innerHTML=[['合體累積',pct(cumAll),cls(cumAll)],['同期 0050',pct(cum0),cls(cum0)],['最大回撤・合體',pct(maxDD(rowsAll.map(r=>r.combo))),'dn'],['勝過 0050',wb.length?`${wn}/${wb.length} 天(${Math.round(wn/wb.length*100)}%)`:'—','']]
+ const cum0=rowsAll.reduce((e,r)=>e*(1+(r.b0050||0)),1)-1,wb=rowsAll.filter(hasPair),wn=wb.filter(r=>r.combo>r.b0050).length;
+ const anyCombo=rowsAll.some(r=>r.combo!=null),anyBench=rowsAll.some(r=>r.b0050!=null);
+ $('#kpis').innerHTML=[['合體累積',anyCombo?pct(cumAll):'—',cls(cumAll)],['同期 0050',anyBench?pct(cum0):'—',cls(cum0)],['最大回撤・合體',anyCombo?pct(maxDD(rowsAll.map(r=>r.combo))):'—','dn'],['勝過 0050',wb.length?`${wn}/${wb.length} 天(${Math.round(wn/wb.length*100)}%)`:'—','']]
   .map(([l,v,c])=>`<div><span class="l">${l}</span><span class="v num ${c}">${v}</span></div>`).join('');
  // alerts
  const evs=(day?day.events:[])||[];const al=evs.slice().reverse().filter(e=>!/^回放|啟動/.test(e.msg)).slice(0,30);
@@ -1829,14 +2103,15 @@ function render(){
  // risks
  const p1=perL1(day),near=l1.filter(p=>p.cover==null&&p.last).map(p=>p.limit/p.last-1);const minDist=near.length?Math.min(...near):null;
  const picks=(state.cap&&state.cap.l4_picks)||[];const dispN=picks.filter(x=>dispo.has(x.sid)).length;
- const dayLoss=Math.min(0,(rowsAll.find(r=>r.d===selDay)||{}).combo||0);
+ const dayLoss=hr.combo==null?null:Math.min(0,hr.combo);
+ $('#riskStamp').textContent='理論部位・'+selDay+' / L4 快照 '+today.slice(5);
  const rk=[
-  ['ALL','今日合體虧損 / 日停損線',Math.abs(dayLoss),0.02,pct(dayLoss),'−2.00%',dayLoss>-0.02],
-  ['L1','L1 最近漲停距離',minDist==null?0:Math.max(0,0.1-minDist),0.1,minDist==null?'無持倉':pct(minDist,1),'0%(觸及即回補)',minDist==null||minDist>0.02],
-  ['L4','L4 入選處置股',dispN,2,dispN+' 檔','2 檔',dispN<2]];
- $('#risks').innerHTML=rk.map(([k,l,v,lim,vs,ls,ok])=>{const w=Math.min(100,v/lim*100),c=!ok?'--bad':w>=85?'--warn':'--ok';return `<button type="button" class="rm" data-open-row="${k}"><div class="row"><span>${l}</span><span><span style="color:var(${c})">${vs}</span> <span class="u-c-mute2">/ ${ls}</span></span></div><div class="mbar"><i style="width:${w}%;background:var(${c})"></i></div></button>`}).join('');
- {const ck=k=>rowsAll.reduce((e,r)=>e*(1+(r[k]||0)),1)-1,sk=k=>{let e=1;return [0,...rowsAll.slice(-20).map(r=>(e*=1+(r[k]||0))-1)]},K=['combo','b0050','rgmc','dispo','v41','txn','l1','l4'];
-  BD={hr,h,hm,day,txo,picks,l1,l1hold,minDist,isToday,est:hr.live?'盤中暫估':isToday?(h.final?'今日已收盤':'今日盤中暫估'):selDay,since:rowsAll.length?rowsAll[0].d:null,n:Math.min(20,rowsAll.length),
+  ['ALL','合體虧損 / 日停損線',dayLoss==null?null:Math.abs(dayLoss),0.02,pct(dayLoss),'−2.00%',dayLoss>-0.02],
+  ['L1','L1 最近漲停距離',minDist==null?null:Math.max(0,0.1-minDist),0.1,minDist==null?(!day||l1hold?'—':'無持倉'):pct(minDist,1),'0%(觸及即回補)',minDist==null||minDist>0.02],
+  ['L4','L4 入選處置股',state.cap?.l4_picks?dispN:null,2,state.cap?.l4_picks?dispN+' 檔':'—','2 檔',dispN<2]];
+ $('#risks').innerHTML=rk.map(([k,l,v,lim,vs,ls,ok])=>{const w=Math.min(100,v/lim*100),c=v==null?'--mute':!ok?'--bad':w>=85?'--warn':'--ok';return `<button type="button" class="rm" data-open-row="${k}"><div class="row"><span>${l}</span><span><span style="color:var(${c})">${vs}</span> <span class="u-c-mute2">/ ${ls}</span></span></div><div class="mbar"><i style="width:${w}%;background:var(${c})"></i></div></button>`}).join('');
+ {const ck=k=>!rowsAll.some(r=>r[k]!=null)?null:rowsAll.reduce((e,r)=>e*(1+(r[k]||0)),1)-1,sk=k=>{if(k==='combo'||k==='b0050')return equitySeries(rowsAll.slice(-20),k);let e=1;return [0,...rowsAll.slice(-20).map(r=>(e*=1+(r[k]||0))-1)]},K=['combo','b0050','rgmc','dispo','v41','txn','l1','l4'];
+  BD={rowsAll,curves:rows===rowsAll?ser:null,hr,h,hm,day,txo,picks,l1,l1hold,minDist,isToday,est:hr.live?'盤中暫估':isToday?(h.final?'今日已收盤':'今日盤中暫估'):selDay,since:rowsAll.length?rowsAll[0].d:null,n:Math.min(20,rowsAll.length),
    cum:Object.fromEntries(K.map(k=>[k,ck(k)])),sp:Object.fromEntries(K.map(k=>[k,sk(k)]))}}
  // holdings
  const ov=[];(day?day.closed_overnight||[]:[]).forEach(c=>ov.push({...c,done:true}));if(isToday)ovOpen.forEach(c=>ov.push({...c,done:false}));
@@ -1961,7 +2236,7 @@ function render(){
   return `<div class="step ${s==='running'||s==='waiting'?'now':s==='done'?'done':s==='failed'?'bad':''}"><div class="between"><span class="num tm">${g[0][0][0]}</span>${pl(s)}</div>${body}</div>`}).join('');
 
  const SF=SV.map(([x,f])=>f),nf=SF.filter(x=>x.s==="failed").length,ri=SF.findIndex(x=>x.s==="running"),pi=SF.findIndex(x=>x.s==="pending"),SX=SV.map(([x])=>x);
- $('#rules_now').innerHTML=(off?`<b>${selDay===td?'今日':''}休市</b>・`:'')+(nf?`<b style="color:var(--t-risk-fg)">${nf} 項故障</b>・`:'')+(!FL?(selDay===td?'今天還沒有任何流程回報(休市或排程沒啟動)':selDay+' 沒有流程紀錄'):[ri>=0?`目前:<b style="color:var(--c-all)">${SX[ri][0]} ${SX[ri][1]}</b>`:'',pi>=0?`下一步 ${SX[pi][0]} ${SX[pi][1]}`:''].filter(Boolean).join('・')||(selDay===td?'今天':'這天')+'流程已全部結束');{const mf=$('#mh_flow');if(mf)mf.innerHTML=$('#rules_now').innerHTML}
+ $('#rules_now').innerHTML=(off?`<b>${selDay===td?'今日':''}休市</b>・`:'')+(nf?`<b style="color:var(--t-risk-fg)">${nf} 項故障</b>・`:'')+(!FL?(selDay===td?'今天還沒有任何流程回報(休市或排程沒啟動)':selDay+' 沒有流程紀錄'):[ri>=0?`目前:<b style="color:var(--c-all)">${SX[ri][0]} ${SX[ri][1]}</b>`:'',pi>=0?`下一步 ${SX[pi][0]} ${SX[pi][1]}`:''].filter(Boolean).join('・')||(selDay===td?'今天':'這天')+'流程已全部結束');{const mf=$('#mh_flow');if(mf)mf.innerHTML=`<span>${$('#rules_now').innerHTML}</span>`}
  FLOW={GP,SV,agg,off,FL:!!FL,past,isToday:selDay===td,day:selDay};drawFlow();drawBoard();
 }
 // ---- six-strategy integration (integration.json from build_integration.py) ----
@@ -2108,7 +2383,7 @@ function igChart(){const W=800,H=180,sc=SCH(),ks=['old','rec','ewv','all','plan'
 function integ(){
  if(!IG)return;
  // allocation
- seg($('#ig_seg'),Object.entries(SCH()).map(([k,v])=>[k,v.label.split(':').pop()]),igScheme,k=>{igScheme=k;try{localStorage.setItem('ig_scheme_v5',k)}catch(_){}integ();render()});
+ seg($('#ig_seg'),Object.entries(SCH()).map(([k,v])=>[k,v.label.split(':').pop()]),igScheme,k=>{$('#scheme').open=false;$('#scheme summary').focus({preventScroll:true});igScheme=k;try{localStorage.setItem('ig_scheme_v5',k)}catch(_){}integ();render()});
  if(!SCH()[igScheme])igScheme='all';
  const s=SCH()[igScheme],T=+$('#c_total').value||0,{amt}=igAlloc(s,T),old=SCH().old;IGAMT=amt;$('#ig_cur').textContent=s.label+(HEDGE()?'・L4 避險':'')+(s.note?'・'+s.note:'');
  $('#ig_kpi').innerHTML=[['方案 Sharpe',s.sharpe.toFixed(2),`現況 ${old.sharpe.toFixed(2)}`],['年化報酬・單利',pct(s.cagr_s,0),`現況 ${pct(old.cagr_s,0)}`],['年化報酬・複利',pct(s.cagr,0),`現況 ${pct(old.cagr,0)}`],['最大回撤・單利',pct(s.mdd_s,1),`現況 ${pct(old.mdd_s,1)}`],['最大回撤・複利',pct(s.mdd,1),`現況 ${pct(old.mdd,1)}`],['最差一年 Sharpe',Math.min(...Object.values(s.years)).toFixed(2),Object.entries(s.years).map(([y,v])=>y.slice(2)+':'+v.toFixed(1)).join(' ')]]
@@ -2235,7 +2510,7 @@ async function readTick(id,force){
  // 即使休市仍準時核對每份資料；內容相同時只更新心跳，每分鐘重算一次時段與流程逾時。
  const frame=JSON.stringify([Math.floor(t/60000),state,daily,MS,bench,YQ,YQN,YQD,USQ,FT,FPS,ROLL]);
  if(!force&&frame===lastFrame&&IG)return;
- $('#upd').textContent=state.updated.slice(11);liveMark();integ();
+ $('#upd').textContent=state.updated;liveMark();integ();
  if(!PUB){renderFT();renderFP();renderRoll()}
  render();lastFrame=frame}
 // ---- 版面(2026-10-27 重新設計):今天時間軸、策略總表、分頁、警示收合 ----
@@ -2312,15 +2587,48 @@ function setRow(k,on){const tr=$(`#board tr.s[data-k="${k}"]`),d=$(`#board tr.de
  tr.classList.toggle('open',on);tr.setAttribute('aria-expanded',on);d.hidden=!on;if(on&&(k==='ALL'||k==='TXN'))drawBoard();
  const s=boardOpen();on?s.add(k):s.delete(k);try{localStorage.setItem('board_open',JSON.stringify([...s]))}catch(e){}}
 function openRow(k){setRow(k,true);const tr=$(`#board tr.s[data-k="${k}"]`);if(tr){tr.scrollIntoView({block:'center'});tr.querySelectorAll('td').forEach(flash)}}
-function bSpark(a,c){if(!a||a.length<2)return '<span class="mute">—</span>';const W=200,H=24,lo=Math.min(...a,0),hi=Math.max(...a,0),r=hi-lo||1,Y=v=>(H-2-(v-lo)/r*(H-4)).toFixed(1);
- return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" style="width:110px;height:26px;display:block"><path d="M0 ${Y(0)} H${W}" stroke="var(--btn)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="${a.map((v,i)=>(i?'L':'M')+(i/(a.length-1)*W).toFixed(1)+' '+Y(v)).join(' ')}" fill="none" stroke="var(${c})" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
-// 手機首屏:合體今天賺賠 + 各策略今天(點了跳到策略表那一列)
-function mHero(R,B){const el=$('#mhero');if(!el)return;const a=R.ALL.td,b=R.BM.td,nm=k=>{const e=$(`#board tr.s[data-k="${k}"] .sname b`);return e?e.textContent:k};
- const day=$('#day').value,stamp=B.est&&B.est!==day?'・'+esc(B.est.replace(/^今日/,'')):'';
- el.innerHTML=`<div class="mh-top"><div><div class="sub">合體損益・<span style="white-space:nowrap">${$('#dayview').hidden?'':'回看 '}${esc(day)}</span><wbr><span style="white-space:nowrap">${stamp}</span></div><div class="num mh-big ${cls(a)}">${pct(a)}</div></div>
-  <div class="mh-side"><div><span>0050</span><b class="num ${cls(b)}">${pct(b)}</b></div><div><span>超額</span><b class="num ${cls(a!=null&&b!=null?a-b:null)}">${a!=null&&b!=null?pct(a-b):'—'}</b></div><div><span>累積</span><b class="num ${cls(R.ALL.cm)}">${pct(R.ALL.cm)}</b></div></div>
-  <button type="button" class="mh-flow priv" id="mh_flow" title="看每日流程"><span>${$('#rules_now').innerHTML}</span></button></div>
-  <div class="mh-chips">${['RGMC','DISPO','V41','TXN','L1','L4'].map(k=>`<button type="button" data-open-row="${k}"${k==='RGMC'?' class="c-rg"':''}><span>${esc(nm(k))}</span><b class="num ${cls(R[k].td)}">${pct(R[k].td)}</b></button>`).join('')}</div>`}
+function bSpark(a,c){if(!a||a.length<2||!a.slice(1).some(v=>v!=null))return '<span class="mute">—</span>';const W=200,H=24,lo=Math.min(...a,0),hi=Math.max(...a,0),r=hi-lo||1,Y=v=>(H-2-(v-lo)/r*(H-4)).toFixed(1);
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" style="width:110px;height:26px;display:block"><path d="M0 ${Y(0)} H${W}" stroke="var(--btn)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="${equityPath(a,i=>(i/(a.length-1)*W).toFixed(1),Y)}" fill="none" stroke="var(${c})" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+// 首屏的累積值始終取全部紀錄；日期選擇器只影響當日損益。
+function comparisonChart(rows,curves){
+ const n=rows.length,A=curves?.combo||equitySeries(rows,'combo'),B=curves?.b0050||equitySeries(rows,'b0050');
+ const hi=Math.max(...A,...B),lo=Math.min(...A,...B),target=Math.max(.001,(hi-lo)/4);
+ const scale=10**Math.floor(Math.log10(target)),step=scale*[1,2,3,5,10].find(s=>s*scale>=target*.9);
+ const top=hi===lo?1:Math.ceil(hi/step-.15),bottom=hi===lo?-1:Math.min(top-1,Math.floor(lo/step+.15));
+ const X=i=>+(i/n*900).toFixed(1),Y=v=>+(10+80*(top-v/step)/(top-bottom)).toFixed(2);
+ HV.desk={x:A.map((_,i)=>i/n),y:A.map(v=>v==null?null:Y(v)/100),tip:i=>`<div class="sub">${i?esc(rows[i-1].d)+(rows[i-1].final?'':' 暫估'):'起點'}</div>合體 ${pct(A[i])}<br>0050 ${pct(B[i])}`};
+ let grid='';for(let j=bottom;j<=top;j++)grid+=`<span class="desk-tick num ${j?'':'zero'}" style="top:${Y(j*step)}%">${j?+(j*step*100).toFixed(1):0}%</span>`;
+ const lines=[['合體',A,'--c-all'],['0050',B,'--c-bm']].map(([name,values,c])=>{
+  const i=values.findLastIndex(v=>v!=null),v=values[i];return {name,values,c,i,v,y:Y(v),label:Y(v)}}).filter(s=>s.i>0);
+ const [u,l]=lines.slice().sort((a,b)=>a.y-b.y);if(l&&l.y-u.y<31){
+  u.label=Math.max(8,Math.min(61,(u.y+l.y-31)/2));l.label=u.label+31}
+ const paths=lines.map(({values,c},i)=>`<path d="${equityPath(values,X,Y)}" vector-effect="non-scaling-stroke" fill="none" stroke="var(${c})" stroke-width="${i?1.9:2.6}" stroke-linejoin="round" stroke-linecap="round" ${c==='--c-bm'?'stroke-dasharray="5 4"':''}/>`).join('');
+ const dates=n<4?[n]:[1,Math.floor(n/2),n];
+ return `<span class="desk-chart">${grid}<svg data-hv="desk" aria-hidden="true" viewBox="0 0 900 100" preserveAspectRatio="none">${paths}</svg>
+ ${lines.map(({name,c,i,v,y,label})=>`<span class="desk-dot" style="left:${X(i)/9}%;top:${y}%;background:var(${c})"></span>
+ <span class="desk-tail" style="top:${label}%;color:var(${c})">${name}<strong class="num">${pct(v)}</strong></span>`).join('')}
+ <span class="desk-axis num">${dates.map(i=>`<span>${esc(rows[i-1].d.slice(5))}</span>`).join('')}</span></span>`}
+function mHero(R,B){
+ const day=$('#day').value,rows=B.rowsAll,n=rows.length,a=R.ALL.td,b=R.BM.td,ca=R.ALL.cm,cb=R.BM.cm;
+ const closed=MS&&(MS.date===day&&MS.closed||MS.closed_days?.includes(day)),history=!$('#dayview').hidden;
+ const date=esc(day),status=closed?'休市':a==null?'尚無損益':B.hr.live||!B.hr.final?'盤中暫估':'已收盤';
+ const daily=`<span>當日合體 <b class="num ${cls(a)}">${pct(a)}</b></span><span>0050 <b class="num ${cls(b)}">${pct(b)}</b></span><span>超額 <b class="num ${cls(a!=null&&b!=null?a-b:null)}">${a!=null&&b!=null?pct(a-b):'—'}</b></span>`;
+ const missing=[['合體','combo'],['0050','b0050']].map(([label,k])=>{
+  const miss=rows.filter(r=>r[k]==null);
+  return !miss.length?'':`${label} ${n-miss.length}/${n} 日${miss.length<n?'，缺 '+miss.map(r=>esc(r.d.slice(5))).join('、'):''}`}).filter(Boolean).join('　');
+ const diff=ca!=null&&cb!=null&&rows.some(hasPair)?ca-cb:null,any=ca!=null||cb!=null;
+ const period=n?`${esc(rows[0].d)} 至 ${esc(rows[n-1].d)}${!rows[n-1].final?'（暫估）':''}`:'';
+ $('#schemeName').textContent=(IG&&SCH()[igScheme]?.label||'全部等權').split(':').pop().split('(')[0]+(HEDGE()?'・L4 避險':'');
+ const noDay=a==null&&b==null,field=noDay?'cm':'td';
+ $('#scheme').hidden=!IG;
+ const nm=k=>$(`#board tr.s[data-k="${k}"] .sname b`)?.textContent||k;
+ setH($('#mhero'),`<div class="desk-date ${a==null?'quiet':''}"><span>${history?'回看 ':''}${date}　${status}</span>${noDay?(closed?'當日無損益資料':''):daily}</div>
+  <div class="desk-summary"><h1 class="page-title">合體累積 <span class="num mh-big ${ca==null?'empty':cls(ca)}">${ca!=null?pct(ca):'尚無紀錄'}</span></h1>
+  ${diff==null?'':`<span class="desk-gap">${missing?'各自累積差 · 合體 − 0050':diff>0?'高於':diff<0?'低於':'持平於'}${missing?'':' 0050'}${missing||diff?` <b class="num ${cls(diff)}">${missing?(diff>=0?'+':'−'):''}${Math.abs(diff*100).toFixed(2)}</b> 個百分點`:''}</span>`}</div>
+  ${any?`<div class="desk-period">全期　${period} <button type="button" class="link" data-perf="eq">完整績效 ↓</button></div>
+  <button type="button" class="desk-plot" data-perf="eq" aria-label="合體與 0050 累積曲線，前往完整績效">${comparisonChart(rows,B.curves)}</button>
+  ${missing?`<button type="button" class="desk-note" data-perf="hist">${missing}。各自累積，缺報日不計勝率。</button>`:''}`: '<div class="sub">有紀錄後會顯示合體與 0050 的累積曲線。</div>'}
+  <div class="desk-chip-title">${noDay?'各策略全期累積':'各策略當日損益'}</div><div class="mh-chips">${['RGMC','DISPO','V41','TXN','L1','L4'].map(k=>`<button type="button" data-open-row="${k}"${k==='RGMC'?' class="c-rg"':''}><span>${esc(nm(k))}</span><b class="num ${cls(R[k][field])}">${pct(R[k][field])}</b></button>`).join('')}</div>`)}
 function drawBoard(){const B=BD;if(!B)return;const sc=IG&&SCH()[igScheme],W=(sc&&sc.weights)||{},T=+$('#c_total').value||0,F=IG?futPlan():null,mn=mnt(B.hm);
  const day=B.day||{},co=day.closed_overnight||[],v4=IG&&IG.v41,FR=F&&F.real,u=IG&&IG.ultra15,la=IG&&IG.lalloc;
  const txIn=(B.isToday&&B.txo)||day.txn_entry,txOut=co.find(c=>c.kind==='TXN'),l4n=(day.l4_entry||[]).length,l4x=co.filter(c=>c.kind==='L4');
@@ -2348,13 +2656,13 @@ function drawBoard(){const B=BD;if(!B)return;const sc=IG&&SCH()[igScheme],W=(sc&
   const td=q('.b-td');td.className='num big b-td '+cls(v.td);td.textContent=v.td==null&&(k==='U15'||k==='LA')?'—':pct(v.td);
   const cm=q('.b-cm');cm.className='num b-cm '+cls(v.cm);cm.textContent=v.cm==null?'—':pct(v.cm)+(v.cmL?' '+v.cmL:'');
   if(v.sp)q('.b-sp').innerHTML=bSpark(B.sp[v.sp],tr.dataset.c);
-  if(v.desc!=null){q('.b-desc').textContent=v.desc;q('.b-desc').title=v.desc}
+  if(v.desc!=null){q('.b-desc').textContent=k==='ALL'?(HEDGE()?'L4 避險・':'')+(v.td==null?'當日無損益資料':B.est.replace(/^今日/,'')):v.desc;q('.b-desc').title=v.desc}
   const p=q('.b-pos');p.innerHTML=v.pos??'';p.title=p.textContent;
   const x=q('.b-nx');x.innerHTML=v.nx??'';x.title=x.textContent;x.classList.toggle('soon',!!(!archived&&B.isToday&&v.nt&&mnt(v.nt)>=mn&&mnt(v.nt)-mn<=60));
   q('.b-al').textContent=v.al??(k in W?money(IGAMT[k]):'—');const w=q('.b-w');if(w)w.style.width=(v.w??(W[k]||0)*100)+'%'});
  mHero(R,B);
  const dA=$('#board tr.detail[data-d="ALL"]'),dT=$('#board tr.detail[data-d="TXN"]');
- if(dA&&!dA.hidden)dA.querySelector('.det-copy').innerHTML=`<div class="strip">${$('#ig_kpi').innerHTML}</div><div class="note">合體報酬依右上角選的分配方案計算;各策略權重與金額在「績效與配置 → 資金分配」。</div><div><button type="button" class="link" data-perf="alloc">看資金分配 →</button></div>`;
+ if(dA&&!dA.hidden)dA.querySelector('.det-copy').innerHTML=`<div class="strip">${$('#ig_kpi').innerHTML}</div><div class="note">${esc(R.ALL.desc)}<br>合體報酬依右上角選的分配方案計算;各策略權重與金額在「績效與配置 → 資金分配」。</div><div><button type="button" class="link" data-perf="alloc">看資金分配 →</button></div>`;
  if(dT&&!dT.hidden)dT.querySelector('.det-copy').innerHTML=`<div class="todo">${$('#fut_sum').innerHTML}</div><div class="strip">${$('#fut_k').innerHTML}</div><div><button type="button" class="link" data-pos="fut">看期貨淨單完整時間表 →</button></div>`}
 
 // ---- 盤中警示:依類型收合 ----
@@ -2365,7 +2673,7 @@ function drawAlerts(al){AG.last=al;const GR=[];al.forEach(e=>{const [k,c]=alertK
  setH($('#alertlist'),GR.length?GR.map(g=>{const o=AG.open.has(g.k),all=AG.all.has(g.k),its=all?g.items:g.items.slice(0,3);
   const r=g.items.map(e=>{const m=bp2pct(e.msg).match(/報酬\s*([+−\-]?[\d.]+)%/);return m?parseFloat(m[1].replace('−','-')):null}).filter(x=>x!=null),av=r.length?r.reduce((a,b)=>a+b,0)/r.length/100:null;
   return `<div class="ag ${o?'open':''}"><button type="button" class="agh" data-g="${g.k}" aria-expanded="${o}"><span class="tag ${g.c}">${g.k}</span><b>${AGN[g.k]||g.k}</b><span class="sum mute">×${g.items.length}</span>${av==null?'':`<span class="sum ${cls(av)}">平均 ${pct(av)}</span>`}<span class="t">${g.items[0].t.slice(0,5)}</span><span class="chev">▾</span></button>
-  ${o?`<div class="agb">${its.map(e=>`<div><span>${bp2pct(e.msg)}</span><span class="t">${e.t.slice(0,5)}</span></div>`).join('')}${g.items.length>3?`<div><button type="button" class="link" data-gall="${g.k}">${all?'收起 ▴':`再 ${g.items.length-3} 條 ▾`}</button></div>`:''}</div>`:''}</div>`}).join(''):'<div class="sub">今天沒有警示</div>')}
+  ${o?`<div class="agb">${its.map(e=>`<div><span>${bp2pct(e.msg)}</span><span class="t">${e.t.slice(0,5)}</span></div>`).join('')}${g.items.length>3?`<div><button type="button" class="link" data-gall="${g.k}">${all?'收起 ▴':`再 ${g.items.length-3} 條 ▾`}</button></div>`:''}</div>`:''}</div>`}).join(''):'<div class="sub">所選日無警示紀錄</div>')}
 $('#alertlist').addEventListener('click',e=>{const a=e.target.closest('[data-gall]');if(a){const k=a.dataset.gall;AG.all.has(k)?AG.all.delete(k):AG.all.add(k);drawAlerts(AG.last);return}
  const h=e.target.closest('.agh');if(h){const k=h.dataset.g;AG.open.has(k)?AG.open.delete(k):AG.open.add(k);drawAlerts(AG.last)}});
 
@@ -2564,15 +2872,23 @@ function svOld(H){
   <div class="sg"><div class="sg-h"><span>策略</span><span class="r">Sharpe</span><span class="r">年化<br>單/複</span><span class="r">MDD<br>單/複</span><span class="sg-y">${YS.map(y=>`<i>${y.slice(2)}</i>`).join('')}</span><span>研究報告的數字(口徑各自不同)</span></div>
   ${xs.map(s=>row(s,k)).join('')}</div>
   <p class="sub u-m0">Sharpe / 年化 / MDD / 逐年 = 監看台同一套序列、同一段期間(${esc((I.window||[]).join(' ~ '))}),可以互相比;「—」= 還沒接進監看台序列。年化與 MDD 上面是單利、下面是複利:單利 = 每日損益加總 ÷ 固定本金再年化(245 天),等於各策略固定資本額、賺的不再投入時拿得到的;複利 = 每天報酬連乘,等於賺的全部再投入而且都買得到時的上限。回撤:單利用累加曲線、複利用連乘曲線。</p></section>`).join('')}
-// 三個問題的一行答案:只拿表格裡已有的數字排序,不另外算
+// 統一績效口徑，排序和右側解讀都從已發佈的序列讀取。
 function svLede(H){const S=(H.integration||{}).strategies||{},ks=SVK.map(x=>x[0]).filter(k=>S[k]),E=H.essence;if(!ks.length)return '';
  const ly=[...new Set(ks.flatMap(k=>Object.keys(S[k].years||{})))].sort().at(-1),yv=k=>(S[k].years||{})[ly];
- const top=ks.slice().sort((a,b)=>S[b].sharpe-S[a].sharpe).slice(0,3),dec=ks.filter(k=>yv(k)!=null&&yv(k)<S[k].sharpe/2).sort((a,b)=>yv(a)-yv(b));
+ const rank=ks.slice().sort((a,b)=>S[b].sharpe-S[a].sharpe),top=rank.slice(0,3),dec=ks.filter(k=>yv(k)!=null&&yv(k)<S[k].sharpe/2).sort((a,b)=>yv(a)-yv(b));
  const G={};((E&&E.cards)||[]).forEach(c=>svGrp(c).forEach(g=>(G[g]=G[g]||[]).push(c)));const gl=Object.entries(G).filter(g=>g[1].length>1).sort((a,b)=>b[1].length-a[1].length);
- return `<section class="card pad sv-lede" data-nav-label="績效與曝險摘要" aria-label="三個問題">
-  <div class="sv-q"><h3>誰在賺</h3><p>${top.map(k=>`<b>${k}</b> <span class="num">${S[k].sharpe.toFixed(2)}</span>`).join('')}</p><span class="sub">全期 Sharpe 前三(有日報酬序列的 ${ks.length} 條裡)</span></div>
-  <div class="sv-q"><h3>誰在衰退</h3><p>${dec.length?dec.map(k=>`<b>${k}</b> <span class="num">${yv(k).toFixed(1)}</span>`).join(''):'沒有'}</p><span class="sub">${ly} 年的 Sharpe 不到自己全期的一半(數字是 ${ly} 年)</span></div>
-  <div class="sv-q"><h3>誰和誰是同一筆錢</h3><p id="sv-q3">${gl.length?`<b>${esc(gl[0][0])}</b> <span class="num">${gl[0][1].length} 條</span>`:'—'}</p><span class="sub">${gl.length?`本質卡列了 ${gl.length} 群重複曝險,這是最大的一群`:''}<span id="sv-q3c"></span></span></div></section>`}
+ const lo=Math.min(0,S[rank.at(-1)].sharpe),hi=Math.max(0,S[rank[0]].sharpe),span=hi-lo||1;
+ const earn=ks.reduce((a,b)=>S[a].cagr_s>=S[b].cagr_s?a:b);
+ return `<section class="card pad sv-lede" data-nav-label="績效與曝險摘要" aria-label="同期間績效與曝險">
+  <table class="sv-compare"><caption>${earn} 單利年化最高 ${pct(S[earn].cagr_s,1)}，<wbr>${rank[0]} 全期 Sharpe 最高 ${S[rank[0]].sharpe.toFixed(2)}
+   <span class="sub">${esc((H.integration.window||[]).join(' 至 '))} ・ ${ks.length} 條日報酬序列 ・ 年化與最大回撤均為單利</span></caption>
+   <thead><tr><th>策略</th><th>全期<br>Sharpe</th><th>${ly||'—'}<br>Sharpe</th><th>年化<br>報酬</th><th>最大<br>回撤</th></tr></thead>
+   <tbody>${rank.map(k=>{const x=S[k];return `<tr><th scope="row">${k}</th><td><span class="sv-bench"><i style="--l:${100*(Math.min(0,x.sharpe)-lo)/span}%;--r:${100*(hi-Math.max(0,x.sharpe))/span}%"></i>${x.sharpe.toFixed(2)}</span></td><td>${yv(k)==null?'—':yv(k).toFixed(2)}</td><td class="${cls(x.cagr_s)}">${pct(x.cagr_s,1)}</td><td>${pct(x.mdd_s,1)}</td></tr>`}).join('')}</tbody>
+  </table>
+  <div class="sv-notes">
+  <div class="sv-q"><h3>全期 Sharpe 前三</h3><p>${top.map(k=>`<b>${k}</b> <span class="num">${S[k].sharpe.toFixed(2)}</span>`).join('')}</p></div>
+  <div class="sv-q"><h3>誰在衰退</h3><p>${dec.length?dec.map(k=>`<b>${k}</b> <span class="num">${yv(k).toFixed(2)}</span>`).join(''):'沒有'}</p><span class="sub">${ly||'—'} 年的 Sharpe 不到自己全期的一半(數字是 ${ly||'—'} 年)</span></div>
+  <div class="sv-q"><h3>誰和誰是同一筆錢</h3><p id="sv-q3">${gl.length?`<b>${esc(gl[0][0])}</b> <span class="num">${gl[0][1].length} 條</span>`:'—'}</p><span class="sub">${gl.length?`本質卡列了 ${gl.length} 群重複曝險,這是最大的一群`:''}<span id="sv-q3c"></span></span></div></div></section>`}
 function svCard(c,A){if(!c)return '<div class="slot"><span class="sub">點地圖上任一條,這裡展開它的本質卡:賺誰的錢、為什麼持續、何時失效、怎麼監看衰退、對手驗過沒有。</span></div>';
  const ev=((A||{}).evidence_status||{})[c.evidence_status]||c.evidence_status,row=(k,v)=>v?`<div><span class="k">${k}</span><p>${esc(v)}</p></div>`:'';
  return `<div class="sv-card"><h3>${esc(c.name)}<span class="pill ${SVEV[c.evidence_status]||''}">對手:${esc(ev)}</span></h3>
@@ -2701,7 +3017,17 @@ function labSections(){
  // CDN 還沒到時保留完整原文，標題仍可跳轉。解析完成後換成真正的 h2。
  hub.querySelectorAll(':scope>section>.md>[data-md-raw]').forEach(el=>{
   el.innerHTML=esc(el.textContent).replace(/^## (.+)$/gm,'<b class="md-anchor">## $1</b>')});
- sectionNav(nav,hub.querySelectorAll(':scope>section>h2,:scope>section>.md>h2,.md-anchor'),curL==='plan'?'跳到計畫段落':'跳到方法論章節')}
+ sectionNav(nav,hub.querySelectorAll(':scope>section>h2,:scope>section>.md>h2,.md-anchor'),curL==='plan'?'跳到計畫段落':'跳到方法論章節')
+ if(curL==='method'){
+  const select=nav.querySelector('select');if(!select)return;
+  const list=document.createElement('div');list.className='method-toc';list.innerHTML='<b>本頁章節</b>';
+  [...select.options].slice(1).forEach(opt=>{const b=document.createElement('button');b.type='button';
+   b.textContent=opt.text;b.onclick=()=>{select.value=opt.value;select.onchange()};list.append(b)});
+  nav.append(list)}
+ if(curL==='plan'&&curP==='user')hub.querySelectorAll('section>.md>h2:not([data-split])').forEach(el=>{
+   if(el.childElementCount)return;
+   const m=el.textContent.match(/^(\d{4}-\d\d-\d\d) (.+?)(\([^()]*\)|（[^（）]*）)$/);
+   if(m){el.dataset.split='1';el.innerHTML=`<small>${esc(m[1])}</small> ${esc(m[2])}<span>${esc(m[3])}</span>`}})}
 const escQ=s=>esc(s).replace(/"/g,'&quot;'),mdi=s=>markdown(s||'',true);
 const PST=['confirmed','testing','new','refuted'],PSN={confirmed:'確認',testing:'驗證中',new:'新發現',refuted:'不成立'};
 const PMD={type:p=>p.type||'(未標類型)',line:p=>p.tree[0]},PMO='\u0001other';let PMG=[],PMTOP=new Set(),PLEAF=[];
@@ -2711,20 +3037,14 @@ function pmGroups(H){const f=PMD[PF.dim],m=new Map();
  if(rest.length){const o={k:PMO,label:`其他 ${rest.length} 種`,n:0,confirmed:0,testing:0,new:0,refuted:0};rest.forEach(r=>['n',...PST].forEach(s=>o[s]+=r[s]));top.push(o);top.sort((a,b)=>b.n-a.n)}
  return PMG=top}
 const pmIn=p=>{if(PF.g==null)return true;const k=PMD[PF.dim](p);return PF.g===PMO?!PMTOP.has(k):k===PF.g};
-// squarified treemap:items 依 n 由大到小,回傳每格的 x/y/w/h(像素);面積正比於 n
-function squarify(items,W,H){const tot=items.reduce((s,i)=>s+i.n,0)||1,sc=W*H/tot,out=[];let x=0,y=0,w=W,h=H,row=[];
- const worst=(as,side)=>{const s=as.reduce((a,b)=>a+b,0),mx=Math.max(...as),mn=Math.min(...as);return Math.max(side*side*mx/(s*s),s*s/(side*side*mn))};
- const flush=()=>{const s=row.reduce((a,b)=>a+b.a,0);
-  if(w>=h){const cw=s/h;let cy=y;row.forEach(r=>{out.push({it:r.it,x,y:cy,w:cw,h:r.a/cw});cy+=r.a/cw});x+=cw;w-=cw}
-  else{const ch=s/w;let cx=x;row.forEach(r=>{out.push({it:r.it,x:cx,y,w:r.a/ch,h:ch});cx+=r.a/ch});y+=ch;h-=ch}row=[]};
- for(const it of items){const a=it.n*sc,side=Math.min(w,h),cur=row.map(r=>r.a);if(row.length&&worst([...cur,a],side)>worst(cur,side))flush();row.push({it,a})}
- if(row.length)flush();return out}
-function drawPartsMap(){const box=$('#pmbox');if(!box||!HUB||!HUB.parts)return;const W=box.clientWidth||800,Hh=box.clientHeight||300,gs=pmGroups(HUB),pc=v=>(v*100).toFixed(3)+'%';
- box.innerHTML=squarify(gs,W,Hh).map(r=>{const g=r.it,i=gs.indexOf(g),sm=r.w<60||r.h<44,on=PF.g===g.k,st=on&&PF.status!=='all';
-  return `<div class="pm-t${sm?' sm':''}${on?' on':''}${st?' st':''}" style="left:${pc(r.x/W)};top:${pc(r.y/Hh)};width:${pc(r.w/W)};height:${pc(r.h/Hh)}">
-   <button type="button" class="pm-h" data-pmg="${i}" aria-pressed="${on&&!st}" title="${escQ(g.label)}:${g.n} 條(點一下只看這一格)"><b>${esc(g.label)}</b><span class="num">${g.n}</span></button>
-   <div class="pm-s">${PST.filter(s=>g[s]).map(s=>`<button type="button" class="st-${s}${st&&PF.status===s?' on':''}" data-pmg="${i}" data-pms="${s}" style="flex:${g[s]} 1 0" aria-pressed="${st&&PF.status===s}" title="${escQ(g.label)}・${PSN[s]}:${g[s]} 條" aria-label="${escQ(g.label)}・${PSN[s]} ${g[s]} 條"><span>${g[s]}</span></button>`).join('')}</div></div>`}).join('');
- box.classList.toggle('has-sel',PF.g!=null)}
+function drawPartsMap(){const box=$('#pmbox');if(!box||!HUB||!HUB.parts)return;
+ const gs=pmGroups(HUB),scale=Math.ceil((gs[0]?.n||1)/100)*100;
+ box.innerHTML=`<div class="pm-grid labels"><span class="pm-name"><b>${PF.dim==='type'?'類型':'研究線'}</b><span class="pm-scale">0<span>${scale/2}</span>${scale}</span><strong>合計</strong></span>
+  ${PST.map(s=>`<span class="st-${s}">${PSN[s]}<b>${gs.reduce((a,g)=>a+g[s],0)}</b></span>`).join('')}</div>`+
+ gs.map((g,i)=>`<div class="pm-grid">
+  <button type="button" class="pm-name" data-pmg="${i}" aria-pressed="${PF.g===g.k&&PF.status==='all'}">${esc(g.label)}
+   <span class="pm-stack" aria-hidden="true">${PST.map(s=>`<i class="st-${s}" style="width:${100*g[s]/scale}%"></i>`).join('')}</span><strong>${g.n}</strong></button>
+  ${PST.map(s=>`<button type="button" class="st-${s}" data-pmg="${i}" data-pms="${s}" aria-pressed="${PF.g===g.k&&PF.status===s}" aria-label="${escQ(g.label)}・${PSN[s]} ${g[s]} 條"${g[s]?'':' disabled'}>${g[s]}</button>`).join('')}</div>`).join('')}
 const partRow=p=>`<div class="part ${p.negative?'neg':''}"><div class="pid">${esc(p.id)}</div><div class="b">
   <div class="u-flex u-g6 u-fww u-aic"><span class="pill ${SPL[p.status][0]}" style="font-size:11px;padding:1px 7px">${esc(p.status_raw)}</span><span class="ptype">${esc(p.type)}</span>${NEWB(p)}</div>
   <span class="t">${esc(p.text)}</span><span class="m">${esc(p.mag)}</span><span>${esc(p.gap)}</span>
@@ -2743,8 +3063,20 @@ function rpTimeline(by){const W={},tot={};Object.keys(by).forEach(pr=>{const w=r
   return `<button type="button" class="tl-c" data-wk="${k}" aria-pressed="false"${o.n?'':' disabled'} title="${md(k)} 那週:${o.n} 個研究・${o.docs} 份文件${o.n?'\n'+LN.filter(l=>o.L[l]).map(l=>`${l} ${o.L[l]}`).join('、'):''}"><span class="num">${o.n||''}</span><span class="tl-b">${LN.filter(l=>o.L[l]).map(l=>`<i style="height:${Math.max(2,Math.round(o.L[l]/mx*PH))}px;--lc:var(${RLC[l]})"></i>`).join('')}</span></button>`}).join('')}</div>
   <div class="tl-xs" aria-hidden="true">${wks.map(k=>`<span>${md(k)}</span>`).join('')}</div>
   <div class="tl-leg" id="rpleg">${LN.filter(l=>tot[l]).map(l=>`<button type="button" data-rl="${l}" aria-pressed="false"><i style="--lc:var(${RLC[l]})"></i>${l} <span class="num">${tot[l]}</span></button>`).join('')}<span class="sub">一欄 = 一週(週一起算)開了幾個研究;點一欄或一條研究線篩下面的清單。研究線照資料夾名的關鍵字歸類。</span></div></div>`}
+function rpExcerpt(r){
+ const blocks=(r.md||'').split(/\r?\n\s*\r?\n/).map(x=>x.trim());
+ const text=blocks.filter(x=>x.length>=20&&x.length<=420&&!/^(#|>|!|\||```|<)/.test(x));
+ const lead=text.find(x=>/^(?:\*\*)?(?:最終定案|最終判定|結論|研究結論|摘要)/.test(x))||text[0];
+ const sample=blocks.find(x=>x.length<=360&&/^>/.test(x)&&/樣本|期間|限制/.test(x));
+ const evidence=sample||text.find(x=>x!==lead&&/[0-9](%|bp| 日| 年| 天| 筆)/i.test(x));
+ const para=x=>esc(x.replace(/^>\s?/gm,'').replace(/\*\*|`/g,''));
+ return `<span class="rp-note"><span class="lab-wait">${esc(r.kind)} · ${esc(r.file)}${r.mtime?' · '+esc(r.mtime)+' 更新':''}${lead?' · 原文節錄':''}</span>
+  ${lead?`<span>${para(lead)}</span>${evidence?`<span class="rp-study">${para(evidence)}</span>`:''}`:''}</span>`}
 function rpApply(){const q=RF.q.trim().toLowerCase(),rows=document.querySelectorAll('#v-hub .rp-r');let n=0,docs=0;
  rows.forEach(r=>{const hid=(!!q&&!r.dataset.s.includes(q))||(RF.wk&&r.dataset.wk!==RF.wk)||(RF.line&&r.dataset.line!==RF.line);r.hidden=!!hid;if(!hid){n++;docs+=Number(r.dataset.docs)}});
+ const first=[...rows].find(r=>!r.hidden),prev=$('#v-hub .rp-feature');
+ if(first!==prev){if(prev){prev.classList.remove('rp-feature');prev.querySelector('.rp-note')?.remove()}
+  if(first){first.classList.add('rp-feature');first.querySelector('summary').insertAdjacentHTML('beforeend',rpExcerpt(HUB.reports[+first.dataset.pre]))}}
  document.querySelectorAll('#rptl .tl-c').forEach(c=>c.setAttribute('aria-pressed',c.dataset.wk===RF.wk));document.querySelectorAll('#rpleg button').forEach(c=>c.setAttribute('aria-pressed',c.dataset.rl===RF.line));
  const tl=$('#rptl'),lg=$('#rpleg');if(tl)tl.classList.toggle('has-sel',!!RF.wk);if(lg)lg.classList.toggle('has-sel',!!RF.line);
  const c=$('#rpcount');if(c)c.innerHTML=`顯示 ${n} / ${rows.length} 個研究，共 ${docs} 份文件`+(RF.wk||RF.line?` <button type="button" class="link" id="rpclr">${[RF.wk?`${+RF.wk.slice(5,7)}/${+RF.wk.slice(8)} 那週`:'',RF.line||''].filter(Boolean).join('・')} ✕ 取消</button>`:'')+(q?' <button type="button" class="link" id="rpclear">清除篩選</button>':'')}
@@ -2755,11 +3087,11 @@ function hPlan(H){const tabs='<div class="seg" id="ptabs" role="tablist" aria-la
  const C=P.count,items=P.basket.filter(b=>b.k==='item'),cnt=k=>items.filter(i=>i.status===k).length,nP=items.filter(i=>i.prio).length;
  const same=a=>a[0]===a[1],ok=same(C.next)&&same(C.basket)&&same(C.basket_kids)&&same(C.archive)&&Object.values(C.lossless).every(Boolean);
  const mos=[...new Set(items.map(i=>i.date.slice(0,7)))].sort().reverse();
- const nextL=s=>{const body=s.raw.split('\n').slice(1).filter(l=>l.trim()),full=body.length===s.next.length;
-  return `<h2 class="h2">${esc(s.title)}</h2>${full?'':`<div class="md">${mdh(body.join('\n'))}</div>`}<ol class="pl-next">${s.next.map(n=>`<li><span class="pl-n">${n.n}</span><div class="pl-nb">
+ const nextL=s=>{const raw=new Set(s.next.map(n=>n.raw)),extra=s.raw.split('\n').slice(1).filter(line=>!raw.has(line)).join('\n').trim();
+  return `<h2 class="h2">${esc(s.title)}</h2><ol class="pl-next">${s.next.map(n=>`<li><span class="pl-n">${n.n}</span><div class="pl-nb">
    <div class="pl-nt"><b>${mdi(n.title)}</b>${n.tag?`<span class="sub">${mdi(n.tag)}</span>`:''}</div>${n.what?`<div class="pl-what">${mdi(n.what)}</div>`:''}
-   ${n.why||n.gain?`<dl class="pl-kv">${n.why?`<dt>為什麼</dt><dd>${mdi(n.why)}</dd>`:''}${n.gain?`<dt>做完得到</dt><dd>${mdi(n.gain)}</dd>`:''}</dl>`:''}</div></li>`).join('')}</ol>`};
- const basket=`<div class="pl-bar" id="plbar" role="group" aria-label="依狀態篩選">${Object.entries(PLS).filter(([k])=>cnt(k)).map(([k,v])=>`<button type="button" class="${v[0]}" data-plst="${k}" style="flex:${cnt(k)} 1 0" aria-pressed="${PL.st===k}" title="只看${v[1]}的想法">${v[1]}<b>${cnt(k)}</b></button>`).join('')}</div>
+   ${n.why||n.gain?`<details><summary>研究理由與預期收穫</summary><dl class="pl-kv">${n.why?`<dt>為什麼</dt><dd>${mdi(n.why)}</dd>`:''}${n.gain?`<dt>做完得到</dt><dd>${mdi(n.gain)}</dd>`:''}</dl></details>`:''}</div></li>`).join('')}</ol>${extra?`<div class="md">${mdh(extra)}</div>`:''}`};
+ const basket=`<p class="sub">${items.length} 個想法，另有 ${C.basket_kids[0]} 個子項</p><div class="pl-bar" id="plbar" role="group" aria-label="依狀態篩選">${Object.entries(PLS).filter(([k])=>cnt(k)).map(([k,v])=>`<button type="button" class="${v[0]}" data-plst="${k}" style="flex:${cnt(k)} 1 0" aria-pressed="${PL.st===k}" title="只看${v[1]}的想法">${v[1]}<b>${cnt(k)}</b></button>`).join('')}</div>
   <div class="pl-tools"><input type="search" id="plq" placeholder="搜尋想法、編號、probe…" value="${escQ(PL.q)}" aria-label="搜尋想法籃子">
    <div class="seg" id="plmo">${[['all','全部月份'],...mos.map(m=>[m||'none',m?`${+m.slice(5)} 月`:'沒標日期'])].map(([k,l])=>`<button type="button" data-plmo="${k}" aria-pressed="${PL.mo===k}">${l}</button>`).join('')}</div>
    <div class="seg"><button type="button" id="plprio" aria-pressed="${PL.prio}">只看標優先的 ${nP}</button></div></div>
@@ -2771,7 +3103,7 @@ function hPlan(H){const tabs='<div class="seg" id="ptabs" role="tablist" aria-la
   if(s.next)return `<section class="card pad pl-sec">${nextL(s)}</section>`;
   const isB=s.title.startsWith('想法籃子'),isA=s.title.startsWith('已結案');hasB=hasB||isB;hasA=hasA||isA;
   return `<section class="card pad pl-sec"><div class="md">${mdh(s.raw)}</div>${isB?basket:isA?arc:''}</section>`}).join('');
- return tabs+`<div class="pl-lede"><span>下一輪 <b class="num">${C.next[0]}</b> 項</span><span>籃子 <b class="num">${items.length}</b> 個想法(未測 ${cnt('untested')}・已快篩 ${cnt('screened')}${cnt('deep')?`・深挖中 ${cnt('deep')}`:''}・已結案 ${cnt('done')};另有 ${C.basket_kids[0]} 個子項)</span><span>已結案紀錄 <b class="num">${C.archive[0]}</b> 段</span>
+ return tabs+`<div class="pl-lede"><span>下一輪 <b class="num">${C.next[0]}</b> 項</span><span>籃子 <b class="num">${items.length}</b> 個想法</span><span>已結案紀錄 <b class="num">${C.archive[0]}</b> 段</span>
   <span class="pl-chk${ok?'':' bad'}" title="項數:解析出 / 原檔另數。下一輪 ${C.next.join(' / ')}、籃子 ${C.basket.join(' / ')}、子項 ${C.basket_kids.join(' / ')}、已結案 ${C.archive.join(' / ')};原文逐字相符:${Object.entries(C.lossless).map(([k,v])=>k+(v?' 是':' 否')).join('、')}">${ok?'✓ 項數與原檔相符,原文一字不少':'⚠ 解析項數和原檔不符,請看原文'}</span></div>`
   +secs+(hasB?'':`<section class="card pad pl-sec"><h2 class="h2">想法籃子</h2>${basket}</section>`)+(hasA?'':`<section class="card pad pl-sec"><h2 class="h2">已結案</h2>${arc}</section>`)+pre}
 function drawPlan(){const box=$('#pllist'),P=HUB&&HUB.plan;if(!box||!P)return;const q=PL.q.trim().toLowerCase(),flt=q||PL.st!=='all'||PL.mo!=='all'||PL.prio;let n=0,all=0;
@@ -2810,34 +3142,32 @@ $('#v-hub').addEventListener('input',e=>{
  else if(id==='rpq'){RF.q=e.target.value;rpApply()}
  else if(id==='run-q'||id==='run-st')filterRuns();
  else if(id==='factor-q'||id==='factor-st')filterSamples()});
-{let rz;addEventListener('resize',()=>{if(curV==='lab'&&curL==='parts'){cancelAnimationFrame(rz);rz=requestAnimationFrame(drawPartsMap)}})}
 function hParts(H){
- const cnt=k=>H.parts.filter(p=>p.status===k).length;
  const chip=(g,v,l)=>`<button type="button" data-grp="${g}" data-v="${esc(v)}" aria-pressed="${PF[g]===v}">${esc(l)}</button>`;
  return `<section class="card pad hb-f">
+  <div class="lab-hero"><h2>零件的驗證進度</h2><span class="sub">共 ${H.parts.length} 條 · 打平、只差成本與負面發現都可供反向操作、過濾或風險警示。</span></div>
   <div class="lab-filter">
    <input type="search" id="pq" placeholder="搜尋現象、數字、編號、來源…" value="${escQ(PF.q)}" aria-label="搜尋零件">
    <div class="seg">${chip('status','all','全部狀態')}${Object.entries(SPL).map(([k,v])=>chip('status',k,v[1])).join('')}
     <button type="button" id="pneg" aria-pressed="${PF.neg}">只看負面發現</button></div>
    <span class="sub" id="pcount" role="status"></span>
   </div>
-  <div class="hb-top">
-  <div class="pm-hd"><h2 class="h2">零件庫</h2><span class="sub">${H.parts.length} 條零件・格子大小 = 條數</span>
-   <div class="seg u-mla" id="pmdim"><button type="button" data-pmdim="type" aria-pressed="${PF.dim==='type'}">依類型</button><button type="button" data-pmdim="line" aria-pressed="${PF.dim==='line'}">依研究線</button></div></div>
-  <div class="pm-box" id="pmbox" role="group" aria-label="零件總覽:類型或研究線 × 狀態,點一格篩下面的清單"></div>
-  <div class="pm-leg">${PST.map(s=>`<span class="st-${s}"><i></i>${PSN[s]} <span class="num">${cnt(s)}</span></span>`).join('')}<span class="sub">點色塊 = 那一格的那個狀態;點名稱 = 整格;再點一次取消</span></div>
-  <p class="sub">打平、只差成本、負面的發現都是零件:可以反向操作、當過濾器、或當風險警示。</p></div>
+  <details class="hb-top" id="pmdist" open><summary><b>全庫分布</b><span class="sub">點名稱看整類，點數字看該狀態</span></summary>
+   <div class="seg" id="pmdim"><button type="button" data-pmdim="type" aria-pressed="${PF.dim==='type'}">依類型</button><button type="button" data-pmdim="line" aria-pressed="${PF.dim==='line'}">依研究線</button></div>
+  <div class="pm-box" id="pmbox" role="group" aria-label="全庫分布，依類型或研究線與狀態篩選"></div></details>
   <div id="plist"></div></section>`}
 const partIndex=new WeakMap();
 function partSearch(p){
  if(!partIndex.has(p))partIndex.set(p,[p.id,p.text,p.mag,p.gap,p.src,p.type,...p.tree,p.probe,p.round].join(' ').toLowerCase());
  return partIndex.get(p)}
 function drawParts(){const H=HUB,q=PF.q.trim().toLowerCase();
- if(PF.g!=null)drawPartsMap();   // 狀態鈕改了,總覽圖上被選的那格要跟著
+ const dist=$('#pmdist');
+ if(dist)dist.open=!(q||PF.status!=='all'||PF.neg||PF.g!=null);
+ if(PF.g!=null)drawPartsMap();
  const xs=H.parts.filter(p=>(PF.status==='all'||p.status===PF.status)&&(!PF.neg||p.negative)&&pmIn(p)
   &&(!q||partSearch(p).includes(q)));
  const gl=PF.g!=null&&(PMG.find(g=>g.k===PF.g)||{}).label;
- $('#pcount').innerHTML=`顯示 ${xs.length} / ${H.parts.length} 條`+(gl?` <button type="button" class="link" id="pmclr">${esc(gl)} ✕ 取消格子</button>`:'')+(q||PF.neg||PF.status!=='all'?' <button type="button" class="link" id="pclear">清除篩選</button>':'');
+ $('#pcount').innerHTML=`顯示 ${xs.length} / ${H.parts.length} 條`+(gl?` <button type="button" class="link" id="pmclr">${esc(gl)} ✕ 取消分類</button>`:'')+(q||PF.neg||PF.status!=='all'?' <button type="button" class="link" id="pclear">清除篩選</button>':'');
  const filtered=q||PF.status!=='all'||PF.neg||PF.g!=null,openAll=filtered&&xs.length<=300;PLEAF=[];
  const level=(ps,d)=>{const g=new Map();ps.forEach(p=>{const k=p.tree[d];g.has(k)||g.set(k,[]);g.get(k).push(p)});
   return [...g].map(([k,v])=>{const sum=`<summary><b>${esc(k)}</b><span class="num sub">${v.length} 條</span></summary>`;
@@ -2845,18 +3175,20 @@ function drawParts(){const H=HUB,q=PF.q.trim().toLowerCase();
    const i=PLEAF.push(v)-1;return `<details class="ptree l2" data-leaf="${i}"${openAll?` open data-n="${v.length}"`:''}>${sum}<div>${openAll?v.map(partRow).join(''):''}</div></details>`}).join('')};
  $('#plist').innerHTML=xs.length?level(xs,0):'<p class="sub">沒有符合條件的零件。</p>'}
 function hReports(H){
- const by={};H.reports.forEach(r=>(by[r.probe]=by[r.probe]||[]).push(r));
+ const by={},index=new Map(H.reports.map((r,i)=>[r,i]));[...H.reports].sort((a,b)=>(b.mtime||'').localeCompare(a.mtime||'')).forEach(r=>(by[r.probe]=by[r.probe]||[]).push(r));
  const KS=['總報告','分線結果','過程紀錄'];
- const rows=Object.keys(by).sort().reverse().map(pr=>{const rs=by[pr],g={};rs.forEach(r=>(g[r.kind]=g[r.kind]||[]).push(r));
-  const main=(g['總報告']||rs)[0],m=pr.match(/^(\d{4}-\d{2}-\d{2})_(.*)$/),dt=m?m[1].slice(5):'',slug=m?m[2]:pr,nw=rs.map(NEWB).find(Boolean)||'';
+ const rows=Object.keys(by).map(pr=>{const rs=by[pr],g={};rs.forEach(r=>(g[r.kind]=g[r.kind]||[]).push(r));
+  const main=rs[0],m=pr.match(/^(\d{4}-\d{2}-\d{2})_(.*)$/),dt=m?m[1].slice(5):'',slug=m?m[2]:pr,nw=rs.map(NEWB).find(Boolean)||'';
   const srch=escQ((pr+' '+rs.map(r=>r.title+' '+r.file).join(' ')).toLowerCase());
   const head=`<span class="num">${esc(dt)}</span><b>${esc(main.title)}</b>${nw}<span class="num sub sl">${esc(slug)}</span><span class="num sub">${rs.length>1?rs.length+' 份':esc(main.file)}</span>`;
-  const wl=` data-wk="${rpWk(pr)}" data-line="${rpLine(rs)}" data-docs="${rs.length}"`;
-  if(rs.length===1)return `<details class="rp-r"${wl} data-s="${srch}" data-key="${esc(main.probe+'/'+main.file)}"><summary>${head}</summary><div class="md"></div></details>`;
-  return `<details class="rp-r"${wl} data-s="${srch}"><summary>${head}</summary><div class="rp-b">${KS.filter(k=>g[k]).map(k=>`<div><div class="k">${k}</div>${g[k].map(r=>`<details data-key="${esc(r.probe+'/'+r.file)}"><summary><b>${esc(r.title)}</b>${NEWB(r)}<span class="num sub">${esc(r.file)}・${esc(r.mtime)}</span></summary><div class="md"></div></details>`).join('')}</div>`).join('')}</div></details>`}).join('');
- const probes=`<section class="card pad u-flex u-col u-g10"><div class="stg-h"><h2 class="h2">研究報告</h2><span class="sub">${Object.keys(by).length} 個研究・${H.reports.length} 份文件・新的在上面・點一列看全文</span>
-  <input type="search" id="rpq" class="rp-q" placeholder="搜尋標題、檔名或資料夾" aria-label="搜尋研究報告" value="${escQ(RF.q)}"></div>
-  ${rpTimeline(by)}<span class="sub" id="rpcount" role="status"></span>
+  const wl=` data-pre="${index.get(main)}" data-wk="${rpWk(pr)}" data-line="${rpLine(rs)}" data-docs="${rs.length}"`;
+  if(rs.length===1)return `<details class="rp-r"${wl} data-s="${srch}" data-key="${escQ(main.probe+'/'+main.file)}"><summary>${head}</summary><div class="md"></div></details>`;
+  return `<details class="rp-r"${wl} data-s="${srch}"><summary>${head}</summary><div class="rp-b">${KS.filter(k=>g[k]).map(k=>`<div><div class="k">${k}</div>${g[k].map(r=>`<details ${r===main?'class="rp-main" ':''}data-key="${escQ(r.probe+'/'+r.file)}"><summary><b>${esc(r.title)}</b>${NEWB(r)}<span class="num sub">${esc(r.file)}・${esc(r.mtime)}</span></summary><div class="md"></div></details>`).join('')}</div>`).join('')}</div></details>`}).join('');
+ const probes=`<section class="card pad u-flex u-col u-g10"><div class="lab-hero"><h2>最近更新的研究</h2><span class="sub">${Object.keys(by).length} 個研究・${H.reports.length} 份文件・依文件更新時間排序，標示開題日</span></div>
+  <div class="lab-filter">
+  <input type="search" id="rpq" class="rp-q" placeholder="搜尋標題、檔名或資料夾" aria-label="搜尋研究報告" value="${escQ(RF.q)}">
+  <span class="sub" id="rpcount" role="status"></span></div>
+  <details><summary>依開題週或研究線篩選</summary>${rpTimeline(by)}</details>
   <div class="rp-l">${rows}</div></section>`;
  const ideas=H.registry.ideas,st={};ideas.forEach(i=>st[i.status||'(無)']=(st[i.status||'(無)']||0)+1);
  return probes+`<section class="card pad u-flex u-col u-g10"><h2 class="h2">舊研究登錄</h2>
@@ -2864,7 +3196,10 @@ function hReports(H){
   <details><summary><b>全部想法清單</b></summary><div class="tbl scroll" style="max-height:420px"><table><thead><tr><th>ID</th><th>標題</th><th>狀態</th><th>建立</th></tr></thead><tbody>
   ${ideas.slice().reverse().map(i=>`<tr><td class="num">${esc(i.idea_id)}</td><td>${esc(i.title)}${NEWB(i)}</td><td>${esc(i.status)}</td><td class="num">${esc((i.created_at||'').slice(0,10))}</td></tr>`).join('')}</tbody></table></div></details>
   <details data-md="failures"><summary><b>失敗紀錄 failures.md</b></summary><div class="md"></div></details></section>`}
-function wireReports(){document.querySelectorAll('#v-hub details[data-key],#v-hub details[data-md="failures"]').forEach(d=>d.addEventListener('toggle',()=>{const box=d.querySelector(':scope>.md');if(!box||!d.open||box.dataset.done)return;
+function wireReports(){
+ document.querySelectorAll('#v-hub .rp-r:not([data-key])').forEach(d=>d.addEventListener('toggle',()=>{
+  if(d.open&&d.classList.contains('rp-feature')){const main=d.querySelector('.rp-main');if(main)main.open=true}}));
+ document.querySelectorAll('#v-hub details[data-key],#v-hub details[data-md="failures"]').forEach(d=>d.addEventListener('toggle',()=>{const box=d.querySelector(':scope>.md');if(!box||!d.open||box.dataset.done)return;
  const r=(HUB.reports||[]).find(r=>r.probe+'/'+r.file===d.dataset.key);box.innerHTML=mdh(r?r.md:d.dataset.md==='failures'?(HUB.registry||{}).failures_md:'');box.dataset.done=1}))}
 function filterSamples(){
  const q=$('#factor-q').value.trim().toLowerCase(),st=$('#factor-st').value,filter=!!(q||st);let count=0;
@@ -2886,19 +3221,19 @@ function hFactory(H){const F=H.factory;
  const bars=fam.map(([k,n])=>`<div style="display:grid;grid-template-columns:7em 1fr 4em;gap:8px;align-items:center;font-size:13px"><span class="u-c-ink2">${esc(k)}</span><div style="height:8px;border-radius:4px;background:var(--acc);width:${(n/mx*100).toFixed(0)}%"></div><span class="num u-tr">${n.toLocaleString()}</span></div>`).join('');
  const by={};(F.samples||[]).forEach(r=>(by[r.family]=by[r.family]||[]).push(r));
  const samp=Object.entries(by).map(([f,rs])=>`<details><summary><b>${esc(f)}</b><span class="sub">${rs.length} 條範例</span></summary><div class="tbl scroll"><table><thead><tr><th>表達式</th><th>需要的資料</th><th>本地</th></tr></thead><tbody>${rs.map(r=>`<tr data-have="${escQ(r.have_locally)}"><td class="num" style="font-size:13px;white-space:normal;word-break:break-all">${esc(r.expression)}</td><td class="u-f12">${esc(r.data_needed)}</td><td>${esc(HL[r.have_locally]||r.have_locally)}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
- return `<section class="card pad u-flex u-col u-g12"><div class="between"><h2 class="h2">因子工廠</h2><span class="sub">公式清單 ${F.total?F.total.toLocaleString():'—'} 列・MegaFactor 原始池 ${(S.n||0).toLocaleString()} 條</span></div>
-  <p class="sub u-m0">MegaFactor 的因子製造方法:文法樹 + 自適應搜尋,9 種骨架 × 83 個算子 × 14 個視窗 × 1,362 個欄位。分點(2021-07 起)與真 TEJ 財報已到手,自結財報、新聞強度等仍沒有;完整清單在 factor_catalog.csv.gz。</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
-   <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="sub u-fw5">原始池的資料家族(一條公式可跨多族)</span>${bars}</div>
-   <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="sub u-fw5">本地資料可得性</span>
-    <div class="u-flex u-fww u-g6">${hv.map(([k,n])=>`<span class="pill ${k==='yes'?'t-ok':k==='fetchable'?'t-info':k==='no'?'t-risk':''}">${esc(HL[k]||k)} ${n.toLocaleString()}</span>`).join('')}</div>
-    <span class="sub u-fw5 u-mt6">最常用的算子</span><div style="display:flex;flex-wrap:wrap;gap:4px">${ops.map(([k,n])=>`<span class="ptype num">${esc(k)} ${n}</span>`).join('')}</div></div></div></section>
- <section class="card pad u-flex u-col u-g6"><h2 class="h2">各家族表達式範例</h2><p class="sub u-m0">每族挑 6 條較短、優先本地有資料的公式;報酬都還沒在我們這邊驗證。</p>
+ const levels=Object.entries(HL).map(([k,l])=>[l,new Map(hv).get(k)||0]);
+ const pct=n=>S.n?(100*n/S.n).toFixed(1)+'%':'—';
+ return `<section class="card pad u-flex u-col u-g12">
+  <div class="lab-hero"><h2>本地有資料的公式占 ${pct(levels[0][1])}</h2><span class="sub">MegaFactor 原始池 ${(S.n||0).toLocaleString()} 條 · 公式清單 ${F.total?F.total.toLocaleString():'—'} 列</span></div>
+  <div class="factor-share" aria-hidden="true">${levels.map(([,n])=>`<i style="flex:${n}"></i>`).join('')}</div>
+  <div class="lab-sum factor-level">${levels.map(([l,n])=>`<span>${l} <b>${n.toLocaleString()}</b> · ${pct(n)}</span>`).join('')}</div>
+  <p class="sub u-m0">已有 2021-07 起的分點和真 TEJ 財報，仍缺自結財報、新聞強度等資料。完整公式清單見 factor_catalog.csv.gz。</p>
+  <div class="hd"><h3 class="h2">按家族查公式</h3><span class="sub">每族挑 6 條較短的範例，優先列本地有資料的公式。報酬尚未在本地驗證。</span></div>
  <div class="lab-filter"><input type="search" id="factor-q" aria-label="搜尋公式範例" placeholder="搜尋範例家族、表達式、需要的資料…">
  <select id="factor-st" aria-label="範例資料可得性"><option value="">全部可得性</option>${Object.entries(HL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
  <span class="sub" id="factor-count" role="status"></span><button type="button" class="link" id="factor-reset" hidden>清除篩選</button></div>
  <div id="factor-list">${samp}</div></section>
- <section class="card pad"><details><summary><h2 class="h2">方法論全文</h2><span class="sub">封存文件・公式出處與流程</span></summary><div class="md">${mdh(F.md)}</div></details></section>`}
+ <section class="card pad"><details><summary><h2 class="h2">方法論全文</h2><span class="sub">封存文件・公式出處與流程・文法樹與自適應搜尋，9 種骨架 × 83 個算子 × 14 個視窗 × 1,362 個欄位</span></summary><div class="md">${mdh(F.md)}</div></details></section>`}
 // ── 資料盤點(v2:統一重要度排隊總管 + 即時 FinMind 額度 + 失敗浮出 + 輕盈查範圍)──
 const DST={have:['已抓','t-ok'],can:['可抓未抓','t-info'],cant:['抓不到','t-risk'],unk:['未知','t-disp']},DF={fam:'all',late:false,s:''};
 const QLBL={1:'Q1 緊急且重要',2:'Q2 重要不緊急',3:'Q3 緊急不重要',4:'Q4 日頻重表',5:'歷史回補'};
@@ -2985,13 +3320,21 @@ const ivLate=xs=>xs.filter(it=>ivFresh(it).st==='late').length;
 function ivStatus(I){const F=FS&&FS.fresh,have=I.items.filter(ivHas);
  if(PUB||!F||!F.ref)return `<p class="iv-status">已有 <b>${have.length}</b> 份資料,還沒有的 <b>${I.items.length-have.length}</b> 份。</p>`;
  const late=ivLate(have),ok=have.filter(it=>ivFresh(it).st==='ok').length,fails=ivFailedTasks().length;
- return `<p class="iv-status">最新交易日 <b>${esc(F.ref)}</b>。可更新的 <b>${ok+late}</b> 份資料裡,<b class="ok">${ok} 份最新</b>${late?`、<b class="late">${late} 份落後</b>`:',沒有落後的'}${fails?`、<b class="late">${fails} 個任務上次失敗</b>`:''}。</p>`}
+ const fix=new Set(ivNeedFixTasks(I));
+ const behind=have.filter(it=>ivFresh(it).st==='late').map(it=>{const f=ivFresh(it);
+  const tasks=(it.chain||[]).filter(id=>fix.has(id));
+  return `<button type="button" data-finditem="${escQ(it.name)}"><b><span>${esc(it.name)}</span>
+    <small>${tasks.length?'補抓任務 · '+esc(tasks.map(chainLabel).join('、')):'未列入補抓 · 線上排程更新'}</small></b>
+   <span>${f.k==='fetched'?'抓取日':'資料日'} ${esc(f.d)}</span><strong>落後 ${f.lag} 天</strong></button>`});
+ return `<div class="lab-hero"><h2>${late?`${late} 份資料落後`:ok?'可更新資料都已最新':'資料更新狀態'}${fails?` · ${fails} 個任務上次失敗`:''}</h2>
+  <span class="sub">最新交易日 ${esc(F.ref)} · 可更新 ${ok+late} 份，${ok} 份最新</span></div>
+  ${late?`<div class="iv-behind" aria-label="點名稱查看資料與更新操作">${behind.join('')}</div>`:''}`}
 function ivAct(I){if(PUB)return '';const run=!!(FS&&FS.running),fix=ivNeedFixTasks(I);
  const msg=FMSG?`<span class="sub">${esc(FMSG)}</span>`:'';
- if(run)return `${msg}${fix.length?`<button type="button" class="btn" data-ftasks="${esc(fix.join(','))}" ${FBUSY?'disabled':''} title="高優先插隊補抓落後或失敗項目">補落後 (${fix.length})</button>`:''}<button type="button" class="btn danger" data-fstop ${FBUSY?'disabled':''}>${FBUSY==='stop'?'停止中…':'停止更新'}</button>`;
+ if(run)return `${msg}${fix.length?`<button type="button" class="btn" data-ftasks="${esc(fix.join(','))}" ${FBUSY?'disabled':''} title="高優先插隊補抓落後或失敗項目">補落後與失敗（${fix.length} 個任務）</button>`:''}<button type="button" class="btn danger" data-fstop ${FBUSY?'disabled':''}>${FBUSY==='stop'?'停止中…':'停止更新'}</button>`;
  return `${msg}<button type="button" class="btn pri" data-fmode="latest" ${FBUSY?'disabled':''} title="依重要度更新，略過已確認最新的任務，完成後停止">${FBUSY==='latest'?'啟動中…':'全部更新到最新'}</button>
   <button type="button" class="btn" data-fmode="backfill" ${FBUSY?'disabled':''} title="接續補抓歷史分點與逐筆資料，會持續使用每小時剩餘的 FinMind 額度">${FBUSY==='backfill'?'啟動中…':'歷史回補（高用量）'}</button>
-  ${fix.length?`<button type="button" class="btn" data-ftasks="${esc(fix.join(','))}" ${FBUSY?'disabled':''}>只補落後與失敗 (${fix.length})</button>`:''}`}
+  ${fix.length?`<button type="button" class="btn" data-ftasks="${esc(fix.join(','))}" ${FBUSY?'disabled':''}>只補落後與失敗（${fix.length} 個任務）</button>`:''}`}
 function ivProg(){if(!FS)return '完整順序與紀錄:讀取中…';if(FS.error)return '完整順序與紀錄:讀不到('+esc(FS.error)+')';
  const n=(FS.tasks||[]).length,act=(FS.active||[]).length,q=(FS.queue||[]).length,ft=FS.fresh&&FS.fresh.time?FS.fresh.time.slice(11,16):'';
  return `完整更新順序與紀錄（共 ${n} 個任務${act?`・${act} 執行中・${q} 排隊中`:FS.finished_at?`・上次結束 ${fT(FS.finished_at)}`:''}${ft?`・鮮度量測 ${ft}`:''}）`}
@@ -3063,6 +3406,13 @@ function ivCount(I){const filter=DF.s.trim()||DF.fam!=='all'||DF.late;
 const ivRedraw=()=>{if(HUB&&HUB.inventory){
  const I=HUB.inventory;$('#dlist').innerHTML=dataList(I);$('#ivcount').innerHTML=ivCount(I);setH($('#ivlate'),ivLateBtn(I))}};
 $('#v-hub').addEventListener('click',e=>{
+  const find=e.target.closest('[data-finditem]');
+  if(find){
+   const row=()=>[...document.querySelectorAll('#dlist [data-fr]')].find(x=>x.dataset.fr===find.dataset.finditem)?.closest('.iv-row');
+   if(!row())$('#iv-reset')?.click();
+   const it=row();if(!it)return;
+   it.closest('.iv-sec').querySelector('details').open=it.open=true;
+   it.classList.add('nav-destination');it.querySelector('summary').focus({preventScroll:true});it.scrollIntoView({block:'start'});return}
  if(e.target.id==='iv-reset'){DF.s=$('[data-ivs]').value='';DF.fam=$('[data-ivfam]').value='all';DF.late=false}
  else if(e.target.closest('[data-ivlate]'))DF.late=!DF.late;
  else return;ivRedraw()});
@@ -3204,8 +3554,9 @@ async function renderTrader(){
  let revSec='';
  if(R){
   const SK=t=>/下單|成交/.test(t)?'exec':/盤中/.test(t)?'anomaly':/策略|線索/.test(t)?'lead':/明天/.test(t)?'fix':'';
-  const secs=C&&(C.sections||[]).length?`<div class="scards">${C.sections.map(s=>{const k=SK(s.title||'');
-   return `<div class="scard${k?' tr-k tk-'+k:''}"><span class="nm">${esc(s.title)}</span><p class="sm">${esc(s.verdict||'')}</p>${(s.points||[]).length?`<ul class="tr-pts">${s.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}).join('')}</div>`
+  const secs=C&&(C.sections||[]).length?`<div class="tr-reviews">${C.sections.map((s,i)=>{const k=SK(s.title||'');
+   const title=`<span class="tr-verdict tk-${k}"><b>${esc(s.title)}</b><span>${esc(s.verdict||'')}</span></span>`;
+   return (s.points||[]).length?`<details data-tk="tr-verdict-${i}"><summary>${title}</summary><ul class="tr-pts">${s.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:title}).join('')}</div>`
    :R.report?`<div class="md">${mdh(R.report)}</div>`:`<p class="tr-note">${R.status==='reported'?'檢討沒有內容。':'檢討'+esc(MSZH[R.status]||R.status||'還在寫')}。</p>`;
   const EX=(X&&X.orders)||[];
   const exRows=EX.map(o=>`<tr><td>${STZH[o.strategy]||esc(o.strategy)}</td><td class="num">${esc(o.sid)} ${esc(names[o.sid]||'')}</td><td class="${o.kind==='buy'?'up':'dn'}">${KZH[o.kind]||esc(o.kind)}</td>
@@ -3226,7 +3577,7 @@ async function renderTrader(){
   revSec=`<section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">每日檢討</h2><span class="sub">收盤後寫給你${R.ended?'・'+esc(String(R.ended).slice(11,16)):''}</span>${R.status&&R.status!=='reported'?pill(MSZH[R.status]||R.status,SC[R.status]||'t-disp'):''}</div>
    ${secs}<div>${rpD}${exD}${ldD}${tmD}</div></section>`}
 
- // ── 今天一句話 + 數字卡 ──
+ // ── 查閱日摘要與執行品質 ──
  const FS=REAL.filter(o=>o.state==='sent'&&o.filled!=null);
  const fDen=FS.reduce((a,o)=>a+Math.max(0,(o.shares||0)-(cxBy[o.key]||0)),0),fNum=FS.reduce((a,o)=>a+(o.filled||0),0),fPend=FS.reduce((a,o)=>a+(o.pending||0),0);
  const awaitS=['am','pre_close'].filter(s=>M[s]&&M[s].status==='awaiting'&&!M[s].approval);
@@ -3243,15 +3594,21 @@ async function renderTrader(){
   {label:'新線索',value:`${nLead} 個`,note:'收盤檢討時整理給研究所'}];
  const hNote=C?'':R?'這份檢討沒有結構化摘要,完整內容在下面「每日檢討」。'
   :isToday?(hm<'16:50'?'收盤後 16:50 寫今天的檢討;寫好後這裡換成檢討結論。':'今天的檢討還沒出來(16:50–19:00 之間會寫)。'):'這天沒有每日檢討。';
+ const failed=Object.keys(M).filter(s=>M[s]&&(SC[M[s].status]==='t-risk'||M[s].verdict==='FAIL'));
+ const issues=ISS.filter(x=>x.ats.includes(lastAt)).length;
+ const latest=lastAt&&st(lastAt);
  const hero=`<section data-nav-label="當日摘要" class="card pad tr-hero ${C?'g-'+(GZ[C.grade]?C.grade:'ok'):'g-live'}">
-  <div class="tr-meta">${fb?pill('查閱 '+fb+' 無會議紀錄，顯示最近交易日','t-info'):''}<b>資料日 ${esc(TR.day||d)}</b>${C?`<span>每日檢討${R.ended?' '+esc(String(R.ended).slice(11,16)):''}</span>${gd?pill((isToday?'今天 ':'當天 ')+gd[0],gd[1]):''}`:pill(isToday?'即時狀態':'歷史紀錄','t-disp')}
-   <span>會議 <b>${nOpen}/4</b></span><span>實單送出 <b>${nSent}</b>${REAL.length>nSent?` <span class="u-c-bad">未成功 ${REAL.length-nSent}</span>`:''}</span>${CX.length?`<span>刪單 <b>${CX.length}</b></span>`:''}<span>帳本部位 <b>${nBook}</b> 筆</span>
-   <span class="tr-upd">更新於 ${esc(TR.updated)}</span></div>
+  <div class="tr-meta">${fb?pill('查閱 '+fb+' 無會議紀錄，顯示最近交易日','t-info'):''}<b>資料日 ${esc(TR.day||d)}</b>${C?`<span>每日檢討${R.ended?' '+esc(String(R.ended).slice(11,16)):''}</span>${gd?pill((isToday?'今天 ':'當天 ')+gd[0],gd[1]):''}`:pill(isToday?'即時狀態':'歷史紀錄','t-disp')} </div>
   <p class="tr-head">${esc(head)}</p>${hNote?`<p class="tr-note">${hNote}</p>`:''}
+  <div class="tr-meta">
+   <span>會議 <b>${nOpen}/4</b></span><span>實單送出 <b>${nSent}</b>${REAL.length>nSent?` <span class="u-c-bad">未成功 ${REAL.length-nSent}</span>`:''}</span>${CX.length?`<span>刪單 <b>${CX.length}</b></span>`:''}<span>帳本部位 <b>${nBook}</b> 筆</span>
+   ${C&&awaitS.length?pill(awaitS.map(s=>TZH[s]).join('、')+'等你核准','t-disp'):''}${failed.length?pill(failed.map(s=>TZH[s]||s).join('、')+' 有異常','t-risk'):''}
+   ${latest?pill('最新巡檢 '+lastAt+' '+(SZP[latest]||(issues?issues+' 項發現':KZ[latest])),latest==='fail'?'t-risk':issues?'t-disp':''):''}
+   <span class="tr-upd">更新於 ${esc(TR.updated)}</span></div>
   <div class="tr-kpis">${kpis.map(k=>`<div class="sc-kpi tr-kpi"><span class="l">${esc(k.label)}</span><b class="v">${esc(k.value)}</b>${k.note?`<span class="n">${esc(k.note)}</span>`:''}</div>`).join('')}</div></section>`;
 
- paint(`<div class="hub"><nav id="tr-nav" class="section-nav" aria-label="操盤手段落"></nav>${hero}${revSec}${patrolSec}
-  <section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">四場會</h2><span class="sub">點一列看全文</span></div><div class="mtg mt-l">${cards}</div></section>
+ paint(`<div class="hub"><nav id="tr-nav" class="section-nav" aria-label="操盤手段落"></nav>${hero}<div class="${revSec?'tr-pair':''}">${revSec}
+  <section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">四場會</h2><span class="sub">點一列看全文</span></div><div class="mtg mt-l">${cards}</div></section></div>${patrolSec}
   <div class="tr-2"><section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">${isToday?'今天':'當天'}的實單</h2><span class="sub">${REAL.length} 筆${CX.length?`・巡檢刪單 ${CX.length} 筆`:''}</span></div>
    ${rows?`<div class="tbl"><table><thead><tr><th>時間</th><th>場次</th><th>策略</th><th>買賣</th><th>股票</th><th class="r">股數</th><th class="r">成交</th><th class="r">限價</th><th>狀態</th><th>理由</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<span class="sub">今天還沒有送出實單</span>'}${dry}</section>
   <section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">各策略帳本</h2><span class="sub">${nBook} 筆</span></div>
@@ -3866,13 +4223,13 @@ function capCard(C){const m=x=>x==null?'—':(Math.abs(x)>=1e5?Math.round(x/1e4)
  const pay=c.ok?(c.pay>0?`要付 <b class="num">${c.pay.toLocaleString()}</b> 元`:c.pay<0?`會入帳 <b class="num">${(-c.pay).toLocaleString()}</b> 元`:'0 元'):'查不到(看 app)';
  const mv=y.move==null?(tot?'—':'測試期不算'):Math.abs(y.move)<1?'0 元':`${y.move>0?'匯入':'匯出'} <b class="num">${Math.abs(y.move).toLocaleString()}</b> 元`;
  const rows=p?Object.entries(p.amounts).map(([k,v])=>`<div><span>${esc({RGMC:'RGMC',DISPO:'處置股',V41:'期貨',TXN:'TXN',L4:'L4'}[k]||k)} <small>${(p.weights[k]*100).toFixed(0)}%${(p.idle||{})[k]!=null?'・未上線,放中信當 L1 備用金':''}</small></span><b class="num">${m(v)}</b></div>`).join('')+`<div><span>L1 當沖名目 <small>1.25×,不佔資金</small></span><b class="num">${m(p.l1_notional)}</b></div>`:'';
- return `<section class="card pad ops-money"><div class="hd"><h2 class="h2">總資金與今日匯款</h2>${tot?`<span class="pill t-ok">總資金 ${m(tot)}</span>`:'<span class="pill t-disp">測試期(總資金 0)</span>'}</div>
+ return `<section class="card pad ops-money"><div class="hd"><h2 class="h2">總資金與今日匯款</h2>${C?.total==null?'<span class="pill t-disp">資金資料待確認</span>':tot?`<span class="pill t-ok">總資金 ${m(tot)}</span>`:'<span class="pill t-disp">測試期(總資金 0)</span>'}</div>
   <div class="proc"><div><span>中信股票<br><small>今天成交的交割款,${esc((c.settle_on||'').slice(5))} 前要在交割戶</small></span><small>${pay}</small></div>
    <div><span>元大期貨<br><small>${y.target!=null?`目標 ${m(y.target)},現在 ${m(y.strategy_equity)}`:`現在權益 ${m(y.strategy_equity)}`}</small></span><small>${mv}</small></div></div>
   ${rows?`<details><summary>各策略分配(權重 ${esc(p.rebal_on||'')} 換,${p.next_rebal_in} 個交易日後再換)</summary><div class="proc">${rows}</div></details>`:''}
   <div class="row"><input id="cap_in" class="num" type="number" min="0" step="1000000" placeholder="總資金(元)" value="${tot||''}" aria-label="總資金" style="width:150px"><button type="button" class="btn" data-op="cap" data-c="0">預覽</button>${CAPV?`<button type="button" class="btn pri" data-op="cap" data-c="1">確認寫入 ${m(CAPV.total)}</button>`:''}</div>
   ${CAPV?`<div class="tg" style="white-space:pre-wrap;font-size:13px;color:var(--ink2);line-height:1.65">${esc(CAPV.text)}</div>`:''}
-  <p class="sub u-m0">依新方案(60 日反波動、每 20 個交易日換、L1 1.25× 疊加)算各策略資本額,確認後寫進 config,隔天早盤生效;0 = 回測試期。每天期貨跑完會 TG 今日匯款。更新於 ${esc((C&&C.made||'').slice(5,16))}</p></section>`}
+  <p class="sub u-m0"><b>確認寫入後，隔天早盤生效。</b> 輸入 0 回到測試期。依 60 日反波動配置，每 20 個交易日調整，疊加 L1 1.25×。期貨跑完後以 TG 通知匯款。更新於 ${esc((C&&C.made||'').slice(5,16))}</p></section>`}
 // 設定面板(api/config;core/config_edit.py 決定放哪些):帳密與連線位址不會出現在這裡
 let CFGMORE=false;const escA=s=>esc(s).replace(/"/g,'&quot;');
 const cfgVal=v=>v===null||v===undefined?'照版本':v===true?'開':v===false?'關':Array.isArray(v)?(v.join(', ')||'(空)'):typeof v==='number'?v.toLocaleString():String(v);
@@ -3882,13 +4239,13 @@ function cfgCard(CF){if(!CF||CF.error||!CF.groups)return `<section class="card p
   if(i.kind==='choice')return `<select aria-label="${escA(i.label)}">${i.choices.map(c=>`<option value="${escA(JSON.stringify(c.value))}"${c.value===i.value?' selected':''}>${esc(c.label)}</option>`).join('')}</select><button type="button" class="btn pri" ${a} data-k="choice">儲存</button>`;
   return `<input ${i.kind==='num'?'type="number" step="any" class="num"':'type="text" placeholder="沒有"'} value="${escA(i.kind==='list'?i.value.join(', '):String(i.value??''))}" aria-label="${escA(i.label)}">${i.unit?`<span>${esc(i.unit)}</span>`:''}<button type="button" class="btn pri" ${a} data-k="${i.kind}">儲存</button>`};
  const row=i=>`<div class="cfg-r" data-old="${escA(cfgVal(i.value))}"><div><b>${esc(i.label)}</b>${i.desc?`<p>${esc(i.desc)}</p>`:''}</div><div class="cfg-c">${ctl(i)}</div></div>`;
- return `<div class="cfg-tools">
+ return `<div class="cfg-tools"><h2 class="h2">程式設定</h2>
   <input type="search" id="cfg-query" placeholder="搜尋一般與進階設定" aria-label="搜尋一般與進階設定"><output id="cfg-count"></output>
   <button type="button" class="link" id="cfg-reset" hidden>清除搜尋</button></div>
+  <p class="sub u-m0"><b class="u-c-acc">操盤手開會期間請勿更改。</b> 確認後會立即寫入設定檔，程式下次執行時生效。舊設定備份至 config.backup.json，帳密不在此列。</p>
   <div class="cfg-list"><div class="ops">${CF.groups.map(g=>`<section class="card pad"><div class="hd"><h2 class="h2">${esc(g.title)}設定</h2></div><div>${g.items.map(row).join('')}</div></section>`).join('')}</div>
   ${(CF.more||[]).length?`<section class="card pad"><details class="cfg-more"${CFGMORE?' open':''}><summary>進階設定 <span class="sub">${CF.more.length} 項,很少需要改</span></summary>${CF.more.map(row).join('')}</details>
-  </section>`:''}</div>
-  <p class="sub u-m0">改了立刻寫進設定檔(舊的備份成 config.backup.json),下一次程式執行時生效。操盤手開會的時段不要改。帳號密碼不在這裡。</p>`}
+  </section>`:''}</div>`}
 function setupCfgSearch(value){
  const field=$('#cfg-query');if(!field)return;
  const more=$('.cfg-more'),list=$('.cfg-list'),rows=[...list.querySelectorAll('.cfg-r')];
@@ -3923,21 +4280,20 @@ async function renderOps(msg){if(curV!=='ops')return;
  const state=closedToday?['warn','今天設為休市','排程與監看全部暫停']:on?[active?'ok':'','盤中監看'+(active?'執行中':'未執行'),`共 ${R.length} 個程式執行中・交易日 ${esc((O.monitor_hours||[]).join('–'))} 自動啟動`]:['bad','監看已關閉','不會自動啟動,網站仍可看'];
  const query=$('#cfg-query')?.value||'';
  box.innerHTML=`<div class="hub">${flash}
- <section class="card pad"><div class="status-hero"><span class="sdot ${state[0]}" style="width:12px;height:12px"></span><span class="big">${state[1]}</span><span class="sub">${state[2]}</span><span class="sub u-mla">更新於 ${esc((O.time||'').slice(11,19))}</span></div></section>
+ <section class="card pad"><div class="status-hero"><span class="sdot ${state[0]}" style="width:12px;height:12px"></span><span class="big">${state[1]}</span><span class="sub">${state[2]}</span><span class="sub u-mla">更新於 ${esc((O.time||''))}</span></div></section>
  <div class="ops ops-main">
-  <section class="card pad"><div class="hd"><h2 class="h2">監看程式</h2>${on?'<span class="pill t-ok">自動啟動:開</span>':'<span class="pill t-risk">自動啟動:關</span>'}</div>
+  <div class="card pad ops-service">
+    <section><div class="hd"><h2 class="h2">監看程式</h2>${on?'<span class="pill t-ok">自動啟動:開</span>':'<span class="pill t-risk">自動啟動:關</span>'}${on?'<button type="button" class="btn" data-op="live" data-on="0">關閉監看與行情</button>':'<button type="button" class="btn pri" data-op="live" data-on="1">開啟(1 分鐘內自動啟動)</button>'}</div>
    <div class="proc">${procs}</div>
-   <div class="row">${on?'<button type="button" class="btn" data-op="live" data-on="0">關閉監看與行情</button>':'<button type="button" class="btn pri" data-op="live" data-on="1">開啟(1 分鐘內自動啟動)</button>'}</div>
-   <p class="sub u-m0">只影響監看與行情程式,網站伺服器不受影響。</p></section>
-  <section class="card pad ops-fut"><div class="hd"><h2 class="h2">期貨全停</h2>${O.futures_halt?'<span class="pill t-risk">已全停，禁止新倉</span>':'<span class="pill t-ok">全停開關已關</span>'}</div>
-   <div class="row">${O.futures_halt?'<button type="button" class="btn pri" data-op="fhalt" data-on="0">恢復期貨下單</button>':'<button type="button" class="btn danger" data-op="fhalt" data-on="1">期貨全停…</button>'}</div>
-   <p class="sub u-m0">全停期間兩個帳戶都不開新倉:15:00 換倉、尾盤順勢、08:46 補回都不下單(手動 /futures 也一樣)。已有的部位不會自動平倉;夜盤停損的砍倉照常。按下立刻生效,不必重啟;要恢復得自己回來按。</p></section>
-  ${capCard(CT)}
-  <section class="card pad ops-holiday"><div class="hd"><h2 class="h2">臨時休市</h2><span class="sub">颱風假等</span></div>
+   <p class="sub u-m0">只影響監看與行情，網站仍可使用。</p></section>
+  <section class="ops-fut"><div class="hd"><h2 class="h2">期貨實單</h2>${O.futures_halt?'<span class="pill t-risk">已全停，禁止新倉</span>':'<span class="pill t-ok">未啟用全停</span>'}${O.futures_halt?'<button type="button" class="btn" data-op="fhalt" data-on="0">恢復期貨下單</button>':'<button type="button" class="btn danger" data-op="fhalt" data-on="1">期貨全停…</button>'}</div>
+   <p class="sub u-m0"><b>全停立即生效，兩帳戶均禁止新倉，需手動恢復。</b> 15:00 換倉、尾盤順勢、08:46 補回與手動 /futures 均暫停。既有部位不會自動平倉，夜盤停損仍會執行。</p></section>
+  <section class="ops-holiday"><div class="hd"><h2 class="h2">臨時休市</h2><span class="sub">颱風假等</span></div>
    ${days?`<div class="daychips">${days}</div>`:'<p class="sub u-m0">目前沒有設定休市日。</p>'}
    <div class="row"><button type="button" class="btn" data-op="hadd" data-d="today">今天休市</button><button type="button" class="btn" data-op="hadd" data-d="tomorrow">明天休市</button></div>
    <div class="row"><input type="date" id="opday" aria-label="選擇休市日期"><button type="button" class="btn" data-op="hadd" data-d="">加入這天</button></div>
-   <p class="sub u-m0">休市當天:股票、期貨排程、監看台、網站更新全部暫停。設「今天」會立刻停止監看與行情(網站保留)。</p></section>
+   <p class="sub u-m0">休市當天:股票、期貨排程、監看台、網站更新全部暫停。設「今天」會立刻停止監看與行情(網站保留)。</p></section></div>
+  ${capCard(CT)}
  </div>${cfgCard(CF)}
   <section class="card pad danger-zone ops-reboot"><div class="hd"><h2 class="h2">重開機</h2></div>
    <p class="lede">15 秒後重開整台機器。重開後要登入 Windows,看門狗才會把程式叫起來;Tailscale 是系統服務,登入前就能用 RDP 連回來。</p>
@@ -4155,26 +4511,30 @@ async function thV3(){
   };
   el.innerHTML=`<section class="card pad" style="margin-bottom:12px">
     <div class="between" style="align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap">
-      <h2 class="h2" style="font-size:20px">盤勢溫度計</h2>
+      <h2 class="sub u-m0">盤勢溫度計</h2>
       <div class="sub">資料到 ${V.asof}・每晚 21:00 更新・資金 ${V.liq.month}${V.frag.mm_est?'・維持率暫估':''}</div>
     </div>
-    <div>
+    <div class="tv3-head"><div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <span style="font-size:28px;font-weight:600;line-height:1.2;color:${gt}">${V.gear}</span>
         <span class="pill num" style="background:color-mix(in srgb,${actCol} 16%,transparent);color:${actTxt};font-weight:600;font-size:14px;padding:3px 11px">建議部位 ${tv3PosStr(finalPos)} · ${actSub}</span>
         <span class="sub num" style="font-size:12.5px">第 ${V.days} 天（${md(V.since)} 起）</span>${oBadge}${stalePill}
       </div>
       <div style="font-size:14px;margin-top:6px;color:var(--ink2);line-height:1.5">${oneLine}</div>
+      ${V.triggers.length?`<div class="tv3-rules"><h3>下一交易日換檔條件</h3>${V.triggers.map(t=>{
+       const [when,...result]=t.split('→');return result.length?`<div><b>${esc(when)}</b><span>→</span><em>${esc(result.join('→'))}</em></div>`:`<div style="display:block">${esc(t)}</div>`;
+      }).join('')}</div>`:''}
     </div>
-    <div class="between" style="margin-top:12px;gap:8px;flex-wrap:wrap;align-items:center">
-      <div id="tv3_lamps" style="display:flex;flex-wrap:wrap;gap:6px;cursor:pointer" title="點擊展開/收合完整儀表數據">
+    <div>
+      <div id="tv3_lamps" style="cursor:pointer" title="點擊展開/收合完整儀表數據">
         ${lamp('資金 L',`${V.liq.out?'逆風':'順風'} ${sg(V.liq.value,2)}`,V.liq.out?C.red:C.bull,V.liq.out?C.redT:C.bullT,'央行 M1B−M2 3M 變化（>=0 順風、<0 逆風）')}
         ${lamp('脆度 k',`${V.frag.k.toFixed(2)} 根 · ${V.frag.state}`,kDot,kCol,`全市場融資維持率 ${V.frag.mm.toFixed(1)}%（<=1.5 斷頭、<=1.0 見骨）`)}
         ${lamp('寬度 / 月線',`B ${V.breadth.value.toFixed(0)}% · ${V.trend.above20?'站月線':'月線下'}`,mDot,V.breadth.value<=25&&V.trend.above20?bCol:mCol,`站上季線比例 ${V.breadth.value.toFixed(1)}%，月線乖離 ${sg(V.trend.gap20*100,1)}%`)}
         ${l2Lamp}
         ${tapLamp}
       </div>
-      <button type="button" class="btn sm" id="tv3_det_btn" aria-controls="tv3_det_box" aria-expanded="${TV3det}">${TV3det?'收合細節 ▴':'詳細數據與換檔條件 ▾'}</button>
+      <button type="button" class="btn sm" id="tv3_det_btn" aria-controls="tv3_det_box" aria-expanded="${TV3det}">${TV3det?'收合細節 ▴':'檔位與詳細數據 ▾'}</button>
+    </div>
     </div>
     <div id="tv3_det_box" style="display:${TV3det?'block':'none'};margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)">
       <div style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center">
@@ -4185,7 +4545,6 @@ async function thV3(){
           ${row('寬度 / 月線',`B ${V.breadth.value.toFixed(1)}% · ${sg(V.trend.gap20*100,1)}%`,V.trend.above20?'站月線':'月線下',V.breadth.value<=25&&V.trend.above20?bCol:mCol,1)}
         </div>
       </div>
-      <div class="sub" style="font-size:12.5px;margin-top:10px;line-height:1.65"><b class="u-c-ink u-fw5">明天怎麼會換檔</b>　${V.triggers.join('・')}</div>
       ${l2Box}
       ${tapBox}
     </div>
@@ -4229,7 +4588,7 @@ async function thV3(){
   </details>`;
   seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg);
   const detBtn=$('#tv3_det_btn'),detBox=$('#tv3_det_box'),lamps=$('#tv3_lamps');
-  const toggleDet=()=>{TV3det=!TV3det;detBtn.setAttribute('aria-expanded',String(TV3det));if(detBox)detBox.style.display=TV3det?'block':'none';if(detBtn)detBtn.textContent=TV3det?'收合細節 ▴':'詳細數據與換檔條件 ▾'};
+  const toggleDet=()=>{TV3det=!TV3det;detBtn.setAttribute('aria-expanded',String(TV3det));if(detBox)detBox.style.display=TV3det?'block':'none';if(detBtn)detBtn.textContent=TV3det?'收合細節 ▴':'檔位與詳細數據 ▾'};
   if(detBtn)detBtn.onclick=toggleDet;
   if(lamps)lamps.onclick=toggleDet;
   const allBtn=$('#tv3_all_btn');
@@ -4338,7 +4697,7 @@ function tv3Draw(){
     if(n<=520)mleg('MA20',mute,[3,2]);
     if(n<=1200)mleg('MA60',C.ice);
     // Markers + 2D 防重疊短標（預設精簡只標 5 個關鍵轉折；點「全部標記」展開全部 11 種）
-    const placed=[];
+    const placed=[[L,pT,lx,pT+20]];
     const regBox=(cx,cy,hw,hh)=>placed.push([cx-hw,cy-hh,cx+hw,cy+hh]);
     const tryTag=(px,py,txt,col,alignDir)=>{
       x.font=`600 10.5px ${F}`;const tw=x.measureText(txt).width+8,th=15;
@@ -4709,7 +5068,7 @@ function tv3Draw(){
   const extraRo=defRo&&H.vr
     ?`・VR <b>${H.vr[j]==null?'—':H.vr[j].toFixed(2)}</b>・匯20D <b>${H.fxr&&H.fxr[j]!=null?(H.fxr[j]>=0?'+':'')+H.fxr[j].toFixed(1)+'%':'—'}</b>`
     :(H.r3s&&H.fws&&(H.r3s[j]!=null||H.fws[j]!=null)?`・散戶 <b>${H.r3s[j]==null?'—':Math.round(H.r3s[j])+'分'}</b>・外資 <b>${H.fws[j]==null?'—':Math.round(H.fws[j])+'分'}</b>`:'');
-  if(ro)ro.innerHTML=`${H.d[j]}・<b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b> <b style="color:${posCol}">${tv3PosStr(posJ)}</b>・k <b>${H.k[j].toFixed(2)}</b>・B <b>${H.b[j].toFixed(0)}%</b>${extraRo}`;
+  if(ro)ro.innerHTML=`${j===H.d.length-1?'資料日':'回看'} ${H.d[j]}・加權 <b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b> <b style="color:${posCol}">${tv3PosStr(posJ)}</b>・k <b>${H.k[j].toFixed(2)}</b>・B <b>${H.b[j].toFixed(0)}%</b>${extraRo}`;
 }
 addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw();if(curV==='trader'&&VC&&$('#fv_cv'))fvDraw()});
 
@@ -4783,7 +5142,7 @@ async function v11Mount(){
     <b>期貨實單版本　${esc(actLabel)}</b><span class="sub">配置快照 ${esc(T.asof)} ・最新設定見「操盤手 → 設定」</span>
    </div>
    <div class="sv-research">
-     <h2 class="h2">研究比較</h2>
+     <h2 class="h2">期貨研究比較</h2>
      ${has13?pill(`★ v13 標準 +${k13.cagr}% · Sh ${k13.sh} · MDD ${k13.mdd}%`,'t-info'):(has12?pill(`v12 標準 +${k12.cagr}% · Sh ${k12.sh} · MDD ${k12.mdd}%`,'t-info'):'')}
      ${has13?pill(`🔥 v13 激進 ×1.30 +${k13a.cagr}% · Sh ${k13a.sh} · MDD ${k13a.mdd}%`,'t-disp'):(has12?pill(`v12 激進 ×1.30 +${k12a.cagr}% · Sh ${k12a.sh} · MDD ${k12a.mdd}%`,'t-disp'):'')}
     <span class="sub">期貨 v13 空方開關版與激進版（v12 雙軌 ＋ L1 一行式 F1_2R 疊加）・首段樣本外自 ${esc(T.prereg_start||'2026-12-12')} 往前追蹤</span>
@@ -5364,16 +5723,19 @@ function oNode(A,r,g){const h=A.health[r.id],[hc,hl]=oHealth(h),lv=roleLive(r.id
   <span class="onw">${cur&&cur.task?`${ast(cur.state)} ${esc(cur.task)}`:'<span class="mute">—</span>'}</span>
   <span class="num r oe">${esc(r.engine||'')}</span><span class="num r oe">${j&&j.n?j.n:'—'}</span><span class="num r">${h&&h.runs?h.done:'—'}</span><span class="num r"${bad?' style="color:var(--bad)"':''}>${h&&h.runs?bad:'—'}</span></div>`}
 function oBanner(){const act=(LIVE&&LIVE.active)||[];
- if(!act.length)return `<p class="lede">目前沒有進行中的研究。說「燒 token」或「研究 X」就會開始一輪${LIVE?`(即時狀態 ${esc(LIVE.updated.slice(11,16))} 更新)`:''}。</p>`;
+ if(!LIVE)return '<p class="lede">尚未取得研究狀態。</p>';
+ if(!act.length)return `<p class="lede">目前沒有進行中的研究。說「燒 token」或「研究 X」就會開始一輪。狀態更新於 ${esc(LIVE.updated)}</p>`;
  const waiting=act.filter(r=>r.status==='waiting_user'),other=act.filter(r=>r.status!=='waiting_user');
  const staged=other.filter(r=>Object.values(r.stages||{}).some(Boolean)),rest=other.filter(r=>!Object.values(r.stages||{}).some(Boolean));
- const card=r=>{const w=r.status==='waiting_user';
-  return `<div class="runcard ${w?'waiting':''}"><div class="hd"><h3>${esc(r.goal)}</h3>${w?`<span class="pill t-disp">等你裁決 ${esc(r.gate||'')}</span>`:'<span class="pill t-info">進行中</span>'}</div>
-  ${Object.values(r.stages||{}).some(Boolean)?steps(r.stages,r.involvement):''}
-  <span class="meta">${esc(r.involvement)}・${esc(r.mode==='burn'?'燒 token':r.mode==='lead'?'你主導':'研究題目')}・規模 ${esc(r.scale)}・${esc(r.run_id)}</span>
-  ${w?`<p class="lede u-c-ink">團隊停在關卡 ${esc(r.gate)},在 Claude 對話裡回覆裁決後會繼續。</p>`:''}</div>`};
- return `<div class="sub">${act.length} 個研究・${waiting.length} 個等你裁決・${other.length} 個進行中</div>`+
-  waiting.concat(staged).map(card).join('')+(rest.length?`<details class="extra-runs"><summary><b>其他進行中的研究 ${rest.length} 個</b><span class="sub">沒有階段紀錄，展開查看題目與來源</span></summary>${rest.map(card).join('')}</details>`:'')}
+ const card=r=>{const w=r.status==='waiting_user',st=r.stages||{},issues=STEPS.filter(([k])=>st[k]==='issue').map(([,l])=>l);
+  return `<details data-work="${escQ(r.run_id)}"><summary><span class="${w?'lab-wait':'sub'}">${w?'待裁決 '+esc(r.gate||''):'進行中'}</span>
+   <b>${esc(r.goal)}</b><span class="sub">${esc((r.started||'').slice(0,10))} 開始</span>
+   ${issues.length?`<span class="pill t-risk">有失敗或退件 · ${esc(issues.join('、'))}</span>`:''}</summary>
+   ${Object.values(st).some(Boolean)?steps(st,r.involvement):''}
+   <p class="sub">${esc(r.involvement)}・${esc(r.mode==='burn'?'燒 token':r.mode==='lead'?'你主導':'研究題目')}・規模 ${esc(r.scale)}・${esc(r.run_id)}</p></details>`};
+ return `<div class="lab-hero"><h2>${waiting.length?`${waiting.length} 項研究等你裁決`:'研究進度'}</h2><span class="sub">共 ${act.length} 項 · ${other.length} 項記為進行中 · ${esc(LIVE.updated)} 更新</span></div>
+  ${waiting.length?'<span class="sub">在 Claude 對話回覆裁決後繼續。點題目看各階段進度。</span>':''}
+  <div>${waiting.concat(staged).map(card).join('')}${rest.length?`<details class="extra-runs"><summary><b>其他進行中的研究 ${rest.length} 個</b><span class="sub">沒有階段紀錄，展開查看題目與來源</span></summary>${rest.map(card).join('')}</details>`:''}</div>`}
 // 各組交卷(即時):agency_live.json 每個任務的 artifact;全文走 serve.py /api/agency_artifact,展開才抓。介入框 target=live:<角色>:<任務>
 const ARTC={},AOPEN=new Set();
 function liveArts(){const out=[];((LIVE&&LIVE.active)||[]).forEach(r=>Object.entries(r.roles||{}).forEach(([id,x])=>Object.entries(x.tasks||{}).forEach(([t,v])=>{if(v.artifact)out.push({...v,role:id,task:t,goal:r.goal})})));
@@ -5470,8 +5832,8 @@ function oSel(A,id){const O=A.org,r=oRole(O,id);if(!r)return '';
  <details><summary><b>角色定義全文</b><span class="sub">${esc(d.path||r.agent_file)}・${esc(d.mtime||'')}</span></summary><div class="md">${mdh((d.md||'').replace(/^---\r?\n[\s\S]*?\r?\n---\s*\r?\n/,'').replace(/^\s*# .*\r?\n/,''))}</div></details></section>`}
 function hOrg(H){const A=H.agency;if(A)A.toolbox_md=H.toolbox_md||A.toolbox_md;
  if(!A)return '<section class="card pad"><h2 class="h2">研究所還沒有組織資料</h2><p class="lede">在 research-trunk 建立 research_lab/agency/org.yaml 後執行 publish_hub.py。</p></section>';
- return `<section class="card pad u-flex u-col u-g12"><div class="hd"><h2 class="h2">現在在跑什麼</h2></div><div id="obanner" class="u-flex u-col u-g10">${oBanner()}</div></section>
- <section class="card pad u-flex u-col u-g10"><div class="hd"><h2 class="h2">各組交卷(即時)</h2><span class="sub">每 5 秒更新</span></div><div id="olive" class="u-flex u-col u-g8">${oLive()}</div></section>
+ return `<section class="card pad u-flex u-col u-g12"><div id="obanner" class="u-flex u-col u-g10">${oBanner()}</div></section>
+ <section class="card pad u-flex u-col u-g10"><div class="hd"><h2 class="h2">各組交卷</h2><span class="sub">每 5 秒更新</span></div><div id="olive" class="u-flex u-col u-g8">${oLive()}</div></section>
  <section class="card pad" style="display:flex;flex-direction:column;gap:16px"><div class="hd"><h2 class="h2">研究團隊</h2>
   <div class="legend"><span><b class="sdot ok"></b>健康</span><span><b class="sdot warn"></b>有狀況</span><span><b class="sdot bad"></b>問題多</span><span><b class="sdot"></b>尚未出勤</span><span>點角色看細節</span></div></div>
   <p class="lede">你下指令給總指揮,總指揮選題後交給負責那條研究線的 PM;PM 再把工作派給下面四組。每一輪都照同一套研究流程走,結束時把新零件、報告和點子收進庫。</p>
@@ -5495,22 +5857,24 @@ function kpiBlock(A){
   <tbody>${kr.map(r=>{const k=r.kpi,u=k.reuse||{};return `<tr><td style="white-space:normal;min-width:12em">${esc(r.goal.slice(0,28))}</td><td class="num">${f(k.minutes)}</td><td class="num">${f(k.to_first_number)}</td><td class="num">${f(k.rework)}</td><td class="num">${f(k.fail_rate)}</td><td class="num">${f(k.redteam_pass)}</td><td class="num">${f(k.yield_per_task)}</td><td class="num">${u.py?u.reused+'/'+u.py:'—'}</td><td class="num">${f(k.lessons)}</td></tr>`}).join('')}</tbody></table></div></div></details>`:'';
  return trend||'<p class="sub">跑完第一輪收尾後才有。</p>'}
 function hRuns(H){const rs=(H.agency&&H.agency.runs)||[];
- const head=`<div class="hd"><h2 class="h2">研究飛輪</h2><span class="sub">個別題目的飛輪:每一輪長出的零件、報告、點子、因子、籃子。組織怎麼越做越好,在「Agent 組織 → 組織飛輪」</span></div>`;
+  const head='<div class="lab-hero"><h2>每輪研究留下什麼</h2><span class="sub">團隊流程檢討見「Agent 組織 → 組織飛輪」</span></div>';
  if(!rs.length)return `<section class="card pad u-flex u-col u-g10">${head}<p class="lede">還沒有紀錄。說「燒 token」或「研究 X」開始第一輪。</p></section>`;
  const tot={};rs.forEach(r=>ADDL.forEach(([k])=>tot[k]=(tot[k]||0)+((r.counts||{})[k]||0)));
  const ST={running:['t-info','進行中'],waiting_user:['t-disp','等你裁決'],done:['t-ok','完成'],failed:['t-risk','失敗'],aborted:['','中止']};
+ const net=c=>(c.basket_added||0)-(c.basket_removed||0),signed=n=>n>0?'+'+n:String(n);
+ const latest=rs.filter(r=>r.status==='done'&&r.added).sort((a,b)=>(b.ended||b.started||'').localeCompare(a.ended||a.started||''))[0];
  return `<section class="card pad u-flex u-col u-g14">${head}
- <div class="ochips">${ADDL.slice(0,4).map(([k,l])=>`<span class="stat ${tot[k]?'':'zero'}">${l}<b>+${tot[k]}</b></span>`).join('')}<span class="stat">共<b>${rs.length}</b>輪</span></div>
+  <div class="lab-sum">${rs.length} 輪合計 ${ADDL.slice(0,4).map(([k,l])=>`<span>${l} <b>+${tot[k]}</b></span>`).join('')}<span>籃子淨增 <b>${signed(net(tot))}</b></span></div>
  <div class="lab-filter"><input id="run-q" type="search" aria-label="搜尋研究飛輪" placeholder="搜尋題目、日期、研究編號…">
  <select id="run-st" aria-label="研究飛輪狀態"><option value="">全部狀態</option>${[...new Set(rs.map(r=>r.status))].map(k=>`<option value="${escQ(k)}">${esc(ST[k]?.[1]||k)} · ${rs.filter(r=>r.status===k).length}</option>`).join('')}</select>
  <span class="sub" id="run-count" role="status"></span><button type="button" class="link" id="run-reset" hidden>清除篩選</button></div>
  <div class="rn-l">${rs.map((r,ri)=>{const c=r.counts||{},w=r.waste||{},a=r.added||{},s=ST[r.status]||['',r.status];
-  return `<details class="rn-r"${ri===0||r.status==='waiting_user'||r.status==='running'?' open':''}><summary><span class="num">${esc((r.started||'').slice(5,10))}</span><span class="pill ${s[0]}">${s[1]}${r.gate?' '+esc(r.gate):''}</span><b>${esc(r.goal)}</b>
-   <span class="num sub">${r.added?`零件 +${c.parts||0}・報告 +${c.reports||0}・點子 +${c.ideas||0}`:'還沒收尾'}</span><span class="num sub">規模 ${esc(r.scale)}</span></summary><div class="runcard ${r.status==='waiting_user'?'waiting':''}">
+  return `<details class="rn-r"${r===latest?' open':''}><summary><span class="num">${esc((r.started||'').slice(5,10))}</span><span class="pill ${s[0]}">${s[1]}${r.gate?' '+esc(r.gate):''}</span><b>${r===latest?'<span class="lab-wait">最近完成　</span>':''}${esc(r.goal)}</b>
+   <span class="num sub">${r.added?`零件 +${c.parts||0}・報告 +${c.reports||0}・點子 +${c.ideas||0}・籃子淨增 ${signed(net(c))}`:'還沒收尾'}</span><span class="num sub">規模 ${esc(r.scale)}</span></summary><div class="runcard ${r.status==='waiting_user'?'waiting':''}">
   ${(()=>{const st=r.stages||(((LIVE&&LIVE.active)||[]).find(x=>x.run_id===r.run_id)||{}).stages;return st?steps(st,r.involvement):''})()}
-  <div class="ochips">${r.added?ADDL.map(([k,l])=>`<span class="stat ${c[k]?'':'zero'}">${l}<b>+${c[k]||0}</b></span>`).join('')+(w.failed?`<span class="stat bad">失敗<b>${w.failed}</b></span>`:'')+(w.rejected?`<span class="stat bad">退件<b>${w.rejected}</b></span>`:''):'<span class="sub">收尾後才會算出新增了什麼。</span>'}</div>
+  <div class="lab-sum">${r.added?ADDL.map(([k,l])=>`<span class="stat ${c[k]?'':'zero'}">${l} <b>${k==='basket_removed'?'−':'+'}${c[k]||0}</b></span>`).join('')+(w.failed?`<span class="stat bad">失敗<b>${w.failed}</b></span>`:'')+(w.rejected?`<span class="stat bad">退件<b>${w.rejected}</b></span>`:''):'<span class="sub">收尾後才會算出新增了什麼。</span>'}</div>
   <span class="meta">${esc(r.involvement)}・規模 ${esc(r.scale)}・${esc((r.started||'').slice(5,16))}${r.ended?' → '+esc(r.ended.slice(5,16)):''}・${esc(r.run_id)}</span>
-  ${ADDL.some(([k])=>(a[k]||[]).length)?`<details><summary><b>新增清單</b></summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:6px">${ADDL.filter(([k])=>(a[k]||[]).length).map(([k,l])=>`<div><b class="u-f13">${l}</b><ul style="margin:2px 0 0;padding-left:20px;font-size:13px">${a[k].map(x=>`<li class="meta u-f13">${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+  ${ADDL.some(([k])=>(a[k]||[]).length)?`<details><summary><b>逐項增減紀錄</b></summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:6px">${ADDL.filter(([k])=>(a[k]||[]).length).map(([k,l])=>`<div><b class="u-f13">${l}</b><ul style="margin:2px 0 0;padding-left:20px;font-size:13px">${a[k].map(x=>`<li class="meta u-f13">${esc(x)}</li>`).join('')}</ul></div>`).join('')}
   ${w.blame&&Object.keys(w.blame).length?`<span class="sub">退件歸責:${Object.entries(w.blame).map(([k,v])=>`${esc(k)} ${v}`).join('・')}</span>`:''}</div></details>`:''}
   ${r.report_research_md?`<details class="orep" open><summary><b>這輪的結果與下一步</b><span class="sub">優化組收尾檢討・研究結論可信度看紅隊</span></summary><div class="md">${mdh(r.report_research_md)}</div></details>`:''}
   ${r.report_md?`<span class="sub">完整優化報告(含架構與各組流程的問題)在:Agent 組織 → 組織飛輪 → 檢討會</span>`:''}</div></details>`}).join('')}</div></section>`}
@@ -5523,9 +5887,9 @@ function filterRuns(){
  $('#run-reset').hidden=!s&&!q}
 async function refreshOrg(){if(curV!=='lab'||curL!=='org'||document.hidden||!HUB||!HUB.agency)return;await loadLive();
  const b=$('#obanner'),c=$('#ochart');if(!b||!c)return;
- const expanded=b.querySelector('.extra-runs')?.open;
+ const expanded=new Set([...b.querySelectorAll('details[open]')].map(d=>d.dataset.work));
  setH(b,oBanner());
- const extra=b.querySelector('.extra-runs');if(extra&&expanded)extra.open=true;
+ b.querySelectorAll('details').forEach(d=>{if(expanded.has(d.dataset.work))d.open=true});
  drawLive();
  if(c.contains(document.activeElement)||[...c.querySelectorAll('textarea')].some(t=>t.value))return;
  setH(c,oChart(HUB.agency))}
@@ -5554,15 +5918,41 @@ $('#v-hub').addEventListener('keydown',e=>{const n=e.target.closest&&e.target.cl
 // 按鈕只追加收件匣(api/agency_note:ref = 卡片或提案編號、text = 選了什麼),研究所下一輪開工時收件;同一張再按一次,以最後一次為準 ──
 const DRE=new Set();
 const dcFilter={q:'',group:'',pending:false},dcDraft=new Map();
+let dcSelected='';
 function setupDecisionFilter(){
  const query=$('#dc-query');if(!query)return;
  const group=$('#dc-group'),pending=$('#dc-pending'),list=$('.dc-list');
  query.value=dcFilter.q;pending.checked=dcFilter.pending;
  group.value=dcFilter.group;if(group.selectedIndex<0)group.value='';
- for(const input of list.querySelectorAll('.dc-note')){
-  const id=input.closest('.dc').dataset.dc;
-  input.value=dcDraft.get(id)||'';
-  input.oninput=()=>input.value?dcDraft.set(id,input.value):dcDraft.delete(id)}
+ const nav=$('.dc-index'),toggle=$('#dc-toggle'),cards=[...list.querySelectorAll('.dc')],links=new Map();
+ for(const card of cards){
+  const id=card.dataset.dc,button=document.createElement('button'),input=card.querySelector('.dc-note');
+  button.type='button';
+  button.innerHTML='<span class="num">'+card.querySelector('.dc-n').textContent+'</span><span>'+card.querySelector('h4').innerHTML+'</span><small></small>';
+  const status=()=>button.lastElementChild.textContent=dcDraft.has(id)?'草稿':card.classList.contains('done')?'已選':card.querySelector('.dc-items')?'批次':'';
+  if(input){
+   input.value=dcDraft.get(id)||'';
+   input.oninput=()=>{input.value?dcDraft.set(id,input.value):dcDraft.delete(id);status()}}
+  status();links.set(card,button);
+  button.onclick=()=>{dcSelected=id;select(card);toggle.setAttribute('aria-expanded','false');
+   const h=card.querySelector('h4');h.focus({preventScroll:true});
+   if(list.getBoundingClientRect().top<parseFloat(getComputedStyle(list).scrollMarginTop))list.scrollIntoView({block:'start'})}}
+ for(const g of list.querySelectorAll('.dc-g')){
+  const section=document.createElement('div');section.append(g.querySelector('h3').cloneNode(true));
+  for(const card of g.querySelectorAll('.dc'))section.append(links.get(card));
+  nav.append(section)}
+ toggle.onclick=()=>{
+  const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));
+  if(open){
+   if(list.getBoundingClientRect().top<parseFloat(getComputedStyle(list).scrollMarginTop))list.scrollIntoView({block:'start',behavior:'instant'});
+   nav.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',behavior:'instant'})}};
+ const select=active=>{
+  for(const [card,button] of links){
+   card.classList.toggle('current',card===active);
+   button.setAttribute('aria-current',String(card===active))}
+  if(!active)return;
+  const b=links.get(active);toggle.textContent='問題清單　'+b.firstElementChild.textContent+' / '+cards.length;
+  if(b.offsetTop<nav.scrollTop||b.offsetTop+b.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=Math.max(0,b.offsetTop-40)};
  const apply=()=>{
   Object.assign(dcFilter,{q:query.value,group:group.value,pending:pending.checked});
   const q=query.value.trim().toLowerCase();
@@ -5571,11 +5961,14 @@ function setupDecisionFilter(){
    const skip=group.value&&group.value!==g.dataset.group;
    for(const card of g.querySelectorAll('.dc')){
     card.hidden=!!skip||(pending.checked&&card.classList.contains('done'))||!!q&&!(card.dataset.dc+' '+card.textContent).toLowerCase().includes(q);
+    links.get(card).hidden=card.hidden;
     if(!card.hidden)n++}
    g.hidden=!g.querySelector('.dc:not([hidden])')}
   $('#dc-count').textContent=n?'顯示 '+n+' 張':'找不到決定卡';
   $('#dc-reset').hidden=!query.value&&!group.value&&!pending.checked;
   list.hidden=!n;
+  const matches=cards.filter(c=>!c.hidden);
+  select(matches.find(c=>c.dataset.dc===dcSelected)||matches.find(c=>!c.classList.contains('done'))||matches[0]);
   const tools=$('.dc-tools');
   if(!list.hidden&&tools.getBoundingClientRect().top<=parseFloat(getComputedStyle(tools).top)+1)list.scrollIntoView({block:'start',behavior:'instant'})};
  query.oninput=group.onchange=pending.onchange=apply;
@@ -5588,15 +5981,15 @@ function dBadge(){const D=HUB&&HUB.decisions,t=VT.find(x=>x[0]==='decide');if(!D
 const dSrc=xs=>xs&&xs.length?`<details class="dc-src"><summary>出處</summary><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
 function dCard(c,i){const a=c.batch?null:dAns(c.id),open=!a||DRE.has(c.id),left=dLeft(c),nn=x=>esc(String(x||'').replace(/__N__/g,left));
  const picked=a?(String(a.text||'').match(/^選項:([^|]*)(?:\|備註:(.*))?$/)||[]):[];
- const opts=c.options.map(o=>`<div class="dc-o"><button type="button" class="btn${o.key===c.recommend?' pri':''}" data-dpick="${esc(c.id)}" data-key="${esc(o.key)}">${esc(o.label)}</button><span>${nn(o.effect)}${o.key===c.recommend?' <span class="pill t-info">研究所建議</span>':''}</span></div>`).join('');
- const items=c.batch?`<details class="dc-items" data-tk="dc-items"><summary class="sub" style="cursor:pointer;padding:8px 0">逐條看(還有 ${left} 條沒按)</summary>${c.items.map(it=>{const d=it.ids.map(dAns).filter(Boolean).pop();
+ const opts=c.options.map(o=>`<div class="dc-o"><button type="button" class="btn" data-dpick="${esc(c.id)}" data-key="${esc(o.key)}">${esc(o.label)}</button><span>${nn(o.effect)}${o.key===c.recommend?' <span class="pill t-info">研究所建議</span>':''}</span></div>`).join('');
+ const items=c.batch?`<details class="dc-items" data-tk="dc-items-${escQ(c.id)}"><summary class="sub" style="cursor:pointer;padding:8px 0">逐條看(還有 ${left} 條沒按)</summary>${c.items.map(it=>{const d=it.ids.map(dAns).filter(Boolean).pop();
    return `<div class="dc-it"><span class="pill">${esc(it.kind)}</span><span>${esc(it.text)}<details><summary>原文(${esc(it.ids.join('、'))})</summary><p>${esc(it.full||'')}</p></details></span>
    ${d?`<span class="pill ${d.kind==='approve'?'t-ok':''}">${d.kind==='approve'?'已核可':'已不要'}</span>`:`<span class="obtns"><button type="button" class="btn sm pri" data-dnote="approve" data-ids="${esc(it.ids.join(','))}">核可</button><button type="button" class="btn sm" data-dnote="reject" data-ids="${esc(it.ids.join(','))}">不要</button></span>`}</div>`}).join('')}</details>`:'';
- return `<article class="dc${left?'':' done'}" data-dc="${escQ(c.id)}"><span class="num dc-n">${String(i).padStart(2,'0')}</span><div class="dc-body"><div><h4>${nn(c.q)}</h4><p class="dc-ev">${nn(c.evidence)}</p>
+ return `<article class="dc${left?'':' done'}" data-dc="${escQ(c.id)}"><span class="num dc-n">${String(i).padStart(2,'0')}</span><div class="dc-body"><div><h4 tabindex="-1">${nn(c.q)}</h4><p class="dc-ev">${nn(c.evidence)}</p>
   ${a?`<p class="dc-ans"><span class="pill ${a.kind==='approve'?'t-ok':''}">你已選</span><b>${esc(picked[1]||(a.kind==='approve'?'核可':'不要'))}</b>${picked[2]?`<span>・${esc(picked[2])}</span>`:''}<span class="sub">${esc(a.ts||'')}・研究所下一輪開工時收件</span>${open?'':`<button type="button" class="btn sm" data-dre="${esc(c.id)}">改選</button>`}</p>`:''}
   ${c.batch&&!left?'<p class="dc-ans"><span class="pill t-ok">都按完了</span><span class="sub">研究所下一輪開工時收件</span></p>':''}
   ${dSrc(c.source)}</div>
-  ${open&&(left||!c.batch)?`<div class="dc-opts">${opts}${c.batch?'':'<input type="text" class="dc-note" maxlength="300" placeholder="先填備註（選填），再按上方選項送出" aria-label="備註">'}<span class="dc-msg"></span></div>`:''}
+  ${open&&(left||!c.batch)?`<div class="dc-opts"><b>選項與影響</b>${opts}${c.batch?'':'<input type="text" class="dc-note" maxlength="300" placeholder="先填備註（選填），再按上方選項送出" aria-label="備註">'}<span class="dc-msg"></span></div>`:''}
   ${items}</div></article>`}
 function hDecide(H){const D=H.decisions;if(!D)return '<section class="card pad"><h2 class="h2">還沒有卡片</h2><p class="sub">research-trunk 的 research_lab/hub/decisions.yaml 發佈後才會出現。</p></section>';
  const cards=D.cards||[],todo=cards.filter(c=>dLeft(c)).length,T=D.teach||{},G=D.groups||{};let n=0;
@@ -5605,19 +5998,19 @@ function hDecide(H){const D=H.decisions;if(!D)return '<section class="card pad">
  const SL={decided:'已經決定',superseded:'被後來的決定取代',unsure:'疑似過時,請確認一眼'},S=D.settled||[];
  const setRow=s=>{const a=dAns(s.id);return `<div class="dc-set"><b>${esc(s.q)}</b><span class="how">${esc(s.how)}${dSrc(s.source)}
    ${s.status==='unsure'?(a?`<span class="pill ${a.kind==='approve'?'t-ok':'t-disp'} u-mt4">${a.kind==='approve'?'你已確認:結案':'你已退回待決定'}</span>`:`<span class="obtns u-mt6"><button type="button" class="btn sm" data-dset="approve" data-ref="${esc(s.id)}">對,結案</button><button type="button" class="btn sm" data-dset="reject" data-ref="${esc(s.id)}">不對,退回待決定</button></span>`):''}</span></div>`};
- return `<section class="card pad dc-hero"><h2 class="u-flex u-aic u-fww u-g8"><span>${todo?`還有 <b class="num">${todo}</b> 張等你按`:'全部按完了'}</span><span class="sub">共 ${cards.length} 張・清單更新於 ${esc(String(D.updated||''))}</span></h2>
-   <p class="sub u-m0">先看問題與證據，再對照各選項的效果。選擇只記進收件匣，研究所下一輪才執行，不會直接動實單。可改選，以最後一次為準。</p>
+ return `<section class="card pad dc-hero"><h2 class="u-flex u-aic u-fww u-g8"><span>${todo?`<b class="num">${todo}</b> 項待決`:'已完成所有決定卡'}</span><span class="sub">共 ${cards.length} 張・清單更新於 ${esc(String(D.updated||''))}</span></h2>
+   <p class="sub u-m0">選擇會送到研究所收件匣，下一輪才執行，不會直接動實單。可改選，以最後一次為準。</p>
    ${T.clicked_not_received?`<p class="sub u-m0"><span class="pill t-disp">還沒入帳</span> 你之前在頁面按過的 ${T.clicked_not_received} 條已經記在收件匣,但研究所還沒收件;這些不會再出現在下面。</p>`:''}
-   ${(T.unlisted||[]).length?`<p class="sub u-m0"><span class="pill t-risk">沒進卡片</span> 研究所提案 ${esc(T.unlisted.join('、'))} 還在等核可,但還沒寫成卡片。</p>`:''}</section>
+   ${(T.unlisted||[]).length?`<details data-tk="dc-unlisted"><summary>另有 <b class="u-c-acc">${T.unlisted.length} 項提案</b> 待核可，尚未列入決定卡</summary><p class="sub">${esc(T.unlisted.join('、'))}</p></details>`:''}</section>
   <div class="dc-tools">
    <input type="search" id="dc-query" placeholder="搜尋決定卡" aria-label="搜尋決定卡">
    <select id="dc-group" aria-label="決定卡分類"><option value="">全部分類</option>${categories.map(g=>`<option value="${escQ(g)}">${esc(G[g])}</option>`).join('')}</select>
    <label><input type="checkbox" id="dc-pending">只看待決</label>
    <output id="dc-count"></output><button type="button" class="link" id="dc-reset" hidden>清除篩選</button>
   </div>
-  <section class="card pad dc-list">${groups}</section>
-  <details class="card pad" data-tk="dc-settled"><summary style="cursor:pointer"><b class="u-fw5">不用再決定的 ${S.length} 項</b> <span class="sub">已經決定、被後來的決定取代、或疑似過時要你確認一眼</span></summary>
-   ${Object.keys(SL).map(k=>{const xs=S.filter(s=>s.status===k);return xs.length?`<h3 style="margin:16px 0 0;font-size:13px;font-weight:500;color:var(--mute)">${SL[k]}(${xs.length})</h3>${xs.map(setRow).join('')}`:''}).join('')}
+  <section class="card dc-list"><button type="button" class="btn" id="dc-toggle" aria-expanded="false" aria-controls="dc-index">問題清單</button><nav id="dc-index" aria-label="問題清單" class="dc-index"></nav><div class="dc-focus">${groups}</div></section>
+  <details class="card pad" data-tk="dc-settled"><summary style="cursor:pointer"><b class="u-fw5">已處理與待確認 ${S.length} 項</b> <span class="sub">其中 ${S.filter(s=>s.status==='unsure'&&!dAns(s.id)).length} 項疑似過時，等你確認</span></summary>
+   ${['unsure','decided','superseded'].map(k=>{const xs=S.filter(s=>s.status===k);return xs.length?`<h3 style="margin:16px 0 0;font-size:13px;font-weight:500;color:var(--mute)">${SL[k]}(${xs.length})</h3>${xs.map(setRow).join('')}`:''}).join('')}
    ${D.unreceived_note?`<p class="sub" style="margin:14px 0 0;max-width:92ch">${esc(D.unreceived_note)}</p>`:''}</details>`}
 async function dRedraw(){const y=window.scrollY,op=[...document.querySelectorAll('#v-hub details[data-tk][open]')].map(d=>d.dataset.tk);await renderHub();op.forEach(k=>{const d=document.querySelector(`#v-hub details[data-tk="${k}"]`);if(d)d.open=true});window.scrollTo(0,y)}
 async function dSend(rows,msgEl){let ok=0;for(const b of rows){const j=await noteSend(b,msgEl);if(!j)break;ok++}if(ok)await dRedraw();return ok}

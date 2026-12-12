@@ -3413,7 +3413,7 @@ async function thV3(){
   }
   const V=TV3,C=TV3C(),sg=(v,d)=>(v>0?'+':'')+v.toFixed(d),md=s=>+s.slice(5,7)+'/'+ +s.slice(8,10);
   const gc=tv3GearCol(V.gear_id,C),gt=tv3GearTxt(V.gear_id,C);
-  const S=V.stats||{},L2=V.layer2||null,B=V.bear||null;
+  const S=V.stats||{},L2=V.layer2||null,B=V.bear||null,T=V.tap||null;
   const isDef=(V.gear_id===3||V.gear_id===4),isBull=(V.gear_id<=2),botActive=V.gear_id>=5;
   const bearOn=!!(isDef&&B&&B.active&&B.pos<0);
   const finalPos=bearOn?B.pos:(isBull&&L2&&L2.active&&L2.pos_m2c!=null)?L2.pos_m2c:V.pos_1x;
@@ -3472,6 +3472,18 @@ async function thV3(){
     }
     return lamp('第二層','紫後鎖定',C.purp,C.purpT,'見骨築底期第二層強制鎖死，不追空也不加碼');
   })();
+  const tapDot=!T?'var(--mute2)':T.state==='tight_trigger'?C.red:(T.state==='tight_warn'||T.state==='bot_lock')?C.warn:(T.state==='ease_trigger'||T.state==='ease_watch')?C.bull:'var(--mute2)';
+  const tapTxt=!T?'var(--mute)':T.state==='tight_trigger'?C.redT:(T.state==='tight_warn'||T.state==='bot_lock')?C.warnT:(T.state==='ease_trigger'||T.state==='ease_watch')?C.bullT:'var(--ink2)';
+  const tapLamp=T?lamp('水龍頭',`${T.label} ${T.d63==null?'—':sg(T.d63,2)+'%'}`,tapDot,tapTxt,`${T.say}（僅供觀察，不改實單部位）`):'';
+  const tapBox=T?`<div style="margin-top:8px;padding:8px 14px;border-radius:8px;background:var(--panel2);border-left:3px solid ${tapDot};display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <b style="font-size:13px;color:var(--ink)">全球水龍頭</b>
+      <span class="pill" style="background:var(--panel);color:var(--mute);font-size:11px;padding:1px 7px">僅觀察・不改實單</span>
+      <span class="pill num" style="background:color-mix(in srgb,${tapDot} 16%,transparent);color:${tapTxt};font-weight:600;font-size:12px;padding:2px 9px">${T.label}</span>
+      <span class="sub" style="font-size:12.5px">${T.say}</span>
+    </div>
+    <div class="sub num" style="font-size:11.5px;opacity:.82">美國10Y實質利率 ${T.value==null?'—':T.value.toFixed(2)+'%'} · 63D ${T.d63==null?'—':sg(T.d63,2)+'%'} · 美債 ${T.obs?md(T.obs):'—'}${T.stale?' (落後)':''}</div>
+  </div>`:'';
   const staleWarn=[...(L2&&L2.stale||[]),...(B&&B.stale||[])].filter((v,i,a)=>a.indexOf(v)===i);
   const stalePill=staleWarn.length?`<span class="pill" style="background:color-mix(in srgb,${C.warn} 16%,transparent);color:${C.warnT};font-size:11px">資料落後：${staleWarn.join('、')}</span>`:'';
   const chip=(col,g)=>`<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${col};margin-right:${g||6}px;vertical-align:-1px"></i>`;
@@ -3588,6 +3600,7 @@ async function thV3(){
         ${lamp('脆度 k',`${V.frag.k.toFixed(2)} 根 · ${V.frag.state}`,kDot,kCol,`全市場融資維持率 ${V.frag.mm.toFixed(1)}%（<=1.5 斷頭、<=1.0 見骨）`)}
         ${lamp('寬度 / 月線',`B ${V.breadth.value.toFixed(0)}% · ${V.trend.above20?'站月線':'月線下'}`,mDot,V.breadth.value<=25&&V.trend.above20?bCol:mCol,`站上季線比例 ${V.breadth.value.toFixed(1)}%，月線乖離 ${sg(V.trend.gap20*100,1)}%`)}
         ${l2Lamp}
+        ${tapLamp}
       </div>
       <button type="button" class="btn sm" id="tv3_det_btn">${TV3det?'收合細節 ▴':'詳細數據與換檔條件 ▾'}</button>
     </div>
@@ -3602,6 +3615,7 @@ async function thV3(){
       </div>
       <div class="sub" style="font-size:12.5px;margin-top:10px;line-height:1.65"><b class="u-c-ink u-fw5">明天怎麼會換檔</b>　${V.triggers.join('・')}</div>
       ${l2Box}
+      ${tapBox}
     </div>
     <div class="between" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);align-items:center;gap:8px;flex-wrap:wrap">
       <div class="sub num" id="tv3_ro" style="min-height:20px"></div>

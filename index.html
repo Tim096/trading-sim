@@ -3233,7 +3233,13 @@ function hFactory(H){const F=H.factory;
  <select id="factor-st" aria-label="範例資料可得性"><option value="">全部可得性</option>${Object.entries(HL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
  <span class="sub" id="factor-count" role="status"></span><button type="button" class="link" id="factor-reset" hidden>清除篩選</button></div>
  <div id="factor-list">${samp}</div></section>
- <section class="card pad"><details><summary><h2 class="h2">方法論全文</h2><span class="sub">封存文件・公式出處與流程・文法樹與自適應搜尋，9 種骨架 × 83 個算子 × 14 個視窗 × 1,362 個欄位</span></summary><div class="md">${mdh(F.md)}</div></details></section>`}
+ <section class="card pad">
+  <details><summary><b>原始池的資料家族與常用算子</b><span class="sub">${fam.length} 個家族 · 前 ${ops.length} 個算子</span></summary>
+   <div class="factor-more"><div><p class="sub">原始池的資料家族（一條公式可跨多族）</p>${bars}</div>
+   <div><p class="sub">最常用的算子</p><div class="u-flex u-fww u-g6">${ops.map(([k,n])=>`<span class="ptype num">${esc(k)} ${n}</span>`).join('')}</div></div></div>
+  </details>
+  <p class="sub">MegaFactor 的因子製造方法:文法樹 + 自適應搜尋,9 種骨架 × 83 個算子 × 14 個視窗 × 1,362 個欄位。</p>
+  <details><summary><h2 class="h2">方法論全文</h2><span class="sub">封存文件・公式出處與流程</span></summary><div class="md">${mdh(F.md)}</div></details></section>`}
 // ── 資料盤點(v2:統一重要度排隊總管 + 即時 FinMind 額度 + 失敗浮出 + 輕盈查範圍)──
 const DST={have:['已抓','t-ok'],can:['可抓未抓','t-info'],cant:['抓不到','t-risk'],unk:['未知','t-disp']},DF={fam:'all',late:false,s:''};
 const QLBL={1:'Q1 緊急且重要',2:'Q2 重要不緊急',3:'Q3 緊急不重要',4:'Q4 日頻重表',5:'歷史回補'};

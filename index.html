@@ -6,8 +6,8 @@
 <title>合體策略監看台</title>
 <style>
 :root{
-  --sans:"Microsoft JhengHei UI",sans-serif;
-  --mono:Consolas,monospace;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei UI",sans-serif;
+  --mono:Consolas,ui-monospace,"Courier New",monospace;
   --bg:#08090a;--panel:#0e1012;--panel2:#16191c;--line:#34383d;--line2:#24282c;--btn:#495058;
   --ink:#f3f4f5;--ink2:#d7dbe0;--ink3:#bcc1c7;--mute:#a4abb4;--mute2:#929aa3;
   --up:#FF4D4D;--dn:#2BD96B;--ok:#2BD96B;--warn:#FFD84D;--bad:#FF8A3D;--acc:#FFB000;--now:#FFB000;
@@ -32,7 +32,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.6 var(--sans);font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -1067,11 +1067,16 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 #v11-board .tbl td:first-child,#v11-board .tbl th:first-child{white-space:normal;min-width:6em;max-width:12em}
 .sv-fr .t{overflow-wrap:anywhere}
 .tv3-head{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:18px 38px}
+.tv3-status{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.tv3-gear{font-size:28px;font-weight:700;line-height:1.2}
+.tv3-status .tv3-pos{font-size:15px;line-height:1.4;font-weight:700;padding:2px 9px;font-variant-numeric:tabular-nums}
+.tv3-why{font-size:15px;margin-top:6px;color:var(--ink2);line-height:1.55;text-wrap:pretty}
+.tv3-why strong{color:var(--ink);white-space:nowrap}
 .tv3-rules{font-size:14px;margin-top:13px;line-height:1.6}
 .tv3-rules h3{color:var(--mute);font-size:13px;margin:0;font-weight:500}
 .tv3-rules>div{border-top:1px solid var(--line2);margin-top:6px;padding-top:6px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.35fr);gap:7px}
 .tv3-rules>div span{color:var(--acc)}
-.tv3-rules>div b{font-weight:500}
+.tv3-rules>div b{font-weight:700}
 .tv3-rules>div em{color:var(--ink2);font-style:normal}
 .tv3-lamp{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line2);font-size:14px}
 .tv3-lamp b{margin-left:auto;text-align:right}
@@ -1081,10 +1086,18 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 .tv3-meter>div span{position:absolute;top:-4px;border-left:1px solid var(--mute);height:13px}
 .tv3-meter small{position:absolute;top:15px;white-space:nowrap;transform:translateX(-50%);font-size:12px;color:var(--mute)}
 .tv3-meter i{position:absolute;top:50%;width:12px;height:12px;background:var(--acc);border:2px solid var(--panel);transform:translate(-50%,-50%) rotate(45deg)}
-.tv3-lamp .sub{width:6em;line-height:1.35}
+.tv3-lamp .sub{flex:none;width:7.3em;line-height:1.35;font-size:13px}
 .tv3-lamp small{display:block;color:var(--mute);font-size:12px;font-weight:400}
 .tv3-lamp b{line-height:1.4;overflow-wrap:anywhere}
-@media(max-width:390px){.tv3-lamp b{font-size:13px}.tv3-lamp .sub{font-size:12px}.tv3-lamp svg{width:54px}}
+#tv3_lamps.compact :is(svg,small,.tv3-history){display:none}
+@media(max-width:450px){
+ .tv3-status{gap:6px 8px}
+ .tv3-gear{font-size:clamp(22px,6.35vw,26px)}
+ .tv3-status .tv3-pos{font-size:clamp(13px,3.55vw,14px);padding-inline:5px}
+ .tv3-why{font-size:14px}
+ .tv3-lamp svg{width:54px}
+}
+@media(max-width:370px){.tv3-status{gap:5px}.tv3-status .tv3-pos{padding-inline:3px}.tv3-lamp b{font-size:13px}.tv3-lamp .sub{font-size:12px}}
 #tv3_det_btn{width:100%;min-height:32px;justify-content:center;margin-top:10px}
 #tv3_ro{line-height:1.7}
 @media(max-width:850px){
@@ -1269,6 +1282,74 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 .tl-leg i{display:inline-block;width:10px;height:10px;background:var(--lc);margin-right:5px;vertical-align:-1px}
 .hb-f{display:flex;flex-direction:column;gap:10px}.hb-f .seg{flex-wrap:wrap;align-self:flex-start;max-width:100%}
 .hb-more{margin:10px 0 4px}
+.pc-grid{display:grid;grid-template-columns:clamp(212px,19%,270px) minmax(0,1fr);gap:22px;border-top:1px solid var(--line)}
+.pc-side{padding:10px 16px 0 0;border-right:1px solid var(--line2)}
+.pc-side b{display:block;font-size:15px;padding:8px 0}
+.pc-side .sub{font-size:12px}
+.pc-facet{margin-bottom:10px}
+@media(min-width:981px){
+ .pc-side{display:flex;flex-direction:column}
+ .pc-side .pc-facet:last-child{order:-1}
+ .pc-side .pc-facet:last-child select{display:block;width:100%;height:38px}
+ .pc-side .pc-facet:last-child button{display:none}
+}
+.pc-facet select{display:none}
+.pc-facet button{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;cursor:pointer;min-height:32px;border:0;padding:4px 8px;color:var(--ink2);font-size:13px;text-align:left;font-weight:530;background:linear-gradient(to right,var(--line2) var(--n),transparent var(--n)) no-repeat bottom left/100% 2px}
+.pc-facet button:hover,.pc-facet button[aria-pressed=true]{background-color:var(--panel2);color:var(--acc);box-shadow:inset 2px 0 var(--acc)}
+.pc-facet button:disabled{color:var(--mute);cursor:default}
+.pc-head,.pc-actions,.pc-evidence{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap}
+.pc-head{padding:10px 0;border-bottom:1px solid var(--line2);justify-content:space-between}
+.pc-actions{margin-left:auto}.pc-actions .link,.hb-f .part .link{font-size:13px;padding:6px 0}
+.pc-actions .seg button{min-height:30px}
+#pcount{font-size:14px;color:var(--ink2);overflow-wrap:anywhere}
+#pcount b{font-size:17px;color:var(--ink)}
+#pcount .link{margin-left:10px}
+#plist .part{display:block;padding:14px 6px}
+#plist .part.neg{background:color-mix(in srgb,var(--bad) 4%,transparent)}
+#plist .part .b{font-size:14px;color:var(--ink2);gap:6px}
+#plist .part .t{font-size:16px;font-weight:660;line-height:1.55}
+#plist .part code{font:600 .95em var(--mono);color:var(--ink)}
+#plist .part strong{color:var(--ink);font-weight:750}
+#plist .part .m{font:inherit;font-variant-numeric:tabular-nums}
+#plist .part .pid{color:var(--ink2);padding:0}
+#plist .pc-meta{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;color:var(--mute);font-size:13px}
+.pc-meta b,.hb-f .seg .num{color:var(--sc)}
+.hb-f .lab-filter #pq{max-width:none}
+.hb-f .lab-filter .seg button{padding-inline:9px}
+.pc-evidence{font-size:13px;color:var(--mute)}
+.pc-evidence details{display:contents}
+.pc-evidence details::details-content{order:1;width:100%;min-width:0}
+.pc-meta .num{font-size:12px;color:var(--mute)}
+.pc-evidence summary{padding:6px 0;color:var(--ink3);gap:5px}
+.pc-evidence summary:hover{color:var(--acc)}
+.pc-evidence .pc-ref{order:1;width:100%;font-size:14px;color:var(--ink2);padding:10px;background:var(--panel2)}
+.pc-ref span{display:block}
+.hb-f #pmdist{border:0}
+.pc-origin{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;max-width:100%}
+.pc-origin label{min-width:0;flex:1 1 200px;font-size:13px}
+.pc-origin select{display:block;width:100%;height:38px}
+#pc-copy{background:var(--panel);color:var(--ink);border:1px solid var(--line);width:min(90vw,560px)}
+#pc-copy textarea{width:100%;height:180px;margin:12px 0}
+@media(max-width:980px){
+ .pc-grid{display:block}.pc-side{display:flex;gap:8px;padding:8px 0 0;border:0}
+ .pc-side .sub,.pc-facet b,.pc-facet button{display:none}
+ .pc-facet{flex:1;min-width:0;margin:0}
+ .pc-facet select{display:block;width:100%;height:42px}
+ .pc-head{gap:4px}.pc-actions{margin:0;gap:4px 12px}
+ .pc-actions .link,.pc-actions .seg button,#plist .pc-evidence .link,.pc-evidence summary{min-height:40px;padding:8px 0}
+ .pc-actions .seg button{padding-inline:7px}
+ #plist .part{padding:10px 0}
+ .hb-f .lab-filter .num{display:block}
+ .hb-f .lab-filter .seg{flex:1 1 100%}
+ .hub .hb-f .lab-filter .seg button{flex:1;min-height:44px}
+ .hub .hb-f,.hub .hb-f .lab-filter{gap:8px}
+ #pmdist summary{padding-block:6px}
+}
+@media(max-width:460px){
+ .pc-actions{width:100%;justify-content:space-between;gap:3px}
+ .pc-actions .link,.pc-actions .seg button{font-size:12px}
+ .pc-evidence{gap:4px 12px}
+}
 .tl{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
 .tl-c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:0 3px;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink3);transition:opacity .15s}
 .tl-c:disabled{cursor:default}
@@ -1692,6 +1773,14 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
  #v-monitor .mh-chips button{min-height:40px;font-size:13px}
  #board .sname b{font-size:14px}#board .b-td,#board .b-cm{font-size:14px}
 }
+/* 說明、可操作項目、主要讀值。正黑體與 Consolas 需超過 500 才會切換粗體。 */
+p,.md li,.page-deck,.zh p{font-weight:530}
+button,select,summary,.link,.tabs button,.ptabs button,.seg button,.stg-nav a{font-weight:600}
+.brand,.page-title,.zh h2,.h2,.panel>h3,.ph h3,.hub :is(h2,h3,h4,strong),
+.tabs button[aria-pressed=true],.ptabs button[aria-selected=true],.seg button[aria-pressed=true],
+th,.tbl th,.board th,.ribbon .l>span:first-child,.mk .v,.mh-big,.mh-side b,.mh-chips b,
+.tr-kpi .v,.fv-nums .v,.desk-gap b,.desk-changes b{font-weight:700}
+.mk .v small,td.r,.board .r,.num.up,.num.dn,.sname b{font-weight:600}
 </style>
 <script>window.CTS_PUBLIC=1</script></head>
 <body>
@@ -2956,9 +3045,37 @@ const LT=[['org','Agent 組織'],['runs','研究飛輪'],['parts','零件庫'],[
 let curL=(()=>{try{return localStorage.getItem('ltab')}catch(e){return null}})()||'org',LIVE=null,ORGSEL=null,LOOPSEL=null,INBOX=[];
 if(!LT.some(x=>x[0]===curL))curL='org';
 let curP='user';
-const SPL={new:['t-info','🆕 新發現'],testing:['t-disp','🔬 驗證中'],confirmed:['t-ok','✅ 確認'],refuted:['t-risk','❌ 新樣本不成立']};
+// 零件庫與 CLI 共用查詢規則，僅開啟本頁時載入。
 const STG=[['done','研究完成版本','t-ok'],['wip','研究中','t-disp']];
-const PF={q:'',status:'all',neg:false,dim:'type',g:null};
+const pDefaults={q:'',probe:'',key:'',status:'all',neg:false,topic:'',use:'',type:'',line:''},PF={...pDefaults};
+let PX,pxSource,pxTask,pxTree=false,pxResults=[],pmDim='type',pmLimit=40;
+function loadPartsIndex(){
+ if(PUB||window.PartsIndex)return;
+ if(!pxTask)pxTask=new Promise(resolve=>{
+  const tag=document.createElement('script');tag.src='parts_index.js';
+  tag.onload=tag.onerror=()=>{pxTask=null;resolve()};document.head.append(tag)});
+ return pxTask}
+function setupParts(parts){
+ if(pxSource===parts&&PX.auto===!!window.PartsIndex)return;
+ const rows=window.PartsIndex?null:parts.map(p=>({p,key:p.probe+'/'+p.id,topics:[],uses:[]}));
+ PX=window.PartsIndex?PartsIndex.build(parts):{rows,topics:[],uses:[],find:({q,key,probe,type,line})=>rows.filter(({p,key:k})=>
+  (!key||key===k)&&(!probe||probe===p.probe)&&(!type||type===p.type)&&(!line||line===p.tree[0])&&(!q||partSearch(p).includes(q.trim().toLowerCase())||k===q))};
+ PX.auto=!!window.PartsIndex;
+ if(!PX.auto)PF.topic=PF.use='';
+ PX.byKey=new Map(PX.rows.map(r=>[r.key,r]));pxSource=parts}
+function pReset(values={}){Object.assign(PF,pDefaults,values);pxTree=false}
+function pRecord(row){return PX.auto?PartsIndex.record(row):{...row.p,key:row.key,path:'research_lab/probes/'+row.p.probe+'/DISCOVERIES.md'}}
+async function copyParts(btn,row){
+ const msg=row?JSON.stringify(pRecord(row),null,2):'將下方 JSON 由 stdin 傳給 node dashboard/parts_index.js --filters-json -\n'+JSON.stringify(PF);
+ try{await navigator.clipboard.writeText(msg);
+  if(!btn.isConnected)return;
+  if(btn.textContent==='已複製')return;const old=btn.textContent;btn.textContent='已複製';setTimeout(()=>btn.textContent=old,1600)}
+ catch{if(!btn.isConnected)return;
+  const d=$('#pc-copy'),t=d.querySelector('textarea');t.value=msg;d.showModal();t.select()}}
+function exportParts(){
+ const a=document.createElement('a');a.download='parts.jsonl';
+ a.href=URL.createObjectURL(new Blob(pxResults.map(r=>JSON.stringify(pRecord(r))+'\n'),{type:'application/x-ndjson'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 let HUB=null,curV='monitor';
 // 刪除線只認 ~~字~~:單個 ~ 是「2~3 天」的範圍符號
 // 第一次需要 Markdown 才載入。CDN 慢或離線可讀原文；到達時只替換原文，不重建分頁或洗掉表單。
@@ -3250,30 +3367,46 @@ function labSections(){
    if(m){el.dataset.split='1';el.innerHTML=`<small>${esc(m[1])}</small> ${esc(m[2])}<span>${esc(m[3])}</span>`}})}
 const escQ=s=>esc(s).replace(/"/g,'&quot;'),mdi=s=>markdown(s||'',true);
 const PST=['confirmed','testing','new','refuted'],PSN={confirmed:'確認',testing:'驗證中',new:'新發現',refuted:'不成立'};
-const PMD={type:p=>p.type||'(未標類型)',line:p=>p.tree[0]},PMO='\u0001other';let PMG=[],PMTOP=new Set(),PLEAF=[];
-function pmGroups(H){const f=PMD[PF.dim],m=new Map();
- H.parts.forEach(p=>{const k=f(p);let a=m.get(k);if(!a)m.set(k,a={k,label:k,n:0,confirmed:0,testing:0,new:0,refuted:0});a.n++;a[p.status]++});
- const all=[...m.values()].sort((a,b)=>b.n-a.n),top=all.slice(0,20),rest=all.slice(20);PMTOP=new Set(top.map(a=>a.k));
- if(rest.length){const o={k:PMO,label:`其他 ${rest.length} 種`,n:0,confirmed:0,testing:0,new:0,refuted:0};rest.forEach(r=>['n',...PST].forEach(s=>o[s]+=r[s]));top.push(o);top.sort((a,b)=>b.n-a.n)}
- return PMG=top}
-const pmIn=p=>{if(PF.g==null)return true;const k=PMD[PF.dim](p);return PF.g===PMO?!PMTOP.has(k):k===PF.g};
-function drawPartsMap(){const box=$('#pmbox');if(!box||!HUB||!HUB.parts)return;
- const gs=pmGroups(HUB),scale=Math.ceil((gs[0]?.n||1)/100)*100;
- box.innerHTML=`<div class="pm-grid labels"><span class="pm-name"><b>${PF.dim==='type'?'類型':'研究線'}</b><span class="pm-scale">0<span>${scale/2}</span>${scale}</span><strong>合計</strong></span>
+const PMD={type:p=>p.type,line:p=>p.tree[0]};let PLEAF=[];
+function pmGroups(H,dim){const m=new Map();
+ H.parts.forEach(p=>{const k=PMD[dim](p);let a=m.get(k);if(!a)m.set(k,a={k,label:k,n:0,confirmed:0,testing:0,new:0,refuted:0});a.n++;a[p.status]++});
+ return [...m.values()].sort((a,b)=>b.n-a.n)}
+function drawPartsMap(){
+ const box=$('#pmbox');if(!box||!$('#pmdist').open)return;
+ const gs=pmGroups(HUB,pmDim),scale=Math.ceil((gs[0]?.n||1)/100)*100;
+ for(const dim in PMD){
+  const sel=$('#pm-'+dim);
+  if(!sel.options.length)sel.innerHTML=`<option value="">全部</option>`+pmGroups(HUB,dim).map(g=>`<option value="${escQ(g.k)}">${esc(g.k)} · ${g.n}</option>`).join('');
+  sel.value=PF[dim]}
+ box.innerHTML=`<div class="pm-grid labels"><span class="pm-name"><b>${pmDim==='type'?'類型':'研究線'}</b><span class="pm-scale">0<span>${scale/2}</span>${scale}</span><strong>合計</strong></span>
   ${PST.map(s=>`<span class="st-${s}">${PSN[s]}<b>${gs.reduce((a,g)=>a+g[s],0)}</b></span>`).join('')}</div>`+
- gs.map((g,i)=>`<div class="pm-grid">
-  <button type="button" class="pm-name" data-pmg="${i}" aria-pressed="${PF.g===g.k&&PF.status==='all'}">${esc(g.label)}
+ gs.slice(0,pmLimit).map((g,i)=>`<div class="pm-grid">
+  <button type="button" class="pm-name" data-pmg="${escQ(g.k)}" aria-pressed="${PF[pmDim]===g.k&&PF.status==='all'}">${esc(g.label)}
    <span class="pm-stack" aria-hidden="true">${PST.map(s=>`<i class="st-${s}" style="width:${100*g[s]/scale}%"></i>`).join('')}</span><strong>${g.n}</strong></button>
-  ${PST.map(s=>`<button type="button" class="st-${s}" data-pmg="${i}" data-pms="${s}" aria-pressed="${PF.g===g.k&&PF.status===s}" aria-label="${escQ(g.label)}・${PSN[s]} ${g[s]} 條"${g[s]?'':' disabled'}>${g[s]}</button>`).join('')}</div>`).join('')}
-const partRow=p=>`<div data-ref-part="${escQ(p.probe+'/'+p.id)}" class="part ${p.negative?'neg':''}"><div class="pid">${esc(p.id)}</div><div class="b">
-  <div class="u-flex u-g6 u-fww u-aic"><span class="pill ${SPL[p.status][0]}" style="font-size:11px;padding:1px 7px">${esc(p.status_raw)}</span><span class="ptype">${esc(p.type)}</span>${NEWB(p)}</div>
-  <span class="t">${esc(p.text)}</span><div class="part-fields">
-  ${p.mag?`<small>量值</small><span class="m">${esc(p.mag)}</span>`:''}
-  ${p.gap?`<small>限制</small><span>${esc(p.gap)}</span>`:''}</div>
-  <span class="num u-f11 u-c-mute2">${esc(p.round)}・${p.probe?`<button type="button" class="link lab-lookup" data-paper="${escQ(p.probe)}">查報告 ↗ ${esc(p.probe)}</button>`:''}・${esc(p.src)}</span></div></div>`;
-// 只畫看得到的:葉節點打開才畫,一次 200 條
-function pLeafFill(d){const v=PLEAF[+d.dataset.leaf]||[],box=d.lastElementChild,from=+(d.dataset.n||0),to=Math.min(v.length,from+200);
- const more=box.querySelector('.hb-more');if(more)more.remove();box.insertAdjacentHTML('beforeend',v.slice(from,to).map(partRow).join('')+(to<v.length?`<button type="button" class="btn sm hb-more">再顯示 200 條(還有 ${v.length-to} 條)</button>`:''));d.dataset.n=to}
+  ${PST.map(s=>`<button type="button" class="st-${s}" data-pmg="${escQ(g.k)}" data-pms="${s}" aria-pressed="${PF[pmDim]===g.k&&PF.status===s}" aria-label="${escQ(g.label)}・${PSN[s]} ${g[s]} 條"${g[s]?'':' disabled'}>${g[s]}</button>`).join('')}</div>`).join('')+(gs.length>pmLimit?'<button type="button" class="btn sm" id="pm-more">顯示更多分類</button>':'')}
+const pInline=s=>esc(s).replace(/`([^`\n]+)`|\*\*([^*\n]+)\*\*/g,(_,code,b)=>code?`<code>${code}</code>`:`<strong>${b}</strong>`);
+function partRow(row){
+ const {p,key,topics,uses}=row;
+ return `<article data-ref-part="${escQ(key)}" class="part ${p.negative?'neg':''}"><div class="b">
+  <div class="pc-meta"><span class="pid">${esc(p.id)}</span><b class="st-${p.status}">${PSN[p.status]}</b>${p.negative?'<span>負面</span>':''}<span>${esc(p.type)}</span>${NEWB(p)}<span class="num">${esc((p.probe.match(/^\d{4}-\d\d-\d\d/)||[])[0]||p.probe)}</span>
+   <span>${esc(p.status_raw)}</span></div>
+  <span class="t">${pInline(p.text)}</span><div class="part-fields">
+  ${p.mag?`<small>量值</small><span class="m">${pInline(p.mag)}</span>`:''}
+  ${p.gap?`<small>限制</small><span>${pInline(p.gap)}</span>`:''}</div>
+  <div class="pc-evidence"><details><summary>出處與分類</summary>
+   <div class="pc-ref"><span class="num">${esc(key)}</span>
+    ${PX.auto?`<span>自動主題　${esc(topics.join('、'))}</span><span>自動用途　${esc(uses.join('、'))}</span>`:''}
+    <span>原分類　${esc(p.tree.join(' › '))}</span>
+    <span>段落　${esc(p.round||'—')}</span><span>來源　${esc(p.src||'—')}</span>
+    <span class="num">${esc(pRecord(row).path)}</span></div></details>
+   ${p.probe?`<button type="button" class="link lab-lookup" data-paper="${escQ(p.probe)}" title="${escQ(p.probe)}">查報告 ↗</button>`:''}
+   <button type="button" class="link" data-pcopy="${escQ(key)}">複製給 agent</button>
+  </div></div></article>`}
+// 只畫看得到的，樹狀葉節點展開後才畫
+function pLeafFill(d){
+ const v=d.id==='plist'?pxResults:PLEAF[+d.dataset.leaf],box=d.id==='plist'?d:d.lastElementChild,from=+(d.dataset.n||0),to=Math.min(v.length,from+30);
+ box.querySelector('.hb-more')?.remove();
+ box.insertAdjacentHTML('beforeend',v.slice(from,to).map(partRow).join('')+(to<v.length?`<button type="button" class="btn sm hb-more">再顯示 ${Math.min(30,v.length-to)} 條（還有 ${v.length-to} 條）</button>`:''));d.dataset.n=to}
 // 研究報告時間軸:一週一欄(週一起算),高度 = 那週開的研究數,顏色 = 研究線
 const RF={wk:null,line:null,q:''},RLC={'期貨與盤勢':'--c-txn','制度與事件':'--c-l1','當沖':'--c-rg','選股與因子':'--c-l4','教材與整理':'--c-dp','其他':'--c-bm'};
 const wkOf=d=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)};
@@ -3338,16 +3471,24 @@ function drawPlan(){const box=$('#pllist'),P=HUB&&HUB.plan;if(!box||!P)return;co
  const bar=$('#plbar');if(bar){bar.classList.toggle('has-sel',PL.st!=='all');bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.plst===PL.st))}
  document.querySelectorAll('#plmo button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.plmo===PL.mo));const pp=$('#plprio');if(pp)pp.setAttribute('aria-pressed',PL.prio)}
 $('#v-hub').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||curV!=='lab')return;
+ if(d.id==='pmdist')return drawPartsMap();
  if(d.dataset.leaf!=null&&!d.dataset.n)return pLeafFill(d);
  if(d.id==='plarcd'&&!d.dataset.done){d.dataset.done=1;$('#plarc').innerHTML=HUB.plan.archive.map((b,i)=>b.k!=='sec'?`<div class="md">${mdh(b.raw)}</div>`:`<details class="pl-i" data-pla="${i}"><summary><span class="num">${b.date?b.date.slice(5):'—'}</span><span class="pl-tt"><b>${esc(b.title)}</b></span></summary><div class="pl-b"></div></details>`).join('');return}
  if(d.dataset.pl!=null||d.dataset.pla!=null){const box=d.querySelector(':scope>.pl-b');if(!box||box.dataset.done)return;const b=d.dataset.pl!=null?HUB.plan.basket[+d.dataset.pl]:HUB.plan.archive[+d.dataset.pla];box.innerHTML=`<div class="md">${mdh(b.raw)}</div>`;box.dataset.done=1}},true);
 $('#v-hub').addEventListener('click',e=>{if(curV!=='lab')return;const t=e.target;let x;
  if((x=t.closest('[data-run-ref]')))return openRunItem(x);
  if((x=t.closest('[data-paper]'))){
-  Object.assign(RF,{q:x.dataset.paper,probe:x.dataset.paper,wk:null,line:null});
-  setL('reports');window.scrollTo(0,0);return}
+  const probe=x.dataset.paper;
+  loadHub('reports').then(H=>{
+   if(!x.isConnected||curV!=='lab'||curL!=='parts')return;
+   if(H.error){x.textContent='讀取失敗，重試';return}
+   if(!H.reports.some(r=>r.probe===probe)){
+    x.closest('.pc-evidence').querySelector('details').open=true;
+    x.replaceWith('尚無同名報告，請查下方 DISCOVERIES.md');return}
+   Object.assign(RF,{q:probe,probe,wk:null,line:null});
+   setL('reports');window.scrollTo(0,0)});return}
  if((x=t.closest('[data-findparts]'))){
-  Object.assign(PF,{q:x.dataset.findparts,probe:x.dataset.findparts,g:null,neg:false,status:'all'});
+  pReset({probe:x.dataset.findparts});
   setL('parts');window.scrollTo(0,0);return}
  if(t.id==='rp-mode'){
   const compact=$('.rp-l').classList.toggle('compact');
@@ -3356,13 +3497,20 @@ $('#v-hub').addEventListener('click',e=>{if(curV!=='lab')return;const t=e.target
   const d=document.querySelectorAll('.rn-l>.rn-r')[+x.dataset.runto];
   if(d&&!d.hidden){d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:'start'})}return}
  if(curL==='parts'){
-  if((x=t.closest('button[data-pmg]'))){const g=PMG[+x.dataset.pmg],s=x.dataset.pms||'all';if(!g)return;const same=PF.g===g.k&&PF.status===s;PF.g=same?null:g.k;PF.status=same?'all':s}
-  else if((x=t.closest('button[data-pmdim]'))){PF.dim=x.dataset.pmdim;PF.g=null;document.querySelectorAll('#pmdim button').forEach(b=>b.setAttribute('aria-pressed',b===x))}
-  else if(t.id==='pmclr'){PF.g=null}
-  else if(t.id==='pclear'){PF.g=null;PF.neg=false;PF.probe=null;PF.q='';PF.status='all';$('#pq').value='';$('#pneg').setAttribute('aria-pressed','false')}
-  else if((x=t.closest('.hb-more'))){return pLeafFill(x.closest('details'))}
+  if((x=t.closest('[data-pcopy]')))return copyParts(x,PX.byKey.get(x.dataset.pcopy));
+  if(t.id==='pexport')return exportParts();
+  if((x=t.closest('[data-pmg]'))){const k=x.dataset.pmg,s=x.dataset.pms||'all',same=PF[pmDim]===k&&PF.status===s;
+   pReset(same?{}:{[pmDim]:k,status:s});$('#pq').value='';$('#pmdist').open=false}
+  else if((x=t.closest('[data-pmdim]'))){pmDim=x.dataset.pmdim;pmLimit=40;document.querySelectorAll('#pmdim button').forEach(b=>b.setAttribute('aria-pressed',b===x));return drawPartsMap()}
+  else if(t.id==='pm-more'){pmLimit+=60;return drawPartsMap()}
+  else if((x=t.closest('[data-pfacet]')))PF[x.dataset.pfacet]=PF[x.dataset.pfacet]===x.dataset.v?'':x.dataset.v;
+  else if((x=t.closest('[data-grp=status]')))PF.status=x.dataset.v;
+  else if(t.id==='pclear'){pReset();$('#pq').value=''}
+  else if((x=t.closest('[data-pview]')))pxTree=x.dataset.pview==='tree';
+  else if((x=t.closest('.hb-more')))return pLeafFill(x.closest('[data-leaf],#plist'));
+  else if((x=t.closest('#pneg')))PF.neg=!PF.neg;
   else return;
-  document.querySelectorAll('#v-hub button[data-grp="status"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===PF.status));if(!PF.g)drawPartsMap();drawParts();return}
+  drawParts();return}
  if(t.id==='run-reset'){$('#run-q').value=$('#run-st').value='';filterRuns();return}
  if(t.id==='factor-reset'){$('#factor-q').value=$('#factor-st').value='';filterSamples();return}
  if(curL==='reports'){
@@ -3378,37 +3526,73 @@ $('#v-hub').addEventListener('input',e=>{
  else if(id==='run-q'||id==='run-st')filterRuns();
  else if(id==='factor-q'||id==='factor-st')filterSamples()});
 function hParts(H){
- const chip=(g,v,l)=>`<button type="button" data-grp="${g}" data-v="${esc(v)}" aria-pressed="${PF[g]===v}">${esc(l)}</button>`;
+ setupParts(H.parts);
+ const facet=(dim,title,list)=>`<div class="pc-facet"><b>${title}</b><select data-psel="${dim}" aria-label="${title}"><option value="">全部${title}</option>${list.map(k=>`<option value="${escQ(k)}">${esc(k)}</option>`).join('')}</select>${list.map(k=>`<button type="button" data-pfacet="${dim}" data-v="${escQ(k)}">${esc(k)}<span class="num"></span></button>`).join('')}</div>`;
  return `<section class="card pad hb-f">
-  <div class="lab-hero"><h2>零件的驗證進度</h2><span class="sub">共 ${H.parts.length} 條 · 打平、只差成本與負面發現都可供反向操作、過濾或風險警示。</span></div>
+  <div class="lab-hero"><h2>研究零件庫</h2><span class="sub">${PX.auto?'自動分類可重疊。':'分類索引暫時無法載入，仍可搜尋原始欄位。'}負面發現也能通過驗證。</span></div>
   <div class="lab-filter">
-   <input type="search" id="pq" placeholder="搜尋現象、數字、編號、來源…" value="${escQ(PF.q)}" aria-label="搜尋零件">
-   <div class="seg">${chip('status','all','全部狀態')}${Object.entries(SPL).map(([k,v])=>chip('status',k,v[1])).join('')}
-    <button type="button" id="pneg" aria-pressed="${PF.neg}">只看負面發現</button></div>
-   <span class="sub" id="pcount" role="status"></span>
+   <input type="search" id="pq" placeholder="搜尋現象、數字或編號，如「融資 斷頭」" value="${escQ(PF.q)}" aria-label="搜尋零件">
+   <div class="seg">${['all',...PST].map(s=>`<button type="button" class="st-${s}" data-grp="status" data-v="${s}">${s==='all'?'全部':PSN[s]} <span class="num"></span></button>`).join('')}
+    <button type="button" id="pneg">只看負面 <span class="num"></span></button></div>
   </div>
-  <details class="hb-top" id="pmdist" open><summary><b>全庫分布</b><span class="sub">點名稱看整類，點數字看該狀態</span></summary>
-   <div class="seg" id="pmdim"><button type="button" data-pmdim="type" aria-pressed="${PF.dim==='type'}">依類型</button><button type="button" data-pmdim="line" aria-pressed="${PF.dim==='line'}">依研究線</button></div>
-  <div class="pm-box" id="pmbox" role="group" aria-label="全庫分布，依類型或研究線與狀態篩選"></div></details>
-  <div id="plist"></div></section>`}
+  <details class="hb-top" id="pmdist"><summary><b>原分類與全庫分布</b><span class="sub">${new Set(H.parts.map(p=>p.type)).size} 種類型 · ${new Set(H.parts.map(p=>p.tree[0])).size} 條研究線</span></summary>
+   <div class="pc-origin"><label>原始類型<select data-psel="type" id="pm-type"></select></label><label>研究線<select data-psel="line" id="pm-line"></select></label></div>
+   <p class="sub">打平、只差成本與負面發現都可供反向操作、過濾或風險警示。點圖中的名稱或數字會改查全庫對應項目。</p>
+   <div class="seg" id="pmdim"><button type="button" data-pmdim="type" aria-pressed="${pmDim==='type'}">依類型</button><button type="button" data-pmdim="line" aria-pressed="${pmDim==='line'}">依研究線</button></div>
+   <div class="pm-box" id="pmbox" role="group" aria-label="全庫分布"></div></details>
+  <div class="pc-grid">
+   ${PX.auto?`<aside class="pc-side">${facet('topic','研究主題',PX.topics)}${facet('use','用途',PX.uses)}</aside>`:''}
+   <div ${PX.auto?'':'style="grid-column:1/-1"'}>
+    <div class="pc-head"><div id="pcount" role="status"></div>
+     <div class="pc-actions">
+      <div class="seg"><button type="button" data-pview="list">清單</button><button type="button" data-pview="tree">原樹狀</button></div>
+      ${PX.auto?'<button type="button" class="link" data-pcopy="">複製查詢</button>':''}
+      <button type="button" class="link" id="pexport" title="匯出所有符合條件的零件">匯出 JSONL</button>
+     </div></div>
+    <div id="plist"></div></div>
+  </div>
+  <dialog id="pc-copy"><form method="dialog">請手動複製選取的內容<textarea readonly aria-label="研究交接文字"></textarea><button class="btn">關閉</button></form></dialog>
+ </section>`}
 const partIndex=new WeakMap();
 function partSearch(p){
  if(!partIndex.has(p))partIndex.set(p,[p.id,p.text,p.mag,p.gap,p.src,p.type,...p.tree,p.probe,p.round].join(' ').toLowerCase());
  return partIndex.get(p)}
-function drawParts(){const H=HUB,q=PF.q.trim().toLowerCase();
- const dist=$('#pmdist');
- if(dist)dist.open=!(q||PF.status!=='all'||PF.neg||PF.g!=null);
- if(PF.g!=null)drawPartsMap();
- const xs=H.parts.filter(p=>(PF.status==='all'||p.status===PF.status)&&(!PF.neg||p.negative)&&pmIn(p)
-  &&(!q||(PF.probe?p.probe===PF.probe:partSearch(p).includes(q))));
- const gl=PF.g!=null&&(PMG.find(g=>g.k===PF.g)||{}).label;
- $('#pcount').innerHTML=`顯示 ${xs.length} / ${H.parts.length} 條`+(gl?` <button type="button" class="link" id="pmclr">${esc(gl)} ✕ 取消分類</button>`:'')+(q||PF.neg||PF.status!=='all'?' <button type="button" class="link" id="pclear">清除篩選</button>':'');
- const filtered=q||PF.status!=='all'||PF.neg||PF.g!=null,openAll=filtered&&xs.length<=300;PLEAF=[];
- const level=(ps,d)=>{const g=new Map();ps.forEach(p=>{const k=p.tree[d];g.has(k)||g.set(k,[]);g.get(k).push(p)});
-  return [...g].map(([k,v])=>{const sum=`<summary><b>${esc(k)}</b><span class="num sub">${v.length} 條</span></summary>`;
-   if(d<2)return `<details class="ptree l${d}"${openAll||(filtered&&d===0)?' open':''}>${sum}<div>${level(v,d+1)}</div></details>`;
-   const i=PLEAF.push(v)-1;return `<details class="ptree l2" data-leaf="${i}"${openAll?` open data-n="${v.length}"`:''}>${sum}<div>${openAll?v.map(partRow).join(''):''}</div></details>`}).join('')};
- $('#plist').innerHTML=xs.length?level(xs,0):'<p class="sub">沒有符合條件的零件。</p>'}
+function drawParts(){
+ const {q,probe,key,type,line,topic,use,status,neg}=PF;
+ const rows=PX.find({q,probe,key,type,line}),counts={topic:new Map(),use:new Map(),status:new Map()};
+ const add=(dim,k)=>counts[dim].set(k,(counts[dim].get(k)||0)+1);
+ let negatives=0;
+ // 各面向的數字固定其他條件，計算若改選該項會得到幾條。
+ pxResults=rows.filter(r=>{
+  const a=!topic||r.topics.includes(topic),b=!use||r.uses.includes(use),s=status==='all'||status===r.p.status,n=!neg||r.p.negative;
+  if(a&&b&&s&&r.p.negative)negatives++;
+  if(a&&b&&n){add('status','all');add('status',r.p.status)}
+  if(b&&s&&n)r.topics.forEach(k=>add('topic',k));
+  if(a&&s&&n)r.uses.forEach(k=>add('use',k));
+  return a&&b&&s&&n});
+ document.querySelectorAll('.pc-facet button,.hb-f [data-grp],#pneg').forEach(btn=>{
+  const dim=btn.dataset.pfacet||btn.dataset.grp||'neg',v=btn.dataset.v,count=dim==='neg'?negatives:counts[dim].get(v)||0;
+  const on=dim==='neg'?neg:PF[dim]===v;
+  btn.setAttribute('aria-pressed',on);btn.querySelector('.num').textContent=count;
+  btn.style.setProperty('--n',100*count/Math.max(1,rows.length)+'%')});
+ document.querySelectorAll('.pc-facet select').forEach(el=>{
+  const dim=el.dataset.psel;el.value=PF[dim];
+  for(const o of el.options)if(o.value)o.textContent=o.value+' · '+(counts[dim].get(o.value)||0)});
+ document.querySelectorAll('[data-pview]').forEach(el=>el.setAttribute('aria-pressed',(el.dataset.pview==='tree')===pxTree));
+ if($('#pmdist').open)drawPartsMap();
+ const n=pxResults.length,active=['topic','use','type','line','probe','key'].filter(k=>PF[k]);
+ $('#pexport').disabled=!n;
+ $('#pcount').innerHTML=`<b class="num">${n}</b> / ${PX.rows.length} 條${PX.auto&&!pxTree?` · ${q.trim()?'相關度':'開題日新到舊'}`:''} `+
+  active.map(k=>`<button type="button" class="link" data-pfacet="${k}" data-v="${escQ(PF[k])}">${esc(PF[k])} ×</button>`).join('')+
+  (active.length||q||neg||status!=='all'?' <button type="button" class="link" id="pclear">全部清除</button>':'');
+ const list=$('#plist');list.innerHTML='';list.dataset.n=0;PLEAF=[];
+ if(!n){list.innerHTML='<p class="sub">沒有符合條件的零件，請調整關鍵字或清除篩選。</p>';return}
+ if(!pxTree)return pLeafFill(list);
+ const level=(rs,d)=>{const g=new Map();rs.forEach(r=>{const k=r.p.tree[d];g.has(k)?g.get(k).push(r):g.set(k,[r])});
+  return [...g].map(([k,v])=>{
+   const i=d===2?PLEAF.push(v)-1:null;
+   return `<details class="ptree l${d}"${i==null?'':` data-leaf="${i}"`}><summary><b>${esc(k)}</b><span class="num sub">${v.length} 條</span></summary><div>${i==null?level(v,d+1):''}</div></details>`}).join('')};
+ list.innerHTML=level(pxResults,0)}
 function hReports(H){
  const by={},index=new Map(H.reports.map((r,i)=>[r,i]));[...H.reports].sort((a,b)=>(b.mtime||'').localeCompare(a.mtime||'')).forEach(r=>(by[r.probe]=by[r.probe]||[]).push(r));
  const KS=['總報告','分線結果','過程紀錄'];
@@ -4693,7 +4877,7 @@ async function thV3(){
   })();
   const tapDot=!T?'var(--mute2)':T.state==='tight_trigger'?C.red:(T.state==='tight_warn'||T.state==='bot_lock')?C.warn:(T.state==='ease_trigger'||T.state==='ease_watch')?C.bull:'var(--mute2)';
   const tapTxt=!T?'var(--mute)':T.state==='tight_trigger'?C.redT:(T.state==='tight_warn'||T.state==='bot_lock')?C.warnT:(T.state==='ease_trigger'||T.state==='ease_watch')?C.bullT:'var(--ink2)';
-  const tapLamp=T?lamp('水龍頭',`${T.label} ${T.d63==null?'—':sg(T.d63,2)+'%'}`,tapDot,tapTxt,`${T.say}（僅供觀察，不改實單部位）`,'tp','DFII10 變化',`僅觀察 · ${T.obs?.slice(5)||'—'}`):'';
+  const tapLamp=T?lamp('水龍頭・僅觀察',`${T.label} ${T.d63==null?'—':sg(T.d63,2)+'%'}`,tapDot,tapTxt,`${T.say}（僅供觀察，不改實單部位）`,'tp','DFII10 變化',`美債 ${T.obs?.slice(5)||'—'}${T.stale?' 落後':''}`):'';
   const tapBox=T?`<div style="margin-top:8px;padding:8px 14px;border-radius:8px;background:var(--panel2);border-left:3px solid ${tapDot};display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
       <b style="font-size:13px;color:var(--ink)">全球水龍頭</b>
@@ -4806,30 +4990,32 @@ async function thV3(){
       <div class="sub">資料到 ${V.asof}・每晚 21:00 更新・資金 ${V.liq.month}${V.frag.mm_est?'・維持率暫估':''}</div>
     </div>
     <div class="tv3-head"><div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span style="font-size:28px;font-weight:600;line-height:1.2;color:${gt}">${V.gear}</span>
-        <span class="pill num" style="background:color-mix(in srgb,${actCol} 16%,transparent);color:${actTxt};font-weight:600;font-size:14px;padding:3px 11px">模型建議部位 ${tv3PosStr(finalPos)} · ${actSub}</span>
+      <div class="tv3-status">
+        <span class="tv3-gear" style="color:${gt}">${V.gear}</span>
+        <span class="pill tv3-pos" style="background:color-mix(in srgb,${actCol} 16%,transparent);color:${actTxt}">模型建議 ${tv3PosStr(finalPos)} · ${actSub}</span>
         <span class="sub num" style="font-size:12.5px">第 ${V.days} 天（${md(V.since)} 起）</span>${oBadge}${stalePill}
       </div>
-      <div style="font-size:14px;margin-top:6px;color:var(--ink2);line-height:1.5">${oneLine}</div>
-      ${V.frag.k<=2?fragMeter():''}
+      <div class="tv3-why">${V.gear_id===4&&B?.say
+        ?`融資維持率${V.frag.mm_est?'暫估':''} <strong>${V.frag.mm.toFixed(1)}%</strong>，距 130% 追繳線約 <strong>${V.frag.k.toFixed(2)} 根跌停</strong>。${esc(oneLine.replace(/^第一層逆風防守中，/,''))}`
+        :esc(oneLine)}</div>
       ${V.triggers.length?`<div class="tv3-rules"><h3>下一交易日換檔條件</h3>${V.triggers.map(t=>{
        const [when,...result]=t.split('→');return result.length?`<div><b>${esc(when)}</b><span>→</span><em>${esc(result.join('→'))}</em></div>`:`<div style="display:block">${esc(t)}</div>`;
       }).join('')}</div>`:''}
     </div>
     <div>
-      <div class="sub">近 ${Math.min(20,V.hist.d.length)} 個交易日走勢（至 ${V.hist.d.at(-1)}）· 各列刻度獨立</div>
-      <div id="tv3_lamps" style="cursor:pointer" title="點擊展開/收合完整儀表數據">
+      <div id="tv3_lamps" class="${TV3det?'':'compact'}" style="cursor:pointer" title="點擊展開/收合完整儀表數據">
+        <div class="sub tv3-history">近 ${Math.min(20,V.hist.d.length)} 個交易日走勢（至 ${V.hist.d.at(-1)}）· 各列刻度獨立</div>
         ${lamp('資金 L',`${V.liq.out?'逆風':'順風'} ${sg(V.liq.value,2)}`,V.liq.out?C.red:C.bull,V.liq.out?C.redT:C.bullT,'央行 M1B−M2 3M 變化（>=0 順風、<0 逆風）','q','M1B−M2',`資金月份 ${V.liq.month}`)}
         ${lamp('脆度 k',`${V.frag.k.toFixed(2)} 根 · ${V.frag.state}`,kDot,kCol,`全市場融資維持率 ${V.frag.mm.toFixed(1)}%（<=1.5 斷頭、<=1.0 見骨）`,'k','融資脆度',`維持率 ${V.frag.mm.toFixed(1)}%${V.frag.mm_est?' 暫估':''}`)}
         ${lamp('寬度 / 月線',`B ${V.breadth.value.toFixed(0)}% · ${V.trend.above20?'站月線':'月線下'}`,mDot,V.breadth.value<=25&&V.trend.above20?bCol:mCol,`站上季線比例 ${V.breadth.value.toFixed(1)}%，月線乖離 ${sg(V.trend.gap20*100,1)}%`,'b','站上季線比',`月線乖離 ${sg(V.trend.gap20*100,1)}%`)}
         ${l2Lamp}
         ${tapLamp}
       </div>
-      <button type="button" class="btn sm" id="tv3_det_btn" aria-controls="tv3_det_box" aria-expanded="${TV3det}">${TV3det?'收合細節 ▴':'檔位與詳細數據 ▾'}</button>
+      <button type="button" class="btn sm" id="tv3_det_btn" aria-controls="tv3_lamps tv3_det_box" aria-expanded="${TV3det}">${TV3det?'收合細節 ▴':'近 20 日走勢、檔位與詳細數據 ▾'}</button>
     </div>
     </div>
     <div id="tv3_det_box" style="display:${TV3det?'block':'none'};margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)">
+      ${V.frag.k<=2?fragMeter():''}
       <div style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1 1 280px;max-width:400px">${tiles.map(tileH).join('')}</div>
         <div style="display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;flex:1 1 260px;max-width:400px;font-size:13.5px;white-space:nowrap">
@@ -4881,7 +5067,7 @@ async function thV3(){
   </details>`;
   seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg);
   const detBtn=$('#tv3_det_btn'),detBox=$('#tv3_det_box'),lamps=$('#tv3_lamps');
-  const toggleDet=()=>{TV3det=!TV3det;detBtn.setAttribute('aria-expanded',String(TV3det));if(detBox)detBox.style.display=TV3det?'block':'none';if(detBtn)detBtn.textContent=TV3det?'收合細節 ▴':'檔位與詳細數據 ▾'};
+  const toggleDet=()=>{TV3det=!TV3det;lamps.classList.toggle('compact',!TV3det);detBtn.setAttribute('aria-expanded',String(TV3det));if(detBox)detBox.style.display=TV3det?'block':'none';if(detBtn)detBtn.textContent=TV3det?'收合細節 ▴':'近 20 日走勢、檔位與詳細數據 ▾'};
   if(detBtn)detBtn.onclick=toggleDet;
   if(lamps)lamps.onclick=toggleDet;
   const allBtn=$('#tv3_all_btn');
@@ -6160,7 +6346,7 @@ async function openRunItem(btn){
  if(matches.length!==1){btn.replaceWith(ref+' · 目前沒有唯一對應項目');return}
  const probe=matches[0].probe;
  if(report)Object.assign(RF,{q:probe,probe,wk:null,line:null});
- else Object.assign(PF,{q:probe,probe,g:null,neg:false,status:'all'});
+ else pReset({key:ref});
  await setL(dest);if(curV!=='lab'||curL!==dest)return;
  const el=[...document.querySelectorAll(report?'.rp-l details[data-key]':'#plist [data-ref-part]')].find(t=>(report?t.dataset.key:t.dataset.refPart)===ref);
  if(!el)return;
@@ -6227,7 +6413,7 @@ async function renderHub(){
  if(curV==='monitor')return;
  if(curV==='cycle')return renderThermo();if(curV==='trader')return renderTrader();if(curV==='ops')return renderOps();
  const id=++hubID,v=curV,k=v==='lab'?curL:v,org=k==='org'||k==='runs',box=$('#v-hub'),moved=()=>id!==hubID||v!==curV||(v==='lab'&&k!==curL);
- const [H]=await Promise.all([loadHub(k),org?loadLive():null,org||k==='decide'?loadInbox():null]);
+ const [H]=await Promise.all([loadHub(k),k==='parts'?loadPartsIndex():null,org?loadLive():null,org||k==='decide'?loadInbox():null]);
  if(moved())return;
  if(H.error){box.innerHTML='<section class="card pad"><h2 class="h2">讀不到 data/hub.json</h2><p class="sub">在 research-trunk 執行 python research_lab/hub/publish_hub.py 發佈研究資料。</p></section>';return}
  const views={strategies:hStrat,org:hOrg,runs:hRuns,parts:hParts,reports:hReports,factory:hFactory,data:hData,plan:hPlan,method:H=>`<section class="card pad"><div class="md">${mdh(H.method_md)}</div></section>`,decide:hDecide};
@@ -6239,7 +6425,7 @@ async function renderHub(){
  if(k==='plan'||k==='method')labSections();
  if(k==='runs')wireRunHistory();
  if(k==='plan')seg($('#ptabs'),[['user','我提出的'],['ai','研究所提出的']],curP,p=>{curP=p;renderHub()});
- if(k==='data')loadFetch();if(k==='parts'){drawPartsMap();drawParts()}if(k==='reports'||k==='org')wireReports();if(k==='reports')rpApply();if(k==='plan')drawPlan();if(k==='strategies'){fitNotes();svDraw(H);v11Mount()}}
+ if(k==='data')loadFetch();if(k==='parts')drawParts();if(k==='reports'||k==='org')wireReports();if(k==='reports')rpApply();if(k==='plan')drawPlan();if(k==='strategies'){fitNotes();svDraw(H);v11Mount()}}
 const oPick=id=>{ORGSEL=ORGSEL===id?null:id;document.querySelectorAll('#ochart .onode[data-role]').forEach(n=>n.classList.toggle('sel',n.dataset.role===ORGSEL));
  const box=$('#orgsel');if(box){box.innerHTML=ORGSEL?oSel(HUB.agency,ORGSEL):'';if(ORGSEL)box.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 $('#v-hub').addEventListener('toggle',e=>{const d=e.target,mo=d.classList&&d.classList.contains('oartm');if(!mo&&!(d.classList&&d.classList.contains('oart')))return;const p=mo?'__more':decodeURIComponent(d.dataset.art);d.open?AOPEN.add(p):AOPEN.delete(p);if(d.open)fillArts()},true);
@@ -6374,10 +6560,9 @@ $('#v-hub').addEventListener('click',async e=>{const lp=e.target.closest('[data-
  const n=e.target.closest('.onode[data-role]');if(n){oPick(n.dataset.role);return}
  if(e.target.closest('[data-osel]')){oPick(ORGSEL);return}
  const sm=e.target.closest('.sc-more');if(sm){const o=sm.parentElement.classList.toggle('open');sm.setAttribute('aria-expanded',o);sm.textContent=o?'收合':'展開全文';return}
- const c=e.target.closest('button[data-grp]');
- if(c){PF[c.dataset.grp]=c.dataset.v;document.querySelectorAll(`#v-hub button[data-grp="${c.dataset.grp}"]`).forEach(x=>x.setAttribute('aria-pressed',x===c));drawParts();return}
- if(e.target.id==='pneg'){PF.neg=!PF.neg;e.target.setAttribute('aria-pressed',PF.neg);drawParts()}});
-$('#v-hub').addEventListener('input',e=>{if(e.target.id==='pq'){PF.probe=null;PF.q=e.target.value;drawParts()}});
+});
+$('#v-hub').addEventListener('change',e=>{if(e.target.dataset.psel){PF[e.target.dataset.psel]=e.target.value;drawParts()}});
+$('#v-hub').addEventListener('input',e=>{if(e.target.id==='pq'){PF.q=e.target.value;drawParts()}});
 const firstView=setV((()=>{try{return localStorage.getItem('vtab')}catch(e){return null}})()||'monitor');
 if(!PUB&&curV!=='decide'){
  const badge=()=>Promise.all([loadHub('decide'),loadInbox()]).then(dBadge).catch(()=>{});

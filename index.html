@@ -2457,7 +2457,7 @@ function ivFailBox(){if(PUB||!FS)return '';const fs=ivFailedTasks();if(!fs.lengt
   ${fs.map(t=>{const h=ivHist(t.id)||{};return `<div class="iv-ferr"><b>${esc(t.label)}</b><span class="err" title="${esc(h.last_error||h.last_line||'')}">${fT(h.last_fail_at)}・${esc(h.last_error||h.last_line||'執行失敗')}</span><button type="button" class="btn sm" data-ftasks="${esc(t.id)}" ${FBUSY?'disabled':''}>重試</button></div>`}).join('')}</div>`}
 function fetchCard(){if(!FS)return '<p class="sub u-m0">讀取狀態…</p>';if(FS.error)return `<p class="sub u-m0">讀不到狀態:${esc(FS.error)}</p>`;
  const am=ivActiveMap(),qs=ivQueueSet(),tasks=FS.tasks||[];
- const grps=[['latest','更新到最新（依 Q1 → Q2 → Q3 → Q4 排隊；FinMind 嚴格單線不互搶）'],['backfill','歷史回補（全部最新跑完後自動接力，吃滿每小時剩餘額度）']];
+ const grps=[['latest','更新到最新（依 Q1 → Q2 → Q3 → Q4 排隊；FinMind 嚴格單線不互搶）'],['backfill','歷史回補（需另行啟動，會持續使用每小時剩餘額度）']];
  return grps.map(([ph,title])=>{const xs=tasks.filter(t=>t.phase===ph);
   return `<div class="fgrp"><div class="hd"><h3 class="h2">${esc(title)}</h3><span class="sub num">${xs.length} 個任務</span></div>
    ${xs.map(t=>{const a=am.get(t.id),inQ=qs.has(t.id),h=ivHist(t.id);
@@ -2477,8 +2477,8 @@ function ivStatus(I){const F=FS&&FS.fresh,have=I.items.filter(ivHas);
 function ivAct(I){if(PUB)return '';const run=!!(FS&&FS.running),fix=ivNeedFixTasks(I);
  const msg=FMSG?`<span class="sub">${esc(FMSG)}</span>`:'';
  if(run)return `${msg}${fix.length?`<button type="button" class="btn" data-ftasks="${esc(fix.join(','))}" ${FBUSY?'disabled':''} title="高優先插隊補抓落後或失敗項目">補落後 (${fix.length})</button>`:''}<button type="button" class="btn danger" data-fstop ${FBUSY?'disabled':''}>${FBUSY==='stop'?'停止中…':'停止更新'}</button>`;
- return `${msg}<button type="button" class="btn pri" data-fmode="all" ${FBUSY?'disabled':''} title="先確認每份資料實際最新日期，已最新自動略過（0 API），只抓缺的，完成後接力歷史回補">${FBUSY==='all'?'啟動中…':'全部更新（依重要度 → 續補歷史）'}</button>
-  <button type="button" class="btn" data-fmode="latest" ${FBUSY?'disabled':''} title="先確認每份資料實際最新日期，已最新自動略過（0 API），只抓缺到最新">${FBUSY==='latest'?'啟動中…':'只更新到最新'}</button>
+ return `${msg}<button type="button" class="btn pri" data-fmode="latest" ${FBUSY?'disabled':''} title="依重要度更新，略過已確認最新的任務，完成後停止">${FBUSY==='latest'?'啟動中…':'全部更新到最新'}</button>
+  <button type="button" class="btn" data-fmode="backfill" ${FBUSY?'disabled':''} title="接續補抓歷史分點與逐筆資料，會持續使用每小時剩餘的 FinMind 額度">${FBUSY==='backfill'?'啟動中…':'歷史回補（高用量）'}</button>
   ${fix.length?`<button type="button" class="btn" data-ftasks="${esc(fix.join(','))}" ${FBUSY?'disabled':''}>只補落後與失敗 (${fix.length})</button>`:''}`}
 function ivProg(){if(!FS)return '完整順序與紀錄:讀取中…';if(FS.error)return '完整順序與紀錄:讀不到('+esc(FS.error)+')';
  const n=(FS.tasks||[]).length,act=(FS.active||[]).length,q=(FS.queue||[]).length,ft=FS.fresh&&FS.fresh.time?FS.fresh.time.slice(11,16):'';

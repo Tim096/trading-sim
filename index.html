@@ -254,7 +254,7 @@ button.fc:hover{transform:translateY(-1px)}
 .pub .blk .sub{margin-top:0!important}
 .quotes .ribhead{justify-content:space-between}.quotes summary{cursor:pointer;color:var(--mute);font-size:12px}
 .quotes details[open]{width:100%}
-#v-monitor>.quotes{margin-top:10px;padding:8px 16px 0;order:1}
+#v-monitor>.quotes{margin-top:10px;padding:8px 16px 0;min-width:0}
 @media (max-width:1140px) and (min-width:761px){
  .ribbon{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ribbon :is(.roll,.blk){grid-column:auto}.ribbon .mk:nth-child(4),.ribbon .mk:nth-child(5),.ribbon .mk:nth-child(6){border-top:1px solid var(--line2)}
@@ -396,7 +396,7 @@ tr.s.open>td{background:color-mix(in srgb,var(--acc) 3%,transparent);border-bott
  #ov th,#ov td{padding-left:6px;padding-right:6px}#ov td:nth-child(2){white-space:normal;min-width:120px}
  .pad{padding:14px}
  /* 手機與桌機相同閱讀順序 */
- #v-monitor{display:flex;flex-direction:column}#v-monitor>*{order:6;min-width:0}#v-monitor>#mhero{order:0}#v-monitor>#today{order:3;margin-top:14px}#v-monitor>#strategies,#v-monitor>.main{order:2}#v-monitor>#positions{order:4}#v-monitor>#perf{order:5}
+ #v-monitor>#today{margin-top:14px}
  .dayhead h1{font-size:17px}.focus{margin-top:10px}
  /* 手機溫度計:最新讀數固定在上,圖表滿版、手指滑動看當天 */
  .th-hd{display:none}.th-cards{display:block;margin:0}.th-lamp,.th-cold{margin-top:8px}
@@ -1133,8 +1133,8 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 .mh-flow::after{content:"流程 ↓";font-size:12px;color:var(--acc);white-space:nowrap}
 .mh-flow:hover{border-color:var(--acc)}.mh-flow:empty{display:none}
 @media (min-width:761px){
- #v-monitor{display:flex;flex-direction:column}#v-monitor>*{order:9;min-width:0}
- #v-monitor>#mhero{order:0}#v-monitor>#strategies,#v-monitor>.main{order:2}#v-monitor>#today{order:3}#v-monitor>#positions{order:4}#v-monitor>#perf{order:5}
+ #v-monitor{display:flex;flex-direction:column}#v-monitor>*{min-width:0}
+
  .mhero{margin-top:14px;padding:12px 16px}
  .mh-top{justify-content:flex-start;align-items:center;gap:clamp(16px,2.4vw,34px)}
  .mh-top>div{flex:none;white-space:nowrap}.mh-flow{min-width:0}
@@ -1225,7 +1225,7 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 .tl-leg button{font:inherit;font-size:12px;background:none;border:0;border-bottom:1px solid transparent;padding:2px 0;color:var(--ink3);cursor:pointer}
 .tl-leg button:hover{color:var(--ink)}.tl-leg button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc)}
 .tl-leg.has-sel button[aria-pressed="false"]{opacity:.45}
-.rp-q{margin-left:auto;max-width:260px!important}
+.rp-q{max-width:32rem}
 .pl-lede{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-size:13px;color:var(--ink2)}.pl-lede b{font-weight:500;color:var(--ink)}
 .pl-chk{font-size:12px;color:var(--ok)}.pl-chk.bad{color:var(--bad)}
 .pl-sec{display:flex;flex-direction:column;gap:12px}.pl-sec>.md>:first-child{margin-top:0}.pl-sec>.md>:last-child{margin-bottom:0}
@@ -1436,7 +1436,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 .ptabs button{font-size:15px}.seg button{font-size:13px;min-height:32px}
 :root .seg button[aria-pressed=true],:root[data-theme="light"] .seg button[aria-pressed=true]{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -2px var(--acc)}
 .tbl th{font-size:13px;padding-block:10px}.tbl td{font-variant-numeric:tabular-nums}
-#v-monitor .desk-overview{order:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(365px,29%);margin-top:18px;border-block:1px solid var(--line);background:var(--panel)}
+#v-monitor .desk-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(365px,29%);margin-top:18px;border-block:1px solid var(--line);background:var(--panel)}
 #v-monitor .mhero{gap:0;margin:0;padding:16px 24px;min-width:0;border:none}
 .desk-date,.desk-summary,.desk-period{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px}
 .desk-date{font-size:15px;color:var(--ink2)}.desk-date b{font-size:17px}.desk-date.quiet,.desk-period{color:var(--mute);font-size:14px}.desk-date.quiet b{font-size:14px}
@@ -1466,14 +1466,14 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 .att .rm{gap:5px;padding-block:9px}.rm .row{font-size:14px;flex-wrap:wrap;gap:4px}.rm .mbar{height:4px}
 #v-monitor #alerts{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 #alertlist{max-height:165px;overflow:auto;scrollbar-width:thin}.att .mh-flow{width:100%;max-width:none;margin:12px 0 0;min-height:40px;border:0}
-#v-monitor .main{gap:20px}.main .ph{padding:10px 16px}.main .ph .s,.main .ph summary{font-size:14px}
+#v-monitor .main{grid-template-columns:minmax(0,1fr)}.main .ph{padding:10px 16px}.main .ph .s,.main .ph summary{font-size:14px}
 #scheme{margin-left:auto;min-width:0;max-width:100%}#scheme summary{cursor:pointer;color:var(--ink2);padding:4px 0}
 #scheme summary b{color:var(--ink)}#scheme summary:hover,#scheme summary::marker{color:var(--acc)}
 #scheme[open]{width:100%}#ig_seg{margin-top:8px;display:grid;grid-template-columns:1fr}
 #ig_seg button{text-align:left;padding:7px 10px;font-size:14px}
 #board .sname b{font-size:15px}#board .sname .b-desc{white-space:normal;line-height:1.5}
 #board .b-td,#board .b-cm{font-size:16px}.board tr.s>td{padding-block:13px}
-.main .quotes{margin:0;padding:12px 16px 0}.quotes .ribhead{font-size:17px}.quotes summary,.ribbon .l,.mk .v small{font-size:13px}
+.quotes .ribhead{font-size:17px}.quotes summary,.ribbon .l,.mk .v small{font-size:13px}
 #perf .kv{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);gap:4px 16px}
 #perf .kv>div{padding:0 0 14px}#perf .kv .l{font-size:14px}#perf .kv .v{font-size:19px}
 #perf .sidep .ph,#engine .ph{padding-block:16px}.zone .pbody{gap:18px}
@@ -1482,16 +1482,9 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 #positions .ptabs,#perf .ptabs{padding-inline:10px}#positions .ptabs button,#perf .ptabs button{min-height:44px}
 #today .dayhead,#engine .ph{row-gap:8px}#today .dayhead h1{font-size:22px}
 #today .more,#today .upd,#log{font-size:14px}
-@media(min-width:1310px){
- #v-monitor .main{grid-template-columns:minmax(0,1fr) minmax(365px,29%)}
- .quotes .ribbon{grid-template-columns:minmax(0,1fr)}
- .quotes .mk{grid-column:1/-1;border-left:none;border-top:1px solid var(--line2);margin:0;padding:10px 16px}
- .quotes .mk:has(.ch){display:grid;grid-template-columns:minmax(0,1fr) 39%;gap:1px 12px}
- .quotes .mk .ch{grid-column:2;grid-row:1/4;margin:auto 0}.quotes .mk .v{font-size:17px}
- .quotes .mk .l{font-size:12px}.quotes .mk svg text{font-size:16px}
-}
+
 @media(max-width:1309px){
- #v-monitor .main{grid-template-columns:minmax(0,1fr)}.desk-date,.desk-summary{column-gap:12px}
+ .desk-date,.desk-summary{column-gap:12px}
 }
 @media(max-width:925px){
  #v-monitor .desk-overview{grid-template-columns:minmax(0,1fr)}
@@ -1504,8 +1497,8 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
  .topbar .health{padding-left:0}.topbar #quickOpen{padding-right:0}
  @media(max-width:370px){#hb_txt::before{content:"監看 ";font-family:var(--sans,system-ui)}.topbar .health{padding-right:0}.topbar .right{gap:2px}}
  @media(max-width:329px){.topbar .right{flex-wrap:wrap}}
- .seg button,.main .quotes summary,.desk-period button,.desk-note,#scheme summary{min-height:40px}
- .main .quotes summary,#scheme summary{line-height:38px;padding:0}
+ .seg button,.quotes summary,.desk-period button,.desk-note,#scheme summary{min-height:40px}
+ .quotes summary,#scheme summary{line-height:38px;padding:0}
  #v-monitor .desk-overview{margin:0 -14px;border-top:0}
  #v-monitor .mhero{padding:14px;gap:0}.desk-summary{margin-top:10px;gap:4px 12px}
  .desk-date,.desk-date.quiet{font-size:13px;gap:2px 14px}.desk-date>span:first-child{width:100%}
@@ -1516,7 +1509,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
  .desk-axis,.desk-note{font-size:12px}.desk-note{margin-bottom:4px}
  .desk-overview .att{display:flex;padding:12px 14px}.att h3{font-size:16px}.att .rm{min-height:44px}
  #v-monitor #alerts{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
- .main .quotes{margin:0 -14px;border-inline:0}.main .ph{padding:8px 14px}#scheme{margin-left:0}
+ #v-monitor>.quotes{margin:0 -14px;border-inline:0;padding-top:0}.main .ph{padding:8px 14px}#scheme{margin-left:0}
  #v-monitor .ptabs button{font-size:14px}.desk-overview .mh-chips{grid-template-columns:repeat(3,minmax(0,1fr))}
  .desk-chip-title{color:var(--mute);font-size:13px;margin-top:6px}
  #v-monitor .mh-chips button{flex-direction:column;align-items:flex-start;padding:4px 0;gap:0}
@@ -1525,6 +1518,97 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
  #scheme summary{line-height:1.6;padding-block:8px}
  #v-monitor .mh-chips button{min-height:40px;font-size:13px}
  #board .sname b{font-size:14px}#board .b-td,#board .b-cm{font-size:14px}
+}
+#accountJump{margin-left:auto;border:0;background:none;padding:4px 0;color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
+#accountJump:hover{color:var(--acc);text-decoration:underline}
+body:not(.pub) #market details{margin-left:4px}
+body:not(.pub) #market details[open]{margin:0}
+@media(max-width:760px){
+ #accountJump{min-height:40px;font-size:13px}
+ #market{column-gap:8px}
+ #market #mk_asof{font-size:12px}
+}
+@media(max-width:350px){#market>b{font-size:15px}#accountJump,#market summary{font-size:12px}}
+#v-hub [data-study]::after{content:none}
+#v-hub [data-study]{max-width:100%;min-height:32px}
+.source-target{scroll-margin-top:calc(var(--top-h) + 12px);outline:1px solid var(--acc);outline-offset:-1px}
+@media(max-width:760px){#v-hub [data-study]{min-height:44px}}
+/* 實單、程式啟停、預覽與研究回覆的生效時點各自標示。 */
+.ops-service .ops-fut .pill.t-risk{font-size:14px}
+.ops-money .cap-edit{display:block;padding-top:14px;border-top:1px solid var(--line);font-weight:600}
+.ops-money .row{flex-wrap:wrap}
+.ops-money .proc small{overflow-wrap:anywhere}
+.dc-focus .dc-ev{max-width:72ch;line-height:1.8;white-space:pre-line}
+.dc-focus .dc-note{display:block;margin:4px 0 8px}
+.dc-focus .dc-o .btn{min-height:42px}
+.dc-tools select{width:min(100%,23rem)}
+@media(max-width:760px){
+ .dc-tools select{width:100%}
+ .dc-focus .dc-o{padding-block:10px}
+ .dc-focus .dc-o .btn{justify-content:flex-start;text-align:left}
+}
+/* 查閱紀錄時，將來源、時間及可追溯的項目放在一起。 */
+.source-line{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:5px;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.source-line button,.runcard .meta .link{font-size:14px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#olive .oart>summary{display:grid;grid-template-columns:auto 100px auto minmax(0,1fr) auto;align-items:baseline;gap:4px 10px;padding:9px 0;overflow-wrap:anywhere}
+#olive .oart>summary>b{font-weight:500;font-size:15px}
+#olive .oart>summary>.sub:last-child{grid-column:4/-1;font-size:13px}
+#olive .oartm>summary{padding:7px 0}
+#olive .oart>summary::before{content:"▸"}
+#olive .oart[open]>summary::before{content:"▾"}
+#ltabs button{font-size:14px}
+#ltabs button:is([data-k=parts],[data-k=factory],[data-k=plan]){border-left:1px solid var(--btn)}
+.inventory-search .hd{margin-bottom:12px}
+#v-hub .md-title{font-size:22px;font-weight:600}
+#v-hub .md-anchor{font-weight:600}
+#v-hub .md :is(.md-title,.md-anchor){display:block;white-space:normal;line-height:1.5}
+#v-hub .md .md-anchor{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:760px){
+ #olive .oart>summary{grid-template-columns:auto auto auto 1fr}
+ #olive .oart>summary>b,#olive .oart>summary>.sub:last-child{grid-column:2/-1}
+ #olive .oart>summary>.newb{grid-row:1;grid-column:4;justify-self:start}
+ #ltabs button{font-size:13px}
+ #ltabs button:is([data-k=parts],[data-k=factory],[data-k=plan]){border-left:0}
+}
+/* 長頁的目錄對應實際段落。小螢幕保留單一選單。 */
+.section-links{display:none}
+@media(min-width:1150px){
+ :is(#sv-nav,#tr-nav) select{display:none}
+ .section-links{display:flex;flex-wrap:wrap;gap:0 4px}
+ .section-links button{padding:8px 12px;color:var(--ink2);font-size:14px;cursor:pointer;border:0;background:none}
+ .section-links button:hover,.section-links button:focus-visible{color:var(--acc);background:var(--panel2)}
+}
+.tv3-context{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;font-size:14px;padding-bottom:6px}
+.tv3-context .num{color:var(--ink2)}
+.tv3-rules h3{font-size:14px;color:var(--ink2);font-weight:600}
+.tv3-rules>div{padding-block:8px 3px}
+.tr-hero .tr-head{margin:0}
+.tr-2 .tbl{max-height:420px}
+#slot-execq .md{max-width:100%;overflow-x:auto}
+#v11-board .sv-snapshot{margin-bottom:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+@media(max-width:760px),(min-width:1141px) and (max-width:1390px){
+ .quotes .mk:has(.ch) .l{flex-direction:column;align-items:flex-start}
+}
+/* 首頁先讀市場。轉倉、權益與交易限制和部位明細共用一區。 */
+#market{justify-content:flex-start;gap:4px 14px}
+#market details{margin-left:auto}
+#market details[open]{margin:0}
+#market #mk_asof{font-size:13px}
+.quotes .mk .v{font-size:clamp(17px,1.4vw,22px);gap:3px 7px}
+.quotes .mk .ch{padding-top:3px}
+.quotes .mk .l{font-size:13px;row-gap:1px}
+.quotes .mk .l>.num{font-size:12px}
+.trade-context{margin:10px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--panel);grid-template-columns:repeat(3,minmax(0,1fr))}
+.trade-context :is(.roll,.blk){grid-column:auto;border-top:none;gap:4px;padding:12px 16px}
+.trade-context .roll:focus-visible{outline-offset:-3px}
+.trade-context #futEqCell .sub{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .quotes .ribhead{gap:0 6px}
+ #market #mk_asof{width:100%;order:2;margin-bottom:4px}
+ #market details[open]{order:3}
+ .trade-context{margin-inline:-14px;border-inline:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trade-context :is(.roll,.blk){padding:10px 12px}
+ .trade-context #futEqCell{border-top:1px solid var(--line)}
 }
 </style>
 <script>window.CTS_PUBLIC=1</script></head>
@@ -1537,7 +1621,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
   <button class="ibtn" type="button" id="quickOpen" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog" title="快速前往 (Ctrl+K)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>快速前往<kbd>Ctrl K</kbd></button>
   <div class="right">
     <button type="button" class="health" id="healthChip" title="點這裡看引擎健康與事件紀錄"><span class="dot" id="hb_dot"></span>監看程式 <b class="num" id="hb_txt">—</b><span class="hx"><span class="mute">・</span>個股價格 <b class="num" id="src_txt">—</b><span class="mute">・</span>錯誤 <b class="num" id="hc_err">—</b><span class="mute">・</span>事件 <b class="num" id="hc_ev">—</b></span></button>
-    <select class="ibtn num" id="day" aria-label="日期"></select>
+    <select class="ibtn num" id="day" aria-label="監看台與操盤手查閱日" title="切換損益、委託與操盤紀錄。市場報價維持最新快照"></select>
     <button type="button" class="ibtn" id="refresh" aria-label="立即刷新" title="立即刷新"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
     <button type="button" class="ibtn" id="theme" aria-label="切換明暗" title="切換明暗">◐</button>
   </div>
@@ -1553,6 +1637,10 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 <div class="pubnote" id="pubnote" hidden>公開快照,每個交易日 21:00 更新:全部是策略理論部位,實單與帳戶資訊已遮蔽</div>
 
 <div id="v-monitor">
+  <section class="day quotes" aria-label="市場報價">
+    <div class="ribhead u-mt0" id="market"><b>市場報價</b><span class="sub num" id="mk_asof"></span><button class="priv" id="accountJump" type="button">權益與轉倉 ↓</button><details><summary>時段與來源</summary><span class="sub" id="mk_t"></span></details></div>
+    <div class="ribbon"><div id="mkstrip" style="display:contents"></div></div>
+  </section>
 <div class="desk-overview">
   <section class="mhero" id="mhero" aria-label="合體損益與累積走勢"></section>
   <aside class="att">
@@ -1562,81 +1650,8 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
   </aside>
 </div>
 
-<!-- ============ 今天:時間軸 + 大盤 ============ -->
-<section class="day" id="today" aria-label="今天">
-  <div class="dayhead">
-    <h1 class="num" id="hdate">—</h1>
-    <span class="sess"><span class="dot" id="sdot"></span><span id="slabel">—</span><span class="mute">・</span><span class="num" id="ssub">—</span></span>
-    <span class="pill t-disp" id="dayview" hidden></span>
-    <div class="sum priv" id="flowSum"></div>
-  </div>
-  <div class="upd">最後更新 <span class="num" id="upd">—</span><span class="m-hide">・每 3 秒刷新・股票實單由 AI 操盤手下(見「操盤手」分頁)</span></div>
-  <section id="rules" class="priv" aria-label="每日流程">
-    <div class="trackwrap"><div class="track" id="track"></div></div>
-    <div id="drawer"></div>
-    <div class="focus" id="focus"></div>
-    <div class="more"><span class="m-hide">點時間軸上任一點看那一步的說明與每筆單狀態・</span><span id="rules_now"></span><span class="m-hide">・</span><button type="button" class="link" id="flowToggle">展開完整流程 ▾</button></div>
-    <div id="flowbox" hidden>
-      <div class="flowhead"><b>每日流程:五個策略今天要做的事</b><span class="sub">各工作做完自己回報狀態・過了時間沒回報標故障・TXN 已併入期貨</span></div>
-      <div class="flow" id="sched"></div>
-    </div>
-  </section>
-</section>
-
-<!-- ============ 績效與配置 ============ -->
-<section class="zone" id="perf" aria-label="績效與配置">
-  <div class="zh"><h2>績效與配置</h2><p id="perfDates"></p></div>
-  <div class="two">
-    <div class="panel">
-      <div class="ptabs" id="perfTabs" role="tablist">
-        <button type="button" role="tab" data-k="eq">累積績效</button><button type="button" role="tab" data-k="hist">每日明細</button><button type="button" role="tab" data-k="alloc">資金分配</button><button type="button" role="tab" data-k="corr">相關性</button><button type="button" role="tab" data-k="cap">資金容量</button>
-      </div>
-      <div class="pbody" data-pane="eq">
-        <div class="kv" id="kpis"></div>
-        <div class="sub" id="chartDates"></div>
-        <div class="between"><div class="legend" id="legend"></div><div class="seg" id="ranges"></div></div>
-        <div id="chart"></div>
-        <div class="u-flex u-col u-g6">
-          <div class="between sub"><span>合體每日報酬</span><span>區間 <span class="num" id="rangeDays">—</span> 天・勝過 0050 <span class="num" id="winrate">—</span></span></div>
-          <div id="bars"></div>
-        </div>
-        <div class="note">累積績效:五個策略 + 合體 vs 0050;合體依「策略」表右上角選的分配方案計算。</div>
-      </div>
-      <div class="pbody" data-pane="hist" hidden>
-        <div class="tbl scroll" style="max-height:560px"><table id="hist"><thead><tr><th>日期</th><th class="r c-rg">RGMC</th><th class="r">處置股</th><th class="r">期貨</th><th class="r">TXN</th><th class="r">L1</th><th class="r">L4</th><th class="r">合體</th><th class="r">0050</th><th class="r">超額</th><th class="r">累積</th><th class="r">0050 累積</th></tr></thead><tbody class="num"></tbody></table></div>
-      </div>
-      <div class="pbody" data-pane="alloc" id="integ" hidden>
-        <div class="sub">資金分配:五個策略怎麼分錢・方案 <b id="ig_cur" class="u-c-ink">—</b>(切換在「策略」表右上角,會同時套用到累積績效的合體線)</div>
-        <div class="cfg">總資金 <input id="c_total" class="num" type="number" value="10000000" step="1000000" style="width:130px"> 元・依權重直接分配;實際可放多少看「資金容量」・<label style="display:inline-flex;align-items:center;gap:6px;color:var(--ink2)"><input type="checkbox" id="l4h_on"> 啟動 L4 避險(L4H:放空 0.9 倍台指期)</label></div>
-        <div class="strip" id="ig_kpi"></div>
-        <div class="tbl scroll"><table id="ig_tbl"><thead><tr><th>策略</th><th class="r">權重</th><th class="r">分配金額</th><th class="r">單獨年化<br>單利 / 複利</th><th class="r">單獨 Sharpe</th><th class="r">單獨 MDD<br>單利 / 複利</th><th>資金用途</th></tr></thead><tbody class="num"></tbody></table></div>
-        <div class="sub">單利 = 每日損益加總 ÷ 固定本金再年化(245 天),等於各策略固定資本額、賺的不再投入時拿得到的;複利 = 每天報酬連乘,等於賺的全部再投入而且都買得到時的上限。回撤:單利用累加曲線、複利用連乘曲線。</div>
-        <div id="ig_chart"></div>
-        <div class="legend" id="ig_legend"></div>
-        <div class="note" id="ig_note"></div>
-      </div>
-      <div class="pbody" data-pane="corr" hidden>
-        <div class="sub">策略日報酬相關性(回測期間)</div>
-        <div class="tbl"><table id="ig_corr"><thead></thead><tbody class="num"></tbody></table></div>
-      </div>
-      <div class="pbody" data-pane="cap" id="capacity" hidden>
-        <div class="between"><span class="sub">資金容量:實盤可以放多少?</span><span class="cfg">參與率 <select id="part"><option value="0.01">1%</option><option value="0.02" selected>2%</option><option value="0.05">5%</option><option value="0.1">10%</option></select> 的成交金額</span></div>
-        <div class="strip" id="capk"></div>
-        <div class="tbl scroll"><table id="cap"><thead><tr><th>零件</th><th>標的</th><th class="r">今日成交額</th><th class="r">20 日均額</th><th class="r">可放(依今日)</th><th class="r">可放(依均額)</th></tr></thead><tbody class="num"></tbody></table></div>
-        <div class="note">可放 = 參與率 × 成交金額;卡片下方的「分配」是資金分配給這個策略的金額,分配大於可放就代表放不進去。參與率 = 你的單佔當天成交金額的比例。1–2% 幾乎不影響價格,5% 以上開始推動價格。L1 碰到漲停時只能分到部分成交量;L4 在收盤競價成交,競價量只有全天的一小部分,建議用 1% 看。</div>
-      </div>
-    </div>
-    <div class="panel sidep">
-      <div class="ph m-fold"><h3>不打架的規則・今日檢查</h3></div>
-      <div class="pbody" style="padding-top:0"><div class="list" id="ig_rules"></div></div>
-      <div class="ph" hidden style="border-top:1px solid var(--line2);padding-top:14px"><h3>最近事件</h3><span class="s" id="recentN"></span><div class="tools"><button type="button" class="link" id="toLog">完整紀錄 ↓</button></div></div>
-      <div class="list recent" id="recentLog" hidden></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 策略 + 注意 ============ -->
-<div class="zh" id="strategies"><h2>策略與行情</h2><p id="boardAsOf">當日損益、累積、部位與下一個動作</p></div>
+<div class="zh" id="strategies"><h2>策略損益與部位</h2><p id="boardAsOf">當日損益、累積、部位與下一個動作</p></div>
 <div class="main">
   <section class="panel" aria-label="策略總表">
     <div class="ph">
@@ -1652,10 +1667,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
       <tbody id="board"></tbody>
     </table></div>
   </section>
-  <section class="day quotes" aria-label="大盤狀況">
-    <div class="ribhead u-mt0" id="market"><b>大盤狀況</b><details><summary>時段與報價來源</summary><span class="sub" id="mk_t"></span></details></div>
-    <div class="ribbon"><div id="mkstrip" style="display:contents"></div><button type="button" class="mk roll priv" id="rollCell" title="看完整轉倉資訊"></button><button type="button" class="mk roll priv" id="futEqCell" title="看兩個期貨帳戶的即時權益與倉位"></button></div>
-  </section>
+
 </div>
 
 <!-- 各策略明細:頁面載入後搬進上面策略總表的展開列 -->
@@ -1718,6 +1730,7 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
 <!-- ============ 部位與委託 ============ -->
 <section class="zone" id="positions" aria-label="部位與委託">
   <div class="zh"><h2>部位與委託</h2><p id="positionDate"></p></div>
+  <div class="ribbon trade-context"><button type="button" class="mk roll priv" id="rollCell" title="看完整轉倉資訊"></button><button type="button" class="mk roll priv" id="futEqCell" title="看兩個期貨帳戶的即時權益與倉位"></button><div class="mk blk" id="marketBlocks"></div></div>
   <div class="panel">
     <div class="ptabs" id="posTabs" role="tablist">
       <button type="button" role="tab" data-k="holdings">隔夜部位 <em id="pt_hold"></em></button><button type="button" role="tab" data-k="orders">策略委託 <em id="pt_ord"></em></button><button type="button" role="tab" data-k="fut">期貨淨單</button><button type="button" role="tab" data-k="rvs" class="priv">實單 vs 理論 <span class="lock" title="公開快照會隱藏">私密</span></button><button type="button" role="tab" data-k="roll" class="priv">轉倉價差 <span class="lock" title="公開快照會隱藏">私密</span></button>
@@ -1763,6 +1776,79 @@ body[data-view="lab"][data-lab="reports"] .hub>section>p.sub{overflow-wrap:anywh
       <div id="roll_box"></div>
       <div class="note">TX 近月/次月價:FinMind 期貨即時快照(日盤+夜盤,買賣中價),抓不到時用期交所最近一筆收盤;每分鐘更新,來源與時間標在右上。比較基準 = 最近三個月(63 個交易日,每天滾動)TX 日盤結算價的月價差;百分位 ≤30% 算便宜、≥70% 偏貴。新台幣 = 目前持倉(微台等值)× 價差;小台/微台實際價差以 /roll 抓的報價為準。</div>
     </section>
+  </div>
+</section>
+<!-- ============ 今天:時間軸 + 大盤 ============ -->
+<section class="day" id="today" aria-label="今天">
+  <div class="dayhead">
+    <h1 class="num" id="hdate">—</h1>
+    <span class="sess"><span class="dot" id="sdot"></span><span id="slabel">—</span><span class="mute">・</span><span class="num" id="ssub">—</span></span>
+    <span class="pill t-disp" id="dayview" hidden></span>
+    <div class="sum priv" id="flowSum"></div>
+  </div>
+  <div class="upd">監看快照 <span class="num" id="upd">—</span><span class="m-hide priv">・每 3 秒檢查更新・股票實單請查「操盤手」</span></div>
+  <section id="rules" class="priv" aria-label="每日流程">
+    <div class="trackwrap"><div class="track" id="track"></div></div>
+    <div id="drawer"></div>
+    <div class="focus" id="focus"></div>
+    <div class="more"><span class="m-hide">點時間軸上任一點看那一步的說明與每筆單狀態・</span><span id="rules_now"></span><span class="m-hide">・</span><button type="button" class="link" id="flowToggle">展開完整流程 ▾</button></div>
+    <div id="flowbox" hidden>
+      <div class="flowhead"><b>當日策略流程</b><span class="sub">各工作做完自己回報狀態・過了時間沒回報標故障・TXN 已併入期貨</span></div>
+      <div class="flow" id="sched"></div>
+    </div>
+  </section>
+</section>
+
+
+<!-- ============ 績效與配置 ============ -->
+<section class="zone" id="perf" aria-label="績效與配置">
+  <div class="zh"><h2>績效與配置</h2><p id="perfDates"></p></div>
+  <div class="two">
+    <div class="panel">
+      <div class="ptabs" id="perfTabs" role="tablist">
+        <button type="button" role="tab" data-k="eq">累積績效</button><button type="button" role="tab" data-k="hist">每日明細</button><button type="button" role="tab" data-k="alloc">資金分配</button><button type="button" role="tab" data-k="corr">相關性</button><button type="button" role="tab" data-k="cap">資金容量</button>
+      </div>
+      <div class="pbody" data-pane="eq">
+        <div class="kv" id="kpis"></div>
+        <div class="sub" id="chartDates"></div>
+        <div class="between"><div class="legend" id="legend"></div><div class="seg" id="ranges"></div></div>
+        <div id="chart"></div>
+        <div class="u-flex u-col u-g6">
+          <div class="between sub"><span>合體每日報酬</span><span>區間 <span class="num" id="rangeDays">—</span> 天・勝過 0050 <span class="num" id="winrate">—</span></span></div>
+          <div id="bars"></div>
+        </div>
+        <div class="note">比較各策略、合體與 0050。合體採用「策略損益與部位」表上方的分配方案。</div>
+      </div>
+      <div class="pbody" data-pane="hist" hidden>
+        <div class="tbl scroll" style="max-height:560px"><table id="hist"><thead><tr><th>日期</th><th class="r c-rg">RGMC</th><th class="r">處置股</th><th class="r">期貨</th><th class="r">TXN</th><th class="r">L1</th><th class="r">L4</th><th class="r">合體</th><th class="r">0050</th><th class="r">超額</th><th class="r">累積</th><th class="r">0050 累積</th></tr></thead><tbody class="num"></tbody></table></div>
+      </div>
+      <div class="pbody" data-pane="alloc" id="integ" hidden>
+        <div class="sub">分配方案 <b id="ig_cur" class="u-c-ink">—</b>（在策略表上方切換，同步更新合體績效）</div>
+        <div class="cfg">總資金 <input id="c_total" class="num" type="number" value="10000000" step="1000000" style="width:130px"> 元・依權重直接分配;實際可放多少看「資金容量」・<label style="display:inline-flex;align-items:center;gap:6px;color:var(--ink2)"><input type="checkbox" id="l4h_on"> 啟動 L4 避險(L4H:放空 0.9 倍台指期)</label></div>
+        <div class="strip" id="ig_kpi"></div>
+        <div class="tbl scroll"><table id="ig_tbl"><thead><tr><th>策略</th><th class="r">權重</th><th class="r">分配金額</th><th class="r">單獨年化<br>單利 / 複利</th><th class="r">單獨 Sharpe</th><th class="r">單獨 MDD<br>單利 / 複利</th><th>資金用途</th></tr></thead><tbody class="num"></tbody></table></div>
+        <div class="sub">單利 = 每日損益加總 ÷ 固定本金再年化(245 天),等於各策略固定資本額、賺的不再投入時拿得到的;複利 = 每天報酬連乘,等於賺的全部再投入而且都買得到時的上限。回撤:單利用累加曲線、複利用連乘曲線。</div>
+        <div id="ig_chart"></div>
+        <div class="legend" id="ig_legend"></div>
+        <div class="note" id="ig_note"></div>
+      </div>
+      <div class="pbody" data-pane="corr" hidden>
+        <div class="sub">策略日報酬相關性(回測期間)</div>
+        <div class="tbl"><table id="ig_corr"><thead></thead><tbody class="num"></tbody></table></div>
+      </div>
+      <div class="pbody" data-pane="cap" id="capacity" hidden>
+        <div class="between"><span class="sub">資金容量:實盤可以放多少?</span><span class="cfg">參與率 <select id="part"><option value="0.01">1%</option><option value="0.02" selected>2%</option><option value="0.05">5%</option><option value="0.1">10%</option></select> 的成交金額</span></div>
+        <div class="strip" id="capk"></div>
+        <div class="tbl scroll"><table id="cap"><thead><tr><th>零件</th><th>標的</th><th class="r">今日成交額</th><th class="r">20 日均額</th><th class="r">可放(依今日)</th><th class="r">可放(依均額)</th></tr></thead><tbody class="num"></tbody></table></div>
+        <div class="note">可放 = 參與率 × 成交金額;卡片下方的「分配」是資金分配給這個策略的金額,分配大於可放就代表放不進去。參與率 = 你的單佔當天成交金額的比例。1–2% 幾乎不影響價格,5% 以上開始推動價格。L1 碰到漲停時只能分到部分成交量;L4 在收盤競價成交,競價量只有全天的一小部分,建議用 1% 看。</div>
+      </div>
+    </div>
+    <div class="panel sidep">
+      <div class="ph m-fold"><h3>不打架的規則・今日檢查</h3></div>
+      <div class="pbody" style="padding-top:0"><div class="list" id="ig_rules"></div></div>
+      <div class="ph" hidden style="border-top:1px solid var(--line2);padding-top:14px"><h3>最近事件</h3><span class="s" id="recentN"></span><div class="tools"><button type="button" class="link" id="toLog">完整紀錄 ↓</button></div></div>
+      <div class="list recent" id="recentLog" hidden></div>
+    </div>
   </div>
 </section>
 
@@ -1844,7 +1930,7 @@ function yqAll(get,sp){const P=d=>{const s=d&&d.session&&get(d);return s&&(s.poi
  const pts=[...(dd===D?dp:[]).map(p=>[hm2m(p[0]),p[1]]).filter(p=>p[0]<=825),...(nd&&nd===D?P(YQN):[]).map(p=>{const m=hm2m(p[0]);return [m<360?m+1440:m,p[1]]}).filter(p=>p[0]>=900)];
  const doc=[YQ,YQN,YQD].filter(d=>d&&d.quotes&&d.updated&&get(d)).sort((a,b)=>a.updated<b.updated?1:-1)[0],sym=doc?get(doc).symbol:'',q=doc&&doc.quotes[sym]||{};
  const live=doc&&(Date.now()-new Date(doc.updated.replace(' ','T')))/1000<120;
- return {q,pts,sub:doc?`${esc(sym)}${live?'':` <span title="最後更新 ${esc(doc.updated)}">停 ${esc(doc.updated.slice(11,16))}</span>`}`:''}}
+ return {q,pts,sub:doc?`${esc(sym)}${live?' '+esc(doc.updated.slice(11,19)):` <span title="最後更新 ${esc(doc.updated)}">停 ${esc(doc.updated.slice(5,16))}</span>`}`:''}}
 // ---- 走勢圖互動:svg 標 data-hv=key,HV[key]={x:[0..1 遞增],y?:[0..1],tip:i=>html};滑過顯示最近一點(重繪後仍有效)----
 const HV={},hvTip=document.createElement('div'),hvLine=document.createElement('div'),hvDot=document.createElement('div');let hvEv=null;
 hvTip.className='hvtip';hvLine.className='hvline';hvDot.className='hvline';Object.assign(hvDot.style,{width:'7px',height:'7px',borderRadius:'50%',opacity:1,background:'var(--ink)',transform:'translate(-50%,-50%)'});
@@ -2065,19 +2151,22 @@ function render(){
  const sp=state.spark||{},m=state.market||{},n=m.n||0,up=m.up||0,dn=m.down||0,fl=Math.max(0,n-up-dn),tot=up+dn+fl||1;
  // 台指期:元大即時成交價。NQ / 道瓊 / 標普:CME 期貨近月,Yahoo 分鐘線(延遲約 10 分)+ 新浪即時買賣中價接最後那幾分鐘(q.live)
  const T=yqAll(d=>d.series,{d:state.spark&&(state.spark.tx||[]).length?state.updated.slice(0,10):'',p:(state.spark||{}).tx});
- if(!T.q.last&&state.tx)T.q={last:state.tx.last,ref:state.tx.chg!=null?state.tx.last/(1+state.tx.chg/100):null};
- const U=(USQ&&USQ.quotes)||{},us=(k,name)=>{const q=U[k];return idxCard(name,q?`<span title="${esc(q.symbol)} 期貨近月・${q.live?'現價與最後幾分鐘 = 新浪即時買賣中價,之前 = Yahoo 分鐘線':'Yahoo 分鐘線,延遲約 10 分'}・資料時間 ${esc(q.time)}">${q.live?'即時':'延遲'} ${esc(q.time.slice(11,16))}</span>`:'',q,q&&q.points,'s_'+k,[420,1800,1110])};   // 美股三檔:07:00 → 隔天 06:00
- $('#mk_t').textContent='日盤 + 夜盤連成一條・台指期 08:45 → 隔天 05:00(元大即時)・NQ / 道瓊 / 標普 07:00 → 隔天 06:00(CME 期貨:Yahoo 分鐘線 + 即時買賣中價)';
+ if(!T.q.last&&state.tx){
+  T.sub='快照 '+esc(state.updated.slice(5,16));
+  T.q={last:state.tx.last,ref:state.tx.chg!=null?state.tx.last/(1+state.tx.chg/100):null};}
+ const U=(USQ&&USQ.quotes)||{},us=(k,name)=>{const q=U[k];return idxCard(name,q?`<span title="${esc(q.symbol)} 期貨近月・${q.live?'現價與最後幾分鐘 = 新浪即時買賣中價,之前 = Yahoo 分鐘線':'Yahoo 分鐘線,延遲約 10 分'}・資料時間 ${esc(q.time)}">${q.live?'中價':'延遲'} ${esc(q.time.slice(5,16))}</span>`:'',q,q&&q.points,'s_'+k,[420,1800,1110])};   // 美股三檔:07:00 → 隔天 06:00
+ $('#mk_t').textContent='報價不隨查閱日切換。上漲比只計漲跌股。日盤與夜盤連續顯示・台指期 08:45 → 隔天 05:00(元大即時)・NQ / 道瓊 / 標普 07:00 → 隔天 06:00(CME 期貨:Yahoo 分鐘線 + 即時買賣中價)';
+ $('#mk_asof').textContent=(PUB?'公開快照 · 現貨 ':'現貨快照 ')+state.updated.slice(5,16);
  $('#mkstrip').innerHTML=idxCard('台指期',T.sub,T.q,T.pts,'s_tx')+us('NQ','NQ 那斯達克')+us('DOW','DOW 道瓊')+us('SPX','標普 500')+`
   <div class="mk"><div class="l"><span>等權平均漲跌</span><span class="num">${n.toLocaleString()} 檔</span></div>
    <div class="v num ${cls(m.ew_change)}">${m.ew_change==null?'—':pct(m.ew_change/100)}</div><div class="ch">${sessChart(sp.ew,'09:00','13:30',0,css(m.ew_change>=0?'--up':'--dn'),'s_ew',v=>`<b class="num ${cls(v)}">${pct(v/100)}</b>`)}</div></div>
-  <div class="mk"><div class="l"><span>漲跌家數</span><span class="num">上漲比 ${Math.round(up/((up+dn)||1)*100)}%</span></div>
+  <div class="mk"><div class="l"><span>漲／平／跌</span><span class="num">${up+dn?'上漲比 '+Math.round(up/(up+dn)*100)+'%':'上漲比 —'}</span></div>
    <div class="v num"><span class="up">${up.toLocaleString()}</span><small class="mute">/ ${fl.toLocaleString()} /</small><span class="dn">${dn.toLocaleString()}</span></div>
    <div style="display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px;margin-top:4px"><div style="width:${up/tot*100}%;background:var(--up)"></div><div style="width:${fl/tot*100}%;background:var(--btn)"></div><div style="width:${dn/tot*100}%;background:var(--dn)"></div></div>
-   <div class="ch">${sessChart(sp.br,'09:00','13:30',0.5,css('--acc'),'s_br',v=>`上漲比 <b class="num">${Math.round(v*100)}%</b>`)}</div></div>
-  <div class="mk blk"><div class="l"><span>阻擋名單</span><span>處置 / 暫停當沖</span></div>
+   <div class="ch">${sessChart(sp.br,'09:00','13:30',0.5,css('--acc'),'s_br',v=>`上漲比 <b class="num">${Math.round(v*100)}%</b>`)}</div></div>`;
+ $('#marketBlocks').innerHTML=`<div class="l"><span>阻擋名單</span><span>處置 / 暫停當沖</span></div>
    <div class="v num u-c-warn">${state.blocked??'—'} <small class="mute">檔不做 L1</small></div>
-   <div class="sub u-mt6">L4 入選處置股 <span class="num warn">${((state.cap&&state.cap.l4_picks)||[]).filter(x=>dispo.has(x.sid)).length}</span> 檔・需預繳</div></div>`;
+   <div class="sub u-mt6">L4 入選處置股 <span class="num warn">${((state.cap&&state.cap.l4_picks)||[]).filter(x=>dispo.has(x.sid)).length}</span> 檔・需預繳</div>`;
  // history & chart
  const LO=liveOld(),rowsAll=days.filter(d=>!((MS&&MS.closed_days)||[]).includes(d)).map(d=>{const o=(IG&&IG.recent&&IG.recent[d])||(d===today?{RGMC:LO.rgmc,DISPO:LO.dispo,V41:LO.v41,live:1}:{}),r={d,...H[d],b0050:(bench.ret||{})[d],rgmc:o.RGMC??null,stack3:o.STACK3??null,dispo:o.DISPO??null,v41:o.V41??null,live:!!o.live};if(HEDGE()&&r.l4!=null)r.l4=r.l4+(r.l4h||0);r.combo=comboOf(r);return r});const rows=range==='5'?rowsAll.slice(-5):range==='20'?rowsAll.slice(-20):rowsAll;
  seg($('#ranges'),[['5','近 5 日'],['20','近 20 日'],['ALL','全部']],range,k=>{range=k;render()});
@@ -2625,7 +2714,7 @@ function mHero(R,B){
  setH($('#mhero'),`<div class="desk-date ${a==null?'quiet':''}"><span>${history?'回看 ':''}${date}　${status}</span>${noDay?(closed?'當日無損益資料':''):daily}</div>
   <div class="desk-summary"><h1 class="page-title">合體累積 <span class="num mh-big ${ca==null?'empty':cls(ca)}">${ca!=null?pct(ca):'尚無紀錄'}</span></h1>
   ${diff==null?'':`<span class="desk-gap">${missing?'各自累積差 · 合體 − 0050':diff>0?'高於':diff<0?'低於':'持平於'}${missing?'':' 0050'}${missing||diff?` <b class="num ${cls(diff)}">${missing?(diff>=0?'+':'−'):''}${Math.abs(diff*100).toFixed(2)}</b> 個百分點`:''}</span>`}</div>
-  ${any?`<div class="desk-period">全期　${period} <button type="button" class="link" data-perf="eq">完整績效 ↓</button></div>
+  ${any?`<div class="desk-period">理論績效　${period} <button type="button" class="link" data-perf="eq">完整績效 ↓</button></div>
   <button type="button" class="desk-plot" data-perf="eq" aria-label="合體與 0050 累積曲線，前往完整績效">${comparisonChart(rows,B.curves)}</button>
   ${missing?`<button type="button" class="desk-note" data-perf="hist">${missing}。各自累積，缺報日不計勝率。</button>`:''}`: '<div class="sub">有紀錄後會顯示合體與 0050 的累積曲線。</div>'}
   <div class="desk-chip-title">${noDay?'各策略全期累積':'各策略當日損益'}</div><div class="mh-chips">${['RGMC','DISPO','V41','TXN','L1','L4'].map(k=>`<button type="button" data-open-row="${k}"${k==='RGMC'?' class="c-rg"':''}><span>${esc(nm(k))}</span><b class="num ${cls(R[k][field])}">${pct(R[k][field])}</b></button>`).join('')}</div>`)}
@@ -2649,7 +2738,7 @@ function drawBoard(){const B=BD;if(!B)return;const sc=IG&&SCH()[igScheme],W=(sc&
   LA:{td:null,cm:null,pos:la&&!la.error?`訊號日 ${String(la.as_of).slice(5).replace('-','/')}`:la&&la.error?'<span class="warn">訊號讀取失敗</span>':'—',nx:'手動下單',al:'不分配'}};
  const snapshot=state.updated.slice(0,10),asOf=$('#boardAsOf'),current=localDay();
  const archived=selDay!==current||snapshot!==current||(MS?.date===current&&MS.closed)||MS?.closed_days?.includes(current);
- asOf.textContent=`損益日 ${selDay}・監看快照 ${state.updated}・${archived?'下一個動作為規則時點，非今日指令。報價與訊號依各自資料日顯示。':'報價與訊號依各自資料日顯示。'}`;
+ asOf.textContent=`損益日 ${selDay}・監看快照 ${state.updated}・${archived?'下一步僅列規則時點':'訊號依各策略資料日'}`;
  asOf.classList.toggle('u-c-warn',!!archived);
  $('#b_cumh').textContent=B.since?`累積(${B.since.slice(5).replace('-','/')} 起)`:'累積';$('#b_sph').textContent=`近 ${B.n} 日走勢`;
  Object.entries(R).forEach(([k,v])=>{const tr=$(`#board tr.s[data-k="${k}"]`);if(!tr)return;const q=s=>tr.querySelector(s);
@@ -2677,7 +2766,7 @@ function drawAlerts(al){AG.last=al;const GR=[];al.forEach(e=>{const [k,c]=alertK
 $('#alertlist').addEventListener('click',e=>{const a=e.target.closest('[data-gall]');if(a){const k=a.dataset.gall;AG.all.has(k)?AG.all.delete(k):AG.all.add(k);drawAlerts(AG.last);return}
  const h=e.target.closest('.agh');if(h){const k=h.dataset.g;AG.open.has(k)?AG.open.delete(k):AG.open.add(k);drawAlerts(AG.last)}});
 
-// ---- 轉倉價差小卡(大盤細帶裡;點了開「部位與委託 → 轉倉價差」)----
+// ---- 轉倉價差小卡(部位與委託;點了開「部位與委託 → 轉倉價差」)----
 function rollCell(R){const el=$('#rollCell');if(!el)return;const hd=n=>`<div class="l"><span>期貨轉倉 <span class="lock">私密</span></span><span class="num">${n}</span></div>`;
  if(!R||R.error){el.innerHTML=hd('')+`<div class="v num mute">—</div><div class="sub">${R?esc(R.error):'讀不到 data/roll.json'}</div>`;return}
  const pm=R.pct,lv=pm==null?['','—']:pm<=30?['t-ok','便宜']:pm>=70?['t-risk','偏貴']:['t-info','普通'],dm=R.median_bp==null?null:R.bp-R.median_bp,k=R.nt_per_bp||0;
@@ -2688,6 +2777,7 @@ $('#track').addEventListener('click',e=>{const b=e.target.closest('.node');if(b)
 $('#flowToggle').onclick=toggleFlow;
 $('#healthChip').onclick=$('#toLog').onclick=async()=>{if(curV!=='monitor')await setV('monitor');if(curV!=='monitor')return;$('#engine .ph').classList.add('m-open');$('#engine').scrollIntoView({block:'start'})};
 document.addEventListener('click',e=>{if(e.target.closest('#mh_flow'))return $('#today').scrollIntoView({block:'start'});const h=e.target.closest('.m-fold');if(h&&!e.target.closest('button,a,input,select'))h.classList.toggle('m-open')});   // 手機:細節區塊點標題展開(桌機 CSS 不收合)
+$('#accountJump').onclick=()=>$('#positions').scrollIntoView({block:'start'});
 $('#rollCell').onclick=()=>{posTab('roll');$('#positions').scrollIntoView({block:'start'})};
 $('#futEqCell').onclick=()=>{posTab('fut');$('#fut_live').scrollIntoView({block:'start'})};
 $('#board').addEventListener('click',e=>{if(e.target.closest('tr.detail'))return;const tr=e.target.closest('tr.s.x');if(tr)setRow(tr.dataset.k,!tr.classList.contains('open'))});
@@ -2717,7 +2807,7 @@ const LT=[['org','Agent 組織'],['runs','研究飛輪'],['parts','零件庫'],[
   const monitor=run=>async()=>{if(curV!=='monitor')await setV('monitor');if(curV==='monitor')run()};
   for(const [k,label] of VT)add('分頁',label.replace(/<[^>]+>/g,''),()=>setV(k),k);
   for(const [target,label,keywords] of [
-    ['#mhero','合體損益','0050 超額 累積'],['#market','大盤狀況','台指期 NQ 道瓊 標普 等權 漲跌 阻擋'],
+    ['#market','市場報價','即時價格 大盤 台指期 NQ 道瓊 標普 等權 漲跌'],['#mhero','合體損益','0050 超額 累積'],['#positions','交易限制與部位','轉倉 阻擋 期貨即時權益'],
     ['#strategies','策略總表','權重 分配方案'],['.att','風險水位與盤中警示','停損 漲停'],
     ['#today',PUB?'交易時段':'每日流程','交易時段'],['#engine','引擎健康與事件紀錄','監看程式 錯誤 log']
   ])add('監看台',label,monitor(()=>{
@@ -2801,6 +2891,7 @@ function setV(v){
  const old=curV,oldL=curL;
  if(LT.some(x=>x[0]===v)){curL=v;v='lab'}if(!VT.some(x=>x[0]===v))v='monitor';curV=v;try{localStorage.setItem('vtab',v)}catch(e){}
  seg($('#vtabs'),VT,v,setV);$('#v-monitor').hidden=v!=='monitor';$('#v-hub').hidden=v==='monitor';
+ $('#day').hidden=v!=='monitor'&&v!=='trader';
  window.scrollTo(0,0);
  if(document.body.dataset.view&&old===v&&oldL===curL)return;
  viewLoading();
@@ -2839,12 +2930,12 @@ function fwdHtml(F){if(!F||!F.entries)return '<div class="slot"><b class="u-fw5"
  const acc=e=>e.n==null?'<span class="sub">—</span>':`<span><b class="num">${e.n}</b> <span class="sub">${esc(e.count_unit||'')}</span>${e.to_judge!=null?`<br><span class="sub">離第一次判斷還差 ${e.to_judge}(門檻 ${(e.judge_at||[]).join(' / ')})</span>`:'<br><span class="sub">沒有設筆數門檻</span>'}</span>`;
  const row=(e,a)=>`<details class="fw-r${bad(e)?' bad':''}"><summary><div class="g"><span>${esc(e.title)}</span><span class="sig">${esc((e.signal||'').slice(0,a?80:160))||'<span class="sub">—</span>'}</span>${a?'':acc(e)}${st(e)}</div></summary>${e.judge?`<pre>${esc(e.judge.trim())}</pre>`:`<pre>${esc(e.k)}・${e.freq==='weekly'?'每週':e.freq==='monthly'?'每月':'每天'}・資料日 ${esc(e.data_date||'—')}</pre>`}</details>`;
  const R=on.filter(e=>e.type==='rule'),A=on.filter(e=>e.type!=='rule'),nb=on.filter(bad).length;
- return `<div class="fw"><h3>往前記成績表 <span class="sub">規則凍結後每天照記・${esc(F.updated||'')} 的版本・${nb?`<span class="u-c-bad">${nb} 條要看</span>`:'全部正常'}</span></h3>
+ return `<div class="fw"><h3>往前記狀態 <span class="sub">規則凍結後每天照記・${esc(F.updated||'')} 的版本・${nb?`<span class="u-c-bad">${nb} 條要看</span>`:'全部正常'}</span></h3>
   <div class="fw-h"><span>規則(${R.length} 條,點開看判斷標準)</span><span>最近一次的訊號</span><span>已累積</span><span>最後成功</span></div>${R.map(e=>row(e)).join('')}
   <h4>會消失的資料,每天存檔(${A.length} 份)</h4><div class="fw-a"><div class="fw-h"><span>資料</span><span>最近一次存了什麼</span><span>最後成功</span></div>${A.map(e=>row(e,1)).join('')}</div>
   <details class="fw-off"><summary>停用的 ${off.length} 條與原因</summary><ul>${off.map(e=>`<li><b class="u-fw5">${esc(e.title)}</b><br><span class="sub">${esc(e.disabled_reason||'沒有寫原因')}</span></li>`).join('')}</ul></details></div>`}
 function exqHtml(X){if(!X||!X.md)return '<div class="slot"><b class="u-fw5">執行品質帳</b><span class="sub">這次發佈沒有帶到 research_lab/data/exec_quality/summary.md。</span></div>';
- return `<div class="fw"><h3>執行品質帳 <span class="sub">實際成交價和回測假設差多少・${esc(X.updated)} 重算(沒有排程,手動重跑)</span></h3>
+ return `<div class="fw"><h3>實單成交與回測價差 <span class="sub">實際成交價和回測假設差多少・${esc(X.updated)} 重算(沒有排程,手動重跑)</span></h3>
   <p class="sub u-m0">${esc((X.intro||'').replace(/[((].*$/,''))}。正數 = 我們吃虧(買貴或賣便宜)。</p><div class="md">${mdh(X.top)}</div>
   <details><summary>完整統計(按通道、送單時段、策略 × 月)</summary><div class="md">${mdh(X.md)}</div></details></div>`}
 // ---- 策略看板:先看圖。地圖(賺誰的錢)→ 累積與回撤 → 逐年 Sharpe 熱圖與相關 → 往前記;原本的逐年數字表在最下面的可展開區(svOld,一格不少)----
@@ -2875,20 +2966,20 @@ function svOld(H){
 // 統一績效口徑，排序和右側解讀都從已發佈的序列讀取。
 function svLede(H){const S=(H.integration||{}).strategies||{},ks=SVK.map(x=>x[0]).filter(k=>S[k]),E=H.essence;if(!ks.length)return '';
  const ly=[...new Set(ks.flatMap(k=>Object.keys(S[k].years||{})))].sort().at(-1),yv=k=>(S[k].years||{})[ly];
- const rank=ks.slice().sort((a,b)=>S[b].sharpe-S[a].sharpe),top=rank.slice(0,3),dec=ks.filter(k=>yv(k)!=null&&yv(k)<S[k].sharpe/2).sort((a,b)=>yv(a)-yv(b));
+ const rank=ks.slice().sort((a,b)=>S[b].sharpe-S[a].sharpe),dec=ks.filter(k=>yv(k)!=null&&yv(k)<S[k].sharpe/2).sort((a,b)=>yv(a)-yv(b));
  const G={};((E&&E.cards)||[]).forEach(c=>svGrp(c).forEach(g=>(G[g]=G[g]||[]).push(c)));const gl=Object.entries(G).filter(g=>g[1].length>1).sort((a,b)=>b[1].length-a[1].length);
  const lo=Math.min(0,S[rank.at(-1)].sharpe),hi=Math.max(0,S[rank[0]].sharpe),span=hi-lo||1;
  const earn=ks.reduce((a,b)=>S[a].cagr_s>=S[b].cagr_s?a:b);
- return `<section class="card pad sv-lede" data-nav-label="績效與曝險摘要" aria-label="同期間績效與曝險">
-  <table class="sv-compare"><caption>${earn} 單利年化最高 ${pct(S[earn].cagr_s,1)}，<wbr>${rank[0]} 全期 Sharpe 最高 ${S[rank[0]].sharpe.toFixed(2)}
-   <span class="sub">${esc((H.integration.window||[]).join(' 至 '))} ・ ${ks.length} 條日報酬序列 ・ 年化與最大回撤均為單利</span></caption>
+ return `<section class="card pad sv-lede" data-nav-label="策略比較" aria-label="同期間績效與曝險">
+  <table class="sv-compare"><caption>策略回測比較
+   <span class="sub">${esc((H.integration.window||[]).join(' 至 '))} ・ ${ks.length} 條日報酬序列，依全期 Sharpe 排序。年化與回撤採固定本金</span></caption>
    <thead><tr><th>策略</th><th>全期<br>Sharpe</th><th>${ly||'—'}<br>Sharpe</th><th>年化<br>報酬</th><th>最大<br>回撤</th></tr></thead>
    <tbody>${rank.map(k=>{const x=S[k];return `<tr><th scope="row">${k}</th><td><span class="sv-bench"><i style="--l:${100*(Math.min(0,x.sharpe)-lo)/span}%;--r:${100*(hi-Math.max(0,x.sharpe))/span}%"></i>${x.sharpe.toFixed(2)}</span></td><td>${yv(k)==null?'—':yv(k).toFixed(2)}</td><td class="${cls(x.cagr_s)}">${pct(x.cagr_s,1)}</td><td>${pct(x.mdd_s,1)}</td></tr>`}).join('')}</tbody>
   </table>
   <div class="sv-notes">
-  <div class="sv-q"><h3>全期 Sharpe 前三</h3><p>${top.map(k=>`<b>${k}</b> <span class="num">${S[k].sharpe.toFixed(2)}</span>`).join('')}</p></div>
-  <div class="sv-q"><h3>誰在衰退</h3><p>${dec.length?dec.map(k=>`<b>${k}</b> <span class="num">${yv(k).toFixed(2)}</span>`).join(''):'沒有'}</p><span class="sub">${ly||'—'} 年的 Sharpe 不到自己全期的一半(數字是 ${ly||'—'} 年)</span></div>
-  <div class="sv-q"><h3>誰和誰是同一筆錢</h3><p id="sv-q3">${gl.length?`<b>${esc(gl[0][0])}</b> <span class="num">${gl[0][1].length} 條</span>`:'—'}</p><span class="sub">${gl.length?`本質卡列了 ${gl.length} 群重複曝險,這是最大的一群`:''}<span id="sv-q3c"></span></span></div></div></section>`}
+  <div class="sv-q"><h3>最高單利年化</h3><p><b>${earn}</b> <span class="num">${pct(S[earn].cagr_s,1)}</span></p><span class="sub">同一策略的最大回撤 ${pct(S[earn].mdd_s,1)}，全期 Sharpe ${S[earn].sharpe.toFixed(2)}</span></div>
+  <div class="sv-q"><h3>近期 Sharpe 偏低</h3><p>${dec.length?dec.map(k=>`<b>${k}</b> <span class="num">${yv(k).toFixed(2)}</span>`).join(''):'沒有'}</p><span class="sub">${ly||'—'} 年的 Sharpe 不到自己全期的一半(數字是 ${ly||'—'} 年)</span></div>
+  <div class="sv-q"><h3>重複曝險最多的類別</h3><p id="sv-q3">${gl.length?`<b>${esc(gl[0][0])}</b> <span class="num">${gl[0][1].length} 條</span>`:'—'}</p><span class="sub">${gl.length?`本質卡列了 ${gl.length} 群重複曝險,這是最大的一群`:''}<span id="sv-q3c"></span></span></div></div></section>`}
 function svCard(c,A){if(!c)return '<div class="slot"><span class="sub">點地圖上任一條,這裡展開它的本質卡:賺誰的錢、為什麼持續、何時失效、怎麼監看衰退、對手驗過沒有。</span></div>';
  const ev=((A||{}).evidence_status||{})[c.evidence_status]||c.evidence_status,row=(k,v)=>v?`<div><span class="k">${k}</span><p>${esc(v)}</p></div>`:'';
  return `<div class="sv-card"><h3>${esc(c.name)}<span class="pill ${SVEV[c.evidence_status]||''}">對手:${esc(ev)}</span></h3>
@@ -2941,18 +3032,19 @@ function svFwd(F){if(!F||!F.entries)return '';const R=Object.entries(F.entries).
  return `<div class="sv-fw">${R.map(e=>{const ja=e.judge_at||[],nx=ja.find(t=>t>(e.n||0))??ja.at(-1),p=nx&&e.n!=null?Math.min(1,e.n/nx):null;
   return `<div class="sv-fr"><span class="t" title="${escA(e.title)}">${esc(e.title)}</span><span class="bar"${p==null?'':` style="--p:${(p*100).toFixed(1)}%"`}>${p==null?'':'<i></i>'}</span><span class="v"><b class="num">${e.n==null?'—':e.n}${nx?` / ${nx}`:''}</b> <small>${esc(e.count_unit||'')}${nx?'':'・沒有設筆數門檻'}</small></span></div>`}).join('')}</div>`}
 function hStrat(H){const S=(H.integration||{}).strategies||{},none=H.strategies.filter(s=>!S[s.integration]),un=SVK.map(x=>x[0]).filter(k=>S[k]&&!H.strategies.some(s=>s.integration===k));
- return `<nav id="sv-nav" class="section-nav"></nav>`+svLede(H)+`<section id="v11-board" data-nav-label="期貨版本與主圖" class="card pad sv-sec"><div class="sub">載入期貨 v13 空方開關版 / v13 激進版互動看板…</div></section>`
-  +`<section data-nav-label="策略累積績效與回撤" class="card pad sv-sec"><div class="stg-h"><h2 class="h2">累積績效與回撤</h2><span class="sub">單利(固定本金、賺的不再投入)・${esc(((H.integration||{}).window||[]).join(' ~ '))}・點圖例只看一條</span></div>
+ return `<nav id="sv-nav" class="section-nav"></nav>`+svLede(H)
+  +`<section data-nav-label="績效與回撤" class="card pad sv-sec"><div class="stg-h"><h2 class="h2">累積績效與回撤</h2><span class="sub">單利(固定本金、賺的不再投入)・${esc(((H.integration||{}).window||[]).join(' ~ '))}・點圖例只看一條</span></div>
    <div id="sv-perf"><div class="sub">載入每日報酬序列…</div></div>
    <details class="sv-none"><summary>${H.strategies.length} 個策略裡 ${none.length} 個沒有日報酬序列,畫不出線</summary><ul>${none.map(s=>`<li>${esc(s.name)}</li>`).join('')}</ul>${un.length?`<p class="sub">反過來,${un.join('、')} 有序列、畫在圖上,但策略清單裡沒有一列連到它(下面數字表對應的列顯示「—」)。</p>`:''}</details></section>`
-  +`<section class="card pad sv-two"><div data-nav-label="逐年 Sharpe 與單利"><h3>逐年 Sharpe <span class="sub">大字 = 該年 Sharpe(和數字表同一格),小字 = 該年單利報酬;紅正綠負,越深越大</span></h3><div id="sv-heat">${svHeat(H,null)}</div></div>
+  +`<section class="card pad sv-two"><div data-nav-label="逐年表現"><h3>逐年 Sharpe <span class="sub">大字 = 該年 Sharpe(和數字表同一格),小字 = 該年單利報酬;紅正綠負,越深越大</span></h3><div id="sv-heat">${svHeat(H,null)}</div></div>
    <div data-nav-label="日報酬相關"><h3>日報酬相關 <span class="sub">同一段期間、兩兩都有資料的日子;框起來的 ≥ 0.60</span></h3><div id="sv-corr"><div class="sub">載入中…</div></div></div></section>`
-  +`<details data-nav-label="賺誰的錢與重複曝險" class="sv-old"><summary>賺誰的錢<span class="sub">策略地圖、容量、本質卡與重複曝險</span></summary>${svMap(H.essence)}</details>`
-  +`<section class="card pad u-flex u-col u-g10" data-nav-label="往前記與實單成交"><div class="stg-h"><h2 class="h2">往前記與實單成交</h2><span class="sub">回測之外的兩本帳:規則凍結後每天照記的成績,以及實單每筆成交離預期差多少</span></div>
-   ${svFwd(H.forward)?`<div class="sv-sec"><p class="sub">離第一次判定還差多少(已累積 / 下一個門檻)。發佈的資料裡往前記只有筆數和一行訊號文字,沒有回測預期的數字欄,所以成績對照要看下面每條的「最近一次的訊號」與判斷標準。</p>${svFwd(H.forward)}</div>`:''}
-   <div id="slot-forward">${fwdHtml(H.forward)}</div>
-   <div id="slot-execq">${exqHtml(H.execq)}</div></section>`
-  +`<details class="sv-old" data-tk="sv-old" data-nav-label="逐年數字表與做法"><summary>逐年數字表<span class="sub">${H.strategies.length} 個策略・Sharpe / 年化 / MDD / 逐年・做法、研究數字、出處</span></summary>${svOld(H)}</details>`}
+  +`<details data-nav-label="獲利來源" class="sv-old"><summary>賺誰的錢<span class="sub">策略地圖、容量、本質卡與重複曝險</span></summary>${svMap(H.essence)}</details>`
+  +`<section id="v11-board" data-nav-label="期貨版本" class="card pad sv-sec"><div class="sub">載入期貨 v13 空方開關版 / v13 激進版互動看板…</div></section>`
+  +`<section class="card pad u-flex u-col u-g10" data-nav-label="往前記"><div class="stg-h"><h2 class="h2">規則凍結後的觀察</h2><span class="sub">先看累積筆數是否足夠，再核對最近訊號與判斷標準</span></div>
+   ${svFwd(H.forward)?`<div class="sv-sec"><p class="sub">判定進度以已累積筆數和下一個門檻計算。達到門檻只代表可以檢驗。</p>${svFwd(H.forward)}</div>`:''}
+   <div id="slot-forward">${fwdHtml(H.forward)}</div></section>
+   <section class="card pad" data-nav-label="成交品質"><div id="slot-execq">${exqHtml(H.execq)}</div></section>`
+  +`<details class="sv-old" data-tk="sv-old" data-nav-label="數字與做法"><summary>逐年數字表<span class="sub">${H.strategies.length} 個策略・Sharpe / 年化 / MDD / 逐年・做法、研究數字、出處</span></summary>${svOld(H)}</details>`}
 // 圖要等每日報酬序列:畫累積線、回撤、補熱圖的該年報酬與相關矩陣;序列只取到數字表那一段期間的最後一天,兩邊才對得上
 async function svDraw(H){const D=await svLoad(),box=$('#sv-perf');if(!box||curV!=='strategies')return;
  if(!D){box.innerHTML='<div class="sub">讀不到 data/pm_alloc_returns.csv,畫不出線;逐年 Sharpe 與下面的數字表不受影響。</div>';$('#sv-corr').innerHTML='<div class="sub">沒有序列,算不出相關。</div>';return}
@@ -3007,7 +3099,16 @@ function sectionNav(host,targets,label='前往段落'){
   target.classList.add('nav-destination');
   target.scrollIntoView({block:'start'});
  };
- host.replaceChildren(select)}
+ host.replaceChildren(select);
+ if(host.id==='labSections')return;
+ host.setAttribute('aria-label',label);
+ const rail=document.createElement('div');
+ rail.className='section-links';
+ [...select.options].slice(1).forEach(opt=>{
+  const btn=document.createElement('button');btn.type='button';btn.textContent=opt.text;
+  btn.onclick=()=>{select.value=opt.value;select.onchange()};
+  rail.append(btn)});
+ host.append(rail)}
 function labSections(){
  const hub=$('#v-hub .hub');if(!hub)return;
  let nav=hub.querySelector('#labSections');
@@ -3016,7 +3117,10 @@ function labSections(){
   (hub.querySelector('#ptabs')||hub.firstElementChild).after(nav)}
  // CDN 還沒到時保留完整原文，標題仍可跳轉。解析完成後換成真正的 h2。
  hub.querySelectorAll(':scope>section>.md>[data-md-raw]').forEach(el=>{
-  el.innerHTML=esc(el.textContent).replace(/^## (.+)$/gm,'<b class="md-anchor">## $1</b>')});
+  el.innerHTML=esc(el.textContent).replace(/^(#{1,2}) (.+)$/gm,(_,h,t)=>`<b class="${h.length===2?'md-anchor':'md-title'}"><span hidden>${h} </span>${t}</b>`)});
+ hub.querySelectorAll(':scope>section>.md>h2,.md-anchor').forEach(h=>{
+  const title=h.textContent.replace(/^## /,'').trim();
+  h.dataset.navLabel=curL==='method'?title.replace(/[(（].*$/,'').trim()||title:title});
  sectionNav(nav,hub.querySelectorAll(':scope>section>h2,:scope>section>.md>h2,.md-anchor'),curL==='plan'?'跳到計畫段落':'跳到方法論章節')
  if(curL==='method'){
   const select=nav.querySelector('select');if(!select)return;
@@ -3045,10 +3149,10 @@ function drawPartsMap(){const box=$('#pmbox');if(!box||!HUB||!HUB.parts)return;
   <button type="button" class="pm-name" data-pmg="${i}" aria-pressed="${PF.g===g.k&&PF.status==='all'}">${esc(g.label)}
    <span class="pm-stack" aria-hidden="true">${PST.map(s=>`<i class="st-${s}" style="width:${100*g[s]/scale}%"></i>`).join('')}</span><strong>${g.n}</strong></button>
   ${PST.map(s=>`<button type="button" class="st-${s}" data-pmg="${i}" data-pms="${s}" aria-pressed="${PF.g===g.k&&PF.status===s}" aria-label="${escQ(g.label)}・${PSN[s]} ${g[s]} 條"${g[s]?'':' disabled'}>${g[s]}</button>`).join('')}</div>`).join('')}
-const partRow=p=>`<div class="part ${p.negative?'neg':''}"><div class="pid">${esc(p.id)}</div><div class="b">
+const partRow=p=>`<div data-ref-part="${escQ(p.probe+'/'+p.id)}" class="part ${p.negative?'neg':''}"><div class="pid">${esc(p.id)}</div><div class="b">
   <div class="u-flex u-g6 u-fww u-aic"><span class="pill ${SPL[p.status][0]}" style="font-size:11px;padding:1px 7px">${esc(p.status_raw)}</span><span class="ptype">${esc(p.type)}</span>${NEWB(p)}</div>
   <span class="t">${esc(p.text)}</span><span class="m">${esc(p.mag)}</span><span>${esc(p.gap)}</span>
-  <span class="num u-f11 u-c-mute2">${esc(p.round)}・${esc(p.probe)}・${esc(p.src)}</span></div></div>`;
+  <div class="source-line">${p.probe?studyLink('reports',p.probe,'查同題報告'):''}<span>${esc(p.round)}・${esc(p.probe)}・${esc(p.src)}</span></div></div></div>`;
 // 只畫看得到的:葉節點打開才畫,一次 200 條
 function pLeafFill(d){const v=PLEAF[+d.dataset.leaf]||[],box=d.lastElementChild,from=+(d.dataset.n||0),to=Math.min(v.length,from+200);
  const more=box.querySelector('.hb-more');if(more)more.remove();box.insertAdjacentHTML('beforeend',v.slice(from,to).map(partRow).join('')+(to<v.length?`<button type="button" class="btn sm hb-more">再顯示 200 條(還有 ${v.length-to} 條)</button>`:''));d.dataset.n=to}
@@ -3079,7 +3183,7 @@ function rpApply(){const q=RF.q.trim().toLowerCase(),rows=document.querySelector
   if(first){first.classList.add('rp-feature');first.querySelector('summary').insertAdjacentHTML('beforeend',rpExcerpt(HUB.reports[+first.dataset.pre]))}}
  document.querySelectorAll('#rptl .tl-c').forEach(c=>c.setAttribute('aria-pressed',c.dataset.wk===RF.wk));document.querySelectorAll('#rpleg button').forEach(c=>c.setAttribute('aria-pressed',c.dataset.rl===RF.line));
  const tl=$('#rptl'),lg=$('#rpleg');if(tl)tl.classList.toggle('has-sel',!!RF.wk);if(lg)lg.classList.toggle('has-sel',!!RF.line);
- const c=$('#rpcount');if(c)c.innerHTML=`顯示 ${n} / ${rows.length} 個研究，共 ${docs} 份文件`+(RF.wk||RF.line?` <button type="button" class="link" id="rpclr">${[RF.wk?`${+RF.wk.slice(5,7)}/${+RF.wk.slice(8)} 那週`:'',RF.line||''].filter(Boolean).join('・')} ✕ 取消</button>`:'')+(q?' <button type="button" class="link" id="rpclear">清除篩選</button>':'')}
+ const c=$('#rpcount');if(c)c.innerHTML=`${n?'顯示 '+n+' / '+rows.length+' 個研究，共 '+docs+' 份文件':'查無符合條件的報告'}`+(RF.wk||RF.line?` <button type="button" class="link" id="rpclr">${[RF.wk?`${+RF.wk.slice(5,7)}/${+RF.wk.slice(8)} 那週`:'',RF.line||''].filter(Boolean).join('・')} ✕ 取消</button>`:'')+(q?' <button type="button" class="link" id="rpclear">清除篩選</button>':'')}
 // 計畫與籃子:下一輪(置頂)→ 等使用者決定 → 想法籃子(卡片 + 篩選)→ 已結案(收合);解析不到的區塊原樣用 markdown 顯示
 const PL={q:'',st:'all',mo:'all',prio:false},PLS={untested:['t-info','未測'],screened:['t-disp','已快篩'],deep:['t-lu','深挖中'],done:['t-ok','已結案']};
 function hPlan(H){const tabs='<div class="seg" id="ptabs" role="tablist" aria-label="計畫來源"></div>',P=H.plan;
@@ -3112,14 +3216,30 @@ function drawPlan(){const box=$('#pllist'),P=HUB&&HUB.plan;if(!box||!P)return;co
   if((PL.st!=='all'&&b.status!==PL.st)||(PL.mo!=='all'&&(b.date.slice(0,7)||'none')!==PL.mo)||(PL.prio&&!b.prio)||(q&&!b.raw.toLowerCase().includes(q)))return '';n++;
   return `<details class="pl-i" data-pl="${i}"><summary><span class="num">${b.date?b.date.slice(5):'—'}</span><span class="pl-tt"><b>${esc(b.title)}</b><span class="pill ${PLS[b.status][0]}">${PLS[b.status][1]}</span>${b.prio?'<span class="pill t-lu">優先</span>':''}${b.kids.length?`<span class="sub num">${b.kids.length} 個子項</span>`:''}${b.id?`<span class="pl-id">${esc(b.id)}</span>`:''}</span>${b.desc?`<span class="pl-ds">${esc(b.desc)}</span>`:''}</summary><div class="pl-b"></div></details>`}).join('')||'<p class="sub">沒有符合條件的想法。</p>';
  if(!n&&flt)box.innerHTML='<p class="sub">沒有符合條件的想法。</p>';
- $('#plcount').innerHTML=`顯示 ${n} / ${all} 個想法・狀態照原文的字眼判定(只快篩、凍結、已轉成決定卡…),沒寫的算未測・點一張看原文`+(flt?' <button type="button" class="link" id="plclr">清除篩選 ✕</button>':'');
+ $('#plcount').innerHTML=`顯示 ${n} / ${all} 個想法。狀態依原文標記，未標記的歸為未測。`+(flt?' <button type="button" class="link" id="plclr">清除篩選 ✕</button>':'');
  const bar=$('#plbar');if(bar){bar.classList.toggle('has-sel',PL.st!=='all');bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.plst===PL.st))}
  document.querySelectorAll('#plmo button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.plmo===PL.mo));const pp=$('#plprio');if(pp)pp.setAttribute('aria-pressed',PL.prio)}
 $('#v-hub').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||curV!=='lab')return;
  if(d.dataset.leaf!=null&&!d.dataset.n)return pLeafFill(d);
  if(d.id==='plarcd'&&!d.dataset.done){d.dataset.done=1;$('#plarc').innerHTML=HUB.plan.archive.map((b,i)=>b.k!=='sec'?`<div class="md">${mdh(b.raw)}</div>`:`<details class="pl-i" data-pla="${i}"><summary><span class="num">${b.date?b.date.slice(5):'—'}</span><span class="pl-tt"><b>${esc(b.title)}</b></span></summary><div class="pl-b"></div></details>`).join('');return}
  if(d.dataset.pl!=null||d.dataset.pla!=null){const box=d.querySelector(':scope>.pl-b');if(!box||box.dataset.done)return;const b=d.dataset.pl!=null?HUB.plan.basket[+d.dataset.pl]:HUB.plan.archive[+d.dataset.pla];box.innerHTML=`<div class="md">${mdh(b.raw)}</div>`;box.dataset.done=1}},true);
+const studyLink=(tab,probe,label)=>`<button type="button" class="link" data-study="${escQ(probe)}" data-dest="${tab}">${esc(label)}</button>`;
 $('#v-hub').addEventListener('click',e=>{if(curV!=='lab')return;const t=e.target;let x;
+ if((x=t.closest('button[data-study]'))){
+  const {study:q,dest}=x.dataset;
+  if(dest==='parts')Object.assign(PF,{q,status:'all',neg:false,g:null});
+  else Object.assign(RF,{q,wk:null,line:null});
+  const ref=x.closest('.runcard')?x.textContent:'';
+  return setL(dest).then(()=>{
+   if(!ref||curV!=='lab'||curL!==dest)return;
+   const reports=dest==='reports';
+   const target=[...document.querySelectorAll(reports?'.rp-l details[data-key]':'#plist [data-ref-part]')]
+    .find(el=>(reports?el.dataset.key:el.dataset.refPart)===ref);
+   if(!target)return;
+   if(reports){target.closest('.rp-r').open=true;target.open=true}
+   target.classList.add('source-target');
+   target.scrollIntoView({block:'start',behavior:'instant'})})}
+
  if(curL==='parts'){
   if((x=t.closest('button[data-pmg]'))){const g=PMG[+x.dataset.pmg],s=x.dataset.pms||'all';if(!g)return;const same=PF.g===g.k&&PF.status===s;PF.g=same?null:g.k;PF.status=same?'all':s}
   else if((x=t.closest('button[data-pmdim]'))){PF.dim=x.dataset.pmdim;PF.g=null;document.querySelectorAll('#pmdim button').forEach(b=>b.setAttribute('aria-pressed',b===x))}
@@ -3144,15 +3264,16 @@ $('#v-hub').addEventListener('input',e=>{
  else if(id==='factor-q'||id==='factor-st')filterSamples()});
 function hParts(H){
  const chip=(g,v,l)=>`<button type="button" data-grp="${g}" data-v="${esc(v)}" aria-pressed="${PF[g]===v}">${esc(l)}</button>`;
+ const counts={};for(const p of H.parts)counts[p.status]=(counts[p.status]||0)+1;
  return `<section class="card pad hb-f">
-  <div class="lab-hero"><h2>零件的驗證進度</h2><span class="sub">共 ${H.parts.length} 條 · 打平、只差成本與負面發現都可供反向操作、過濾或風險警示。</span></div>
+  <div class="lab-hero"><h2>查研究發現</h2><span class="sub">全庫 ${H.parts.length.toLocaleString()} 條，按研究線分組。驗證狀態與正負結論分開篩選。</span></div>
   <div class="lab-filter">
    <input type="search" id="pq" placeholder="搜尋現象、數字、編號、來源…" value="${escQ(PF.q)}" aria-label="搜尋零件">
-   <div class="seg">${chip('status','all','全部狀態')}${Object.entries(SPL).map(([k,v])=>chip('status',k,v[1])).join('')}
+   <div class="seg">${chip('status','all','全部狀態')}${Object.entries(SPL).map(([k,v])=>chip('status',k,PSN[k]+' '+(counts[k]||0).toLocaleString())).join('')}
     <button type="button" id="pneg" aria-pressed="${PF.neg}">只看負面發現</button></div>
    <span class="sub" id="pcount" role="status"></span>
   </div>
-  <details class="hb-top" id="pmdist" open><summary><b>全庫分布</b><span class="sub">點名稱看整類，點數字看該狀態</span></summary>
+  <details class="hb-top" id="pmdist"><summary><b>比較全庫分布</b><span class="sub">點名稱看整類，點數字看該狀態</span></summary>
    <div class="seg" id="pmdim"><button type="button" data-pmdim="type" aria-pressed="${PF.dim==='type'}">依類型</button><button type="button" data-pmdim="line" aria-pressed="${PF.dim==='line'}">依研究線</button></div>
   <div class="pm-box" id="pmbox" role="group" aria-label="全庫分布，依類型或研究線與狀態篩選"></div></details>
   <div id="plist"></div></section>`}
@@ -3162,7 +3283,7 @@ function partSearch(p){
  return partIndex.get(p)}
 function drawParts(){const H=HUB,q=PF.q.trim().toLowerCase();
  const dist=$('#pmdist');
- if(dist)dist.open=!(q||PF.status!=='all'||PF.neg||PF.g!=null);
+ if(dist&&(q||PF.status!=='all'||PF.neg||PF.g!=null))dist.open=false;
  if(PF.g!=null)drawPartsMap();
  const xs=H.parts.filter(p=>(PF.status==='all'||p.status===PF.status)&&(!PF.neg||p.negative)&&pmIn(p)
   &&(!q||partSearch(p).includes(q)));
@@ -3180,11 +3301,11 @@ function hReports(H){
  const rows=Object.keys(by).map(pr=>{const rs=by[pr],g={};rs.forEach(r=>(g[r.kind]=g[r.kind]||[]).push(r));
   const main=rs[0],m=pr.match(/^(\d{4}-\d{2}-\d{2})_(.*)$/),dt=m?m[1].slice(5):'',slug=m?m[2]:pr,nw=rs.map(NEWB).find(Boolean)||'';
   const srch=escQ((pr+' '+rs.map(r=>r.title+' '+r.file).join(' ')).toLowerCase());
-  const head=`<span class="num">${esc(dt)}</span><b>${esc(main.title)}</b>${nw}<span class="num sub sl">${esc(slug)}</span><span class="num sub">${rs.length>1?rs.length+' 份':esc(main.file)}</span>`;
+  const head=`<span class="num">${esc((main.mtime||'').slice(5,10)||'—')}</span><b>${esc(main.title)}</b>${nw}<span class="num sub sl">${dt?'開題 '+esc(dt)+' · ':''}${esc(slug)}</span><span class="num sub">${rs.length>1?rs.length+' 份':esc(main.file)}</span>`;
   const wl=` data-pre="${index.get(main)}" data-wk="${rpWk(pr)}" data-line="${rpLine(rs)}" data-docs="${rs.length}"`;
   if(rs.length===1)return `<details class="rp-r"${wl} data-s="${srch}" data-key="${escQ(main.probe+'/'+main.file)}"><summary>${head}</summary><div class="md"></div></details>`;
   return `<details class="rp-r"${wl} data-s="${srch}"><summary>${head}</summary><div class="rp-b">${KS.filter(k=>g[k]).map(k=>`<div><div class="k">${k}</div>${g[k].map(r=>`<details ${r===main?'class="rp-main" ':''}data-key="${escQ(r.probe+'/'+r.file)}"><summary><b>${esc(r.title)}</b>${NEWB(r)}<span class="num sub">${esc(r.file)}・${esc(r.mtime)}</span></summary><div class="md"></div></details>`).join('')}</div>`).join('')}</div></details>`}).join('');
- const probes=`<section class="card pad u-flex u-col u-g10"><div class="lab-hero"><h2>最近更新的研究</h2><span class="sub">${Object.keys(by).length} 個研究・${H.reports.length} 份文件・依文件更新時間排序，標示開題日</span></div>
+ const probes=`<section class="card pad u-flex u-col u-g10"><div class="lab-hero"><h2>研究報告</h2><span class="sub">${Object.keys(by).length} 個研究・${H.reports.length} 份文件・日期為最後更新，開題週另行篩選</span></div>
   <div class="lab-filter">
   <input type="search" id="rpq" class="rp-q" placeholder="搜尋標題、檔名或資料夾" aria-label="搜尋研究報告" value="${escQ(RF.q)}">
   <span class="sub" id="rpcount" role="status"></span></div>
@@ -3198,9 +3319,10 @@ function hReports(H){
   <details data-md="failures"><summary><b>失敗紀錄 failures.md</b></summary><div class="md"></div></details></section>`}
 function wireReports(){
  document.querySelectorAll('#v-hub .rp-r:not([data-key])').forEach(d=>d.addEventListener('toggle',()=>{
-  if(d.open&&d.classList.contains('rp-feature')){const main=d.querySelector('.rp-main');if(main)main.open=true}}));
+  if(d.open&&d.classList.contains('rp-feature')&&!d.querySelector('details[open]')){const main=d.querySelector('.rp-main');if(main)main.open=true}}));
  document.querySelectorAll('#v-hub details[data-key],#v-hub details[data-md="failures"]').forEach(d=>d.addEventListener('toggle',()=>{const box=d.querySelector(':scope>.md');if(!box||!d.open||box.dataset.done)return;
- const r=(HUB.reports||[]).find(r=>r.probe+'/'+r.file===d.dataset.key);box.innerHTML=mdh(r?r.md:d.dataset.md==='failures'?(HUB.registry||{}).failures_md:'');box.dataset.done=1}))}
+ const r=(HUB.reports||[]).find(r=>r.probe+'/'+r.file===d.dataset.key);if(r)box.insertAdjacentHTML('beforebegin',`<div class="source-line">${studyLink('parts',r.probe,'查同題零件')}<span>${esc(r.file)} · ${esc(r.mtime||'')}</span></div>`);
+ box.innerHTML=mdh(r?r.md:d.dataset.md==='failures'?(HUB.registry||{}).failures_md:'');box.dataset.done=1}))}
 function filterSamples(){
  const q=$('#factor-q').value.trim().toLowerCase(),st=$('#factor-st').value,filter=!!(q||st);let count=0;
  document.querySelectorAll('#factor-list>details').forEach(d=>{
@@ -3211,7 +3333,7 @@ function filterSamples(){
   d.hidden=!n;count+=n;
   if(filter&&d.dataset.previous==null)d.dataset.previous=d.open?'1':'0';
   d.open=filter?n>0:d.dataset.previous==='1';if(!filter)delete d.dataset.previous;
-  d.querySelector('summary .sub').textContent=n+' 條範例'});
+  d.querySelector('summary .sub').textContent=n+' 條範例 · 本地有 '+d.querySelectorAll('tbody tr[data-have=yes]:not([hidden])').length+' 條'});
  $('#factor-count').textContent=filter?`符合 ${count} 條範例`:'';
  $('#factor-reset').hidden=!filter}
 function hFactory(H){const F=H.factory;
@@ -3220,15 +3342,15 @@ function hFactory(H){const F=H.factory;
  const HL={yes:'本地有',fetchable:'可補抓',no:'拿不到',unknown:'未知'};
  const bars=fam.map(([k,n])=>`<div style="display:grid;grid-template-columns:7em 1fr 4em;gap:8px;align-items:center;font-size:13px"><span class="u-c-ink2">${esc(k)}</span><div style="height:8px;border-radius:4px;background:var(--acc);width:${(n/mx*100).toFixed(0)}%"></div><span class="num u-tr">${n.toLocaleString()}</span></div>`).join('');
  const by={};(F.samples||[]).forEach(r=>(by[r.family]=by[r.family]||[]).push(r));
- const samp=Object.entries(by).map(([f,rs])=>`<details><summary><b>${esc(f)}</b><span class="sub">${rs.length} 條範例</span></summary><div class="tbl scroll"><table><thead><tr><th>表達式</th><th>需要的資料</th><th>本地</th></tr></thead><tbody>${rs.map(r=>`<tr data-have="${escQ(r.have_locally)}"><td class="num" style="font-size:13px;white-space:normal;word-break:break-all">${esc(r.expression)}</td><td class="u-f12">${esc(r.data_needed)}</td><td>${esc(HL[r.have_locally]||r.have_locally)}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
+ const samp=Object.entries(by).map(([f,rs])=>`<details><summary><b>${esc(f)}</b><span class="sub">${rs.length} 條範例 · 本地有 ${rs.filter(r=>r.have_locally==='yes').length} 條</span></summary><div class="tbl scroll"><table><thead><tr><th>表達式</th><th>需要的資料</th><th>本地</th></tr></thead><tbody>${rs.map(r=>`<tr data-have="${escQ(r.have_locally)}"><td class="num" style="font-size:13px;white-space:normal;word-break:break-all">${esc(r.expression)}</td><td class="u-f12">${esc(r.data_needed)}</td><td>${esc(HL[r.have_locally]||r.have_locally)}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
  const levels=Object.entries(HL).map(([k,l])=>[l,new Map(hv).get(k)||0]);
  const pct=n=>S.n?(100*n/S.n).toFixed(1)+'%':'—';
  return `<section class="card pad u-flex u-col u-g12">
-  <div class="lab-hero"><h2>本地有資料的公式占 ${pct(levels[0][1])}</h2><span class="sub">MegaFactor 原始池 ${(S.n||0).toLocaleString()} 條 · 公式清單 ${F.total?F.total.toLocaleString():'—'} 列</span></div>
+  <div class="lab-hero"><h2>本地資料可支援 ${levels[0][1].toLocaleString()} 條公式</h2><span class="sub">MegaFactor 原始池 ${(S.n||0).toLocaleString()} 條 ，以下按資料可得性分類</span></div>
   <div class="factor-share" aria-hidden="true">${levels.map(([,n])=>`<i style="flex:${n}"></i>`).join('')}</div>
   <div class="lab-sum factor-level">${levels.map(([l,n])=>`<span>${l} <b>${n.toLocaleString()}</b> · ${pct(n)}</span>`).join('')}</div>
-  <p class="sub u-m0">已有 2021-07 起的分點和真 TEJ 財報，仍缺自結財報、新聞強度等資料。完整公式清單見 factor_catalog.csv.gz。</p>
-  <div class="hd"><h3 class="h2">按家族查公式</h3><span class="sub">每族挑 6 條較短的範例，優先列本地有資料的公式。報酬尚未在本地驗證。</span></div>
+  <p class="sub u-m0">資料涵蓋率不代表獲利能力。完整清單 factor_catalog.csv.gz 共 ${F.total?F.total.toLocaleString():'—'} 列。</p>
+  </section><section class="card pad u-flex u-col u-g12"><div class="hd"><h3 class="h2">查公式範例與所需資料</h3><span class="sub">每族挑 6 條較短的範例，優先列本地有資料的公式。報酬尚未在本地驗證。</span></div>
  <div class="lab-filter"><input type="search" id="factor-q" aria-label="搜尋公式範例" placeholder="搜尋範例家族、表達式、需要的資料…">
  <select id="factor-st" aria-label="範例資料可得性"><option value="">全部可得性</option>${Object.entries(HL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
  <span class="sub" id="factor-count" role="status"></span><button type="button" class="link" id="factor-reset" hidden>清除篩選</button></div>
@@ -3376,13 +3498,14 @@ function hData(H){const I=H.inventory;
  return `<section class="card pad u-flex u-col u-g12">
   <div class="iv-head"><div id="ivstatus">${ivStatus(I)}</div><div class="iv-act" id="ivact">${ivAct(I)}</div></div>
   ${PUB?'':`<div id="ivquota">${ivQuotaBar()}</div><div id="ivlive">${ivLiveBox()}</div><div id="ivfails">${ivFailBox()}</div>
-  <details class="iv-prog"><summary class="sub" id="ivprog">${ivProg()}</summary><div id="fetchbody" class="u-mt10">${fetchCard()}</div></details>`}
+  <details class="iv-prog"><summary class="sub" id="ivprog">${ivProg()}</summary><div id="fetchbody" class="u-mt10">${fetchCard()}</div></details>`}</section>
+  <section class="card pad inventory-search"><div class="hd"><h2 class="h2">資料涵蓋期間</h2><span class="sub">依更新優先順序排列，展開看用途、來源與缺口</span></div>
   <div class="iv-tools"><input type="search" data-ivs placeholder="搜尋名稱、用途、來源、路徑…" value="${escQ(DF.s)}" aria-label="搜尋資料"><span id="ivlate">${ivLateBtn(I)}</span>
    <select data-ivfam aria-label="分類"><option value="all">全部分類</option>${I.families.map(f=>`<option value="${esc(f.id)}"${DF.fam===f.id?' selected':''}>${esc(f.name)}</option>`).join('')}</select>
    <span id="ivcount" class="sub" role="status">${ivCount(I)}</span>
    <span class="iv-leg">${Object.entries(DST).map(([k,[l]])=>`<span><i style="background:${SW[k]}"></i>${l}</span>`).join('')}</span></div></section>
  <div id="dlist" class="u-flex u-col u-g12">${dataList(I)}</div>
- ${H.data_md?`<section class="card pad"><div class="md">${mdh(H.data_md)}</div></section>`:''}`}
+ ${H.data_md?`<details class="card pad"><summary>歷史盤點紀錄與來源說明</summary><div class="md">${mdh(H.data_md)}</div></details>`:''}`}
 function dataList(I){const t0=Date.parse(I.axis[0]),t1=Date.parse(I.axis[1]),x=d=>Math.max(0,Math.min(100,(Date.parse(d)-t0)/(t1-t0)*100));
  const ym=d=>String(d).slice(0,7),yrs=[2005,2010,2015,2020,2025].filter(y=>Date.parse(y+'-01-01')>=t0);
  const ticks=yrs.map(y=>`<b style="left:${x(y+'-01-01')}%"></b>`).join('');
@@ -3435,7 +3558,7 @@ function traderNav(){
  sectionNav(nav,document.querySelectorAll('#v-hub .tr-hero, #v-hub .tr-sec>.stg-h>h2, #v-hub .tr-plans>h2, #tr-capopts'),'前往操盤手段落')}
 
 // ── 操盤手分頁(data/trader_<日>.json,由 core/trader_api.export_day 寫)──
-// 由上到下:今天一句話 + 數字卡 → 每日檢討 → 盤中巡檢時間軸 → 四場會 → 今天的實單 → 帳本 → 計畫與紀錄
+// 先對實單與帳本，再看會議決策、巡檢及後續計畫。實單設定永遠是目前值。
 async function renderTrader(){
  const id=++traderID,box=$('#v-hub'),gone=()=>curV!=='trader'||id!==traderID;
  let d=selDay||localDay(),fb=null;
@@ -3605,7 +3728,7 @@ async function renderTrader(){
  const latest=lastAt&&st(lastAt);
  const hero=`<section data-nav-label="當日摘要" class="card pad tr-hero ${C?'g-'+(GZ[C.grade]?C.grade:'ok'):'g-live'}">
   <div class="tr-meta">${fb?pill('查閱 '+fb+' 無會議紀錄，顯示最近交易日','t-info'):''}<b>資料日 ${esc(TR.day||d)}</b>${C?`<span>每日檢討${R.ended?' '+esc(String(R.ended).slice(11,16)):''}</span>${gd?pill((isToday?'今天 ':'當天 ')+gd[0],gd[1]):''}`:pill(isToday?'即時狀態':'歷史紀錄','t-disp')} </div>
-  <p class="tr-head">${esc(head)}</p>${hNote?`<p class="tr-note">${hNote}</p>`:''}
+  <h1 class="tr-head">${esc(head)}</h1>${hNote?`<p class="tr-note">${hNote}</p>`:''}
   <div class="tr-meta">
    <span>會議 <b>${nOpen}/4</b></span><span>實單送出 <b>${nSent}</b>${REAL.length>nSent?` <span class="u-c-bad">未成功 ${REAL.length-nSent}</span>`:''}</span>${CX.length?`<span>刪單 <b>${CX.length}</b></span>`:''}<span>帳本部位 <b>${nBook}</b> 筆</span>
    ${C&&awaitS.length?pill(awaitS.map(s=>TZH[s]).join('、')+'等你核准','t-disp'):''}${failed.length?pill(failed.map(s=>TZH[s]||s).join('、')+' 有異常','t-risk'):''}
@@ -3613,13 +3736,15 @@ async function renderTrader(){
    <span class="tr-upd">更新於 ${esc(TR.updated)}</span></div>
   <div class="tr-kpis">${kpis.map(k=>`<div class="sc-kpi tr-kpi"><span class="l">${esc(k.label)}</span><b class="v">${esc(k.value)}</b>${k.note?`<span class="n">${esc(k.note)}</span>`:''}</div>`).join('')}</div></section>`;
 
- paint(`<div class="hub"><nav id="tr-nav" class="section-nav" aria-label="操盤手段落"></nav>${hero}<div class="${revSec?'tr-pair':''}">${revSec}
-  <section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">四場會</h2><span class="sub">點一列看全文</span></div><div class="mtg mt-l">${cards}</div></section></div>${patrolSec}
-  <div class="tr-2"><section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">${isToday?'今天':'當天'}的實單</h2><span class="sub">${REAL.length} 筆${CX.length?`・巡檢刪單 ${CX.length} 筆`:''}</span></div>
-   ${rows?`<div class="tbl"><table><thead><tr><th>時間</th><th>場次</th><th>策略</th><th>買賣</th><th>股票</th><th class="r">股數</th><th class="r">成交</th><th class="r">限價</th><th>狀態</th><th>理由</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<span class="sub">今天還沒有送出實單</span>'}${dry}</section>
-  <section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">各策略帳本</h2><span class="sub">${nBook} 筆</span></div>
+ paint(`<div class="hub"><nav id="tr-nav" class="section-nav" aria-label="操盤手段落"></nav>${hero}
+  <div class="tr-2"><section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">股票實單</h2><span class="sub">${REAL.length} 筆${CX.length?`・巡檢刪單 ${CX.length} 筆`:''}</span></div>
+   ${rows?`<div class="tbl"><table><thead><tr><th>時間</th><th>場次</th><th>策略</th><th>買賣</th><th>股票</th><th class="r">股數</th><th class="r">成交</th><th class="r">限價</th><th>狀態</th><th>理由</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<span class="sub">這個交易日沒有股票實單紀錄</span>'}${dry}</section>
+  <section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">股票帳本</h2><span class="sub">${nBook} 筆</span></div>
    ${bookRows?`<div class="tbl"><table><thead><tr><th>策略</th><th>股票</th><th class="r">股數</th></tr></thead><tbody>${bookRows}</tbody></table></div>`:'<span class="sub">還沒有正式帳本(books.json)</span>'}
-   <div class="sub">帳本修正:</div>${fixes}</section></div>
+   <div class="sub">帳本修正</div>${fixes}</section></div>
+  <div class="${revSec?'tr-pair':''}">${revSec}
+  <section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">交易日會議</h2><span class="sub">依時間排列，展開看決策依據</span></div><div class="mtg mt-l">${cards}</div></section></div>${patrolSec}
+
   <section class="card pad u-flex u-col u-g8 tr-plans"><h2 class="h2">計畫與紀錄</h2>${plans}
    ${TR.journal?`<details data-tk="tr-journal"><summary>journal</summary><div class="md">${mdh(TR.journal)}</div></details>`:''}
    ${TR.lessons?`<details data-tk="tr-lessons"><summary>給操盤手的提醒(lessons)</summary><div class="md">${mdh(TR.lessons)}</div></details>`:''}</section></div>`);renderCapOpts()}
@@ -4229,13 +4354,14 @@ function capCard(C){const m=x=>x==null?'—':(Math.abs(x)>=1e5?Math.round(x/1e4)
  const pay=c.ok?(c.pay>0?`要付 <b class="num">${c.pay.toLocaleString()}</b> 元`:c.pay<0?`會入帳 <b class="num">${(-c.pay).toLocaleString()}</b> 元`:'0 元'):'查不到(看 app)';
  const mv=y.move==null?(tot?'—':'測試期不算'):Math.abs(y.move)<1?'0 元':`${y.move>0?'匯入':'匯出'} <b class="num">${Math.abs(y.move).toLocaleString()}</b> 元`;
  const rows=p?Object.entries(p.amounts).map(([k,v])=>`<div><span>${esc({RGMC:'RGMC',DISPO:'處置股',V41:'期貨',TXN:'TXN',L4:'L4'}[k]||k)} <small>${(p.weights[k]*100).toFixed(0)}%${(p.idle||{})[k]!=null?'・未上線,放中信當 L1 備用金':''}</small></span><b class="num">${m(v)}</b></div>`).join('')+`<div><span>L1 當沖名目 <small>1.25×,不佔資金</small></span><b class="num">${m(p.l1_notional)}</b></div>`:'';
- return `<section class="card pad ops-money"><div class="hd"><h2 class="h2">總資金與今日匯款</h2>${C?.total==null?'<span class="pill t-disp">資金資料待確認</span>':tot?`<span class="pill t-ok">總資金 ${m(tot)}</span>`:'<span class="pill t-disp">測試期(總資金 0)</span>'}</div>
-  <div class="proc"><div><span>中信股票<br><small>今天成交的交割款,${esc((c.settle_on||'').slice(5))} 前要在交割戶</small></span><small>${pay}</small></div>
-   <div><span>元大期貨<br><small>${y.target!=null?`目標 ${m(y.target)},現在 ${m(y.strategy_equity)}`:`現在權益 ${m(y.strategy_equity)}`}</small></span><small>${mv}</small></div></div>
+ return `<section class="card pad ops-money"><div class="hd"><h2 class="h2">交割與匯款</h2>${C?.total==null?'<span class="pill t-disp">資金資料待確認</span>':tot?`<span class="pill t-ok">總資金 ${m(tot)}</span>`:'<span class="pill t-disp">測試期(總資金 0)</span>'}</div>
+  <span class="sub">資金快照 ${esc(C?.made||'時間不詳')}</span>
+  <div class="proc"><div><span>中信股票<br><small>交割款${c.settle_on?' · '+esc(c.settle_on)+' 前入帳':''}</small></span><small>${pay}</small></div>
+   <div><span>元大期貨<br><small>${y.target!=null?`目標 ${m(y.target)},快照 ${m(y.strategy_equity)}`:`快照權益 ${m(y.strategy_equity)}`}</small></span><small>${mv}</small></div></div>
   ${rows?`<details><summary>各策略分配(權重 ${esc(p.rebal_on||'')} 換,${p.next_rebal_in} 個交易日後再換)</summary><div class="proc">${rows}</div></details>`:''}
-  <div class="row"><input id="cap_in" class="num" type="number" min="0" step="1000000" placeholder="總資金(元)" value="${tot||''}" aria-label="總資金" style="width:150px"><button type="button" class="btn" data-op="cap" data-c="0">預覽</button>${CAPV?`<button type="button" class="btn pri" data-op="cap" data-c="1">確認寫入 ${m(CAPV.total)}</button>`:''}</div>
+  <label for="cap_in" class="cap-edit">調整總資金（元）</label><div class="row"><input id="cap_in" class="num" type="number" min="0" step="1000000" placeholder="總資金(元)" value="${tot||''}" aria-label="總資金" style="width:150px"><button type="button" class="btn" data-op="cap" data-c="0">預覽分配</button>${CAPV?`<button type="button" class="btn pri" data-op="cap" data-c="1">確認寫入 ${m(CAPV.total)}</button>`:''}</div>
   ${CAPV?`<div class="tg" style="white-space:pre-wrap;font-size:13px;color:var(--ink2);line-height:1.65">${esc(CAPV.text)}</div>`:''}
-  <p class="sub u-m0"><b>確認寫入後，隔天早盤生效。</b> 輸入 0 回到測試期。依 60 日反波動配置，每 20 個交易日調整，疊加 L1 1.25×。期貨跑完後以 TG 通知匯款。更新於 ${esc((C&&C.made||'').slice(5,16))}</p></section>`}
+  <p class="sub u-m0"><b>確認寫入後，隔天早盤生效。</b> 輸入 0 回到測試期。依 60 日反波動配置，每 20 個交易日調整，疊加 L1 1.25×。期貨跑完後以 TG 通知匯款。</p></section>`}
 // 設定面板(api/config;core/config_edit.py 決定放哪些):帳密與連線位址不會出現在這裡
 let CFGMORE=false;const escA=s=>esc(s).replace(/"/g,'&quot;');
 const cfgVal=v=>v===null||v===undefined?'照版本':v===true?'開':v===false?'關':Array.isArray(v)?(v.join(', ')||'(空)'):typeof v==='number'?v.toLocaleString():String(v);
@@ -4248,7 +4374,7 @@ function cfgCard(CF){if(!CF||CF.error||!CF.groups)return `<section class="card p
  return `<div class="cfg-tools"><h2 class="h2">程式設定</h2>
   <input type="search" id="cfg-query" placeholder="搜尋一般與進階設定" aria-label="搜尋一般與進階設定"><output id="cfg-count"></output>
   <button type="button" class="link" id="cfg-reset" hidden>清除搜尋</button></div>
-  <p class="sub u-m0"><b class="u-c-acc">操盤手開會期間請勿更改。</b> 確認後會立即寫入設定檔，程式下次執行時生效。舊設定備份至 config.backup.json，帳密不在此列。</p>
+  <p class="sub u-m0"><b class="u-c-acc">操盤手開會期間請勿更改。</b> 這一區確認後寫入設定，下次執行時生效。舊設定備份在 config.backup.json。</p>
   <div class="cfg-list"><div class="ops">${CF.groups.map(g=>`<section class="card pad"><div class="hd"><h2 class="h2">${esc(g.title)}設定</h2></div><div>${g.items.map(row).join('')}</div></section>`).join('')}</div>
   ${(CF.more||[]).length?`<section class="card pad"><details class="cfg-more"${CFGMORE?' open':''}><summary>進階設定 <span class="sub">${CF.more.length} 項,很少需要改</span></summary>${CF.more.map(row).join('')}</details>
   </section>`:''}</div>`}
@@ -4286,22 +4412,24 @@ async function renderOps(msg){if(curV!=='ops')return;
  const state=closedToday?['warn','今天設為休市','排程與監看全部暫停']:on?[active?'ok':'','盤中監看'+(active?'執行中':'未執行'),`共 ${R.length} 個程式執行中・交易日 ${esc((O.monitor_hours||[]).join('–'))} 自動啟動`]:['bad','監看已關閉','不會自動啟動,網站仍可看'];
  const query=$('#cfg-query')?.value||'';
  box.innerHTML=`<div class="hub">${flash}
- <section class="card pad"><div class="status-hero"><span class="sdot ${state[0]}" style="width:12px;height:12px"></span><span class="big">${state[1]}</span><span class="sub">${state[2]}</span><span class="sub u-mla">更新於 ${esc((O.time||''))}</span></div></section>
+ <section class="card pad"><div class="status-hero"><span class="sdot ${state[0]}" style="width:12px;height:12px"></span><h1 class="big u-m0">${state[1]}</h1><span class="sub">${state[2]}</span><span class="sub u-mla">更新於 ${esc((O.time||''))}</span></div></section>
  <div class="ops ops-main">
   <div class="card pad ops-service">
-    <section><div class="hd"><h2 class="h2">監看程式</h2>${on?'<span class="pill t-ok">自動啟動:開</span>':'<span class="pill t-risk">自動啟動:關</span>'}${on?'<button type="button" class="btn" data-op="live" data-on="0">關閉監看與行情</button>':'<button type="button" class="btn pri" data-op="live" data-on="1">開啟(1 分鐘內自動啟動)</button>'}</div>
-   <div class="proc">${procs}</div>
-   <p class="sub u-m0">只影響監看與行情，網站仍可使用。</p></section>
   <section class="ops-fut"><div class="hd"><h2 class="h2">期貨實單</h2>${O.futures_halt?'<span class="pill t-risk">已全停，禁止新倉</span>':'<span class="pill t-ok">未啟用全停</span>'}${O.futures_halt?'<button type="button" class="btn" data-op="fhalt" data-on="0">恢復期貨下單</button>':'<button type="button" class="btn danger" data-op="fhalt" data-on="1">期貨全停…</button>'}</div>
-   <p class="sub u-m0"><b>全停立即生效，兩帳戶均禁止新倉，需手動恢復。</b> 15:00 換倉、尾盤順勢、08:46 補回與手動 /futures 均暫停。既有部位不會自動平倉，夜盤停損仍會執行。</p></section>
+   <p class="sub u-m0"><b>全停會立即禁止兩個帳戶開新倉，需手動恢復。</b> 15:00 換倉、尾盤順勢、08:46 補回與手動 /futures 均暫停。既有部位不會自動平倉，夜盤停損仍會執行。</p></section>
+    <section><div class="hd"><h2 class="h2">監看與行情</h2>${on?'<span class="pill t-ok">自動啟動:開</span>':'<span class="pill t-risk">自動啟動:關</span>'}${on?'<button type="button" class="btn" data-op="live" data-on="0">關閉監看與行情</button>':'<button type="button" class="btn pri" data-op="live" data-on="1">開啟(1 分鐘內自動啟動)</button>'}</div>
+   <div class="proc">${procs}</div>
+   <p class="sub u-m0">此開關只影響監看與行情。網站維持運作，期貨全停另行控制。</p></section>
+
+
   <section class="ops-holiday"><div class="hd"><h2 class="h2">臨時休市</h2><span class="sub">颱風假等</span></div>
    ${days?`<div class="daychips">${days}</div>`:'<p class="sub u-m0">目前沒有設定休市日。</p>'}
    <div class="row"><button type="button" class="btn" data-op="hadd" data-d="today">今天休市</button><button type="button" class="btn" data-op="hadd" data-d="tomorrow">明天休市</button></div>
    <div class="row"><input type="date" id="opday" aria-label="選擇休市日期"><button type="button" class="btn" data-op="hadd" data-d="">加入這天</button></div>
-   <p class="sub u-m0">休市當天:股票、期貨排程、監看台、網站更新全部暫停。設「今天」會立刻停止監看與行情(網站保留)。</p></section></div>
+   <p class="sub u-m0">休市日暫停股票與期貨排程、監看和網站更新。選今天會立即停止監看與行情，網站仍可開啟。</p></section></div>
   ${capCard(CT)}
  </div>${cfgCard(CF)}
-  <section class="card pad danger-zone ops-reboot"><div class="hd"><h2 class="h2">重開機</h2></div>
+  <section class="card pad danger-zone ops-reboot"><div class="hd"><h2 class="h2">整機重啟</h2></div>
    <p class="lede">15 秒後重開整台機器。重開後要登入 Windows,看門狗才會把程式叫起來;Tailscale 是系統服務,登入前就能用 RDP 連回來。</p>
    <div class="row"><button type="button" class="btn danger" data-op="reboot">重開整台機器…</button></div></section>
  </div>`;setupCfgSearch(query)}
@@ -4517,25 +4645,26 @@ async function thV3(){
   };
   el.innerHTML=`<section class="card pad" style="margin-bottom:12px">
     <div class="between" style="align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap">
-      <h2 class="sub u-m0">盤勢溫度計</h2>
+      <h1 class="h2">盤勢溫度計 <span class="sub">v3</span></h1>
       <div class="sub">資料到 ${V.asof}・每晚 21:00 更新・資金 ${V.liq.month}${V.frag.mm_est?'・維持率暫估':''}</div>
     </div>
     <div class="tv3-head"><div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <span style="font-size:28px;font-weight:600;line-height:1.2;color:${gt}">${V.gear}</span>
-        <span class="pill num" style="background:color-mix(in srgb,${actCol} 16%,transparent);color:${actTxt};font-weight:600;font-size:14px;padding:3px 11px">建議部位 ${tv3PosStr(finalPos)} · ${actSub}</span>
+        <span class="pill num" style="background:color-mix(in srgb,${actCol} 16%,transparent);color:${actTxt};font-weight:600;font-size:14px;padding:3px 11px">模型部位 ${tv3PosStr(finalPos)} · ${actSub}</span>
         <span class="sub num" style="font-size:12.5px">第 ${V.days} 天（${md(V.since)} 起）</span>${oBadge}${stalePill}
       </div>
       <div style="font-size:14px;margin-top:6px;color:var(--ink2);line-height:1.5">${oneLine}</div>
-      ${V.triggers.length?`<div class="tv3-rules"><h3>下一交易日換檔條件</h3>${V.triggers.map(t=>{
+      ${V.triggers.length?`<div class="tv3-rules"><h3>下一交易日　觸發條件與部位變化</h3>${V.triggers.map(t=>{
        const [when,...result]=t.split('→');return result.length?`<div><b>${esc(when)}</b><span>→</span><em>${esc(result.join('→'))}</em></div>`:`<div style="display:block">${esc(t)}</div>`;
       }).join('')}</div>`:''}
     </div>
     <div>
+      <div class="tv3-context"><b>判斷依據</b><span class="num">融資維持率 ${V.frag.mm.toFixed(1)}%${V.frag.mm_est?'（暫估）':''}</span></div>
       <div id="tv3_lamps" style="cursor:pointer" title="點擊展開/收合完整儀表數據">
         ${lamp('資金 L',`${V.liq.out?'逆風':'順風'} ${sg(V.liq.value,2)}`,V.liq.out?C.red:C.bull,V.liq.out?C.redT:C.bullT,'央行 M1B−M2 3M 變化（>=0 順風、<0 逆風）')}
         ${lamp('脆度 k',`${V.frag.k.toFixed(2)} 根 · ${V.frag.state}`,kDot,kCol,`全市場融資維持率 ${V.frag.mm.toFixed(1)}%（<=1.5 斷頭、<=1.0 見骨）`)}
-        ${lamp('寬度 / 月線',`B ${V.breadth.value.toFixed(0)}% · ${V.trend.above20?'站月線':'月線下'}`,mDot,V.breadth.value<=25&&V.trend.above20?bCol:mCol,`站上季線比例 ${V.breadth.value.toFixed(1)}%，月線乖離 ${sg(V.trend.gap20*100,1)}%`)}
+        ${lamp('站上季線 / 大盤月線',`${V.breadth.value.toFixed(0)}% · ${V.trend.above20?'站月線':'月線下'}`,mDot,V.breadth.value<=25&&V.trend.above20?bCol:mCol,`站上季線比例 ${V.breadth.value.toFixed(1)}%，月線乖離 ${sg(V.trend.gap20*100,1)}%`)}
         ${l2Lamp}
         ${tapLamp}
       </div>
@@ -5145,12 +5274,12 @@ async function v11Mount(){
 
   box.innerHTML=`
    <div class="sv-snapshot">
-    <b>期貨實單版本　${esc(actLabel)}</b><span class="sub">配置快照 ${esc(T.asof)} ・最新設定見「操盤手 → 設定」</span>
+    <b>期貨實單版本　${esc(actLabel)}</b><span class="sub">配置快照 ${esc(T.asof)} ・最新值見「操盤手 → 目前實單設定」</span>
    </div>
    <div class="sv-research">
-     <h2 class="h2">期貨研究比較</h2>
-     ${has13?pill(`★ v13 標準 +${k13.cagr}% · Sh ${k13.sh} · MDD ${k13.mdd}%`,'t-info'):(has12?pill(`v12 標準 +${k12.cagr}% · Sh ${k12.sh} · MDD ${k12.mdd}%`,'t-info'):'')}
-     ${has13?pill(`🔥 v13 激進 ×1.30 +${k13a.cagr}% · Sh ${k13a.sh} · MDD ${k13a.mdd}%`,'t-disp'):(has12?pill(`v12 激進 ×1.30 +${k12a.cagr}% · Sh ${k12a.sh} · MDD ${k12a.mdd}%`,'t-disp'):'')}
+     <h2 class="h2">期貨版本回測</h2>
+     ${has13?pill(`v13 標準 +${k13.cagr}% · Sh ${k13.sh} · MDD ${k13.mdd}%`,'t-info'):(has12?pill(`v12 標準 +${k12.cagr}% · Sh ${k12.sh} · MDD ${k12.mdd}%`,'t-info'):'')}
+     ${has13?pill(`v13 激進 ×1.30 +${k13a.cagr}% · Sh ${k13a.sh} · MDD ${k13a.mdd}%`,'t-disp'):(has12?pill(`v12 激進 ×1.30 +${k12a.cagr}% · Sh ${k12a.sh} · MDD ${k12a.mdd}%`,'t-disp'):'')}
     <span class="sub">期貨 v13 空方開關版與激進版（v12 雙軌 ＋ L1 一行式 F1_2R 疊加）・首段樣本外自 ${esc(T.prereg_start||'2026-12-12')} 往前追蹤</span>
    </div>
    <div class="sv-signals">
@@ -5173,7 +5302,7 @@ async function v11Mount(){
    </div>
    <div id="v11_stage" style="width:100%"></div>
    <div class="sub">回測 ${esc(winStr)}（${B.n_days||'—'} 交易日）・紅虛線為開發期截點 ${esc(B.hist?.dev_end||'2025-10-31')}</div>
-   <details data-nav-label="期貨各版本績效表"><summary>各版本績效表<span class="sub">年化、Sharpe、回撤、槓桿與空手比例</span></summary><div class="tbl"><table><thead><tr>
+   <details data-nav-label="期貨績效表"><summary>各版本績效表<span class="sub">年化、Sharpe、回撤、槓桿與空手比例</span></summary><div class="tbl"><table><thead><tr>
     <th>版本（微台 1pt 實單引擎同尺）</th><th class="r">全期年化</th><th class="r">全期 Sh</th><th class="r">開發 Sh</th><th class="r">期末 Sh</th><th class="r">全期 MDD<br><small>下=裸跑</small></th><th class="r">Calmar</th><th class="r">8pt Sh</th><th class="r">均槓 / 大槓</th><th class="r">空手%</th>
    </tr></thead><tbody>${kpiRows}</tbody></table></div></details>
    <details style="margin-top:2px"><summary><b>v13 空方開關版怎麼運作（一行公式白話說明）</b><span class="sub">四口徑 &lt; −30%・DEV/EXAM 雙段 95%CI 不跨 0・30/30 參數高原</span></summary>
@@ -5707,7 +5836,7 @@ function thInfo(i){if(MOB())return thInfoM(i);const C=thCol(),T=thTxt(),last=i==
 addEventListener('resize',()=>{if(curV==='cycle'&&TH&&THR&&$('#th_old[open] #th_cv'))thDraw()});
 // ── 研究所:Agent 組織圖(除錯用)與飛輪紀錄。組織=hub.json agency(org.yaml + 帳本),即時狀態=data/agency_live.json ──
 const NEWB=x=>x&&x.is_new?'<span class="newb" title="最近一輪新增">新</span>':'';
-function setL(l){if(curL!==l){curL=l;viewLoading()}ORGSEL=null;try{localStorage.setItem('ltab',l)}catch(e){}return renderHub()}
+function setL(l){if(curL!==l){curL=l;window.scrollTo(0,0);viewLoading()}ORGSEL=null;try{localStorage.setItem('ltab',l)}catch(e){}return renderHub()}
 async function loadInbox(){const t=await gj('data/agency_inbox.jsonl');INBOX=(t||'').split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean)}
 async function loadLive(){LIVE=await gj('data/agency_live.json');return LIVE}
 const AST={running:['t-info','執行中'],waiting_user:['t-disp','等你裁決'],failed:['t-risk','失敗'],rejected:['t-risk','被退件'],done:['t-ok','完成'],queued:['','排隊'],skipped:['','略過']};
@@ -5740,18 +5869,18 @@ function oBanner(){const act=(LIVE&&LIVE.active)||[];
    ${Object.values(st).some(Boolean)?steps(st,r.involvement):''}
    <p class="sub">${esc(r.involvement)}・${esc(r.mode==='burn'?'燒 token':r.mode==='lead'?'你主導':'研究題目')}・規模 ${esc(r.scale)}・${esc(r.run_id)}</p></details>`};
  return `<div class="lab-hero"><h2>${waiting.length?`${waiting.length} 項研究等你裁決`:'研究進度'}</h2><span class="sub">共 ${act.length} 項 · ${other.length} 項記為進行中 · ${esc(LIVE.updated)} 更新</span></div>
-  ${waiting.length?'<span class="sub">在 Claude 對話回覆裁決後繼續。點題目看各階段進度。</span>':''}
-  <div>${waiting.concat(staged).map(card).join('')}${rest.length?`<details class="extra-runs"><summary><b>其他進行中的研究 ${rest.length} 個</b><span class="sub">沒有階段紀錄，展開查看題目與來源</span></summary>${rest.map(card).join('')}</details>`:''}</div>`}
+  ${waiting.length?'<span class="sub">展開題目查看各階段進度。請回到該研究的原對話回覆裁決。</span>':''}
+  <div>${waiting.concat(staged).map(card).join('')}${rest.length?`<details class="extra-runs"><summary><b>其他登記中的研究 ${rest.length} 個</b><span class="sub">沒有階段紀錄，展開查看題目與來源</span></summary>${rest.map(card).join('')}</details>`:''}</div>`}
 // 各組交卷(即時):agency_live.json 每個任務的 artifact;全文走 serve.py /api/agency_artifact,展開才抓。介入框 target=live:<角色>:<任務>
 const ARTC={},AOPEN=new Set();
 function liveArts(){const out=[];((LIVE&&LIVE.active)||[]).forEach(r=>Object.entries(r.roles||{}).forEach(([id,x])=>Object.entries(x.tasks||{}).forEach(([t,v])=>{if(v.artifact)out.push({...v,role:id,task:t,goal:r.goal})})));
  return out.sort((a,b)=>a.ts<b.ts?1:-1)}
-function oLive(){const xs=liveArts(),O=HUB.agency.org,nm=id=>(oRole(O,id)||{name:id}).name,now=LIVE?new Date(LIVE.updated.replace(' ','T')):0,multi=((LIVE&&LIVE.active)||[]).length>1;
+function oLive(){const xs=liveArts(),O=HUB.agency.org,nm=id=>(oRole(O,id)||{name:id}).name,now=Date.now(),multi=((LIVE&&LIVE.active)||[]).length>1;
  if(!xs.length)return '<p class="sub u-m0">進行中的研究還沒有交卷。各組一交卷就會出現在這裡。</p>';
- const one=a=>{const k=a.artifact+'|'+a.ts,fresh=now-new Date(a.ts.replace(' ','T'))<18e4;
-  return `<details class="orep oart" data-art="${encodeURIComponent(a.artifact)}" data-k="${encodeURIComponent(k)}"${AOPEN.has(a.artifact)?' open':''}><summary><b>${esc(nm(a.role))}</b><span>${esc(a.task)}</span>${ast(a.state)}${fresh?'<span class="newb">新</span>':''}<span class="sub">${esc(a.ts.slice(11,16))} 交卷${multi?'・'+esc(a.goal):''}</span></summary>
-  <div class="md">${ARTC[k]!=null?mdh(ARTC[k]):'<span class="sub">讀取中…</span>'}</div>${sugBox('live:'+a.role+':'+a.task,'這份哪裡不對?例:成本口徑錯了、這個假設不成立')}</details>`};
- return `<span class="sub">${xs.length} 份・新的在上面・點開看全文,看到不對就在下面寫</span>`+xs.slice(0,12).map(one).join('')+(xs.length>12?`<details class="oartm"${AOPEN.has('__more')?' open':''}><summary><span class="sub">更早的 ${xs.length-12} 份</span></summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px">${xs.slice(12).map(one).join('')}</div></details>`:'')}
+ const one=a=>{const k=a.artifact+'|'+a.ts,age=now-new Date(a.ts.replace(' ','T')),fresh=age>=0&&age<18e4;
+  return `<details class="orep oart" data-art="${encodeURIComponent(a.artifact)}" data-k="${encodeURIComponent(k)}"${AOPEN.has(a.artifact)?' open':''}><summary><span class="num sub">${esc(a.ts.slice(5,16))}</span>${ast(a.state)}<b>${esc(nm(a.role))} · ${esc(a.task.startsWith('save-')?'報告封存':a.task)}</b>${fresh?'<span class="newb">新</span>':''}<span class="sub">${multi?esc(a.goal):esc(a.artifact.split('/').pop())}</span></summary>
+  <div class="source-line">${esc(a.task)} · ${esc(a.artifact)}</div><div class="md">${ARTC[k]!=null?mdh(ARTC[k]):'<span class="sub">讀取中…</span>'}</div>${sugBox('live:'+a.role+':'+a.task,'這份哪裡不對?例:成本口徑錯了、這個假設不成立')}</details>`};
+ return `<span class="sub">${xs.length} 份，依交付時間排序。展開看原文或留下意見。</span>`+xs.slice(0,5).map(one).join('')+(xs.length>5?`<details class="oartm"${AOPEN.has('__more')?' open':''}><summary><span class="sub">更早的 ${xs.length-5} 份</span></summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px">${xs.slice(5).map(one).join('')}</div></details>`:'')}
 async function fillArts(){for(const d of document.querySelectorAll('#olive details.oart[open]')){const k=decodeURIComponent(d.dataset.k);if(ARTC[k]!=null)continue;
   try{const j=await (await fetch('api/agency_artifact?p='+d.dataset.art)).json();ARTC[k]=j.error?'讀不到:'+j.error:j.md}catch(e){ARTC[k]='讀不到:'+e.message}
   const b=d.querySelector('.md');if(b&&decodeURIComponent(d.dataset.k)===k)b.innerHTML=mdh(ARTC[k])}}
@@ -5839,10 +5968,10 @@ function oSel(A,id){const O=A.org,r=oRole(O,id);if(!r)return '';
 function hOrg(H){const A=H.agency;if(A)A.toolbox_md=H.toolbox_md||A.toolbox_md;
  if(!A)return '<section class="card pad"><h2 class="h2">研究所還沒有組織資料</h2><p class="lede">在 research-trunk 建立 research_lab/agency/org.yaml 後執行 publish_hub.py。</p></section>';
  return `<section class="card pad u-flex u-col u-g12"><div id="obanner" class="u-flex u-col u-g10">${oBanner()}</div></section>
- <section class="card pad u-flex u-col u-g10"><div class="hd"><h2 class="h2">各組交卷</h2><span class="sub">每 5 秒更新</span></div><div id="olive" class="u-flex u-col u-g8">${oLive()}</div></section>
+ <section class="card pad u-flex u-col u-g10"><div class="hd"><h2 class="h2">最近交付</h2><span class="sub">每 5 秒檢查新紀錄</span></div><div id="olive" class="u-flex u-col u-g8">${oLive()}</div></section>
  <section class="card pad" style="display:flex;flex-direction:column;gap:16px"><div class="hd"><h2 class="h2">研究團隊</h2>
   <div class="legend"><span><b class="sdot ok"></b>健康</span><span><b class="sdot warn"></b>有狀況</span><span><b class="sdot bad"></b>問題多</span><span><b class="sdot"></b>尚未出勤</span><span>點角色看細節</span></div></div>
-  <p class="lede">你下指令給總指揮,總指揮選題後交給負責那條研究線的 PM;PM 再把工作派給下面四組。每一輪都照同一套研究流程走,結束時把新零件、報告和點子收進庫。</p>
+  <p class="lede">總指揮選題，研究線 PM 分工。點選角色可查負責的任務、退件紀錄及工作守則。</p>
   <div id="ochart" style="display:flex;flex-direction:column;gap:18px">${oChart(A)}</div></section>
  <div id="orgsel">${ORGSEL?oSel(A,ORGSEL):''}</div>${oIssues(A)}${oChanges(A)}`}
 const ADDL=[['parts','零件'],['reports','報告'],['ideas','點子'],['factors','因子卡'],['failures','失敗紀錄'],['basket_added','籃子新增'],['basket_removed','籃子移出']];
@@ -5863,14 +5992,14 @@ function kpiBlock(A){
   <tbody>${kr.map(r=>{const k=r.kpi,u=k.reuse||{};return `<tr><td style="white-space:normal;min-width:12em">${esc(r.goal.slice(0,28))}</td><td class="num">${f(k.minutes)}</td><td class="num">${f(k.to_first_number)}</td><td class="num">${f(k.rework)}</td><td class="num">${f(k.fail_rate)}</td><td class="num">${f(k.redteam_pass)}</td><td class="num">${f(k.yield_per_task)}</td><td class="num">${u.py?u.reused+'/'+u.py:'—'}</td><td class="num">${f(k.lessons)}</td></tr>`}).join('')}</tbody></table></div></div></details>`:'';
  return trend||'<p class="sub">跑完第一輪收尾後才有。</p>'}
 function hRuns(H){const rs=(H.agency&&H.agency.runs)||[];
-  const head='<div class="lab-hero"><h2>每輪研究留下什麼</h2><span class="sub">團隊流程檢討見「Agent 組織 → 組織飛輪」</span></div>';
+  const head='<div class="lab-hero"><h2>研究產出與檢驗紀錄</h2><span class="sub">展開每輪結果，從異動紀錄查同題零件與報告。</span></div>';
  if(!rs.length)return `<section class="card pad u-flex u-col u-g10">${head}<p class="lede">還沒有紀錄。說「燒 token」或「研究 X」開始第一輪。</p></section>`;
  const tot={};rs.forEach(r=>ADDL.forEach(([k])=>tot[k]=(tot[k]||0)+((r.counts||{})[k]||0)));
  const ST={running:['t-info','進行中'],waiting_user:['t-disp','等你裁決'],done:['t-ok','完成'],failed:['t-risk','失敗'],aborted:['','中止']};
  const net=c=>(c.basket_added||0)-(c.basket_removed||0),signed=n=>n>0?'+'+n:String(n);
  const latest=rs.filter(r=>r.status==='done'&&r.added).sort((a,b)=>(b.ended||b.started||'').localeCompare(a.ended||a.started||''))[0];
  return `<section class="card pad u-flex u-col u-g14">${head}
-  <div class="lab-sum">${rs.length} 輪合計 ${ADDL.slice(0,4).map(([k,l])=>`<span>${l} <b>+${tot[k]}</b></span>`).join('')}<span>籃子淨增 <b>${signed(net(tot))}</b></span></div>
+  <div class="lab-sum">${rs.length} 輪的已登記產出 ${ADDL.slice(0,4).map(([k,l])=>`<span>${l} <b>+${tot[k]}</b></span>`).join('')}<span>籃子淨增 <b>${signed(net(tot))}</b></span></div>
  <div class="lab-filter"><input id="run-q" type="search" aria-label="搜尋研究飛輪" placeholder="搜尋題目、日期、研究編號…">
  <select id="run-st" aria-label="研究飛輪狀態"><option value="">全部狀態</option>${[...new Set(rs.map(r=>r.status))].map(k=>`<option value="${escQ(k)}">${esc(ST[k]?.[1]||k)} · ${rs.filter(r=>r.status===k).length}</option>`).join('')}</select>
  <span class="sub" id="run-count" role="status"></span><button type="button" class="link" id="run-reset" hidden>清除篩選</button></div>
@@ -5880,7 +6009,7 @@ function hRuns(H){const rs=(H.agency&&H.agency.runs)||[];
   ${(()=>{const st=r.stages||(((LIVE&&LIVE.active)||[]).find(x=>x.run_id===r.run_id)||{}).stages;return st?steps(st,r.involvement):''})()}
   <div class="lab-sum">${r.added?ADDL.map(([k,l])=>`<span class="stat ${c[k]?'':'zero'}">${l} <b>${k==='basket_removed'?'−':'+'}${c[k]||0}</b></span>`).join('')+(w.failed?`<span class="stat bad">失敗<b>${w.failed}</b></span>`:'')+(w.rejected?`<span class="stat bad">退件<b>${w.rejected}</b></span>`:''):'<span class="sub">收尾後才會算出新增了什麼。</span>'}</div>
   <span class="meta">${esc(r.involvement)}・規模 ${esc(r.scale)}・${esc((r.started||'').slice(5,16))}${r.ended?' → '+esc(r.ended.slice(5,16)):''}・${esc(r.run_id)}</span>
-  ${ADDL.some(([k])=>(a[k]||[]).length)?`<details><summary><b>逐項增減紀錄</b></summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:6px">${ADDL.filter(([k])=>(a[k]||[]).length).map(([k,l])=>`<div><b class="u-f13">${l}</b><ul style="margin:2px 0 0;padding-left:20px;font-size:13px">${a[k].map(x=>`<li class="meta u-f13">${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+  ${ADDL.some(([k])=>(a[k]||[]).length)?`<details><summary><b>新增零件、報告與其他異動</b></summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:6px">${ADDL.filter(([k])=>(a[k]||[]).length).map(([k,l])=>`<div><b class="u-f13">${l}</b><ul style="margin:2px 0 0;padding-left:20px;font-size:13px">${a[k].map(x=>`<li class="meta u-f13">${(k==='reports'||k==='parts')&&typeof x==='string'&&x.includes('/')?studyLink(k,x.split('/')[0],x):esc(x)}</li>`).join('')}</ul></div>`).join('')}
   ${w.blame&&Object.keys(w.blame).length?`<span class="sub">退件歸責:${Object.entries(w.blame).map(([k,v])=>`${esc(k)} ${v}`).join('・')}</span>`:''}</div></details>`:''}
   ${r.report_research_md?`<details class="orep" open><summary><b>這輪的結果與下一步</b><span class="sub">優化組收尾檢討・研究結論可信度看紅隊</span></summary><div class="md">${mdh(r.report_research_md)}</div></details>`:''}
   ${r.report_md?`<span class="sub">完整優化報告(含架構與各組流程的問題)在:Agent 組織 → 組織飛輪 → 檢討會</span>`:''}</div></details>`}).join('')}</div></section>`}
@@ -5909,12 +6038,12 @@ async function renderHub(){
  if(H.error){box.innerHTML='<section class="card pad"><h2 class="h2">讀不到 data/hub.json</h2><p class="sub">在 research-trunk 執行 python research_lab/hub/publish_hub.py 發佈研究資料。</p></section>';return}
  const views={strategies:hStrat,org:hOrg,runs:hRuns,parts:hParts,reports:hReports,factory:hFactory,data:hData,plan:hPlan,method:H=>`<section class="card pad"><div class="md">${mdh(H.method_md)}</div></section>`,decide:hDecide};
  if(k==='decide')dBadge();
- const N=H.count||{},nP=N.parts??H.parts.length,nR=N.reports??H.reports.length,nS=N.strategies??H.strategies.length;
- box.innerHTML=`<div class="hub">${v==='lab'?`<div class="hd"><div class="seg" id="ltabs" role="tablist" aria-label="研究所分頁"></div><span class="sub">零件 ${nP}・報告 ${nR}・資料 ${esc(H.built.slice(5))} 更新</span></div>`:`<span class="sub">研究資料建置於 ${esc(H.built)}・零件 ${nP} 條・報告 ${nR} 份・策略 ${nS} 個</span>`}${views[k](H)}</div>`;
+
+ box.innerHTML=`<div class="hub">${v==='lab'?`<div class="hd"><div class="seg" id="ltabs" role="tablist" aria-label="研究所分頁"></div><span class="sub">研究快照 ${esc(H.built)}</span></div>`:''}${views[k](H)}</div>`;
  if(k==='decide')setupDecisionFilter();
  if(v==='lab')seg($('#ltabs'),LT,curL,setL);
  if(k==='plan'||k==='method')labSections();
- if(k==='plan')seg($('#ptabs'),[['user','我提出的'],['ai','研究所提出的']],curP,p=>{curP=p;renderHub()});
+ if(k==='plan')seg($('#ptabs'),[['user','我的研究方向'],['ai','研究所排程與想法籃子']],curP,p=>{curP=p;window.scrollTo(0,0);renderHub()});
  if(k==='data')loadFetch();if(k==='parts'){drawPartsMap();drawParts()}if(k==='reports'||k==='org')wireReports();if(k==='reports')rpApply();if(k==='plan')drawPlan();if(k==='strategies'){fitNotes();svDraw(H);v11Mount()}}
 const oPick=id=>{ORGSEL=ORGSEL===id?null:id;document.querySelectorAll('#ochart .onode[data-role]').forEach(n=>n.classList.toggle('sel',n.dataset.role===ORGSEL));
  const box=$('#orgsel');if(box){box.innerHTML=ORGSEL?oSel(HUB.agency,ORGSEL):'';if(ORGSEL)box.scrollIntoView({behavior:'smooth',block:'nearest'})}};
@@ -5970,7 +6099,7 @@ function setupDecisionFilter(){
     links.get(card).hidden=card.hidden;
     if(!card.hidden)n++}
    g.hidden=!g.querySelector('.dc:not([hidden])')}
-  $('#dc-count').textContent=n?'顯示 '+n+' 張':'找不到決定卡';
+  $('#dc-count').textContent=n?'顯示 '+n+' 張'+(n===cards.length||pending.checked?'':'，待回覆 '+cards.filter(c=>!c.hidden&&!c.classList.contains('done')).length+' 張'):'找不到決定卡';
   $('#dc-reset').hidden=!query.value&&!group.value&&!pending.checked;
   list.hidden=!n;
   const matches=cards.filter(c=>!c.hidden);
@@ -5984,7 +6113,7 @@ const dAns=id=>INBOX.filter(x=>(x.kind==='approve'||x.kind==='reject')&&x.ref===
 const dLeft=c=>c.batch?c.items.filter(i=>i.ids.some(t=>!dAns(t))).length:(dAns(c.id)?0:1);
 function dBadge(){const D=HUB&&HUB.decisions,t=VT.find(x=>x[0]==='decide');if(!D||!t)return;const n=(D.cards||[]).filter(c=>dLeft(c)).length;
  t[1]='等你決定'+(n?` <b class="num u-c-acc">${n}</b>`:'');seg($('#vtabs'),VT,curV,setV)}
-const dSrc=xs=>xs&&xs.length?`<details class="dc-src"><summary>出處</summary><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
+const dSrc=xs=>xs&&xs.length?`<details class="dc-src"><summary>查核出處（${xs.length}）</summary><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
 function dCard(c,i){const a=c.batch?null:dAns(c.id),open=!a||DRE.has(c.id),left=dLeft(c),nn=x=>esc(String(x||'').replace(/__N__/g,left));
  const picked=a?(String(a.text||'').match(/^選項:([^|]*)(?:\|備註:(.*))?$/)||[]):[];
  const opts=c.options.map(o=>`<div class="dc-o"><button type="button" class="btn" data-dpick="${esc(c.id)}" data-key="${esc(o.key)}">${esc(o.label)}</button><span>${nn(o.effect)}${o.key===c.recommend?' <span class="pill t-info">研究所建議</span>':''}</span></div>`).join('');
@@ -5995,7 +6124,7 @@ function dCard(c,i){const a=c.batch?null:dAns(c.id),open=!a||DRE.has(c.id),left=
   ${a?`<p class="dc-ans"><span class="pill ${a.kind==='approve'?'t-ok':''}">你已選</span><b>${esc(picked[1]||(a.kind==='approve'?'核可':'不要'))}</b>${picked[2]?`<span>・${esc(picked[2])}</span>`:''}<span class="sub">${esc(a.ts||'')}・研究所下一輪開工時收件</span>${open?'':`<button type="button" class="btn sm" data-dre="${esc(c.id)}">改選</button>`}</p>`:''}
   ${c.batch&&!left?'<p class="dc-ans"><span class="pill t-ok">都按完了</span><span class="sub">研究所下一輪開工時收件</span></p>':''}
   ${dSrc(c.source)}</div>
-  ${open&&(left||!c.batch)?`<div class="dc-opts"><b>選項與影響</b>${opts}${c.batch?'':'<input type="text" class="dc-note" maxlength="300" placeholder="先填備註（選填），再按上方選項送出" aria-label="備註">'}<span class="dc-msg"></span></div>`:''}
+  ${open&&(left||!c.batch)?`<div class="dc-opts">${c.batch?'<b>整批處理或逐項檢視</b>':'<label class="sub">給研究所的備註（選填）<input type="text" class="dc-note" maxlength="300" placeholder="隨選項一起送出" aria-label="備註"></label><b>點選方案即送出</b>'}${opts}<span class="dc-msg" role="status"></span></div>`:''}
   ${items}</div></article>`}
 function hDecide(H){const D=H.decisions;if(!D)return '<section class="card pad"><h2 class="h2">還沒有卡片</h2><p class="sub">research-trunk 的 research_lab/hub/decisions.yaml 發佈後才會出現。</p></section>';
  const cards=D.cards||[],todo=cards.filter(c=>dLeft(c)).length,T=D.teach||{},G=D.groups||{};let n=0;
@@ -6004,13 +6133,13 @@ function hDecide(H){const D=H.decisions;if(!D)return '<section class="card pad">
  const SL={decided:'已經決定',superseded:'被後來的決定取代',unsure:'疑似過時,請確認一眼'},S=D.settled||[];
  const setRow=s=>{const a=dAns(s.id);return `<div class="dc-set"><b>${esc(s.q)}</b><span class="how">${esc(s.how)}${dSrc(s.source)}
    ${s.status==='unsure'?(a?`<span class="pill ${a.kind==='approve'?'t-ok':'t-disp'} u-mt4">${a.kind==='approve'?'你已確認:結案':'你已退回待決定'}</span>`:`<span class="obtns u-mt6"><button type="button" class="btn sm" data-dset="approve" data-ref="${esc(s.id)}">對,結案</button><button type="button" class="btn sm" data-dset="reject" data-ref="${esc(s.id)}">不對,退回待決定</button></span>`):''}</span></div>`};
- return `<section class="card pad dc-hero"><h2 class="u-flex u-aic u-fww u-g8"><span>${todo?`<b class="num">${todo}</b> 項待決`:'已完成所有決定卡'}</span><span class="sub">共 ${cards.length} 張・清單更新於 ${esc(String(D.updated||''))}</span></h2>
-   <p class="sub u-m0">選擇會送到研究所收件匣，下一輪才執行，不會直接動實單。可改選，以最後一次為準。</p>
+ return `<section class="card pad dc-hero"><h2 class="u-flex u-aic u-fww u-g8"><span>${todo?`<b class="num">${todo}</b> 張決定卡待回覆`:'已完成所有決定卡'}</span><span class="sub">共 ${cards.length} 張・清單更新於 ${esc(String(D.updated||''))}</span></h2>
+   <p class="sub u-m0">選項會送進研究所收件匣，下輪研究才處理。可改選，以最後一次回覆為準。此處不會直接改實單。</p>
    ${T.clicked_not_received?`<p class="sub u-m0"><span class="pill t-disp">還沒入帳</span> 你之前在頁面按過的 ${T.clicked_not_received} 條已經記在收件匣,但研究所還沒收件;這些不會再出現在下面。</p>`:''}
    ${(T.unlisted||[]).length?`<details data-tk="dc-unlisted"><summary>另有 <b class="u-c-acc">${T.unlisted.length} 項提案</b> 待核可，尚未列入決定卡</summary><p class="sub">${esc(T.unlisted.join('、'))}</p></details>`:''}</section>
   <div class="dc-tools">
    <input type="search" id="dc-query" placeholder="搜尋決定卡" aria-label="搜尋決定卡">
-   <select id="dc-group" aria-label="決定卡分類"><option value="">全部分類</option>${categories.map(g=>`<option value="${escQ(g)}">${esc(G[g])}</option>`).join('')}</select>
+   <select id="dc-group" aria-label="決定卡分類"><option value="">全部分類</option>${categories.map(g=>`<option value="${escQ(g)}">${esc(G[g])}（${cards.filter(c=>c.group===g&&dLeft(c)).length} 待決）</option>`).join('')}</select>
    <label><input type="checkbox" id="dc-pending">只看待決</label>
    <output id="dc-count"></output><button type="button" class="link" id="dc-reset" hidden>清除篩選</button>
   </div>

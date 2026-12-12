@@ -3693,7 +3693,7 @@ function tv3EvMap(V){
   (EV.bear_fx||[]).forEach(i=>add(i,'bfx','▼ 匯空','臺銀 USD/TWD 破季線急貶匯出，空方開關 -0.5x'));
   (EV.bear_exit||[]).forEach(i=>add(i,'bex','● 平空','美股輕倒掛降溫（1.00<VR≤1.05 且 <MA5），提前平空避軋空'));
   (EV.tap_bear||[]).forEach(i=>add(i,'tbear','◇ 水空','美國10Y實質利率季升 >+0.40% 且逆風破月線（觀察候選，不改實單）'));
-  (EV.tap_bull||[]).forEach(i=>add(i,'tbull','◇ 水多','美國10Y實質利率急跌 <-0.40% 或見骨轉跌（觀察試單，不改實單）'));
+  (EV.tap_bull||[]).forEach(i=>add(i,'tbull','◇ 水多','美國10Y實質利率急跌 <-0.40%（或見骨轉跌）且站上月線（觀察試單，不改實單）'));
   (EV.red||[]).forEach(i=>add(i,'red','▼ 斷頭','距追繳 ≤1.5 根，強制賣壓區空手'));
   (EV.green||[]).forEach(i=>add(i,'green','▲ 洗冷','順風中 B≤25% 且 k>2，黃金買點'));
   (EV.orange||[]).forEach(e=>add(e.i,'orange','▼ -5%','過熱自高點回跌 5%，降高倍槓桿'));

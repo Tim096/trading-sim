@@ -3361,7 +3361,8 @@ function hStrat(H){const S=(H.integration||{}).strategies||{},none=H.strategies.
    <section class="card pad" data-nav-label="成交品質">
    <div id="slot-execq">${exqHtml(H.execq)}</div></section>`
   +`<details class="sv-old" data-tk="sv-old" data-nav-label="逐年數字表與做法"><summary>逐年數字表<span class="sub">${H.strategies.length} 個策略・Sharpe / 年化 / MDD / 逐年・做法、研究數字、出處</span></summary>${svOld(H)}</details>`
-  +`<section id="v11-board" data-nav-label="期貨版本與主圖" class="card pad sv-sec"><div class="sub">載入期貨 v13 空方開關版 / v13 激進版互動看板…</div></section>`}
+  +`<section id="v11-board" data-nav-label="期貨版本與主圖" class="card pad sv-sec"><div class="sub">載入期貨 v14 / v13 互動看板…</div></section>`
+  +`<section id="v14-long-board" data-nav-label="19.5 年全史壓力測試 (2007–2026)" class="card pad sv-sec"><div class="sub">載入 2007–2026 19.5 年期貨全史壓力測試…</div></section>`}
 // 圖要等每日報酬序列:畫累積線、回撤、補熱圖的該年報酬與相關矩陣;序列只取到數字表那一段期間的最後一天,兩邊才對得上
 async function svDraw(H){const D=await svLoad(),box=$('#sv-perf');if(!box||curV!=='strategies')return;
  if(!D){box.innerHTML='<div class="sub">讀不到 data/pm_alloc_returns.csv,畫不出線;逐年 Sharpe 與下面的數字表不受影響。</div>';$('#sv-corr').innerHTML='<div class="sub">沒有序列,算不出相關。</div>';return}
@@ -4276,7 +4277,7 @@ function v41Sel(S){if(!S)return '';const y=S.year,nx=(S.for_year||y)+1,pv=S.prev
 // ---- 期貨版本「差在哪」互動圖:data/v41_charts.json(build_v41_charts.py,每天 15:00 期貨換完部位後重算)----
 // 每一塊都是可摺疊的 details(開合狀態記在 VCS.open,30 秒重畫不會洗掉);圖用 svg + data-hv,滑過顯示當天每個數值
 let VC=null;const VCS={n:120,hide:new Set(),open:new Set(['today'])};
-const VCC={v4:'var(--mute)',v5:'var(--v-5)',v6:'var(--v-6)',v7:'var(--acc)',v8:'var(--v-8)',v9:'var(--v-9)',v10:'var(--v-10)',v11:'#22c55e',v11_agg:'#f59e0b',v12:'#0ea5e9',v12_agg:'#ec4899',v13:'#8b5cf6',v13_agg:'#ef4444'},VCT={v4:'var(--mute)',v5:'var(--v-t5)',v6:'var(--v-t6)',v7:'var(--acc)',v8:'var(--v-t8)',v9:'var(--v-t9)',v10:'var(--v-t10)',v11:'#22c55e',v11_agg:'#f59e0b',v12:'#0ea5e9',v12_agg:'#ec4899',v13:'#8b5cf6',v13_agg:'#ef4444'},VCN={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版',v12:'v12 雙軌版',v12_agg:'v12 激進版',v13:'★ v13 空方開關版',v13_agg:'🔥 v13 激進版'},VUP='var(--v-up)',VDN='var(--v-dn)';
+const VCC={v4:'var(--mute)',v5:'var(--v-5)',v6:'var(--v-6)',v7:'var(--acc)',v8:'var(--v-8)',v9:'var(--v-9)',v10:'var(--v-10)',v11:'#22c55e',v11_agg:'#f59e0b',v12:'#0ea5e9',v12_agg:'#ec4899',v13:'#8b5cf6',v13_agg:'#ef4444',v14:'#dc2626',v14_agg:'#991b1b'},VCT={v4:'var(--mute)',v5:'var(--v-t5)',v6:'var(--v-t6)',v7:'var(--acc)',v8:'var(--v-t8)',v9:'var(--v-t9)',v10:'var(--v-t10)',v11:'#22c55e',v11_agg:'#f59e0b',v12:'#0ea5e9',v12_agg:'#ec4899',v13:'#8b5cf6',v13_agg:'#ef4444',v14:'#dc2626',v14_agg:'#991b1b'},VCN={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版',v12:'v12 雙軌版',v12_agg:'v12 激進版',v13:'v13 空方開關版',v13_agg:'v13 激進版',v14:'★ v14 空頭日盤疊加',v14_agg:'🔥 v14 激進版'},VUP='var(--v-up)',VDN='var(--v-dn)';
 const vcF=(v,d=2)=>v==null?'—':(+v).toFixed(d).replace('-','−');
 const vcTicks=(lo,hi)=>{const r=hi-lo,e=Math.pow(10,Math.floor(Math.log10(r/3))),s=[1,2,5,10].map(m=>m*e).find(x=>r/x<=4)||e*10,t=[];for(let v=Math.ceil(lo/s-1e-9)*s;v<=hi+1e-9;v+=s)t.push(+v.toFixed(10));return t};
 // 一格圖 o={key,h,n,title,note,ser:[{y,c,dash,w}],bars:{y},lo,hi,zero,bands:[{on,c,o}],vline,ticks,tf,xl}
@@ -4310,7 +4311,7 @@ const vcTbl=(head,rows,hl)=>`<div class="tbl"><table><thead><tr>${head.map((h,i)
 function vcRules(){const C=VC.curve,z=C.z,n=z.length,B=VC.base,L=VC.days.length-1,zn=B.zn[L],zb=B.zb[L],fx=v=>Math.min(1,Math.max(0,(v+3)/6)),xl=['z −3','0','+3'];
  const hv=(key,lab,M,u)=>{HV[key]={x:z.map((_,i)=>i/(n-1)),tip:i=>`<div class="sub">${lab} z = ${vcF(z[i])}</div>`+Object.keys(M).map(v=>`<div class="r"><span><i style="background:${VCC[v]}"></i>${v}</span><b class="num">${vcF(M[v][i])}${u}</b></div>`).join('')}};
  hv('v41n','net10',C.n,'');hv('v41b','逆價差',C.b,'');hv('v41l','net10',C.lev,'x');
- const ser=M=>Object.keys(M).map(v=>({y:M[v],c:VCC[v],w:(v==='v7'||v==='v8'||v==='v9'||v==='v10'||v==='v11'||v==='v11_agg'||v==='v12'||v==='v12_agg'||v==='v13'||v==='v13_agg')?2.4:2,dash:v==='v6'?'6 4':null})),cell=h=>`<div style="flex:1 1 280px;min-width:0">${h}</div>`;
+ const ser=M=>Object.keys(M).map(v=>({y:M[v],c:VCC[v],w:(v==='v7'||v==='v8'||v==='v9'||v==='v10'||v==='v11'||v==='v11_agg'||v==='v12'||v==='v12_agg'||v==='v13'||v==='v13_agg'||v==='v14'||v==='v14_agg')?2.4:2,dash:v==='v6'?'6 4':null})),cell=h=>`<div style="flex:1 1 280px;min-width:0">${h}</div>`;
  return vcLeg(VC.names)+`<div class="u-flex u-fww u-g12">`
   +cell(vcPanel({key:'v41n',h:170,n,title:'① net10 z → 乘數',note:`今天 z ${vcF(zn)}`,ser:ser(C.n),zero:1,vline:fx(zn),xl}))
   +cell(vcPanel({key:'v41b',h:170,n,title:'② 逆價差 z → 乘數',note:`今天 z ${vcF(zb)}・距結算 ${B.dte[L]} 日`,ser:ser(C.b),zero:1,vline:fx(zb),xl}))
@@ -4357,16 +4358,16 @@ function v41Charts(){if(!VC)return '<p class="sub u-m0">圖表資料還沒算(da
   +det('rules','規則曲線:訊號怎麼變成乘數','net10、逆價差各一張,再綜合成槓桿',vcRules)
   +det('params','每個參數',`${VC.params.length} 項`,()=>vcTbl(['參數',...VC.names,'這個參數在做什麼'],VC.params))
   +det('why','為什麼這樣改(第一性原理)','分組報酬、槓桿放哪、權益曲線與 2026-12-09 稽核結論',vcWhy)
-  +det('tbl','世代演進對照表','v4 ~ v13 結構差異、2020–26 實戰與 2006–18 盲測',()=>V41TBL)}
+  +det('tbl','世代演進對照表','v4 ~ v14 結構差異、2020–26 實戰與 2007–26 全史驗證',()=>V41TBL)}
 function v41Paint(){const c=document.getElementById('v41c');if(!c)return;c.innerHTML=v41Charts();
  c.querySelectorAll('details[data-vk]').forEach(d=>d.ontoggle=()=>{const k=d.dataset.vk;if(!d.isConnected||d.open===VCS.open.has(k))return;d.open?VCS.open.add(k):VCS.open.delete(k);v41Paint()});
  c.onclick=e=>{const r=e.target.closest('[data-vr]'),v=e.target.closest('[data-vv]');if(r)VCS.n=+r.dataset.vr;else if(v){const k=v.dataset.vv;VCS.hide.has(k)?VCS.hide.delete(k):VCS.hide.add(k)}else return;v41Paint()}}
-const V41TBL=`<div class="tbl"><table><thead><tr><th>核心維度</th><th>v13 / v13_agg（+L1 空方開關 · U2 ★）</th><th>v12 / v12_agg（雙軌反脆弱）</th><th>v11 / v11_agg（舊體制滿載）</th><th>v9 / v10（奧卡姆單軌）</th></tr></thead><tbody>
-   <tr><td>主引擎結構</td><td>完全沿用 v12 50/50 雙軌＋<b>一行式 L1 疊加</b>（<code>lev + bp</code>）</td><td>50% Track A（v9 折返）＋ 50% Track B（無折返絕對籌碼 B2_RAW）</td><td>100% v9 折返底座（無正二防呆）</td><td>100% v9 折返底座</td></tr>
-   <tr><td>正二防呆 &amp; 脆性</td><td><b>DivGate</b> ＋ <b>U2 免法規斜坡</b>（維持率 252D Z <code>mz ∈ [−1.5, 0.0]</code>）</td><td><b>DivGate</b> ＋ <b>法定 k 斜坡 k_ramp(1.5~2.5)</b></td><td>無主引擎降溫與正二防呆</td><td>無</td></tr>
-   <tr><td>空方與短腿機制</td><td>U2 ①+② 自動空（紅 <code>mz≤−1.5</code>／U2 通用紫平空）＋ <b>溫度計 F1_2R 一行疊加</b>（VR&gt;1.05 −1.0× / 臺銀 FX 匯出 −0.5×；U2 通用紫鎖 0；總空上限 −1.5× / −1.95×）＋ 凍結日空 ＋ V2 降半（U2 觸發）＋ NY+120 ＋ 轉折空 v3</td><td><b>15:00 ①+② 分級自動空</b>（紅▼+DivGate：−0.5/−1.0×，k≤1.0 平空）＋ 凍結日空（上限 1.5×）＋ V2 降半 ＋ NY+120 ＋ 轉折空 v3</td><td>凍結日空 ＋ V2 全額 ＋ NY+120 ＋ 轉折空 v3</td><td>NY+120（v10 配轉折空 v2）</td></tr>
-   <tr><td>2020–26 實戰引擎（1pt+夜停）</td><td><b>v13</b> <b>+196.9% / Sh 2.77 / MDD −20.2%</b>（裸 −23.6%・1,710×）<br><b>v13_agg</b> <b>+260.9% / Sh 2.80 / MDD −24.9%</b>（裸 −28.1%・6,501×）</td><td><b>v12</b> +172.7% / Sh 2.55 / MDD −22.0%（裸 −22.7%・955×）<br><b>v12_agg</b> +225.5% / Sh 2.58 / MDD −27.2%（裸 −28.2%・3,210×）</td><td><b>v11</b> +240% / Sh 2.77 / MDD −24.9%（裸 −38.3%）<br><b>v11_agg</b> +283% / Sh 2.67 / MDD −32.1%（裸 −41.7%）</td><td>v9 +211% / Sh 2.68 / MDD −25%（裸 −39%）</td></tr>
-   <tr><td>跨世代盲測驗證</td><td><b>2007–18 四大空頭全正（空單累計 3×）・逆風減多跨 20 年同向・30/30 參數高原</b></td><td><b>盲測 Sh +0.71（+20.8%）｜21 年 Sh +1.37</b></td><td>盲測 Sh +0.35（順勢體制折返失效）</td><td>盲測 Sh +0.35（輸大盤）</td></tr></tbody></table></div>`;
+const V41TBL=`<div class="tbl"><table><thead><tr><th>核心維度</th><th>v14 / v14_agg（+空頭日盤疊加 ★）</th><th>v13 / v13_agg（+L1 空方開關 · U2）</th><th>v12 / v12_agg（雙軌反脆弱）</th><th>v9 / v10 / v11（舊體制）</th></tr></thead><tbody>
+   <tr><td>主引擎結構</td><td>15:00 主腿逐位等同 v13（雙軌＋L1＋U2）＋ <b>08:46 券商持淨空時日盤疊加 −1.0× / −1.30×</b>（13:44 平倉）</td><td>完全沿用 v12 50/50 雙軌＋<b>一行式 L1 疊加</b>（<code>lev + bp</code>）</td><td>50% Track A（v9 折返）＋ 50% Track B（無折返絕對籌碼 B2_RAW）</td><td>100% v9 折返底座（無正二防呆）</td></tr>
+   <tr><td>正二防呆 &amp; 脆性</td><td><b>DivGate</b> ＋ <b>U2 免法規斜坡</b>（<code>mz ∈ [−1.5, 0.0]</code>）</td><td><b>DivGate</b> ＋ <b>U2 免法規斜坡</b>（維持率 252D Z <code>mz ∈ [−1.5, 0.0]</code>）</td><td><b>DivGate</b> ＋ <b>法定 k 斜坡 k_ramp(1.5~2.5)</b></td><td>無主引擎降溫與正二防呆</td></tr>
+   <tr><td>空方與短腿機制</td><td>v13 全機能（隔夜空上限 −1.5×/−1.95×）＋ <b>空頭日盤疊加</b>（不留隔夜，日盤總空上限 −2.5× / −3.25×，實盤嚴守保證金 ÷1.5）</td><td>U2 ①+② 自動空 ＋ <b>溫度計 F1_2R 一行疊加</b>（總空上限 −1.5× / −1.95×）＋ 凍結日空 ＋ V2 降半 ＋ NY+120 ＋ 轉折空 v3</td><td><b>15:00 ①+② 分級自動空</b>（−0.5/−1.0×）＋ 凍結日空 ＋ V2 降半 ＋ NY+120 ＋ 轉折空 v3</td><td>凍結日空 ＋ V2 全額 ＋ NY+120</td></tr>
+   <tr><td>2020–26 實戰引擎（1pt+夜停）</td><td><b>v14</b> <b>+221.5% / Sh 2.901 / MDD −20.2%</b>（P=0.990）<br><b>v14_agg</b> <b>+299.6% / Sh 2.926 / MDD −24.9%</b>（P=0.987）</td><td><b>v13</b> <b>+196.9% / Sh 2.774 / MDD −20.2%</b>（裸 −23.6%）<br><b>v13_agg</b> <b>+260.8% / Sh 2.796 / MDD −24.9%</b>（裸 −28.1%）</td><td><b>v12</b> +172.7% / Sh 2.55 / MDD −22.0%<br><b>v12_agg</b> +225.5% / Sh 2.58 / MDD −27.2%</td><td>v11 +240% / Sh 2.77 / MDD −24.9%<br>v9 +211% / Sh 2.68 / MDD −25%</td></tr>
+   <tr><td>19.5 年全史（2007–26）</td><td><b>全期 +83.3% / Sh 1.591｜2008 +39.7%・2011 +32.8%・2022 +12.4%</b>（日盤疊加腿獨立 2.15×）</td><td><b>全期 +76.8% / Sh 1.535｜2008 +29.2%・2011 +14.8%</b>（07–19 樣本外 Sh 0.955）</td><td>2006–18 盲測 Sh +0.71（+20.8%）</td><td>盲測 Sh +0.35（順勢體制折返失效）</td></tr></tbody></table></div>`;
 const V41WHY=`<div class="md" style="font-size:13px;line-height:1.75">
    <p><b>1. 真正跨 21 年最硬的地基（保留 100%）。</b>長期風險溢酬（台股向上漂移＋除息逆價差收斂）＋ <b>雙市場 200 日趨勢閘門</b>（台指＋S&amp;P 500 各半）＋ <b>資金動能 M1B−M2 / 長假防跳空</b> ＋ <b>動態保證金上限 6.5×</b>（扛過史上連兩天 −14.7%）。</p>
    <p><b>2. 為什麼不再 100% 押注 net10 倒 U 折返？</b>2026-12-09 補齊 2006–2018 13 年盲測後發現：折返在 2019–2025 非常神，但在 2006–2018 順勢體制卻失效（Sh 掉到 +0.35）；而且 2024–2026 散戶買爆正二 ETF 讓投信期貨淨多飆破 9.6 萬口（占 OI 71%），把原始 net10 撐到 z&gt;+2 造成嚴重結構失真。因此 <b>v12 採雙軌 50/50</b>：一半留 v9 折返，一半改用無折返絕對籌碼 B2_RAW＋期交所 15:00 即時扣投信背離鎖 <b>DivGate</b>。</p>
@@ -4380,13 +4381,13 @@ let TS_LIVE=null;
 function v10Box(V,activePreset){
  const ts=TS_LIVE||(V&&V.presets&&((V.presets[activePreset]||{}).turn_short||(V.presets.v10||{}).turn_short));if(!ts)return '';
  const sw=ts.switches||{},bd=ts.bond||{};
- const isV3=(sw.mode==='v3'||ts.mode==='v3'||activePreset==='v11'||activePreset==='v11_agg'||activePreset==='v12'||activePreset==='v12_agg'||activePreset==='v13'||activePreset==='v13_agg');
+ const isV3=(sw.mode==='v3'||ts.mode==='v3'||activePreset==='v11'||activePreset==='v11_agg'||activePreset==='v12'||activePreset==='v12_agg'||activePreset==='v13'||activePreset==='v13_agg'||activePreset==='v14'||activePreset==='v14_agg');
  const pill=(ok,t,cls)=>`<span class="pill ${cls||(ok?'t-ok':'t-mute')} u-f11">${esc(t)}</span>`;
  const on=!!ts.enabled;
  const alertCls=bd.action_needed?'t-risk':(bd.gate_open?'t-ok':'t-mute');
  return `<div class="sc-kpi" style="border-left:3px solid ${isV3?'#22c55e':'var(--v-10)'};padding-left:10px;gap:6px">
   <div class="u-flex u-aic u-g8 u-fww">
-   <b>${isV3?'v11~v13 轉折空 v3 控制台（溫度計 v3 首波紫▲平空 + ◆破冰關機 + N1 鎖）':'v10 轉折空 v2 控制台（方案 A：單戶 Netting + 控保證金 7–10Y 美債提醒）'}</b>
+   <b>${isV3?'v11~v14 轉折空 v3 控制台（溫度計 v3 首波紫▲平空 + ◆破冰關機 + N1 鎖）':'v10 轉折空 v2 控制台（方案 A：單戶 Netting + 控保證金 7–10Y 美債提醒）'}</b>
    ${pill(on,on?`已開啟（${ts.start_date||'?'} 起第 ${ts.days_elapsed||0} 天・${ts.status}）`:'未開啟（目前純多 + 常駐短腿）',on?(ts.short_lev>0?'t-risk':'t-ok'):'t-mute')}
    <button type="button" class="btn${on?'':' pri'}" data-ts-toggle="${on?'0':'1'}">${on?(isV3?'關閉轉折空 v3':'關閉轉折空 v2'):(isV3?'一鍵開啟轉折空 v3':'一鍵開啟轉折空 v2')}</button>
    <button type="button" class="btn" data-ts-refresh="1">刷新 FRED 燈號</button>
@@ -4413,24 +4414,24 @@ function v10Box(V,activePreset){
  </div>`;
 }
 const FVOPEN=new Set();
-const FV_NAME={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'v12 雙軌版',v12_agg:'v12 激進版 ×1.30',v13:'★ v13 空方開關版',v13_agg:'🔥 v13 激進版 ×1.30'};
+const FV_NAME={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'v12 雙軌版',v12_agg:'v12 激進版 ×1.30',v13:'v13 空方開關版',v13_agg:'v13 激進版 ×1.30',v14:'★ v14 空頭日盤疊加版',v14_agg:'🔥 v14 激進版 ×1.30'};
 const FV_MAIN=[
- {id:'v13_agg',title:'🔥 v13 激進版',tag:'×1.30・+L1 空方 · U2',tagCls:'t-disp',
-  why:'v12 雙軌 ×1.30 換用 U2 免法規通用脆度（mz∈[−1.5,0]）＋ 一行式溫度計 F1_2R（VR>1.05 −1.30× / 臺銀 FX 匯出 −0.65×，U2 通用紫鎖 0），四口徑 MDD 全 < −30%。',
-  bt:'2020–26 實戰 <b>+260.9%</b>・Sh <b>2.80</b>・MDD <b>−24.9%</b>（6,501×）',
-  stress:'裸跑 <b>−28.1%</b>（8pt 實盤 −27.1% / 裸跑 −29.5%）｜U2 免受 120%/130% 修法干擾'},
- {id:'v13',title:'★ v13 空方開關版',tag:'×1.00・奧卡姆主力 · U2',tagCls:'t-ok',
-  why:'v12 雙軌換用 U2 免法規脆度（mz∈[−1.5,0]＋5D 融資急殺平空避軋）＋ 一行式 L1 疊加（lev + bp，上限 −1.5×），完全免疫 120%/130% 追繳線修法。',
-  bt:'2020–26 實戰 <b>+196.9%</b>・Sh <b>2.77</b>・MDD <b>−20.2%</b>（1,710×）',
-  stress:'裸跑 <b>−23.6%</b>｜DEV 2.65 / EXAM 3.47・U2 全線免除法定常數'},
- {id:'v12_agg',title:'v12 激進版',tag:'×1.30・純雙軌基準',tagCls:'t-info',
-  why:'雙軌保護 ×1.30＋15:00 ①+② 分級自動空（−0.65/−1.30×，不含 L1 外生空方開關），四項壓力 MDD 全壓 −30% 內。',
-  bt:'2020–26 實戰 <b>+225.6%</b>・Sh <b>2.58</b>・MDD <b>−27.2%</b>（3,212×）',
-  stress:'裸跑 <b>−28.2%</b>（8pt 裸跑 −29.5%）｜完整保留對照基準'},
- {id:'v12',title:'v12 雙軌標準版',tag:'×1.00・純雙軌基準',tagCls:'t-mute',
-  why:'50% 留舊折返＋50% 正二防呆×脆性斜坡＋15:00 ①+② 分級自動空（−0.5/−1.0×），不疊加外生美股/匯率空方尺。',
-  bt:'2020–26 實戰 <b>+172.7%</b>・Sh <b>2.55</b>・MDD <b>−22.0%</b>（955×）',
-  stress:'裸跑 <b>−22.7%</b>｜不依賴外部免費資料鏈之純本地基準'}
+ {id:'v14_agg',title:'🔥 v14 激進版',tag:'×1.30・空頭日盤疊加 ★',tagCls:'t-disp',
+  why:'v13_agg 全機能（雙軌＋L1＋U2）＋ 亮空燈日於 08:46→13:44 日盤額外疊加 −1.30× 收割白天恐慌盤（不留隔夜、日盤上限 −3.25×）。',
+  bt:'2020–26 實戰 <b>+299.6%</b>・Sh <b>2.926</b>・MDD <b>−24.9%</b>（P=0.987）',
+  stress:'8pt 實戰 <b>+255.4% / Sh 2.694</b>｜19.5 年全史 <b>+103% / Sh 1.61</b>'},
+ {id:'v14',title:'★ v14 空頭日盤疊加版',tag:'×1.00・最新主力 ★',tagCls:'t-ok',
+  why:'v13 全機能（雙軌＋L1＋U2）＋ 亮空燈日於 08:46→13:44 日盤額外疊加 −1.0× 收割白天恐慌盤（空頭日日盤年化 −49.5%，為隔夜兩倍，不留隔夜）。',
+  bt:'2020–26 實戰 <b>+221.5%</b>・Sh <b>2.901</b>・MDD <b>−20.2%</b>（P=0.990）',
+  stress:'8pt 實戰 <b>+193.0% / Sh 2.682</b>｜19.5 年全史 <b>+83.3% / Sh 1.591</b>（2008 +40%）'},
+ {id:'v13_agg',title:'v13 激進版',tag:'×1.30・+L1 空方 · U2',tagCls:'t-info',
+  why:'v12 雙軌 ×1.30 換用 U2 免法規通用脆度（mz∈[−1.5,0]）＋ 一行式溫度計 F1_2R，無額外日盤疊加，四口徑 MDD 全 < −30%。',
+  bt:'2020–26 實戰 <b>+260.8%</b>・Sh <b>2.796</b>・MDD <b>−24.9%</b>（6,501×）',
+  stress:'裸跑 <b>−28.1%</b>｜完整保留 v13 基準對照'},
+ {id:'v13',title:'v13 空方開關版',tag:'×1.00・U2 對照基準',tagCls:'t-mute',
+  why:'v12 雙軌換用 U2 免法規脆度 ＋ 一行式 L1 疊加（上限 −1.5×），不含 v14 日盤空頭疊加。',
+  bt:'2020–26 實戰 <b>+196.9%</b>・Sh <b>2.774</b>・MDD <b>−20.2%</b>（1,710×）',
+  stress:'19.5 年全史 <b>+76.8% / Sh 1.535</b>｜DEV 2.65 / EXAM 3.47'}
 ];
 function futLiveHero(V,D,activePreset){
  if(!V||V.error)return `<div class="fv-hero"><p class="sub u-m0">期貨現在槓桿還沒算（${esc((V&&V.error)||'integration.json 沒有 v41_presets')}）</p></div>`;
@@ -4448,7 +4449,7 @@ function futLiveHero(V,D,activePreset){
  const rampPct=tbMult==null?0:Math.max(0,Math.min(100,Math.round(tbMult*100)));
  const rampCls=tb.stale?'t-risk':(tbMult>=0.99?'t-ok':(tbMult>0?'t-disp':'t-risk'));
  const rampTxt=tb.stale?'過期減半 ×0.5':(tbMult>=0.99?'滿載 ×1.00':(tbMult>0?`降溫 ×${(+tbMult).toFixed(2)}`:(isU2?'U2 休眠 ×0':'脆度休眠 ×0')));
- const isV123=activePreset==='v12'||activePreset==='v12_agg'||activePreset==='v13'||activePreset==='v13_agg';
+ const isV123=activePreset==='v12'||activePreset==='v12_agg'||activePreset==='v13'||activePreset==='v13_agg'||activePreset==='v14'||activePreset==='v14_agg';
  const sc=cur.lev_scale||1;
  const v13oc=v13.occam||v12.occam||{};
  const ashLev=+(v13oc.auto_short_lev||0),bl1Lev=+(v13oc.bear_l1_lev||0);
@@ -5923,6 +5924,78 @@ async function v11Mount(){
     v11RenderStage();
   });
   v11RenderStage();
+  v14LongDraw();
+}
+let V14LH=null;
+async function v14LongDraw(){
+  const box=$('#v14-long-board');if(!box)return;
+  if(!V14LH){
+    try{const r=await fetch('data/v14_long_history.json?t='+Date.now());if(!r.ok)throw 0;V14LH=await r.json();}
+    catch(_){box.innerHTML='<div class="sub">讀不到 data/v14_long_history.json</div>';return;}
+  }
+  const D=V14LH,M=D.meta||{},S=D.summary||{},LP=D.live_parity||[],CR=D.crises||[],YR=D.yearly||[],SER=D.series||{};
+  const fmtP=v=>v==null?'—':(v>0?'+':'')+Number(v).toFixed(1)+'%';
+  const sumKeys=['v14','v14_agg','v13','v13_agg','tx_bh'];
+  const sumRows=sumKeys.map(k=>{const x=S[k];if(!x)return '';const hi=k==='v14'||k==='v14_agg';
+    return `<tr${hi?' style="background:rgba(220,38,38,.05)"':''}><td><b>${esc(x.name)}</b></td>`
+      +`<td class="num r"><b>${fmtP(x.full.cagr)}</b> / ${x.full.sh.toFixed(3)} / ${x.full.mdd.toFixed(1)}%</td>`
+      +`<td class="num r">${fmtP(x.oos_07_19.cagr)} / ${x.oos_07_19.sh.toFixed(3)} / ${x.oos_07_19.mdd.toFixed(1)}%</td>`
+      +`<td class="num r">${fmtP(x.modern_20_26.cagr)} / ${x.modern_20_26.sh.toFixed(3)} / ${x.modern_20_26.mdd.toFixed(1)}%</td></tr>`;
+  }).join('');
+  const lpRows=LP.map(r=>`<tr${r.ver.startsWith('v14')?' style="background:rgba(220,38,38,.05)"':''}><td><b>${esc(r.ver)}</b></td>`
+    +`<td class="num r"><b>${fmtP(r.cagr_1pt)}</b></td><td class="num r"><b>${r.sh_1pt.toFixed(3)}</b></td><td class="num r">${r.mdd_1pt.toFixed(2)}%</td>`
+    +`<td class="num r">${fmtP(r.cagr_8pt)} / ${r.sh_8pt.toFixed(3)}</td><td class="num r">${r.dev_sh.toFixed(2)} / ${r.exm_sh.toFixed(2)}</td>`
+    +`<td class="num r">${r.p_boot!=null?'<b style="color:#16a34a">P='+r.p_boot.toFixed(3)+'</b>':'基準'}</td></tr>`).join('');
+  const crRows=CR.map(c=>`<tr><td><b>${esc(c.name)}</b> <small class="u-c-mute">${esc(c.period)}</small></td>`
+    +`<td class="num r">${fmtP(c.bh_ret)} <small class="u-c-mute">(${c.bh_mdd.toFixed(1)}%)</small></td>`
+    +`<td class="num r">${fmtP(c.v13_ret)} <small class="u-c-mute">(${c.v13_mdd.toFixed(1)}%)</small></td>`
+    +`<td class="num r" style="color:${c.v14_ret>=0?'#16a34a':'#dc2626'}"><b>${fmtP(c.v14_ret)}</b> <small class="u-c-mute">(${c.v14_mdd.toFixed(1)}%)</small></td>`
+    +`<td class="num r"><b>${fmtP(c.v14a_ret)}</b> <small class="u-c-mute">(${c.v14a_mdd.toFixed(1)}%)</small></td></tr>`).join('');
+  const yrRows=YR.map(y=>`<tr><td><b>${y.year}</b></td><td class="num r">${fmtP(y.bh_ret)}</td>`
+    +`<td class="num r">${fmtP(y.v13_ret)} <small class="u-c-mute">(${y.v13_mdd.toFixed(1)}%)</small></td>`
+    +`<td class="num r" style="color:${y.v14_ret>=0?'#16a34a':'#dc2626'}"><b>${fmtP(y.v14_ret)}</b> <small class="u-c-mute">(${y.v14_mdd.toFixed(1)}%)</small></td>`
+    +`<td class="num r"><b>${fmtP(y.v14a_ret)}</b></td>`
+    +`<td class="num r" style="color:${y.delta_14_13>=0?'#16a34a':'#f59e0b'}">${fmtP(y.delta_14_13)}</td></tr>`).join('');
+  box.innerHTML=`<div class="stg-h"><h2 class="h2">19.5 年全史壓力測試（${esc(M.start)} ～ ${esc(M.end)}・v14 空頭日盤疊加）</h2>`
+    +`<span class="pill t-ok u-f11">★ v14 全期 +${S.v14.full.cagr}% · Sh ${S.v14.full.sh}</span>`
+    +`<span class="pill t-disp u-f11">🔥 v14_agg 2020+ Sh 2.926 (P=0.987)</span>`
+    +`<span class="pill t-info u-f11">日盤疊加腿獨立 ${M.boost_cum_mult}× (${M.boost_active_days}日)</span></div>`
+    +`<p class="sub" style="margin:4px 0 8px">${esc(M.note)}</p>`
+    +`<div style="width:100%"><canvas id="v14_lh_cv" style="width:100%;height:300px;display:block"></canvas></div>`
+    +`<div class="sub num" id="v14_lh_ro" style="margin:4px 0 10px">滑鼠移上圖表查看 2007–2026 各日對數淨值與獨立日盤空疊加倍數</div>`
+    +`<div class="tbl" style="margin-bottom:10px"><table><thead><tr><th>19.5 年全史總覽（無夜盤裸跑同尺）</th><th class="r">全期 07–26 (CAGR/Sh/MDD)</th><th class="r">樣本外 07–19</th><th class="r">近代 20–26</th></tr></thead><tbody>${sumRows}</tbody></table></div>`
+    +`<details open style="margin-bottom:8px"><summary><b>2020–2026 實盤完整引擎驗證（含真實 NY+120 夜停 + 凍結日盤空去重）</b></summary><div class="tbl"><table><thead><tr><th>版本</th><th class="r">1pt 年化</th><th class="r">1pt Sh</th><th class="r">1pt MDD</th><th class="r">8pt 年化 / Sh</th><th class="r">DEV / EXM Sh</th><th class="r">Bootstrap</th></tr></thead><tbody>${lpRows}</tbody></table></div></details>`
+    +`<details open style="margin-bottom:8px"><summary><b>7 大歷史危機解剖（2008 金融海嘯至 2025 關稅閃崩）</b></summary><div class="tbl"><table><thead><tr><th>危機期間</th><th class="r">TX B&amp;H (MDD)</th><th class="r">v13 (MDD)</th><th class="r">★ v14 (MDD)</th><th class="r">🔥 v14_agg (MDD)</th></tr></thead><tbody>${crRows}</tbody></table></div></details>`
+    +`<details><summary><b>2007–2026 逐年當年度績效表（20 年完整對照）</b></summary><div class="tbl"><table><thead><tr><th>年度</th><th class="r">TX B&amp;H</th><th class="r">v13 (MDD)</th><th class="r">★ v14 (MDD)</th><th class="r">🔥 v14_agg</th><th class="r">v14−v13 增量</th></tr></thead><tbody>${yrRows}</tbody></table></div></details>`
+    +`<p class="sub" style="margin:8px 0 0">誠實揭露：2009-06 多頭滿倉 6× 遇日盤連殺曾出現 −58.2% 回撤（全年仍 +71%）；v14 空頭日盤疊加在 2008-10-28 歷史極端日盤軋空 (+10.07%) 單日理論最大虧損約 −25%（實盤由保證金上限 ÷1.5 與 400 微台硬上限把關）。</p>`;
+  const cv=$('#v14_lh_cv'),ro=$('#v14_lh_ro');if(!cv||!SER.d||!SER.d.length)return;
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth||820,H=300;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  const n=SER.d.length,pL=54,pR=14,pT=22,pB=26,cw=W-pL-pR,ch=H-pT-pB;
+  const lv=a=>a.map(v=>Math.log10(Math.max(0.2,v)));
+  const L14=lv(SER.v14_eq),L13=lv(SER.v13_eq),LBH=lv(SER.bh_eq),LBST=lv(SER.boost_eq);
+  const yMin=Math.min(...LBH,...L13,0)-0.1,yMax=Math.max(...L14)+0.25;
+  const gx=i=>pL+(i/(n-1))*cw,gy=v=>pT+ch*(1-(v-yMin)/(yMax-yMin));
+  function paint(hi){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(128,128,128,.16)';ctx.lineWidth=1;
+    for(let p=0;p<=Math.ceil(yMax);p++){const y=gy(p);if(y<pT||y>pT+ch)continue;ctx.beginPath();ctx.moveTo(pL,y);ctx.lineTo(W-pR,y);ctx.stroke();ctx.fillStyle='#888';ctx.font='10px monospace';ctx.fillText('10^'+p+'×',4,y+3);}
+    const i20=SER.d.findIndex(d=>d>='2020-01-17');
+    if(i20>0){const x20=gx(i20);ctx.strokeStyle='rgba(220,38,38,.45)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x20,pT);ctx.lineTo(x20,pT+ch);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#dc2626';ctx.font='10px sans-serif';ctx.fillText('2020 實盤開發期',x20+4,pT+12);}
+    const draw=(arr,col,w,dash)=>{ctx.strokeStyle=col;ctx.lineWidth=w;if(dash)ctx.setLineDash(dash);ctx.beginPath();arr.forEach((v,i)=>{const x=gx(i),y=gy(v);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();ctx.setLineDash([]);};
+    draw(LBH,'#888888',1.2,[5,4]);draw(L13,'#8b5cf6',1.5);draw(L14,'#dc2626',2.2);
+    // Legend
+    ctx.font='11px sans-serif';ctx.fillStyle='#dc2626';ctx.fillText('— ★ v14 (對數)',pL+6,14);ctx.fillStyle='#8b5cf6';ctx.fillText('— v13',pL+110,14);ctx.fillStyle='#888';ctx.fillText('--- TX B&H 1×',pL+165,14);
+    // X axis years
+    ctx.fillStyle='#888';ctx.font='10px monospace';
+    let lastY='';for(let i=0;i<n;i++){const y=SER.d[i].slice(0,4);if(y!==lastY&&(+y)%2===0){ctx.fillText(y,gx(i)-12,H-6);lastY=y;}}
+    if(hi!=null&&hi>=0&&hi<n){const x=gx(hi);ctx.strokeStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.moveTo(x,pT);ctx.lineTo(x,pT+ch);ctx.stroke();
+      if(ro)ro.innerHTML=`<b>${SER.d[hi]}</b> ・ <b style="color:#dc2626">★ v14 ${SER.v14_eq[hi].toFixed(1)}× (DD ${SER.v14_dd[hi].toFixed(1)}%)</b> ・ <b style="color:#8b5cf6">v13 ${SER.v13_eq[hi].toFixed(1)}×</b> ・ TX B&amp;H ${SER.bh_eq[hi].toFixed(2)}× ・ <b style="color:#16a34a">日盤空疊加腿 ${SER.boost_eq[hi].toFixed(2)}×</b>`;}
+  }
+  paint(null);
+  cv.onmousemove=e=>{const r=cv.getBoundingClientRect();const i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-r.left-pL)/cw)*(n-1))));paint(i);};
+  cv.onmouseleave=()=>paint(null);
 }
 function v11GetRange(H){
   const n=H.d.length;

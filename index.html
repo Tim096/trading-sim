@@ -5046,10 +5046,11 @@ async function thV3(){
   const bCol=V.breadth.value<=25?C.coldT:V.breadth.value>=70?C.warnT:V.breadth.value>=50?C.bullT:'var(--ink2)';
   const mCol=V.trend.above20?C.bullT:C.redT,mDot=V.trend.above20?C.bull:C.red;
   const fmtS0=(v,d)=>v==null?'—':sg(v,d);
+  const lStat=V.frag.l_stat||130,mmK1=V.frag.mm_k1||(lStat/0.9),mmK15=V.frag.mm_k15||(lStat/Math.pow(0.9,1.5));
   const fragMeter=()=>{
     const k=V.frag.k,left=Math.min(.5,k-.1),right=Math.max(2.5,k+.1),x=v=>(v-left)*100/(right-left);
-    return `<div class="tv3-meter">融資維持率 ${V.frag.mm.toFixed(1)}%${V.frag.mm_est?' 暫估':''}　<span class="u-c-acc">◆ 目前 k ${k.toFixed(2)} 根</span>
-      <div>${[[1,'1.0 見骨'],[1.5,'1.5 斷頭']].map(([v,t])=>`<span style="left:${x(v)}%"><small>${t}</small></span>`).join('')}<i style="left:${x(k)}%"></i></div></div>`;
+    return `<div class="tv3-meter">融資維持率 ${V.frag.mm.toFixed(1)}%${V.frag.mm_est?' 暫估':''}（法定 ${lStat.toFixed(0)}%）　<span class="u-c-acc">◆ 目前 k ${k.toFixed(2)} 根</span>
+      <div>${[[1,`1.0 見骨(${mmK1.toFixed(0)}%)`],[1.5,`1.5 斷頭(${mmK15.toFixed(0)}%)`]].map(([v,t])=>`<span style="left:${x(v)}%"><small>${t}</small></span>`).join('')}<i style="left:${x(k)}%"></i></div></div>`;
   };
   const miniature=(key,col)=>{
     const a=V.hist[key]?.slice(-20),values=a?.filter(Number.isFinite);
@@ -5078,6 +5079,10 @@ async function thV3(){
     }
     return lamp('第二層','紫後鎖定',C.purp,C.purpT,'見骨築底期第二層強制鎖死，不追空也不加碼');
   })();
+  const UF=V.ufrag||null;
+  const uDot=!UF?'var(--mute2)':UF.purple_active?C.purp:UF.red_active?(UF.m5z!=null&&UF.m5z<=-2?C.red:C.warn):C.bull;
+  const uCol=!UF?'var(--mute)':UF.purple_active?C.purpT:UF.red_active?(UF.m5z!=null&&UF.m5z<=-2?C.redT:C.warnT):C.bullT;
+  const uLamp=UF?lamp('通用脆度',`${UF.mz==null?'—':sg(UF.mz,2)}σ · ${UF.state}`,uDot,uCol,`${UF.say}（免法規常數：維持率 252D Z-score + 融資餘額 5D 急殺 Z-score）`,'mz','免法規雙尺',`融資5日 ${UF.m5==null?'—':sg(UF.m5,1)+'%'} (Z=${UF.m5z==null?'—':sg(UF.m5z,2)})`):'';
   const tapDot=!T?'var(--mute2)':T.state==='tight_trigger'?C.red:(T.state==='tight_warn'||T.state==='bot_lock')?C.warn:(T.state==='ease_trigger'||T.state==='ease_watch')?C.bull:'var(--mute2)';
   const tapTxt=!T?'var(--mute)':T.state==='tight_trigger'?C.redT:(T.state==='tight_warn'||T.state==='bot_lock')?C.warnT:(T.state==='ease_trigger'||T.state==='ease_watch')?C.bullT:'var(--ink2)';
   const tapLamp=T?lamp('水龍頭・僅觀察',`${T.label} ${T.d63==null?'—':sg(T.d63,2)+'%'}`,tapDot,tapTxt,`${T.say}（僅供觀察，不改實單部位）`,'tp','DFII10 變化',`美債 ${T.obs?.slice(5)||'—'}${T.stale?' 落後':''}`):'';
@@ -5177,7 +5182,7 @@ async function thV3(){
     {id:2,c:C.cold,t:C.coldT,p:'1.0~1.5x',desc:'順風中寬度洗到 B ≤ 25% 且 k > 2.0。場內有錢、籌碼洗淨，最甜加碼點。'},
     {id:1,c:C.ice,t:C.iceT,p:'1.0x',desc:'紫後站回季線（MA60）＋ 寬度 B ≥ 50% ＋ k > 2.0。確認大底、直接鎖回 1.0x。'},
     {id:3,c:C.red,t:C.redT,p:'0.0x / 空',desc:'活水退潮（L < 0）且未斷頭出清。底倉空手；美股恐慌或台幣匯出達標時開空。'},
-    {id:4,c:C.red,t:C.redT,p:'0.0x / 空',desc:'距 130% 追繳線剩 1.0～1.5 根跌停（維持率 144～152%）。多單絕對空手；空方開關達標時開空。'},
+    {id:4,c:C.red,t:C.redT,p:'0.0x / 空',desc:`距 ${lStat.toFixed(0)}% 追繳線剩 1.0～1.5 根跌停（維持率 ${mmK1.toFixed(0)}～${mmK15.toFixed(0)}%）。多單絕對空手；空方開關達標時開空。`},
     {id:5,c:C.purp,t:C.purpT,p:'0.0x 平空',desc:'距追繳線剩不到 1 根跌停（k ≤ 1.0）。15:00 空單必全平，進入紫後築底階梯。'},
     {id:7,c:C.cold,t:C.coldT,p:'0.5x',desc:'紫後築底期收盤站上月線（MA20）。右側半倉試單，以月線作唯一停損線。'},
     {id:6,c:C.purp,t:C.purpT,p:'0.0x',desc:'紫後築底期收盤跌破月線（MA20）。空手防二探，試單嚴格停損。'},
@@ -5199,7 +5204,7 @@ async function thV3(){
         <span class="sub num" style="font-size:12.5px">第 ${V.days} 天（${md(V.since)} 起）</span>${oBadge}${stalePill}
       </div>
       <div class="tv3-why">${V.gear_id===4&&B?.say
-        ?`融資維持率${V.frag.mm_est?'暫估':''} <strong>${V.frag.mm.toFixed(1)}%</strong>，距 130% 追繳線約 <strong>${V.frag.k.toFixed(2)} 根跌停</strong>。${esc(oneLine.replace(/^第一層逆風防守中，/,''))}`
+        ?`融資維持率${V.frag.mm_est?'暫估':''} <strong>${V.frag.mm.toFixed(1)}%</strong>，距 ${lStat.toFixed(0)}% 追繳線約 <strong>${V.frag.k.toFixed(2)} 根跌停</strong>。${esc(oneLine.replace(/^第一層逆風防守中，/,''))}`
         :esc(oneLine)}</div>
       ${V.triggers.length?`<div class="tv3-rules"><h3>下一交易日換檔條件</h3>${V.triggers.map(t=>{
        const [when,...result]=t.split('→');return result.length?`<div><b>${esc(when)}</b><span>→</span><em>${esc(result.join('→'))}</em></div>`:`<div style="display:block">${esc(t)}</div>`;
@@ -5209,7 +5214,8 @@ async function thV3(){
       <div id="tv3_lamps" class="${TV3det?'':'compact'}" style="cursor:pointer" title="點擊展開/收合完整儀表數據">
         <div class="sub tv3-history">近 ${Math.min(20,V.hist.d.length)} 個交易日走勢（至 ${V.hist.d.at(-1)}）· 各列刻度獨立</div>
         ${lamp('資金 L',`${V.liq.out?'逆風':'順風'} ${sg(V.liq.value,2)}`,V.liq.out?C.red:C.bull,V.liq.out?C.redT:C.bullT,'央行 M1B−M2 3M 變化（>=0 順風、<0 逆風）','q','M1B−M2',`資金月份 ${V.liq.month}`)}
-        ${lamp('脆度 k',`${V.frag.k.toFixed(2)} 根 · ${V.frag.state}`,kDot,kCol,`全市場融資維持率 ${V.frag.mm.toFixed(1)}%（<=1.5 斷頭、<=1.0 見骨）`,'k','融資脆度',`維持率 ${V.frag.mm.toFixed(1)}%${V.frag.mm_est?' 暫估':''}`)}
+        ${lamp('脆度 k',`${V.frag.k.toFixed(2)} 根 · ${V.frag.state}`,kDot,kCol,`全市場融資維持率 ${V.frag.mm.toFixed(1)}%（法定 ${lStat.toFixed(0)}%，<=1.5 斷頭 ${mmK15.toFixed(1)}%、<=1.0 見骨 ${mmK1.toFixed(1)}%）`,'k','融資脆度',`維持率 ${V.frag.mm.toFixed(1)}% (法定 ${lStat.toFixed(0)}%)${V.frag.mm_est?' 暫估':''}`)}
+        ${uLamp}
         ${lamp('寬度 / 月線',`B ${V.breadth.value.toFixed(0)}% · ${V.trend.above20?'站月線':'月線下'}`,mDot,V.breadth.value<=25&&V.trend.above20?bCol:mCol,`站上季線比例 ${V.breadth.value.toFixed(1)}%，月線乖離 ${sg(V.trend.gap20*100,1)}%`,'b','站上季線比',`月線乖離 ${sg(V.trend.gap20*100,1)}%`)}
         ${l2Lamp}
         ${tapLamp}
@@ -5223,7 +5229,8 @@ async function thV3(){
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1 1 280px;max-width:400px">${tiles.map(tileH).join('')}</div>
         <div style="display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;flex:1 1 260px;max-width:400px;font-size:13.5px;white-space:nowrap">
           ${row('資金尺 L',sg(V.liq.value,2),V.liq.out?'逆風':'順風',V.liq.out?C.redT:C.bullT)}
-          ${row('脆度尺 k',`${V.frag.k.toFixed(2)} 根 (${V.frag.mm.toFixed(1)}%)`,V.frag.state,kCol)}
+          ${row('脆度尺 k',`${V.frag.k.toFixed(2)} 根 (${V.frag.mm.toFixed(1)}%/${lStat.toFixed(0)}%)`,V.frag.state,kCol)}
+          ${UF?row('通用脆度',`Z ${sg(UF.mz??0,2)} · 融資5日 ${sg(UF.m5??0,1)}%`,UF.state,uCol):''}
           ${row('寬度 / 月線',`B ${V.breadth.value.toFixed(1)}% · ${sg(V.trend.gap20*100,1)}%`,V.trend.above20?'站月線':'月線下',V.breadth.value<=25&&V.trend.above20?bCol:mCol,1)}
         </div>
       </div>
@@ -5234,7 +5241,7 @@ async function thV3(){
       <div class="sub num" id="tv3_ro" style="min-height:20px"></div>
       <div class="tv3-tools">
         <button type="button" class="btn sm${TV3all?' pri':''}" id="tv3_all_btn" title="切換顯示圖上所有次要訊號標記">${TV3all?'精簡標記':'全部標記'}</button>
-        <button type="button" class="btn sm${TV3sub?' pri':''}" id="tv3_sub_btn" title="展開/收合 k・B・L・散戶・外資・VR・全球水龍頭 原始副圖">${TV3sub?'收合副圖 ▴':'詳細副圖 ▾'}</button>
+        <button type="button" class="btn sm${TV3sub?' pri':''}" id="tv3_sub_btn" title="展開/收合 k・通用脆度(mz/m5z)・B・L・散戶・外資・VR・全球水龍頭 原始副圖">${TV3sub?'收合副圖 ▴':'詳細副圖 ▾'}</button>
         <div class="seg" id="tv3_rg"></div>
       </div>
     </div>
@@ -5244,6 +5251,7 @@ async function thV3(){
       <span>${chip(C.purp,4)}紫後築底</span>
       <span>${chip(C.red,4)}逆風高危</span>
       <span><b style="color:${C.purpT}">▲</b>見骨</span>
+      <span><b style="color:${C.purpT}">△</b>通用見骨(免法規)</span>
       <span><b style="color:${C.iceT}">◆</b>破冰</span>
       <span><b style="color:${C.redT}">▼</b>空單</span>
       <span><b style="color:${C.bullT}">▲</b>加碼</span>
@@ -5287,20 +5295,21 @@ async function thV3(){
 }
 function tv3Geo(){
   const cv=$('#tv3_cv'),w=cv.clientWidth||900,m=w<600;
-  const hasL2=!!(TV3sub&&TV3.hist&&TV3.hist.r3s&&TV3.hist.fws),hasB=!!(TV3sub&&TV3.hist&&TV3.hist.vr),hasTp=!!(TV3sub&&TV3.hist&&TV3.hist.tp);
+  const hasU=!!(TV3sub&&TV3.hist&&TV3.hist.mz&&TV3.hist.m5z),hasL2=!!(TV3sub&&TV3.hist&&TV3.hist.r3s&&TV3.hist.fws),hasB=!!(TV3sub&&TV3.hist&&TV3.hist.vr),hasTp=!!(TV3sub&&TV3.hist&&TV3.hist.tp);
   const gap=m?22:26,priceH=m?210:265,ph=m?54:68;
-  const kh=TV3sub?(m?64:80):0,bh=TV3sub?(m?44:54):0,qh=TV3sub?(m?30:36):0;
+  const kh=TV3sub?(m?64:80):0,uh=hasU?(m?52:64):0,bh=TV3sub?(m?44:54):0,qh=TV3sub?(m?30:36):0;
   const r3h=hasL2?(m?44:54):0,fwh=hasL2?(m?34:42):0,brh=hasB?(m?44:56):0,tph=hasTp?(m?44:54):0;
-  const tracks=[ph,kh,bh,qh,r3h,fwh,brh,tph].filter(v=>v>0);
+  const tracks=[ph,kh,uh,bh,qh,r3h,fwh,brh,tph].filter(v=>v>0);
   const h=12+priceH+tracks.reduce((s,v)=>s+gap+v,0)+24,n=TV3.hist.d.length;
   const k={'6m':125,'1y':250,'3y':750,'10y':2500}[TV3k],[i0,i1]=TV3r||[k?Math.max(0,n-k):0,n-1];
-  return {cv,w,h,m,L:m?8:58,R:m?8:116,i0,i1,priceH,ph,kh,bh,qh,r3h,fwh,brh,tph,gap};
+  return {cv,w,h,m,L:m?8:58,R:m?8:116,i0,i1,priceH,ph,kh,uh,bh,qh,r3h,fwh,brh,tph,gap};
 }
 function tv3EvMap(V){
   if(V._evm)return V._evm;
   const M=new Map(),EV=V.events||{},H=V.hist;
   const add=(i,k,t,hint)=>{if(!M.has(i))M.set(i,{k,t,hint})};
   (EV.purple||[]).forEach(i=>add(i,'purple','▲ 見骨','15:00 空單必平，進築底等站月線'));
+  (EV.u_purple||[]).forEach(i=>add(i,'upurp','△ 通用見骨','維持率Z≤-2.5 或 (維持率Z≤-1.5 且 融資5日Z≤-2.0)'));
   (EV.breakice||[]).forEach(i=>add(i,'ice','◆ 破冰','站季線＋B≥50%＋k>2，鎖回 1.0x'));
   (EV.bear_vr||[]).forEach(i=>add(i,'bvr','▼ 空-1x','美股恐慌深倒掛 VR>1.05，空方開關重空 -1.0x'));
   (EV.bear_fx||[]).forEach(i=>add(i,'bfx','▼ 匯空','臺銀 USD/TWD 破季線急貶匯出，空方開關 -0.5x'));
@@ -5317,7 +5326,7 @@ function tv3EvMap(V){
 }
 function tv3Draw(){
   if(!TV3||!TV3.hist||!$('#tv3_cv'))return;
-  const H=TV3.hist,EV=TV3.events,g=tv3Geo(),{cv,w,h,m,L,R,i0,i1,priceH,ph,kh,bh,qh,r3h,fwh,brh,tph,gap}=g,dpr=devicePixelRatio||1;
+  const H=TV3.hist,EV=TV3.events,g=tv3Geo(),{cv,w,h,m,L,R,i0,i1,priceH,ph,kh,uh,bh,qh,r3h,fwh,brh,tph,gap}=g,dpr=devicePixelRatio||1;
   const C=TV3C(),ink=css('--ink'),ink2=css('--ink2'),mute=css('--mute2'),line=css('--line2'),panel=css('--panel')||'#000',lt=thLight();
   const F='"IBM Plex Sans","LXGW WenKai TC","Microsoft JhengHei",sans-serif';
   const FM='"IBM Plex Mono","IBM Plex Sans","Microsoft JhengHei",monospace';
@@ -5325,13 +5334,14 @@ function tv3Draw(){
   const pT=12,pB=pT+priceH;
   let curY=pB;
   const alloc=th=>{if(!th)return [0,0];const y0=curY+gap,y1=y0+th;curY=y1;return [y0,y1]};
-  const [yP0,yP1]=alloc(ph),[yK0,yK1]=alloc(kh),[yB0,yB1]=alloc(bh),[yQ0,yQ1]=alloc(qh),[yR0,yR1]=alloc(r3h),[yF0,yF1]=alloc(fwh),[yBr0,yBr1]=alloc(brh),[yTp0,yTp1]=alloc(tph);
+  const [yP0,yP1]=alloc(ph),[yK0,yK1]=alloc(kh),[yU0,yU1]=alloc(uh),[yB0,yB1]=alloc(bh),[yQ0,yQ1]=alloc(qh),[yR0,yR1]=alloc(r3h),[yF0,yF1]=alloc(fwh),[yBr0,yBr1]=alloc(brh),[yTp0,yTp1]=alloc(tph);
   const yBot=curY;
   let lo=Infinity,hi=-Infinity,qm=0.5;
   for(let i=i0;i<=i1;i++){lo=Math.min(lo,H.c[i]);hi=Math.max(hi,H.c[i]);qm=Math.max(qm,Math.abs(H.q[i]))}
   const a=Math.log(lo*.95),b=Math.log(hi*1.05),Y=v=>pB-(Math.log(v)-a)/(b-a)*(pB-pT);
   const YP=v=>yP1-(Math.max(-1.0,Math.min(1.5,v))+1.0)/2.5*ph,zP=YP(0);
   const kMax=3.5,YK=v=>yK1-Math.max(0,Math.min(kMax,v))/kMax*kh;
+  const YU=v=>yU1-(Math.max(-4.0,Math.min(2.0,v))+4.0)/6.0*uh,zU=YU(0);
   const YB=v=>yB1-Math.max(0,Math.min(100,v))/100*bh;
   const zQ=yQ0+qh/2;
   const YR=v=>yR1-Math.max(0,Math.min(100,v))/100*r3h;
@@ -5339,7 +5349,7 @@ function tv3Draw(){
   const YBr=v=>yBr1-Math.max(0,Math.min(0.45,v-0.80))/0.45*brh;
   const tpMax=0.80,YTp=v=>yTp1-(Math.max(-tpMax,Math.min(tpMax,v))+tpMax)/(2*tpMax)*tph,zTp=YTp(0);
   const rrect=(x,rx,ry,rw,rh,rr)=>{x.beginPath();x.moveTo(rx+rr,ry);x.arcTo(rx+rw,ry,rx+rw,ry+rh,rr);x.arcTo(rx+rw,ry+rh,rx,ry+rh,rr);x.arcTo(rx,ry+rh,rx,ry,rr);x.arcTo(rx,ry,rx+rw,ry,rr);x.closePath()};
-  const base=cvLayer('tv3v8',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof,TV3sub?1:0,TV3all?1:0].join(),w,h,dpr,x=>{
+  const base=cvLayer('tv3v9',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof,TV3sub?1:0,TV3all?1:0].join(),w,h,dpr,x=>{
     const bgCol=[C.bull,C.purp,C.red],bgA=lt?[.10,.12,.11]:[.09,.14,.12];
     for(let i=i0,s=i0;i<=i1;i++)if(i===i1||H.bg[i+1]!==H.bg[s]){
       x.globalAlpha=bgA[H.bg[s]];x.fillStyle=bgCol[H.bg[s]];
@@ -5411,6 +5421,13 @@ function tv3Draw(){
       regBox(px,py,r+2,r+2);return true;
     };
     (EV.purple||[]).forEach(i=>tri(i,6,1,C.purp));
+    (EV.u_purple||[]).forEach(i=>{
+      if(i<i0||i>i1||(!TV3all&&n>1500))return;
+      const px=X(i),py=Y(H.c[i])+12,s=5.2;
+      x.beginPath();x.moveTo(px,py-s);x.lineTo(px+s,py+s*.8);x.lineTo(px-s,py+s*.8);x.closePath();
+      x.fillStyle=panel;x.fill();x.strokeStyle=C.purp;x.lineWidth=1.7;x.stroke();
+      regBox(px,py,6,6);
+    });
     (EV.breakice||[]).forEach(i=>dia(i,5.8,C.ice,-10));
     if(n<=1500){
       (EV.bear_vr||[]).forEach(i=>tri(i,5.4,-1,C.red));
@@ -5442,6 +5459,7 @@ function tv3Draw(){
     }
     (EV.breakice||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-14,'破冰',C.iceT,-1)});
     (EV.purple||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+14,'見骨',C.purpT,1)});
+    if(TV3all||n<=1500)(EV.u_purple||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+15,'通用',C.purpT,1)});
     if(n<=1200)(EV.bear_vr||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-13,'空-1x',C.redT,-1)});
     if(n<=900)(EV.bear_fx||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-12,'匯空',C.warnT,-1)});
     if(n<=900)(EV.l2_boost||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+14,'加1.5x',C.bullT,1)});
@@ -5530,12 +5548,13 @@ function tv3Draw(){
     drawSideLbls([{y:YP(1.5),col:mute,txt:'+1.5'},{y:zP,col:mute,txt:'0'},{y:YP(-1.0),col:mute,txt:'-1.0'}],yP0,yP1,'right',13,`10.5px ${FM}`);
     // Track 3+ (展開「詳細副圖」才繪製): Fragility k (0..3.5)
     if(kh>0){
-    stripHead(yK0,'脆度尺 k','距 130% 追繳剩幾根跌停');
+    const Fg=TV3.frag||{},lSt=Fg.l_stat||130,mmK1=Fg.mm_k1||(lSt*1.111),mmK15=Fg.mm_k15||(lSt*1.171);
+    stripHead(yK0,'脆度尺 k',`距 ${lSt}% 追繳剩幾根跌停`);
     x.fillStyle=C.red;x.globalAlpha=lt?.09:.11;x.fillRect(L,YK(1.5),w-L-R,YK(1.0)-YK(1.5));
     x.fillStyle=C.purp;x.globalAlpha=lt?.12:.14;x.fillRect(L,YK(1.0),w-L-R,yK1-YK(1.0));
     x.globalAlpha=1;
     const kR=[];
-    [[2.0,mute,'2.0 安全'],[1.5,C.redT,'1.5 紅▼ 152%'],[1.0,C.purpT,'1.0 紫▲ 144%']].forEach(([lv,col,lbl])=>{
+    [[2.0,mute,'2.0 安全'],[1.5,C.redT,`1.5 紅▼ ${mmK15.toFixed(0)}%`],[1.0,C.purpT,`1.0 紫▲ ${mmK1.toFixed(0)}%`]].forEach(([lv,col,lbl])=>{
       x.strokeStyle=col;x.globalAlpha=lv===2?.35:.72;x.lineWidth=.8;x.setLineDash([3,3]);
       x.beginPath();x.moveTo(L,YK(lv));x.lineTo(w-R,YK(lv));x.stroke();x.setLineDash([]);x.globalAlpha=1;
       kR.push({y:YK(lv),col,txt:lbl});
@@ -5544,6 +5563,37 @@ function tv3Draw(){
     x.strokeStyle=lt?'#334155':'#cbd5e1';x.lineWidth=1.25;x.beginPath();
     for(let i=i0;i<=i1;i++)i===i0?x.moveTo(X(i),YK(H.k[i])):x.lineTo(X(i),YK(H.k[i]));x.stroke();
     drawSideLbls([{y:YK(3.5),col:mute,txt:'3.5'},{y:YK(1.5),col:mute,txt:'1.5'},{y:YK(0),col:mute,txt:'0.0'}],yK0,yK1,'right',13,`10.5px ${FM}`);
+    }
+    // Track 3u: Universal Fragility (252D causal Z of maintenance + 5D margin % change)
+    if(uh>0){
+    stripHead(yU0,'通用脆度','維持率252D Z（線）＋ 融資5日Z（柱，免法規）');
+    x.fillStyle=C.red;x.globalAlpha=lt?.08:.10;x.fillRect(L,YU(-1.5),w-L-R,YU(-2.5)-YU(-1.5));
+    x.fillStyle=C.purp;x.globalAlpha=lt?.11:.13;x.fillRect(L,YU(-2.5),w-L-R,yU1-YU(-2.5));
+    x.globalAlpha=1;
+    const uR=[];
+    [[0,mute,'0.0 常態'],[-1.5,C.redT,'-1.5σ 戒備'],[-2.5,C.purpT,'-2.5σ 見骨']].forEach(([lv,col,lbl])=>{
+      x.strokeStyle=col;x.globalAlpha=lv===0?.35:.72;x.lineWidth=.8;x.setLineDash(lv===0?[]:[3,3]);
+      x.beginPath();x.moveTo(L,YU(lv));x.lineTo(w-R,YU(lv));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+      uR.push({y:YU(lv),col,txt:lbl});
+    });
+    drawSideLbls(uR,yU0,yU1,'left',13);
+    const barW=Math.max(1,bw*.82);
+    for(let i=i0;i<=i1;i++){
+      const mv=H.m5z[i];if(mv==null)continue;
+      const py=YU(mv);
+      x.fillStyle=mv<=-2.0?C.purp:mv<0?C.ice:mute;
+      x.globalAlpha=mv<=-2.0?.82:mv<0?.42:.22;
+      x.fillRect(X(i)-barW/2,Math.min(py,zU),barW,Math.max(1,Math.abs(py-zU)));
+    }
+    x.globalAlpha=1;
+    x.strokeStyle=lt?'#334155':'#cbd5e1';x.lineWidth=1.25;x.beginPath();
+    let uStarted=false;
+    for(let i=i0;i<=i1;i++){
+      const zv=H.mz[i];if(zv==null){uStarted=false;continue}
+      uStarted?x.lineTo(X(i),YU(zv)):(x.moveTo(X(i),YU(zv)),uStarted=true);
+    }
+    x.stroke();
+    drawSideLbls([{y:YU(2.0),col:mute,txt:'+2σ'},{y:YU(-1.5),col:mute,txt:'-1.5'},{y:YU(-4.0),col:mute,txt:'-4σ'}],yU0,yU1,'right',13,`10.5px ${FM}`);
     }
     // Track 3a: Breadth B (0..100%)
     if(bh>0){
@@ -5693,6 +5743,7 @@ function tv3Draw(){
     x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,yBot);x.stroke();x.setLineDash([]);x.globalAlpha=1;
     const pts=[[Y(H.c[j]),gCol],[YP(posJ),posJ>0?C.bull:posJ<0?(posJ<=-1?C.red:C.warn):mute]];
     if(kh>0)pts.push([YK(H.k[j]),H.k[j]<=1?C.purp:H.k[j]<=1.5?C.red:ink]);
+    if(uh>0&&H.mz&&H.mz[j]!=null)pts.push([YU(H.mz[j]),H.mz[j]<=-2.5?C.purp:H.mz[j]<=-1.5?C.red:ink]);
     if(bh>0)pts.push([YB(H.b[j]),C.ice]);
     if(r3h>0&&H.r3s[j]!=null)pts.push([YR(H.r3s[j]),H.r3s[j]>=84?C.warn:H.r3s[j]<=16?C.bull:C.purp]);
     if(brh>0&&H.vr&&H.vr[j]!=null)pts.push([YBr(H.vr[j]),H.vr[j]>1.05?C.red:H.vr[j]>1.00?C.warn:C.ice]);
@@ -5705,7 +5756,8 @@ function tv3Draw(){
       const defOn=(gid===3||gid===4),twOn=(gid===0||gid===2);
       const l1a=`${H.d[j]}  ${H.c[j].toLocaleString()}`,l1b=`${gn} · ${tv3PosStr(posJ)}`;
       const tpStr=(H.tp&&H.tp[j]!=null)?`  水龍頭 ${(H.tp[j]>=0?'+':'')+H.tp[j].toFixed(2)}%`:'';
-      const l2=`k ${H.k[j].toFixed(2)}(${H.mm[j].toFixed(1)}%)  B ${H.b[j].toFixed(1)}%  資金 ${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}${tpStr}`;
+      const uStr=(H.mz&&H.mz[j]!=null)?`  通用(${H.mz[j].toFixed(2)}σ/${H.m5z&&H.m5z[j]!=null?H.m5z[j].toFixed(1)+'σ':'—'})`:'';
+      const l2=`k ${H.k[j].toFixed(2)}(${H.mm[j].toFixed(1)}%)${uStr}  B ${H.b[j].toFixed(1)}%  資金 ${(H.q[j]>0?'+':'')+H.q[j].toFixed(2)}${tpStr}`;
       const l3=ev?`${ev.t}：${ev.hint}`:`月 ${Math.round(H.m20[j]).toLocaleString()}(${gap20>=0?'+':''}${gap20.toFixed(1)}%) · 季 ${Math.round(H.m60[j]).toLocaleString()}(${gap60>=0?'+':''}${gap60.toFixed(1)}%)`;
       let l4='',l4Col=mute;
       if(defOn&&H.vr){
@@ -5750,7 +5802,8 @@ function tv3Draw(){
   const extraRo=defRo&&H.vr
     ?`・VR <b>${H.vr[j]==null?'—':H.vr[j].toFixed(2)}</b>・匯20D <b>${H.fxr&&H.fxr[j]!=null?(H.fxr[j]>=0?'+':'')+H.fxr[j].toFixed(1)+'%':'—'}</b>`
     :(H.r3s&&H.fws&&(H.r3s[j]!=null||H.fws[j]!=null)?`・散戶 <b>${H.r3s[j]==null?'—':Math.round(H.r3s[j])+'分'}</b>・外資 <b>${H.fws[j]==null?'—':Math.round(H.fws[j])+'分'}</b>`:'');
-  if(ro)ro.innerHTML=`${j===H.d.length-1?'資料日':'回看'} ${H.d[j]}・加權 <b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b> <b style="color:${posCol}">${tv3PosStr(posJ)}</b>・k <b>${H.k[j].toFixed(2)}</b>・B <b>${H.b[j].toFixed(0)}%</b>${extraRo}`;
+  const uRo=(H.mz&&H.mz[j]!=null)?`・Z(維持率 <b>${H.mz[j].toFixed(2)}σ</b>${H.m5z&&H.m5z[j]!=null?`/融資 ${H.m5z[j].toFixed(1)}σ`:''})`:'';
+  if(ro)ro.innerHTML=`${j===H.d.length-1?'資料日':'回看'} ${H.d[j]}・加權 <b>${H.c[j].toLocaleString()}</b>・<b style="color:${gTxt}">${gn}</b> <b style="color:${posCol}">${tv3PosStr(posJ)}</b>・k <b>${H.k[j].toFixed(2)}</b>${uRo}・B <b>${H.b[j].toFixed(0)}%</b>${extraRo}`;
 }
 addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw();if(curV==='trader'&&VC&&$('#fv_cv'))fvDraw()});
 

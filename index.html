@@ -4361,11 +4361,11 @@ function v41Charts(){if(!VC)return '<p class="sub u-m0">圖表資料還沒算(da
 function v41Paint(){const c=document.getElementById('v41c');if(!c)return;c.innerHTML=v41Charts();
  c.querySelectorAll('details[data-vk]').forEach(d=>d.ontoggle=()=>{const k=d.dataset.vk;if(!d.isConnected||d.open===VCS.open.has(k))return;d.open?VCS.open.add(k):VCS.open.delete(k);v41Paint()});
  c.onclick=e=>{const r=e.target.closest('[data-vr]'),v=e.target.closest('[data-vv]');if(r)VCS.n=+r.dataset.vr;else if(v){const k=v.dataset.vv;VCS.hide.has(k)?VCS.hide.delete(k):VCS.hide.add(k)}else return;v41Paint()}}
-const V41TBL=`<div class="tbl"><table><thead><tr><th>核心維度</th><th>v13 / v13_agg（+L1 空方開關 ★）</th><th>v12 / v12_agg（雙軌反脆弱）</th><th>v11 / v11_agg（舊體制滿載）</th><th>v9 / v10（奧卡姆單軌）</th></tr></thead><tbody>
+const V41TBL=`<div class="tbl"><table><thead><tr><th>核心維度</th><th>v13 / v13_agg（+L1 空方開關 · U2 ★）</th><th>v12 / v12_agg（雙軌反脆弱）</th><th>v11 / v11_agg（舊體制滿載）</th><th>v9 / v10（奧卡姆單軌）</th></tr></thead><tbody>
    <tr><td>主引擎結構</td><td>完全沿用 v12 50/50 雙軌＋<b>一行式 L1 疊加</b>（<code>lev + bp</code>）</td><td>50% Track A（v9 折返）＋ 50% Track B（無折返絕對籌碼 B2_RAW）</td><td>100% v9 折返底座（無正二防呆）</td><td>100% v9 折返底座</td></tr>
-   <tr><td>正二防呆 &amp; 脆性</td><td>同 v12（DivGate 扣投信 ＋ 連續斜坡 k_ramp 1.5~2.5）</td><td><b>DivGate</b> ＋ <b>連續斜坡 k_ramp(1.5~2.5)</b></td><td>無主引擎降溫與正二防呆</td><td>無</td></tr>
-   <tr><td>空方與短腿機制</td><td>v12 ①+② 自動空 ＋ <b>溫度計 F1_2R 一行疊加</b>（VR&gt;1.05 −1.0× / 臺銀 FX 匯出 −0.5×；紫▲ k≤1.0 鎖 0；總空上限 −1.5× / −1.95×）＋ 凍結日空 ＋ V2 降半 ＋ NY+120 ＋ 轉折空 v3</td><td><b>15:00 ①+② 分級自動空</b>（紅▼+DivGate：−0.5/−1.0×，k≤1.0 平空）＋ 凍結日空（上限 1.5×）＋ V2 降半 ＋ NY+120 ＋ 轉折空 v3</td><td>凍結日空 ＋ V2 全額 ＋ NY+120 ＋ 轉折空 v3</td><td>NY+120（v10 配轉折空 v2）</td></tr>
-   <tr><td>2020–26 實戰引擎（1pt+夜停）</td><td><b>v13</b> <b>+193.0% / Sh 2.72 / MDD −21.2%</b>（裸 −22.3%・1,563×）<br><b>v13_agg</b> <b>+255.8% / Sh 2.76 / MDD −26.2%</b>（裸 −28.2%・5,901×）</td><td><b>v12</b> +172.7% / Sh 2.55 / MDD −22.0%（裸 −22.7%・955×）<br><b>v12_agg</b> +225.6% / Sh 2.58 / MDD −27.2%（裸 −28.2%・3,212×）</td><td><b>v11</b> +240% / Sh 2.77 / MDD −24.9%（裸 −38.3%）<br><b>v11_agg</b> +283% / Sh 2.67 / MDD −32.1%（裸 −41.7%）</td><td>v9 +211% / Sh 2.68 / MDD −25%（裸 −39%）</td></tr>
+   <tr><td>正二防呆 &amp; 脆性</td><td><b>DivGate</b> ＋ <b>U2 免法規斜坡</b>（維持率 252D Z <code>mz ∈ [−1.5, 0.0]</code>）</td><td><b>DivGate</b> ＋ <b>法定 k 斜坡 k_ramp(1.5~2.5)</b></td><td>無主引擎降溫與正二防呆</td><td>無</td></tr>
+   <tr><td>空方與短腿機制</td><td>U2 ①+② 自動空（紅 <code>mz≤−1.5</code>／U2 通用紫平空）＋ <b>溫度計 F1_2R 一行疊加</b>（VR&gt;1.05 −1.0× / 臺銀 FX 匯出 −0.5×；U2 通用紫鎖 0；總空上限 −1.5× / −1.95×）＋ 凍結日空 ＋ V2 降半（U2 觸發）＋ NY+120 ＋ 轉折空 v3</td><td><b>15:00 ①+② 分級自動空</b>（紅▼+DivGate：−0.5/−1.0×，k≤1.0 平空）＋ 凍結日空（上限 1.5×）＋ V2 降半 ＋ NY+120 ＋ 轉折空 v3</td><td>凍結日空 ＋ V2 全額 ＋ NY+120 ＋ 轉折空 v3</td><td>NY+120（v10 配轉折空 v2）</td></tr>
+   <tr><td>2020–26 實戰引擎（1pt+夜停）</td><td><b>v13</b> <b>+196.9% / Sh 2.77 / MDD −20.2%</b>（裸 −23.6%・1,710×）<br><b>v13_agg</b> <b>+260.9% / Sh 2.80 / MDD −24.9%</b>（裸 −28.1%・6,501×）</td><td><b>v12</b> +172.7% / Sh 2.55 / MDD −22.0%（裸 −22.7%・955×）<br><b>v12_agg</b> +225.5% / Sh 2.58 / MDD −27.2%（裸 −28.2%・3,210×）</td><td><b>v11</b> +240% / Sh 2.77 / MDD −24.9%（裸 −38.3%）<br><b>v11_agg</b> +283% / Sh 2.67 / MDD −32.1%（裸 −41.7%）</td><td>v9 +211% / Sh 2.68 / MDD −25%（裸 −39%）</td></tr>
    <tr><td>跨世代盲測驗證</td><td><b>2007–18 四大空頭全正（空單累計 3×）・逆風減多跨 20 年同向・30/30 參數高原</b></td><td><b>盲測 Sh +0.71（+20.8%）｜21 年 Sh +1.37</b></td><td>盲測 Sh +0.35（順勢體制折返失效）</td><td>盲測 Sh +0.35（輸大盤）</td></tr></tbody></table></div>`;
 const V41WHY=`<div class="md" style="font-size:13px;line-height:1.75">
    <p><b>1. 真正跨 21 年最硬的地基（保留 100%）。</b>長期風險溢酬（台股向上漂移＋除息逆價差收斂）＋ <b>雙市場 200 日趨勢閘門</b>（台指＋S&amp;P 500 各半）＋ <b>資金動能 M1B−M2 / 長假防跳空</b> ＋ <b>動態保證金上限 6.5×</b>（扛過史上連兩天 −14.7%）。</p>
@@ -4415,14 +4415,14 @@ function v10Box(V,activePreset){
 const FVOPEN=new Set();
 const FV_NAME={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'v12 雙軌版',v12_agg:'v12 激進版 ×1.30',v13:'★ v13 空方開關版',v13_agg:'🔥 v13 激進版 ×1.30'};
 const FV_MAIN=[
- {id:'v13_agg',title:'🔥 v13 激進版',tag:'×1.30・+L1 空方開關',tagCls:'t-disp',
-  why:'v12 雙軌 ×1.30 ＋ 一行式疊加溫度計 F1_2R（VR>1.05 −1.30× / 臺銀 FX 匯出 −0.65×，紫▲鎖 0），四口徑 MDD 全 < −30% 且回撤更淺。',
-  bt:'2020–26 實戰 <b>+255.8%</b>・Sh <b>2.76</b>・MDD <b>−26.2%</b>（5,901×）',
-  stress:'裸跑 <b>−28.2%</b>（8pt 實盤 −27.2% / 裸跑 −29.5%）｜空手補空＋弱多減壓'},
- {id:'v13',title:'★ v13 空方開關版',tag:'×1.00・奧卡姆主力',tagCls:'t-ok',
-  why:'v12 雙軌反脆弱 ＋ 直讀 thermo_v3.json 一行式 L1 疊加（lev + bp，上限 −1.5×），零新規則、七道紅隊全過。',
-  bt:'2020–26 實戰 <b>+193.0%</b>・Sh <b>2.72</b>・MDD <b>−21.2%</b>（1,563×）',
-  stress:'裸跑 <b>−22.3%</b>｜DEV/EXAM 雙段 95%CI 不跨 0・30/30 參數高原'},
+ {id:'v13_agg',title:'🔥 v13 激進版',tag:'×1.30・+L1 空方 · U2',tagCls:'t-disp',
+  why:'v12 雙軌 ×1.30 換用 U2 免法規通用脆度（mz∈[−1.5,0]）＋ 一行式溫度計 F1_2R（VR>1.05 −1.30× / 臺銀 FX 匯出 −0.65×，U2 通用紫鎖 0），四口徑 MDD 全 < −30%。',
+  bt:'2020–26 實戰 <b>+260.9%</b>・Sh <b>2.80</b>・MDD <b>−24.9%</b>（6,501×）',
+  stress:'裸跑 <b>−28.1%</b>（8pt 實盤 −27.1% / 裸跑 −29.5%）｜U2 免受 120%/130% 修法干擾'},
+ {id:'v13',title:'★ v13 空方開關版',tag:'×1.00・奧卡姆主力 · U2',tagCls:'t-ok',
+  why:'v12 雙軌換用 U2 免法規脆度（mz∈[−1.5,0]＋5D 融資急殺平空避軋）＋ 一行式 L1 疊加（lev + bp，上限 −1.5×），完全免疫 120%/130% 追繳線修法。',
+  bt:'2020–26 實戰 <b>+196.9%</b>・Sh <b>2.77</b>・MDD <b>−20.2%</b>（1,710×）',
+  stress:'裸跑 <b>−23.6%</b>｜DEV 2.65 / EXAM 3.47・U2 全線免除法定常數'},
  {id:'v12_agg',title:'v12 激進版',tag:'×1.30・純雙軌基準',tagCls:'t-info',
   why:'雙軌保護 ×1.30＋15:00 ①+② 分級自動空（−0.65/−1.30×，不含 L1 外生空方開關），四項壓力 MDD 全壓 −30% 內。',
   bt:'2020–26 實戰 <b>+225.6%</b>・Sh <b>2.58</b>・MDD <b>−27.2%</b>（3,212×）',
@@ -4444,10 +4444,10 @@ function futLiveHero(V,D,activePreset){
  const gateCls=gateVal>=1?'t-ok':(gateVal>0?'t-disp':'t-risk');
  const gateTxt=gateVal>=1?'全開 1.0':(gateVal>0?'半開 0.5':'全關 0.0');
  const dgBlk=!!dg.blocked;
- const kPrev=tb.k_prev,tbMult=tb.mult;
+ const kPrev=tb.k_prev,mzPrev=tb.mz_prev,tbMode=tb.frag_mode||'k',isU2=tbMode==='u2',tbMult=tb.mult;
  const rampPct=tbMult==null?0:Math.max(0,Math.min(100,Math.round(tbMult*100)));
  const rampCls=tb.stale?'t-risk':(tbMult>=0.99?'t-ok':(tbMult>0?'t-disp':'t-risk'));
- const rampTxt=tb.stale?'過期減半 ×0.5':(tbMult>=0.99?'滿載 ×1.00':(tbMult>0?`降溫 ×${(+tbMult).toFixed(2)}`:'脆度休眠 ×0'));
+ const rampTxt=tb.stale?'過期減半 ×0.5':(tbMult>=0.99?'滿載 ×1.00':(tbMult>0?`降溫 ×${(+tbMult).toFixed(2)}`:(isU2?'U2 休眠 ×0':'脆度休眠 ×0')));
  const isV123=activePreset==='v12'||activePreset==='v12_agg'||activePreset==='v13'||activePreset==='v13_agg';
  const sc=cur.lev_scale||1;
  const v13oc=v13.occam||v12.occam||{};
@@ -4488,10 +4488,10 @@ function futLiveHero(V,D,activePreset){
     <div class="sn">${dgBlk?'原始籌碼虛胖但真錢轉空 → Track B 歸零':'無結構背離'}（期交所 ${esc(dg.fut_inst_as_of||'—')}）</div>
    </div>
    <div class="fv-sig">
-    <div class="sh"><span>③ 連續脆性斜坡 k_ramp</span>${pill(rampTxt,rampCls)}</div>
-    <div class="sv">溫度計前日 k = ${kPrev==null?'—':fn(kPrev)}</div>
+    <div class="sh"><span>③ 連續脆性斜坡 ${isU2?'U2 (免法規)':'k_ramp'}</span>${pill(rampTxt,rampCls)}</div>
+    <div class="sv">${isU2?`v13 套用 U2｜前日 mz = ${mzPrev==null?'—':fn(mzPrev)}σ（k=${kPrev==null?'—':fn(kPrev)}）`:`溫度計前日 k = ${kPrev==null?'—':fn(kPrev)}`}</div>
     <div class="fv-bar"><i style="width:${rampPct}%;background:${tbMult>=0.99?'var(--ok)':(tbMult>0?'var(--warn)':'var(--bad)')}"></i></div>
-    <div class="sn">k≥2.5 滿載・1.5~2.5 線性降溫・k≤1.5 休眠（無舊橙燈卡死）</div>
+    <div class="sn">${isU2?'U2 = 維持率 252D Z ∈ [−1.5, 0.0] 斜坡（紅 mz≤−1.5｜紫平空 mz≤−2.5 或 mz≤−1.5&m5z≤−2.0）':'k≥2.5 滿載・1.5~2.5 線性降溫・k≤1.5 休眠（無舊橙燈卡死）'}</div>
    </div>
    <div class="fv-sig">
     <div class="sh"><span>④ 資金・L1 空方開關・短腿</span>${shortBadge}</div>
@@ -4521,9 +4521,9 @@ function futPrinciplesBox(){
  return `<div class="tbl"><table><thead><tr><th>模組</th><th>第一性原理檢驗結論</th><th>v13 / v13_agg 實戰做法</th></tr></thead><tbody>
   <tr><td><b>雙市場 200D 閘門＋逆價差＋資金/連假</b></td><td>跨 21 年最硬機械與總經物理，樣本外結構穩定</td><td><b>100% 保留</b>（台股＋SPX 各半、M1B−M2 資金退潮減半、長假減半）</td></tr>
   <tr><td><b>net10 倒 U 折返</b></td><td>2019–25 極神，但 2006–18 盲測失效；2024–26 正二 ETF 讓投信淨多飆破 9.6 萬口造成失真</td><td><b>雙軌各 50%</b>：Track A 留舊折返；Track B 改無折返絕對籌碼 B2_RAW ＋ <b>DivGate</b>（15:00 期交所扣投信防虛胖）</td></tr>
-  <tr><td><b>溫度計脆性保護</b></td><td>舊「橙▼」須創歷史新高才解鎖，47.5% 天數亮燈卡死反彈</td><td>改 <b>連續斜坡 k_ramp(1.5~2.5)</b>，盲測與實戰全線賺更多且回撤更小</td></tr>
-  <tr><td><b>15:00 ①+② 分級自動空＋短腿</b></td><td>強迫平倉對手盤跨 21 年存活；V2 降半保留反彈正期望</td><td>空手且 k&gt;1.0 時由<b>紅▼＋DivGate</b>分級做空（−0.5/−1.0×，k≤1.0 立刻平空），與凍結日空合計上限 1.5×；V2 降半（+0.50×/+0.65×）</td></tr>
-  <tr><td><b>★ v13 新增：L1 溫度計空方開關 F1_2R</b></td><td>2026-12-12 實證：美股恐慌比 VR&gt;1.05（全球 VaR 強平）＋ 臺銀 USD/TWD 匯出（外資實體撤資）七道紅隊全過、DEV/EXAM 雙段 95%CI 不跨 0、30/30 參數高原、12 年盲測四大空頭全正</td><td><b>極簡一行式疊加</b>：<code>lev = clip(lev + bp×sc, −1.5×sc, cap)</code>（直讀 <code>thermo_v3.json hist.bp</code>，k≤1.0 鎖 0；空手補空 39%＋弱多減壓 40%＋紅▼加空 22%）</td></tr>
+  <tr><td><b>溫度計脆性保護</b></td><td>舊「橙▼」須創歷史新高才解鎖，47.5% 天數亮燈卡死反彈</td><td>v12 用 <b>k_ramp(1.5~2.5)</b>；<b>v13 改 U2（維持率 252D Z ∈ [−1.5, 0.0]）</b>，完全免除 120%/130% 修法漂移</td></tr>
+  <tr><td><b>15:00 ①+② 分級自動空＋短腿</b></td><td>強迫平倉對手盤跨 21 年存活；V2 降半保留反彈正期望</td><td>v13 全採 <b>U2</b>：紅區 <code>mz≤−1.5</code>、遇 <b>U2 通用紫（mz≤−2.5 或 mz≤−1.5 且 5D融資 m5z≤−2.0）</b> 立刻平空並觸發 V2 夜多（+0.50×/+0.65×）</td></tr>
+  <tr><td><b>★ v13 新增：L1 溫度計空方開關 F1_2R</b></td><td>2026-12-12 實證：美股恐慌比 VR&gt;1.05（全球 VaR 強平）＋ 臺銀 USD/TWD 匯出（外資實體撤資）七道紅隊全過、DEV/EXAM 雙段 95%CI 不跨 0、30/30 參數高原、12 年盲測四大空頭全正</td><td><b>極簡一行式疊加</b>：<code>lev = clip(lev + bp×sc, −1.5×sc, cap)</code>（直讀 <code>thermo_v3.json hist.bp</code>，U2 通用紫鎖 0 平空避軋；空手補空＋弱多減壓＋紅▼加空）</td></tr>
  </tbody></table></div>
  <p class="sub u-m0"><b>誠實驗證紀律</b>：2020–2026 屬已讀考卷（2026 考試段已於空方開關研究開封一次）；<b>2026-12-12 起為 v13 真正處女樣本外（Virgin OOS）起算點</b>，完整保留 v12/v12_agg 作無外生資料對照基準。</p>`;
 }
@@ -5082,7 +5082,7 @@ async function thV3(){
   const UF=V.ufrag||null;
   const uDot=!UF?'var(--mute2)':UF.purple_active?C.purp:UF.red_active?(UF.m5z!=null&&UF.m5z<=-2?C.red:C.warn):C.bull;
   const uCol=!UF?'var(--mute)':UF.purple_active?C.purpT:UF.red_active?(UF.m5z!=null&&UF.m5z<=-2?C.redT:C.warnT):C.bullT;
-  const uLamp=UF?lamp('通用脆度',`${UF.mz==null?'—':sg(UF.mz,2)}σ · ${UF.state}`,uDot,uCol,`${UF.say}（免法規常數：維持率 252D Z-score + 融資餘額 5D 急殺 Z-score）`,'mz','免法規雙尺',`融資5日 ${UF.m5==null?'—':sg(UF.m5,1)+'%'} (Z=${UF.m5z==null?'—':sg(UF.m5z,2)})`):'';
+  const uLamp=UF?lamp('通用脆度 U2',`${UF.mz==null?'—':sg(UF.mz,2)}σ · ${UF.state}`,uDot,uCol,`${UF.say}（U2 = 免法規雙尺：維持率 252D Z-score + 融資餘額 5D 急殺 Z-score，v13/v13_agg 直接採用）`,'mz','U2 免法規雙尺',`融資5日 ${UF.m5==null?'—':sg(UF.m5,1)+'%'} (m5z=${UF.m5z==null?'—':sg(UF.m5z,2)})`):'';
   const tapDot=!T?'var(--mute2)':T.state==='tight_trigger'?C.red:(T.state==='tight_warn'||T.state==='bot_lock')?C.warn:(T.state==='ease_trigger'||T.state==='ease_watch')?C.bull:'var(--mute2)';
   const tapTxt=!T?'var(--mute)':T.state==='tight_trigger'?C.redT:(T.state==='tight_warn'||T.state==='bot_lock')?C.warnT:(T.state==='ease_trigger'||T.state==='ease_watch')?C.bullT:'var(--ink2)';
   const tapLamp=T?lamp('水龍頭・僅觀察',`${T.label} ${T.d63==null?'—':sg(T.d63,2)+'%'}`,tapDot,tapTxt,`${T.say}（僅供觀察，不改實單部位）`,'tp','DFII10 變化',`美債 ${T.obs?.slice(5)||'—'}${T.stale?' 落後':''}`):'';
@@ -5230,7 +5230,7 @@ async function thV3(){
         <div style="display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;flex:1 1 260px;max-width:400px;font-size:13.5px;white-space:nowrap">
           ${row('資金尺 L',sg(V.liq.value,2),V.liq.out?'逆風':'順風',V.liq.out?C.redT:C.bullT)}
           ${row('脆度尺 k',`${V.frag.k.toFixed(2)} 根 (${V.frag.mm.toFixed(1)}%/${lStat.toFixed(0)}%)`,V.frag.state,kCol)}
-          ${UF?row('通用脆度',`Z ${sg(UF.mz??0,2)} · 融資5日 ${sg(UF.m5??0,1)}%`,UF.state,uCol):''}
+          ${UF?row('通用脆度 U2',`mz ${sg(UF.mz??0,2)}σ · m5z ${sg(UF.m5z??0,2)}σ (${sg(UF.m5??0,1)}%)`,UF.state,uCol):''}
           ${row('寬度 / 月線',`B ${V.breadth.value.toFixed(1)}% · ${sg(V.trend.gap20*100,1)}%`,V.trend.above20?'站月線':'月線下',V.breadth.value<=25&&V.trend.above20?bCol:mCol,1)}
         </div>
       </div>
@@ -5251,7 +5251,7 @@ async function thV3(){
       <span>${chip(C.purp,4)}紫後築底</span>
       <span>${chip(C.red,4)}逆風高危</span>
       <span><b style="color:${C.purpT}">▲</b>見骨</span>
-      <span><b style="color:${C.purpT}">△</b>通用見骨(免法規)</span>
+      <span><b style="color:${C.purpT}">△</b>U2 通用見骨(免法規)</span>
       <span><b style="color:${C.iceT}">◆</b>破冰</span>
       <span><b style="color:${C.redT}">▼</b>空單</span>
       <span><b style="color:${C.bullT}">▲</b>加碼</span>
@@ -5862,8 +5862,12 @@ async function v11Mount(){
   const fmtL=x=>x==null?'—':(x>0?'+':'')+Number(x).toFixed(2)+'×';
   const actLabel=FV_NAME[T.active_preset]||T.active_preset||'未提供';
   const kr=v12.k_ramp!=null?`${Number(v12.k_ramp).toFixed(2)}×`:'—';
-  const l1Badge=bl1.active?`L1 疊加 (${fmtL(bl1.delta_std)} / ${fmtL(bl1.delta_agg)})`:(as.fired?`自動空 ${as.votes}票`:(as.purple_exit?'紫▲見骨鎖0':'待機 0.00×'));
-  const l1Cls=bl1.active||as.fired?'t-risk':(as.purple_exit?'t-lu':'t-mute');
+  const v13kr=v13.k_ramp!=null?`${Number(v13.k_ramp).toFixed(2)}×`:'—';
+  const v13Mode=v13.frag_mode?String(v13.frag_mode).toUpperCase():'U2';
+  const v13As=v13.auto_short||as;
+  const v13Mz=v13.mz_prev!=null?Number(v13.mz_prev).toFixed(2):'—';
+  const l1Badge=bl1.active?`L1 疊加 (${fmtL(bl1.delta_std)} / ${fmtL(bl1.delta_agg)})`:(v13As.fired?`U2 自動空 ${v13As.votes}票`:(v13As.purple_exit?'U2 紫▲平空鎖0':'待機 0.00×'));
+  const l1Cls=bl1.active||v13As.fired?'t-risk':(v13As.purple_exit?'t-lu':'t-mute');
   const auxBadge=v2.armed?'V2 紫▲武裝':(fd.armed?'凍結日空就緒':'雙腿待機');
   const auxCls=v2.armed?'t-lu':(fd.armed?'t-disp':'t-mute');
   const winStr=(B.window&&B.window.length===2)?`${B.window[0]} ~ ${B.window[1]}`:'2020-01-17 ~ 最新';
@@ -5883,14 +5887,14 @@ async function v11Mount(){
     <span class="sub">期貨 v13 空方開關版與激進版（v12 雙軌 ＋ L1 一行式 F1_2R 疊加）・首段樣本外自 ${esc(T.prereg_start||'2026-12-12')} 往前追蹤</span>
    </div>
    <div class="sv-signals">
-    ${blk(1,'v13 主引擎（v12 雙軌 ＋ L1 空方疊加）',stdNext!=null?`標準 ${fmtL(stdNext)} / 激進 ${fmtL(aggNext)}`:'—',(stdNext||0)>0?'t-ok':((stdNext||0)<0?'t-risk':'t-mute'),
-      `訊號日 ${esc(v13.asof||v12.asof||v9.asof)}・昨日持有 <b class="num">${fmtL(stdHeld)}</b> / <b class="num">${fmtL(aggHeld)}</b>（v12 基準 ${fmtL(v12.std_next)} / ${fmtL(v12.agg_next)}）・DivGate：<b>${v12.div_blocked?'🔒 已鎖死':'放行'}</b>・脆度 k 斜坡：<b>${kr}</b>。`)}
-    ${blk(2,'L1 溫度計空方開關 F1_2R ＋ ①+② 自動空',l1Badge,l1Cls,
-      `<b>L1 疊加</b>：${esc(bl1.say||'待機 0.00×')}<br><b>①+② 自動空</b>：${esc(as.say||'待機中')}`)}
+    ${blk(1,`v13 主引擎（v12 雙軌 · 脆度 ${v13Mode} ＋ L1 空方疊加）`,stdNext!=null?`標準 ${fmtL(stdNext)} / 激進 ${fmtL(aggNext)}`:'—',(stdNext||0)>0?'t-ok':((stdNext||0)<0?'t-risk':'t-mute'),
+      `訊號日 ${esc(v13.asof||v12.asof||v9.asof)}・昨日持有 <b class="num">${fmtL(stdHeld)}</b> / <b class="num">${fmtL(aggHeld)}</b>（v12 基準 ${fmtL(v12.std_next)} / ${fmtL(v12.agg_next)}）・DivGate：<b>${v12.div_blocked?'🔒 已鎖死':'放行'}</b>・<b>v13 脆度 ${esc(v13Mode)}</b> 斜坡：<b>${v13kr}</b>（前日 mz=${esc(v13Mz)}σ；v12 k_ramp=${kr}）。`)}
+    ${blk(2,'L1 溫度計空方開關 F1_2R ＋ ①+② 自動空（v13 採 U2）',l1Badge,l1Cls,
+      `<b>L1 疊加</b>：${esc(bl1.say||'待機 0.00×')}<br><b>v13 U2 自動空</b>：${esc(v13As.say||as.say||'待機中')}${v13As.say&&as.say&&v13As.say!==as.say?`<br><small class="u-c-mute">v12 法定 k 對照：${esc(as.say)}</small>`:''}`)}
     ${blk(3,'常駐輔助腿：V2 夜多 ＋ 凍結日空',auxBadge,auxCls,
       `<b>V2 紫▲夜多</b>（v13 +0.50× / 激進 +0.65×）：${esc(v2.say||'—')}<br><b>凍結日盤空</b>（08:46 空 13:44 平・CapTotalShort 1.50×/1.95×）：${esc(fd.say||'—')}`)}
     ${blk(4,'手動轉折空 v3 ＋ 帳外美債',ts.enabled?'手動已開':'手動關閉',ts.enabled?'t-risk':'t-mute',
-      `${esc(ts.say||'—')}・溫度計 v3（${esc(tv.asof)}）：<b>${esc(tv.gear)}</b> k=${tv.k==null?'—':tv.k.toFixed(2)}・美債三閘門：<b>${ts.bond_ok?'全開':'關閉'}</b>。`)}
+      `${esc(ts.say||'—')}・溫度計 v3（${esc(tv.asof)}）：<b>${esc(tv.gear)}</b> k=${tv.k==null?'—':tv.k.toFixed(2)}・U2 mz=${tv.mz==null?'—':tv.mz.toFixed(2)}σ / m5z=${tv.m5z==null?'—':tv.m5z.toFixed(2)}σ・美債三閘門：<b>${ts.bond_ok?'全開':'關閉'}</b>。`)}
    </div>
    <div class="u-flex u-col u-g6" style="margin-top:4px">
     <div class="seg" id="v11_tabs" role="tablist" aria-label="v13 期貨檢視模式" style="align-self:flex-start">
@@ -5907,9 +5911,9 @@ async function v11Mount(){
    </tr></thead><tbody>${kpiRows}</tbody></table></div></details>
    <details style="margin-top:2px"><summary><b>v13 空方開關版怎麼運作（一行公式白話說明）</b><span class="sub">四口徑 &lt; −30%・DEV/EXAM 雙段 95%CI 不跨 0・30/30 參數高原</span></summary>
     <div class="sub" style="line-height:1.75;padding:6px 2px 2px">
-     <p style="margin:0 0 6px"><b>v13 只在 v12 上多加了一行小學加減法：</b>只要大盤還沒跌到紫▲見骨（<code>k_prev &gt; 1.0</code>）且盤勢溫度計 v3 空方開關 <code>F1_2R</code> 亮燈（只在「逆風防守／斷頭引爆」且非輕倒掛收斂 <code>X3_univ</code> 時啟動：美股 <code>VIX/VIX3M &gt; 1.05</code> 給 <b>−1.0×</b>、臺銀即期 <code>USD/TWD &gt; MA60 且 20D &gt; +1%</code> 給 <b>−0.5×</b>），就把 <code>v13 目標倉位 = clip(v12 倉位 + bp × scale, −1.5×scale, cap)</code>。直讀現成 <code>thermo_v3.json hist.bp</code>，零新資料鏈。</p>
+     <p style="margin:0 0 6px"><b>v13 在 v12 上做了兩件關鍵升級（含 U2 免法規通用脆度 + L1 一行式空方疊加）：</b>① Track B、自動空、V2 夜多與平空避軋全面改用 <b>U2（維持率 252D Z-score <code>mz ∈ [−1.5, 0.0]</code> ＋ 5日融資餘額 252D Z-score <code>m5z</code>）</b>，徹底免除 120%/130% 追繳線修法漂移；② 只要尚未觸發 U2 通用紫（<code>mz≤−2.5</code> 或 <code>mz≤−1.5 且 m5z≤−2.0</code>）且溫度計 v3 空方開關 <code>F1_2R</code> 亮燈（美股 <code>VIX/VIX3M &gt; 1.05</code> 給 <b>−1.0×</b>、臺銀 <code>USD/TWD &gt; MA60 且 20D &gt; +1%</code> 給 <b>−0.5×</b>），就把 <code>v13 目標倉位 = clip(v12 倉位 + bp × scale, −1.5×scale, cap)</code>。</p>
      <p style="margin:0 0 6px"><b>三塊獲利來源高度平均（7 年 89% 日子零干擾多頭）：</b>① 空手發呆日補空（69 天，佔 +38.9% 超額）；② 逆風弱多單自動減壓少賠錢（86 天，佔 +39.6%）；③ 原本紅▼空單共振加碼至 −1.5×（31 天，佔 +22.0%）。2007–2018 十二年盲測四大空頭全正、逆風短彈日照跌 −23bp/日，且抽掉 2025-04-07 與 7 年最幸運 Top-3 單日後仍保住 80% Sharpe 增量。</p>
-     <p style="margin:0"><b>激進版 🔥 v13_agg（×1.30）：</b>全期年化 <b>+${k13a.cagr||255.8}%</b>、Sharpe <b>${k13a.sh||2.76}</b>、1pt Live MDD <b>${k13a.mdd||-26.2}%</b>（比 v12_agg 淺近 1%），裸跑 −28.2%／8pt 實盤 −27.2%／8pt 裸跑 −29.5%，四口徑全部守在 −30% 內。2026-12-12 起為真正處女樣本外起算點。</p>
+     <p style="margin:0"><b>激進版 🔥 v13_agg（×1.30・U2）：</b>全期年化 <b>+${k13a.cagr||260.9}%</b>、Sharpe <b>${k13a.sh||2.80}</b>、1pt Live MDD <b>${k13a.mdd||-24.9}%</b>（比 v12_agg 淺 2.3%），裸跑 −28.1%、四口徑全部守在 −30% 內。2026-12-12 起為真正處女樣本外起算點。</p>
     </div></details>`;
 
   nav();

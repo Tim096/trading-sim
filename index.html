@@ -5808,7 +5808,7 @@ function tv3Draw(){
 addEventListener('resize',()=>{if(curV==='cycle'&&TV3&&$('#tv3_cv'))tv3Draw();if(curV==='strategies'&&V11D&&$('#v11_cv'))v11Draw();if(curV==='trader'&&VC&&$('#fv_cv'))fvDraw()});
 
 // ---- 期貨 v11-Clean（標準版）+ v11-Agg（激進版 ×1.30，MDD < -30%）互動看板（data/v11_clean.json）----
-let V11D=null,V11T='eq',V11H=null,V11K='all',V11R=null,V11DR=null;
+let V11D=null,V11T='eq',V11H=null,V11K='all',V11R=null,V11DR=null,V11SHOW=new Set(['eq14a','eq14','eq13a','eq13','eq12']);
 function v11TraderBox(D,activePreset){
   if(!D||!D.today)return '';
   const T=D.today,v9=T.v9||{},tv=T.thermo_v3||{},fd=T.frozen_day||{},v2=T.v2_night||{};
@@ -5969,10 +5969,17 @@ function v11RenderStage(){
     return;
   }
   const H=V11D.bt.hist,[i0,i1]=v11GetRange(H),dMin=H.d[0],dMax=H.d[H.d.length-1];
+  const V11_VER_BTNS=[
+    ['eq14a','🔥 v14激進','#991b1b'],['eq14','★ v14日盤疊加','#dc2626'],
+    ['eq13a','v13激進','#ef4444'],['eq13','v13標準','#8b5cf6'],
+    ['eq12a','v12激進','#ec4899'],['eq12','v12雙軌','#0ea5e9'],
+    ['eq11a','v11激進','#f59e0b'],['eq11','v11標準','#22c55e'],
+    ['eq9','v9','#60a5fa'],['eq7','v7','#f97316'],['eq5','v5','#94a3b8']
+  ].filter(([k])=>H[k]);
   st.innerHTML=`<div class="fv-bar2" style="margin-bottom:6px">
     <div class="seg" id="v11_rg">${FVE_RG.map(([k,t])=>`<button type="button" data-v11rg="${k}" aria-pressed="${V11K===k}">${t}</button>`).join('')}</div>
     <div class="fv-dates"><span>自選區間</span><input type="date" id="v11_d0" value="${H.d[i0]}" min="${dMin}" max="${dMax}" aria-label="起日"><span>～</span><input type="date" id="v11_d1" value="${H.d[i1]}" min="${dMin}" max="${dMax}" aria-label="迄日"></div>
-   </div>
+   </div>${V11T==='eq'?`<div class="u-flex u-fww u-g6" id="v11_vers" style="margin-bottom:6px;align-items:center"><span class="sub" style="margin-right:2px">顯示版本：</span>${V11_VER_BTNS.map(([k,t,c])=>{const on=V11SHOW.has(k);return `<button type="button" class="btn" data-v11v="${k}" style="padding:2px 8px;font-size:11.5px;border-color:${on?c:'var(--line)'};color:${on?c:'var(--mute)'};opacity:${on?1:0.55};font-weight:${on?600:400}">${t}</button>`;}).join('')}</div>`:''}
    <div class="sub" id="v11_legend"></div>
    <canvas id="v11_cv" aria-label="期貨版本比較" style="width:100%;height:${V11T==='eq'?460:330}px;display:block;cursor:crosshair;touch-action:pan-y"></canvas>
    <div id="v11_readout" class="sub num"></div>
@@ -5983,6 +5990,11 @@ function v11RenderStage(){
     st.querySelectorAll('[data-v11rg]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v11rg===V11K));
   };
   st.querySelectorAll('[data-v11rg]').forEach(b=>b.onclick=()=>{V11K=b.dataset.v11rg;V11R=fvRangeFor(H.d,V11K);V11H=null;syncV11();v11Draw()});
+  st.querySelectorAll('[data-v11v]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.v11v;
+    if(V11SHOW.has(k)){if(V11SHOW.size>1)V11SHOW.delete(k);}else V11SHOW.add(k);
+    v11RenderStage();
+  });
   const onD=()=>{
     const v0=$('#v11_d0').value,v1=$('#v11_d1').value;if(!v0||!v1)return;
     const a=fvIdxByDate(H.d,v0<v1?v0:v1,false),b=fvIdxByDate(H.d,v0<v1?v1:v0,true);if(b<=a)return;
@@ -6020,7 +6032,7 @@ function v11Draw(){
   if(V11T==='eq'){
     const pT=22,pH=Math.round((h-62)*.64),dT=pT+pH+22,dH=h-dT-24;
     const has14=!!H.eq14;
-    const sers=[
+    const allSers=[
       {k:'eq5',dk:'dd5',n:'v5',c:'#94a3b8',w:1.0,dash:[3,3]},
       {k:'eq7',dk:'dd7',n:'v7',c:'#f97316',w:1.1,dash:[2,2]},
       {k:'eq9',dk:'dd9',n:'v9',c:'#60a5fa',w:1.2},
@@ -6039,6 +6051,8 @@ function v11Draw(){
         {k:'eq14a',dk:'dd14a',n:'🔥 v14 激進',c:'#991b1b',w:2.8}
       ]:[])
     ];
+    const sers=allSers.filter(s=>V11SHOW.has(s.k));
+    if(!sers.length)sers.push(allSers[allSers.length-1]);
     const winEq={},winDd={};let eMin=Infinity,eMax=-Infinity,dMin=-35;
     sers.forEach(s=>{
       const a=H[s.k],b=a[i0]||1,eq=[],dd=[];let pk=0;
@@ -6088,11 +6102,11 @@ function v11Draw(){
       x.fillStyle=v===-30?'#ec4899':mute;x.fillText(v+'%',L-6,y);
     });
     const ddLines=[
-      ['eq5','#94a3b8',1,[3,3]],['eq9','#60a5fa',1.1,null],['eq11','#22c55e',1.2,[4,3]],['eq11a','#f59e0b',1.2,[4,3]],
+      ['eq5','#94a3b8',1,[3,3]],['eq7','#f97316',1,[2,2]],['eq9','#60a5fa',1.1,null],['eq11','#22c55e',1.2,[4,3]],['eq11a','#f59e0b',1.2,[4,3]],
       ...(has12?[['eq12','#0ea5e9',1.4,[4,2]],['eq12a','#ec4899',1.4,[4,2]]]:[]),
       ...(has13?[['eq13','#8b5cf6',has14?1.7:2.3,has14?[4,2]:null],['eq13a','#ef4444',has14?1.7:2.4,has14?[4,2]:null]]:[]),
       ...(has14?[['eq14','#dc2626',2.3,null],['eq14a','#991b1b',2.5,null]]:[])
-    ];
+    ].filter(([k])=>V11SHOW.has(k));
     ddLines.forEach(([k,c,lw,ds])=>{
       const arr=winDd[k];if(!arr)return;x.strokeStyle=c;x.lineWidth=lw;if(ds)x.setLineDash(ds);
       x.beginPath();for(let q=0;q<arr.length;q++){const px=X(i0+q),py=Y2(arr[q]);q?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
@@ -6109,15 +6123,9 @@ function v11Draw(){
     if(V11H!=null&&V11H>=i0&&V11H<=i1){
       const cx=X(j);x.strokeStyle=ink;x.globalAlpha=.35;x.lineWidth=1;x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,dT+dH);x.stroke();x.globalAlpha=1;
       const l1=`${H.d[j]}${H.d[j]>H.dev_end?'  (期末對帳)':''}`;
-      const l2=has14?`🔥 v14激進 ${fmtE(winEq.eq14a[q])} (DD ${winDd.eq14a[q].toFixed(1)}%)   ★ v14標準 ${fmtE(winEq.eq14[q])} (DD ${winDd.eq14[q].toFixed(1)}%)`
-        :(has13?`🔥 v13激進 ${fmtE(winEq.eq13a[q])} (DD ${winDd.eq13a[q].toFixed(1)}%)   ★ v13標準 ${fmtE(winEq.eq13[q])} (DD ${winDd.eq13[q].toFixed(1)}%)`
-        :(has12?`🔥 v12激進 ${fmtE(winEq.eq12a[q])} (DD ${winDd.eq12a[q].toFixed(1)}%)   ★ v12雙軌 ${fmtE(winEq.eq12[q])} (DD ${winDd.eq12[q].toFixed(1)}%)`
-        :`v11標準 ${fmtE(winEq.eq11[q])} (DD ${winDd.eq11[q].toFixed(1)}%)   v11激進 ${fmtE(winEq.eq11a[q])}`));
-      const l3=has14
-        ?`v13激進 ${fmtE(winEq.eq13a[q])} (${winDd.eq13a[q].toFixed(1)}%) · v13標準 ${fmtE(winEq.eq13[q])} (${winDd.eq13[q].toFixed(1)}%) · v12 ${fmtE(winEq.eq12[q])}`
-        :(has13
-        ?`v12激進 ${fmtE(winEq.eq12a[q])} (${winDd.eq12a[q].toFixed(1)}%) · v12標準 ${fmtE(winEq.eq12[q])} (${winDd.eq12[q].toFixed(1)}%) · v11激進 ${fmtE(winEq.eq11a[q])}`
-        :`v11激進 ${fmtE(winEq.eq11a[q])} (${winDd.eq11a[q].toFixed(1)}%) · v11標準 ${fmtE(winEq.eq11[q])} (${winDd.eq11[q].toFixed(1)}%) · v9 ${fmtE(winEq.eq9[q])}`);
+      const shownTop=sers.slice().reverse();
+      const l2=shownTop.slice(0,2).map(s=>`${s.n} ${fmtE(winEq[s.k][q])} (DD ${winDd[s.k][q].toFixed(1)}%)`).join('   ');
+      const l3=shownTop.slice(2,5).map(s=>`${s.n} ${fmtE(winEq[s.k][q])} (${winDd[s.k][q].toFixed(1)}%)`).join(' · ');
       x.font=`600 11.5px ${FM}`;const cw=Math.max(x.measureText(l1).width,x.measureText(l2).width,x.measureText(l3).width)+24,ch=62;
       if(narrow){$('#v11_readout').textContent=[l1,l2,l3].join(' · ')}else{
       const bx=Math.max(0,Math.min(w-cw,cx>L+pw*.55?cx-cw-12:cx+12)),by=pT+22;
@@ -6130,13 +6138,7 @@ function v11Draw(){
       x.fillStyle=ink2;x.font=`11px ${FM}`;x.fillText(l3,bx+11,by+42);}
     }
     const ro=$('#v11_ro');
-    if(ro)ro.innerHTML=has14
-      ?`${H.d[j]}（${H.d[i0]}～${H.d[i1]}）・<b style="color:#991b1b">🔥 v14 激進 ${fmtE(winEq.eq14a[q])} (${winDd.eq14a[q].toFixed(1)}%)</b>・<b style="color:#dc2626">★ v14 標準 ${fmtE(winEq.eq14[q])} (${winDd.eq14[q].toFixed(1)}%)</b>・v13 激進 ${fmtE(winEq.eq13a[q])} (${winDd.eq13a[q].toFixed(1)}%)`
-      :(has13
-      ?`${H.d[j]}（${H.d[i0]}～${H.d[i1]}）・<b style="color:#ef4444">🔥 v13 激進 ${fmtE(winEq.eq13a[q])} (${winDd.eq13a[q].toFixed(1)}%)</b>・<b style="color:#8b5cf6">★ v13 標準 ${fmtE(winEq.eq13[q])} (${winDd.eq13[q].toFixed(1)}%)</b>・v12 激進 ${fmtE(winEq.eq12a[q])} (${winDd.eq12a[q].toFixed(1)}%)`
-      :(has12
-        ?`${H.d[j]}（${H.d[i0]}～${H.d[i1]}）・<b style="color:#ec4899">🔥 v12 激進 ${fmtE(winEq.eq12a[q])} (${winDd.eq12a[q].toFixed(1)}%)</b>・<b style="color:#0ea5e9">★ v12 雙軌 ${fmtE(winEq.eq12[q])} (${winDd.eq12[q].toFixed(1)}%)</b>・v11 激進 ${fmtE(winEq.eq11a[q])} (${winDd.eq11a[q].toFixed(1)}%)`
-        :`${H.d[j]}（${H.d[i0]}～${H.d[i1]}）・<b style="color:#22c55e">v11 ${fmtE(winEq.eq11[q])}</b>`));
+    if(ro)ro.innerHTML=`${H.d[j]}（${H.d[i0]}～${H.d[i1]}）・`+sers.slice().reverse().slice(0,4).map(s=>`<b style="color:${s.c}">${s.n} ${fmtE(winEq[s.k][q])} (${winDd[s.k][q].toFixed(1)}%)</b>`).join('・');
   } else if(V11T==='lev'){
     const pT=22,pH=h-50,yMin=-2.2,yMax=7.0,Y=v=>pT+(1-(v-yMin)/(yMax-yMin))*pH;
     if(cutI>i0&&cutI<=i1){

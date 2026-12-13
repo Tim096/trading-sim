@@ -5762,9 +5762,9 @@ function tv3Draw(){
       let l4='',l4Col=mute;
       if(defOn&&H.vr){
         const vrj=H.vr[j]==null?'—':H.vr[j].toFixed(2),fxj=H.fxr&&H.fxr[j]!=null?`${H.fxr[j]>=0?'+':''}${H.fxr[j].toFixed(1)}%`:'—';
-        const bAct=H.bf&&H.bf[j]===2?'恐慌重空 -1.0x':H.bf&&H.bf[j]===1?'匯出慢空 -0.5x':H.bf&&H.bf[j]===3?'輕倒掛平空 0.0x':'空手觀望 0.0x';
+        const bAct=H.bf&&H.bf[j]===2?'恐慌重空 -1.0x':H.bf&&H.bf[j]===1?'匯出慢空 -0.5x':H.bf&&H.bf[j]===3?'輕倒掛平空 0.0x':H.bf&&H.bf[j]===4?'通用紫避軋平空 0.0x':'空手觀望 0.0x';
         l4=`空方開關：VR ${vrj} · 匯20D ${fxj} · ${bAct}`;
-        l4Col=posJ<0?C.redT:H.bf&&H.bf[j]===3?C.iceT:mute;
+        l4Col=posJ<0?C.redT:H.bf&&H.bf[j]===3?C.iceT:H.bf&&H.bf[j]===4?C.purpT:mute;
       }else if(H.r3s&&H.fws&&(H.r3s[j]!=null||H.fws[j]!=null)){
         const rK=H.r3k?H.r3k[j]:3,rKTag=rK===1?'(融資)':rK===2?'(2管)':'';
         const rTxt=H.r3s[j]==null?'—':`${Math.round(H.r3s[j])}分${rKTag}`;

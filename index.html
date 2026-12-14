@@ -3971,6 +3971,8 @@ function paintItemBtns(){if(!HUB||!HUB.inventory||!$('#dlist'))return;const I=HU
  document.querySelectorAll('#dlist [data-fr]').forEach(el=>{const it=m.get(el.dataset.fr);if(it)setH(el,ivFreshCell(it))});
  document.querySelectorAll('#dlist [data-upd]').forEach(el=>{const it=m.get(el.dataset.upd);if(it)setH(el,itemBtn(it))});
  document.querySelectorAll('#dlist [data-bf]').forEach(el=>{const it=m.get(el.dataset.bf);if(it)setH(el,ivItemTag(it))});
+ document.querySelectorAll('#dlist [data-bar]').forEach(el=>{const it=m.get(el.dataset.bar);if(it)setH(el,ivBarHtml(I,it))});
+ document.querySelectorAll('#dlist [data-body]').forEach(el=>{const it=m.get(el.dataset.body);if(it)setH(el,ivBodyHtml(it))});
  document.querySelectorAll('#dlist [data-tq]').forEach(el=>{const q=+el.dataset.tq;setH(el,ivTierCount(I.items.filter(it=>ivHas(it)&&(it.q||4)===q&&ivHit(it))))});
  document.querySelectorAll('#dlist [data-tb]').forEach(el=>{setH(el,ivTierBtn(I,+el.dataset.tb))})}
 async function loadFetch(){if(PUB)return;try{FS=await (await fetch('api/fetch?'+Date.now())).json()}catch(e){FS={error:e.message}}paintItemBtns();schedFetchPoll()}
@@ -4008,21 +4010,31 @@ function hData(H){const I=H.inventory;
    <span class="iv-leg">${Object.entries(DST).map(([k,[l]])=>`<span><i style="background:${SW[k]}"></i>${l}</span>`).join('')}</span></div></section>
  <div id="dlist" class="u-flex u-col u-g12">${dataList(I)}</div>
  ${H.data_md?`<section class="card pad"><div class="md">${mdh(H.data_md)}</div></section>`:''}`}
-function dataList(I){const t0=Date.parse(I.axis[0]),t1=Date.parse(I.axis[1]),x=d=>Math.max(0,Math.min(100,(Date.parse(d)-t0)/(t1-t0)*100));
+function ivSegs(it){const segs=[...it.seg].sort((a,b)=>String(a.from)<String(b.from)?-1:1).map(s=>({...s}));
+ const f=ivFresh(it);
+ if(f.d&&f.k==='data'){for(let i=segs.length-1;i>=0;i--)if(segs[i].st==='have'){if(f.d>String(segs[i].to))segs[i].to=f.d;break}}
+ return segs}
+function ivBarHtml(I,it){const t0=Date.parse(I.axis[0]),t1=Date.parse(I.axis[1]),x=d=>Math.max(0,Math.min(100,(Date.parse(d)-t0)/(t1-t0)*100));
  const ym=d=>String(d).slice(0,7),yrs=[2005,2010,2015,2020,2025].filter(y=>Date.parse(y+'-01-01')>=t0);
  const ticks=yrs.map(y=>`<b style="left:${x(y+'-01-01')}%"></b>`).join('');
+ const bar=ivSegs(it).map(s=>{const a=x(s.from),w=Math.max(x(s.to)-a,.8);return `<i class="s-${s.st}" style="left:${a}%;width:${w}%" title="${esc(DST[s.st][0])} ${esc(ym(s.from))} → ${esc(ym(s.to))}"></i>`}).join('');
+ return bar+ticks}
+function ivBodyHtml(it){const ym=d=>String(d).slice(0,7),segs=ivSegs(it);
+ const segTxt=`<div class="dseg">${segs.map(s=>`<div><span class="pill ${DST[s.st][1]}">${DST[s.st][0]}</span> <span class="num">${esc(ym(s.from))} → ${esc(ym(s.to))}</span>${s.where?` <code>${esc(s.where)}</code>`:''}${s.note?`・${esc(s.note)}`:''}</div>`).join('')}</div>`;
+ const cs=it.chain||[],histTxt=cs.map(id=>{const h=ivHist(id);if(!h)return chainLabel(id);
+  const st=h.last_status==='done'?'成功 '+fT(h.last_ok_at):h.last_status==='skipped'?'已是最新 '+fT(h.last_checked_at||h.last_ok_at):h.last_status==='failed'?'失敗 '+fT(h.last_fail_at)+' ('+(h.last_error||'')+')':h.last_status;
+  return `${chainLabel(id)}：${st}`}).join('；');
+ return `${it.use?`<div><span class="k">用途</span>${esc(it.use)}</div>`:''}${it.ds?`<div><span class="k">來源</span>${esc(it.ds)}${it.src_first?`（最早 ${esc(it.src_first)}）`:''}</div>`:''}
+  ${ivHas(it)?`<div><span class="k">更新</span>${it.auto==='live'?'線上排程自動更新（落後時可按「補更新」觸發線上補漏）':cs.length?esc(histTxt):'沒有一鍵更新（手動下載、一次性清單或來源已停）'}</div>`:''}${segTxt}`}
+function dataList(I){const t0=Date.parse(I.axis[0]),t1=Date.parse(I.axis[1]),x=d=>Math.max(0,Math.min(100,(Date.parse(d)-t0)/(t1-t0)*100));
+ const yrs=[2005,2010,2015,2020,2025].filter(y=>Date.parse(y+'-01-01')>=t0);
  const axis=`<div class="iv-grid axis" aria-hidden="true"><span></span><span></span><div class="dax">${yrs.map(y=>`<span style="left:${x(y+'-01-01')}%">${y}</span>`).join('')}</div><span></span><span></span><span></span></div>`;
  const sorted=it=>[...it.seg].sort((a,b)=>String(a.from)<String(b.from)?-1:1);
- const segTxt=segs=>`<div class="dseg">${segs.map(s=>`<div><span class="pill ${DST[s.st][1]}">${DST[s.st][0]}</span> <span class="num">${esc(ym(s.from))} → ${esc(ym(s.to))}</span>${s.where?` <code>${esc(s.where)}</code>`:''}${s.note?`・${esc(s.note)}`:''}</div>`).join('')}</div>`;
- const body=(it,segs)=>{const cs=it.chain||[],histTxt=cs.map(id=>{const h=ivHist(id);return h?`${chainLabel(id)}:${h.last_status==='done'?'成功 '+fT(h.last_ok_at):h.last_status==='failed'?'失敗 '+fT(h.last_fail_at)+' ('+(h.last_error||'')+')':h.last_status}`:chainLabel(id)}).join('；');
-  return `<div class="iv-body">${it.use?`<div><span class="k">用途</span>${esc(it.use)}</div>`:''}${it.ds?`<div><span class="k">來源</span>${esc(it.ds)}${it.src_first?`（最早 ${esc(it.src_first)}）`:''}</div>`:''}
-   ${ivHas(it)?`<div><span class="k">更新</span>${it.auto==='live'?'線上排程自動更新（落後時可按「補更新」觸發線上補漏）':cs.length?esc(histTxt):'沒有一鍵更新（手動下載、一次性清單或來源已停）'}</div>`:''}${segTxt(segs)}</div>`};
- const row=it=>{const segs=sorted(it);
-  const bar=segs.map(s=>{const a=x(s.from),w=Math.max(x(s.to)-a,.8);return `<i class="s-${s.st}" style="left:${a}%;width:${w}%" title="${esc(DST[s.st][0])} ${esc(ym(s.from))} → ${esc(ym(s.to))}"></i>`}).join('');
-  return `<details class="iv-row"><summary class="iv-grid"><span class="nm">${esc(it.name)}<span data-bf="${esc(it.name)}">${ivItemTag(it)}</span></span>
-   <div class="dbar">${bar}${ticks}</div><span data-fr="${esc(it.name)}" style="display:contents">${ivFreshCell(it)}</span><span class="ac" data-upd="${esc(it.name)}">${itemBtn(it)}</span></summary>${body(it,segs)}</details>`};
+ const body=it=>`<div class="iv-body" data-body="${esc(it.name)}">${ivBodyHtml(it)}</div>`;
+ const row=it=>`<details class="iv-row"><summary class="iv-grid"><span class="nm">${esc(it.name)}<span data-bf="${esc(it.name)}">${ivItemTag(it)}</span></span>
+   <div class="dbar" data-bar="${esc(it.name)}">${ivBarHtml(I,it)}</div><span data-fr="${esc(it.name)}" style="display:contents">${ivFreshCell(it)}</span><span class="ac" data-upd="${esc(it.name)}">${itemBtn(it)}</span></summary>${body(it)}</details>`;
  const miss=it=>{const segs=sorted(it),g=segs[segs.length-1];
-  return `<details class="iv-row"><summary class="iv-grid miss"><span class="nm">${esc(it.name)}</span><span><span class="pill ${DST[g.st][1]}">${DST[g.st][0]}</span></span><span class="iv-why">${esc(g.note||'')}</span></summary>${body(it,segs)}</details>`};
+  return `<details class="iv-row"><summary class="iv-grid miss"><span class="nm">${esc(it.name)}</span><span><span class="pill ${DST[g.st][1]}">${DST[g.st][0]}</span></span><span class="iv-why">${esc(g.note||'')}</span></summary>${body(it)}</details>`};
  const xs=I.items.filter(ivHit),flt=!!DF.s.trim()||DF.fam!=='all'||DF.late,rank=it=>ivFresh(it).st==='late'?0:1;
  const Q=I.quadrants||[{id:4,name:'全部資料',rule:''}];
  const secs=Q.map(q=>{const its=xs.filter(it=>ivHas(it)&&(it.q||4)===q.id).sort((a,b)=>rank(a)-rank(b));if(!its.length)return '';

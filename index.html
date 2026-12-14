@@ -3839,7 +3839,7 @@ const chainLabel=n=>{const t=ivTaskMap().get(n);return t?t.label:n};
 const laneLabel=l=>(FS&&FS.lanes&&FS.lanes[l]?FS.lanes[l].label:l);
 const ivHas=it=>it.seg.some(s=>s.st==='have'),ivUpd=it=>!!((it.chain&&it.chain.length)||it.auto==='live');
 const qChains=(I,q)=>[...new Set(I.items.filter(it=>(it.q||4)===q).flatMap(it=>it.chain||[]))];
-const IV_LIM={data:{D:3,W:9,M:75,Q:190,E:9999},fetched:{D:4,W:9,M:40,Q:40,E:9999}};
+const IV_LIM={data:{D:3,W:11,M:75,Q:190,E:9999},fetched:{D:4,W:11,M:40,Q:40,E:9999}};
 function ivFresh(it){const F=FS&&FS.fresh&&FS.fresh.items?FS.fresh:null,m=F&&F.items[it.name],hv=it.seg.filter(s=>s.st==='have').map(s=>String(s.to)).sort().pop();
  let d=m?m.d:hv;const k=m?m.k:'data';if(!d)return {st:'none'};
  if(m&&k==='fetched'&&it.chain&&FS&&FS.history){const dn=it.chain.map(n=>((FS.history[n]||{}).last_ok_at||'').slice(0,10)).filter(Boolean).sort()[0];if(dn&&dn>d)d=dn}
@@ -4012,7 +4012,8 @@ function hData(H){const I=H.inventory;
  ${H.data_md?`<section class="card pad"><div class="md">${mdh(H.data_md)}</div></section>`:''}`}
 function ivSegs(it){const segs=[...it.seg].sort((a,b)=>String(a.from)<String(b.from)?-1:1).map(s=>({...s}));
  const f=ivFresh(it);
- if(f.d&&f.k==='data'){for(let i=segs.length-1;i>=0;i--)if(segs[i].st==='have'){if(f.d>String(segs[i].to))segs[i].to=f.d;break}}
+ if(f.d&&f.k==='data'){const hv=segs.filter(s=>s.st==='have'),maxTo=hv.map(s=>String(s.to)).sort().pop();
+  if(maxTo&&f.d>maxTo)hv.forEach(s=>{if(String(s.to)===maxTo)s.to=f.d})}
  return segs}
 function ivBarHtml(I,it){const t0=Date.parse(I.axis[0]),t1=Date.parse(I.axis[1]),x=d=>Math.max(0,Math.min(100,(Date.parse(d)-t0)/(t1-t0)*100));
  const ym=d=>String(d).slice(0,7),yrs=[2005,2010,2015,2020,2025].filter(y=>Date.parse(y+'-01-01')>=t0);

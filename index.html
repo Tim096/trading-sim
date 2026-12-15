@@ -4992,7 +4992,7 @@ $('#v-hub').addEventListener('click',async e=>{const b=e.target.closest('button[
   renderOps(m)}catch(err){renderOps('❌ '+err.message)}});
 
 // ---- 盤勢溫度計 v3（Clean V3-Razor：data/thermo_v3.json，每晚 21:00 由 thermo_v3.py 產生）----
-let TV3=null,TV3k='1y',TV3h=null,TV3r=null,TV3d=null,TV3det=false,TV3sub=false,TV3all=false,TEopen=false;
+let TV3=null,TV3k='1y',TV3h=null,TV3r=null,TV3d=null,TV3det=false,TV3sub=false,TV3all=false,TV3statOpen=false,TEopen=false;
 const TV3RG=[['6m','近 6 月'],['1y','近 1 年'],['3y','近 3 年'],['10y','近 10 年'],['all','2007 起']];
 const TV3C=()=>({
   bull:css('--te-1')||'#2e9d6b', bullT:css('--te-t1')||'#2e9d6b',
@@ -5007,11 +5007,11 @@ const tv3GearTxt=(gid,C)=>[C.bullT,C.iceT,C.coldT,C.redT,C.redT,C.purpT,C.purpT,
 const tv3Pos=(H,i)=>{if(H.bp&&H.bp[i]<0)return H.bp[i];if(H.p2c&&H.p2c[i]!=null)return H.p2c[i];return H.p1[i]||0};
 const tv3PosStr=v=>(v>0?'+':'')+v.toFixed(1)+'x';
 const tv3Seg=k=>{TV3k=k;TV3h=null;TV3r=null;seg($('#tv3_rg'),TV3RG,TV3k,tv3Seg);tv3Draw()};
-async function thV3(){
+async function thV3(forceReload){
   const el=$('#th_v3');if(!el)return;
-  if(!TV3){
+  if(!TV3||forceReload){
     el.innerHTML='<section class="card pad sub" style="margin-bottom:12px">載入盤勢溫度計 v3…</section>';
-    const data=await gj('data/thermo_v3.json');
+    const data=await gj(forceReload?'data/thermo_v3.json?_='+Date.now():'data/thermo_v3.json');
     if(curV!=='cycle'||el!==$('#th_v3'))return;
     if(!data){el.innerHTML='<section class="card pad" style="margin-bottom:12px"><h2 class="h2">讀不到 data/thermo_v3.json</h2><p class="sub">在 research-trunk 執行 python research_lab/hub/thermo_v3.py 產生。</p></section>';return}
     TV3=data;
@@ -5205,16 +5205,39 @@ async function thV3(){
     const statTxt=st&&st.days?`${(st.share*100).toFixed(1)}% 日子・隔日進場年化 <b class="u-c-ink">${st.ann==null?'—':sg(st.ann*100,0)+'%'}</b>`:'';
     return `<div style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line2)"><b style="flex:0 0 108px;color:${r.t};white-space:nowrap">${chip(r.c)}${g.name}</b><span class="num sub" style="flex:0 0 74px">${r.p}</span><span style="flex:1 1 260px">${r.desc}</span><span class="sub num" style="flex:0 0 auto;font-size:12.5px">${statTxt}</span></div>`;
   };
+  const uBadge=UF&&UF.purple_active?`<span class="pill num" style="background:color-mix(in srgb,${C.purp} 16%,transparent);color:${C.purpT};font-size:11.5px;font-weight:600" title="${escQ(UF.say||'')}">△ U2 避軋平空${finalPos<=0?' · 多單仍 0x':''}</span>`:'';
+  const statList=Array.isArray(V.frag.stat_line)&&V.frag.stat_line.length?V.frag.stat_line:[{from:'2000-01-01',l_stat:120,note:'舊制 120%'},{from:'2015-05-04',l_stat:130,note:'法定調升至 130%'},{from:'2026-11-24',l_stat:120,note:'證交所穩定措施調降至 120%'}];
+  const nextStatDef=lStat<125?130:120;
+  const statBtn=!PUB?`<button type="button" class="btn sm${TV3statOpen?' pri':''}" id="tv3_stat_btn" style="padding:2px 8px;font-size:11.5px;margin-left:6px" title="設定證交所法定融資維持率（依生效日套用，不改壞歷史區段）">法定 ${lStat.toFixed(0)}% ✎</button>`:'';
+  const statBox=!PUB?`<div id="tv3_stat_box" style="display:${TV3statOpen?'block':'none'};margin-bottom:10px;padding:10px 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line2);font-size:12.5px">
+    <div class="between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <b>物理砍倉線（法定融資追繳線生效日表）</b>
+      <span class="sub">目前套用 <b class="num">${lStat.toFixed(0)}%</b>（自 ${esc(V.frag.l_stat_since||statList[statList.length-1].from)} 起）· 新增生效日不覆蓋舊歷史</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+      ${statList.map((r,idx)=>`<span class="pill num" style="background:var(--panel);border:1px solid var(--line2);padding:3px 8px;display:inline-flex;align-items:center;gap:6px">${esc(r.from)} → <b>${Number(r.l_stat).toFixed(0)}%</b>${r.note?`<span class="sub">(${esc(r.note)})</span>`:''}${statList.length>1?`<button type="button" class="btn sm" data-stat-del="${idx}" style="padding:0 5px;font-size:11px;line-height:1.4" title="刪除此筆生效日">✕</button>`:''}</span>`).join('')}
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+      <label class="sub">生效日 <input type="date" id="tv3_stat_dt" value="${esc(localDay())}" style="background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:3px 6px;font-size:12px"></label>
+      <label class="sub">法定線 <input type="number" id="tv3_stat_val" value="${nextStatDef}" min="80" max="200" step="1" style="width:66px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:3px 6px;font-size:12px"> %</label>
+      <button type="button" class="btn sm" data-stat-preset="130">130%</button>
+      <button type="button" class="btn sm" data-stat-preset="120">120%</button>
+      <input type="text" id="tv3_stat_note" placeholder="備註（例：證交所恢復 130%）" style="flex:1 1 180px;min-width:140px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:4px 8px;font-size:12px">
+      <button type="button" class="btn sm pri" id="tv3_stat_save">套用並重算</button>
+      <span class="sub" id="tv3_stat_msg"></span>
+    </div>
+  </div>`:'';
   el.innerHTML=`<section class="card pad" style="margin-bottom:12px">
     <div class="between" style="align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap">
       <h2 class="sub u-m0">盤勢溫度計</h2>
-      <div class="sub">資料到 ${V.asof}・每晚 21:00 更新・資金 ${V.liq.month}${V.frag.mm_est?'・維持率暫估':''}</div>
+      <div class="sub">資料到 ${V.asof}・每晚 21:00 更新・資金 ${V.liq.month}${V.frag.mm_est?'・維持率暫估':''}${statBtn}</div>
     </div>
+    ${statBox}
     <div class="tv3-head"><div>
       <div class="tv3-status">
         <span class="tv3-gear" style="color:${gt}">${V.gear}</span>
         <span class="pill tv3-pos" style="background:color-mix(in srgb,${actCol} 16%,transparent);color:${actTxt}">模型建議 ${tv3PosStr(finalPos)} · ${actSub}</span>
-        <span class="sub num" style="font-size:12.5px">第 ${V.days} 天（${md(V.since)} 起）</span>${oBadge}${stalePill}
+        <span class="sub num" style="font-size:12.5px">第 ${V.days} 天（${md(V.since)} 起）</span>${uBadge}${oBadge}${stalePill}
       </div>
       <div class="tv3-why">${V.gear_id===4&&B?.say
         ?`融資維持率${V.frag.mm_est?'暫估':''} <strong>${V.frag.mm.toFixed(1)}%</strong>，距 ${lStat.toFixed(0)}% 追繳線約 <strong>${V.frag.k.toFixed(2)} 根跌停</strong>。${esc(oneLine.replace(/^第一層逆風防守中，/,''))}`
@@ -5264,7 +5287,7 @@ async function thV3(){
       <span>${chip(C.purp,4)}紫後築底</span>
       <span>${chip(C.red,4)}逆風高危</span>
       <span><b style="color:${C.purpT}">▲</b>見骨</span>
-      <span><b style="color:${C.purpT}">△</b>U2 通用見骨(免法規)</span>
+      <span><b style="color:${C.purpT}">△</b>U2 避軋平空(免法規)</span>
       <span><b style="color:${C.iceT}">◆</b>破冰</span>
       <span><b style="color:${C.redT}">▼</b>空單</span>
       <span><b style="color:${C.bullT}">▲</b>加碼</span>
@@ -5298,6 +5321,39 @@ async function thV3(){
   if(allBtn)allBtn.onclick=()=>{TV3all=!TV3all;allBtn.textContent=TV3all?'精簡標記':'全部標記';allBtn.classList.toggle('pri',TV3all);tv3Draw()};
   const subBtn=$('#tv3_sub_btn');
   if(subBtn)subBtn.onclick=()=>{TV3sub=!TV3sub;subBtn.textContent=TV3sub?'收合副圖 ▴':'詳細副圖 ▾';subBtn.classList.toggle('pri',TV3sub);tv3Draw()};
+  const statBtnEl=$('#tv3_stat_btn'),statBoxEl=$('#tv3_stat_box');
+  if(statBtnEl&&statBoxEl){
+    statBtnEl.onclick=()=>{TV3statOpen=!TV3statOpen;statBoxEl.style.display=TV3statOpen?'block':'none';statBtnEl.classList.toggle('pri',TV3statOpen)};
+    const saveStat=async entries=>{
+      const msg=$('#tv3_stat_msg'),btn=$('#tv3_stat_save');
+      if(msg)msg.textContent='重算溫度計中…';
+      if(btn)btn.disabled=true;
+      try{
+        const res=await opPost('api/stat_line',{entries});
+        if(res.error)throw new Error(res.error);
+        TV3=null;
+        await thV3(true);
+      }catch(err){
+        if(msg)msg.textContent='失敗：'+err.message;
+        if(btn)btn.disabled=false;
+      }
+    };
+    statBoxEl.querySelectorAll('[data-stat-preset]').forEach(b=>b.onclick=()=>{const iv=$('#tv3_stat_val');if(iv)iv.value=b.dataset.statPreset});
+    statBoxEl.querySelectorAll('[data-stat-del]').forEach(b=>b.onclick=()=>{
+      const idx=+b.dataset.statDel,r=statList[idx];
+      if(!r||statList.length<=1)return;
+      if(!confirm(`刪除「${r.from} → ${Number(r.l_stat).toFixed(0)}%」並立即重算溫度計？`))return;
+      saveStat(statList.filter((_,k)=>k!==idx));
+    });
+    const saveBtn=$('#tv3_stat_save');
+    if(saveBtn)saveBtn.onclick=()=>{
+      const dt=($('#tv3_stat_dt')||{}).value,val=+($('#tv3_stat_val')||{}).value,note=(($('#tv3_stat_note')||{}).value||'').trim();
+      if(!dt)return alert('請選生效日');
+      if(!Number.isFinite(val)||val<80||val>200)return alert('法定維持率需在 80%～200% 之間');
+      const next=statList.filter(r=>r.from!==dt).concat([{from:dt,l_stat:val,note}]);
+      saveStat(next);
+    };
+  }
   const cv=$('#tv3_cv'),ix=e=>{const g=tv3Geo(),r=cv.getBoundingClientRect();return Math.max(g.i0,Math.min(g.i1,Math.round(g.i0+(e.clientX-r.left-g.L)/(g.w-g.L-g.R)*(g.i1-g.i0))))};
   cv.onpointermove=e=>{const i=ix(e);if(TV3d)TV3d[1]=i;if(i!==TV3h||TV3d){TV3h=i;requestAnimationFrame(tv3Draw)}};
   cv.onpointerleave=()=>{if(!TV3d){TV3h=null;tv3Draw()}};
@@ -5322,7 +5378,7 @@ function tv3EvMap(V){
   const M=new Map(),EV=V.events||{},H=V.hist;
   const add=(i,k,t,hint)=>{if(!M.has(i))M.set(i,{k,t,hint})};
   (EV.purple||[]).forEach(i=>add(i,'purple','▲ 見骨','15:00 空單必平，進築底等站月線'));
-  (EV.u_purple||[]).forEach(i=>add(i,'upurp','△ 通用見骨','維持率Z≤-2.5 或 (維持率Z≤-1.5 且 融資5日Z≤-2.0)'));
+  (EV.u_purple||[]).forEach(i=>add(i,'upurp','△ 避軋','U2 免法規急殺：空單先平防短彈（多單不接刀仍看月線）'));
   (EV.breakice||[]).forEach(i=>add(i,'ice','◆ 破冰','站季線＋B≥50%＋k>2，鎖回 1.0x'));
   (EV.bear_vr||[]).forEach(i=>add(i,'bvr','▼ 空-1x','美股恐慌深倒掛 VR>1.05，空方開關重空 -1.0x'));
   (EV.bear_fx||[]).forEach(i=>add(i,'bfx','▼ 匯空','臺銀 USD/TWD 破季線急貶匯出，空方開關 -0.5x'));
@@ -5362,7 +5418,7 @@ function tv3Draw(){
   const YBr=v=>yBr1-Math.max(0,Math.min(0.45,v-0.80))/0.45*brh;
   const tpMax=0.80,YTp=v=>yTp1-(Math.max(-tpMax,Math.min(tpMax,v))+tpMax)/(2*tpMax)*tph,zTp=YTp(0);
   const rrect=(x,rx,ry,rw,rh,rr)=>{x.beginPath();x.moveTo(rx+rr,ry);x.arcTo(rx+rw,ry,rx+rw,ry+rh,rr);x.arcTo(rx+rw,ry+rh,rx,ry+rh,rr);x.arcTo(rx,ry+rh,rx,ry,rr);x.arcTo(rx,ry,rx+rw,ry,rr);x.closePath()};
-  const base=cvLayer('tv3v9',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof,TV3sub?1:0,TV3all?1:0].join(),w,h,dpr,x=>{
+  const base=cvLayer('tv3v10',[w,h,dpr,i0,i1,lt,FONTV,TV3.asof,TV3.frag?.l_stat,TV3.frag?.l_stat_since,(TV3.frag?.stat_line||[]).length,TV3sub?1:0,TV3all?1:0].join(),w,h,dpr,x=>{
     const bgCol=[C.bull,C.purp,C.red],bgA=lt?[.10,.12,.11]:[.09,.14,.12];
     for(let i=i0,s=i0;i<=i1;i++)if(i===i1||H.bg[i+1]!==H.bg[s]){
       x.globalAlpha=bgA[H.bg[s]];x.fillStyle=bgCol[H.bg[s]];
@@ -5472,7 +5528,7 @@ function tv3Draw(){
     }
     (EV.breakice||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-14,'破冰',C.iceT,-1)});
     (EV.purple||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+14,'見骨',C.purpT,1)});
-    if(TV3all||n<=1500)(EV.u_purple||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+15,'通用',C.purpT,1)});
+    if(TV3all||n<=1500)(EV.u_purple||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+15,'避軋',C.purpT,1)});
     if(n<=1200)(EV.bear_vr||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-13,'空-1x',C.redT,-1)});
     if(n<=900)(EV.bear_fx||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])-12,'匯空',C.warnT,-1)});
     if(n<=900)(EV.l2_boost||[]).forEach(i=>{if(i>=i0&&i<=i1)tryTag(X(i),Y(H.c[i])+14,'加1.5x',C.bullT,1)});

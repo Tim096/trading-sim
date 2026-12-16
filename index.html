@@ -1137,29 +1137,96 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
  .tv3-key{gap:3px 8px}
 }
 /* ---- 策略看板：警報器分頁 (.sv-mode-bar / .al-*) ---- */
-.sv-mode-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;background:var(--panel);border:1px solid var(--line)}
-.sv-mode-bar .seg button{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-weight:600}
-.al-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.4}
-.al-G{background:var(--t-ok-bg);color:var(--t-ok-fg);border:1px solid color-mix(in srgb,var(--t-ok-fg) 35%,transparent)}
-.al-Y{background:var(--t-disp-bg);color:var(--t-disp-fg);border:1px solid color-mix(in srgb,var(--t-disp-fg) 40%,transparent)}
-.al-R{background:var(--t-risk-bg);color:var(--t-risk-fg);border:1px solid color-mix(in srgb,var(--t-risk-fg) 45%,transparent)}
-.al-N{background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
-.al-strats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.al-stab{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink2);cursor:pointer;font-size:13px;font-weight:600}
-.al-stab[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel2));color:var(--ink)}
-.al-stab[disabled]{opacity:.48;cursor:not-allowed;font-weight:400}
-.al-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.al-kpi{background:var(--panel2);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.al-kpi .k{font-size:12px;color:var(--mute)}
-.al-kpi .v{font-size:18px;font-weight:700;color:var(--ink)}
-.al-kpi .s{font-size:12px;color:var(--ink2);line-height:1.4}
-.al-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:11px 14px;border:1px solid var(--line);background:var(--panel2);font-size:13px;line-height:1.55}
-.al-banner.al-b-R{border-color:color-mix(in srgb,var(--t-risk-fg) 55%,transparent);background:color-mix(in srgb,var(--t-risk-bg) 55%,var(--panel2))}
-.al-banner.al-b-Y{border-color:color-mix(in srgb,var(--t-disp-fg) 50%,transparent);background:color-mix(in srgb,var(--t-disp-bg) 45%,var(--panel2))}
-.al-banner.al-b-G{border-color:color-mix(in srgb,var(--t-ok-fg) 45%,transparent);background:color-mix(in srgb,var(--t-ok-bg) 45%,var(--panel2))}
+.sv-mode-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;border-bottom:1px solid var(--line);min-width:0}
+.al-modes,.al-mode,.al-status,.al-stab,.al-badge,.al-refresh,.al-asof,.al-indicator{display:inline-flex;align-items:center}
+.al-modes{gap:24px}
+.al-mode{position:relative;gap:8px;border:0;padding:9px 2px 13px;background:none;color:var(--mute);font-size:14px;font-weight:600;cursor:pointer;transition:color .16s}
+.al-mode::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--acc);border-radius:2px!important;transform:scaleX(0);transition:transform .2s ease-out}
+.al-mode:is(:hover,[aria-pressed=true]){color:var(--ink)}
+.al-mode[aria-pressed=true]::after{transform:scaleX(1)}
+.al-mode[aria-pressed=true] svg{color:var(--acc)}
+.al-icon{display:block;flex:none;width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.al-status{gap:8px;padding-bottom:4px;color:var(--ink2);font-size:13px;white-space:nowrap}
+.al-status b{font:600 13px var(--mono);color:var(--ink)}
+.al-app{--al-pad:clamp(18px,2vw,24px);display:grid;gap:20px;min-width:0;grid-template-columns:minmax(0,1fr);color:var(--ink);overflow-wrap:anywhere}
+.al-panel{min-width:0;background:var(--panel);border:1px solid var(--line2);border-radius:12px!important}
+.al-title{margin:0;font-size:17px;line-height:1.45;font-weight:650;color:var(--ink);text-wrap:balance}
+.al-G{--al-fg:var(--t-ok-fg);--al-bg:var(--t-ok-bg);--al-dot:color-mix(in srgb,var(--t-ok-fg) 60%,var(--ok))}
+.al-Y{--al-fg:var(--t-disp-fg);--al-bg:var(--t-disp-bg);--al-dot:color-mix(in srgb,var(--t-disp-fg) 66%,var(--acc))}
+.al-R{--al-fg:var(--t-risk-fg);--al-bg:var(--t-risk-bg);--al-dot:color-mix(in srgb,var(--up) 76%,var(--t-risk-fg))}
+.al-I{--al-fg:var(--t-info-fg);--al-bg:var(--t-info-bg);--al-dot:var(--c-txn)}
+.al-N{--al-fg:var(--mute);--al-bg:var(--panel2);--al-dot:var(--mute2)}
+.al-dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%!important;background:var(--al-dot)}
+.al-badge{gap:7px;padding:4px 10px;border-radius:99px!important;font-size:12px;line-height:1.5;font-weight:600;color:var(--al-fg);background:color-mix(in srgb,var(--al-bg) 76%,var(--panel));white-space:nowrap}
+.al-badge .al-dot{width:6px;height:6px}
+.al-strats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px var(--al-pad);border-bottom:1px solid var(--line2)}
+.al-stab{gap:8px;padding:6px 10px;border:1px solid transparent;border-radius:7px!important;background:none;cursor:pointer;color:var(--ink2);font-size:13px;font-weight:600;white-space:nowrap}
+.al-stab:disabled{cursor:default;color:var(--mute);font-weight:500;opacity:1}
+.al-stab small{font-size:11.5px;font-weight:500;color:var(--mute)}
+.al-stab[aria-pressed=true]{background:var(--panel2);color:var(--ink);border-color:var(--line)}
+.al-stab:enabled:hover,.al-refresh:enabled:hover{border-color:var(--btn);color:var(--ink);background:var(--panel2)}
+.al-stab[aria-pressed=true] .al-dot,.al-status .al-dot{box-shadow:0 0 0 3px color-mix(in srgb,var(--al-dot) 10%,transparent)}
+.al-overview{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(426px,1fr);gap:clamp(28px,4vw,60px);align-items:center;padding:calc(var(--al-pad) + 4px) var(--al-pad)}
+.al-headline{display:flex;align-items:flex-start;gap:14px;margin:0;color:var(--ink);font-size:clamp(21px,1.82vw,27px);font-weight:650;line-height:1.4;text-wrap:balance}
+.al-headline .al-dot{width:14px;height:14px;margin:calc(.7em - 7px) 3px 0 5px;box-shadow:0 0 0 5px color-mix(in srgb,var(--al-dot) 13%,transparent),0 0 18px color-mix(in srgb,var(--al-dot) 22%,transparent)}
+.al-intro p{margin:8px 0 16px;font-size:14px;line-height:1.75;color:var(--ink3);text-wrap:pretty;max-width:48em}
+.al-asof{gap:12px;flex-wrap:wrap;line-height:1.5;color:var(--mute);font-size:12px}
+.al-asof time{font:13px var(--mono);margin-left:4px;color:var(--ink2)}
+.al-refresh{gap:6px;cursor:pointer;min-height:30px;padding:4px 10px;color:var(--ink2);border-radius:7px!important;border:1px solid var(--line);background:transparent;font-size:12px;transition:background .15s,border-color .15s}
+.al-refresh:disabled{color:var(--mute);cursor:progress}
+.al-refresh .al-icon{width:14px;height:14px}
+.al-message{padding:var(--al-pad);display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--ink2)}
+.al-error{color:var(--t-risk-fg);font-size:13px;margin-top:6px}
+.al-dimensions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.9vw,28px)}
+.al-dim{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.al-counts{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--ink2)}
+.al-counts b{font-size:14px;font-weight:600}
+.al-totals{display:flex;gap:7px;flex-wrap:wrap;font-size:12px}
+.al-totals span{color:var(--al-fg);white-space:nowrap}
+.al-totals strong{font:600 16px/1.25 var(--mono);margin-right:2px}
+.al-track{display:flex;gap:3px;height:5px}
+.al-track i{flex:1;background:var(--al-dot);border-radius:2px!important}
+.al-extra{margin-top:20px;padding:10px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;border-radius:8px!important;background:color-mix(in srgb,var(--panel2) 76%,var(--panel));color:var(--mute);font-size:12px}
+.al-indicator{gap:7px;color:var(--ink2);font-weight:600}
+.al-indicator b{color:var(--al-fg);font-weight:600}
+@media(max-width:1000px){
+ .al-overview{grid-template-columns:1fr;gap:22px}
+ .al-extra{margin-top:16px}
+ .al-dimensions{gap:24px}
+}
+@media(max-width:760px){
+ .al-app{--al-pad:14px;gap:16px}
+ .al-strats{gap:4px;padding:10px var(--al-pad)}
+ .al-stab{gap:6px;padding:6px;font-size:12px}
+ .al-refresh,.al-stab:enabled{min-height:40px}
+ .al-overview{gap:18px}
+ .al-dimensions{gap:12px}
+ .al-headline{font-size:20px;gap:10px}
+ .al-headline .al-dot{width:12px;height:12px;margin-top:calc(.7em - 6px)}
+ .al-intro p{font-size:13px;margin-bottom:10px}
+}
+@media(max-width:580px){
+ .sv-mode-bar{flex-wrap:wrap;gap:4px 12px;border-bottom:0}
+ .al-modes{width:100%;border-bottom:1px solid var(--line);gap:20px}
+ .al-mode{gap:6px;font-size:13px;padding-bottom:10px;min-height:44px}
+ .al-status{margin:6px 2px 0;padding:0;font-size:12px}
+ .al-strats{justify-content:space-between;gap:5px 2px}
+ .al-stab:enabled{justify-content:center;flex:1 1 100%}
+ .al-stab:disabled{font-size:12px;padding:4px 0;gap:4px}
+ .al-stab small{font-size:11px}
+ .al-counts{flex-direction:column;gap:3px}
+ .al-counts b{font-size:13px}
+ .al-totals{gap:5px;font-size:12px}
+ .al-totals strong{font-size:15px}
+ .al-track{gap:2px;height:4px}
+ .al-extra{display:grid;gap:4px;line-height:1.6}
+ .al-asof{display:flex;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.al-mode,.al-mode::after,.al-refresh{transition:none}}
 .al-list{overflow:clip;overflow-wrap:anywhere}
+.al-list-empty{border-top:1px solid var(--line2);padding:24px var(--al-pad);color:var(--mute);text-align:center}
 .al-grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(420px,2.7fr) 122px;align-items:center;column-gap:clamp(12px,1.6vw,24px);padding:15px var(--al-pad)}
-.al-tools,.al-filters,.al-identity,.al-meta,.al-result,.al-reading{display:flex;align-items:center}
+.al-tools,.al-filters,.al-identity,.al-row-meta,.al-result,.al-reading{display:flex;align-items:center}
 .al-tools{flex-wrap:wrap;gap:10px 18px}
 .al-filters{gap:4px;flex-wrap:wrap}
 .al-filters button{background:none;color:var(--mute);border:1px solid transparent;border-radius:99px!important;font-size:12px;line-height:1.5;padding:6px 10px;cursor:pointer;white-space:nowrap}
@@ -1175,13 +1242,13 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 .al-summary[aria-expanded=true]{background:color-mix(in srgb,var(--panel2) 70%,var(--panel))}
 .al-identity{flex-wrap:wrap;gap:4px 10px}
 .al-identity strong{font-size:16px}
-.al-meta{gap:8px;flex-wrap:wrap;color:var(--mute);font-size:12px}
-.al-meta code,.al-metric,.al-check-val{font:500 12px/1.55 var(--mono)}
-.al-meta span{background:var(--panel2);padding:1px 7px;border-radius:5px!important}
+.al-row-meta{gap:8px;flex-wrap:wrap;color:var(--mute);font-size:12px}
+.al-row-meta code,.al-metric,.al-check-val{font:500 12px/1.55 var(--mono)}
+.al-row-meta span{background:var(--panel2);padding:1px 7px;border-radius:5px!important}
 .al-caption{display:block;color:var(--ink3);font-size:13px;margin-top:4px;text-wrap:pretty}
 .al-units{display:grid;grid-template-columns:.5fr 1.05fr 1.15fr}
 .al-unit{min-width:0;padding-inline-end:8px}
-.al-unit-title{display:none}
+@media(min-width:1000px){.al-unit-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .al-reading{gap:7px;font-size:13px;font-weight:600;color:var(--al-fg)}
 .al-reading.al-G{color:var(--ink2)}
 .al-metric{display:block;padding-left:14px;margin-top:4px;color:var(--mute);text-wrap:pretty}
@@ -1200,7 +1267,7 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
 .al-det .al-source,.al-det .al-note{color:var(--mute);font-size:12px;font-weight:500}
 .al-det .al-source{margin-top:16px;border-top:1px solid var(--line2);padding-top:12px}
 .al-checks{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line2)}
-.al-checks li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.al-checks li{display:grid;grid-template-columns:minmax(0,1fr) fit-content(49%);align-items:center;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line2)}
 .al-check-val{color:var(--ink);text-align:right}
 .al-checks .al-reading{font-size:12px;font-weight:500}
 @media(max-width:999px){
@@ -1220,34 +1287,83 @@ table.iss td{vertical-align:top;padding-top:9px;padding-bottom:9px}
  .al-filters button{min-height:36px}
 }
 @media(max-width:500px){
- .al-meta{flex-basis:100%}
+ .al-row-meta{flex-basis:100%}
  .al-result{align-self:start;gap:8px}
  .al-filters{width:100%;gap:2px;justify-content:space-between}
  .al-filters button{padding-inline:clamp(4px,2vw,10px)}
  .al-metric{padding:0}
  .al-reading{font-size:12px;gap:5px}
  .al-identity strong{font-size:15px}
+ .al-checks li{grid-template-columns:minmax(0,1fr)}
+ .al-checks li>span:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+ .al-checks .al-reading{flex:none}
+ .al-check-val{text-align:left}
 }
 @media(max-width:359px){.al-filters button{padding-inline:3px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.al-summary,.al-chevron,.al-drawer{transition:none}}
-.al-cars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.al-car{background:var(--panel2);border:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
-.al-car.al-c-R{border-left:3px solid var(--t-risk-fg)}
-.al-car.al-c-Y{border-left:3px solid var(--t-disp-fg)}
-.al-car.al-c-G{border-left:3px solid var(--t-ok-fg)}
-.al-cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.al-cbox{background:var(--panel2);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.al-svg{width:100%;height:185px;display:block}
-.al-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--ink2)}
-.al-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-@media(max-width:1020px){
- .al-kpis,.al-cars{grid-template-columns:repeat(2,minmax(0,1fr))}
- .al-cgrid{grid-template-columns:1fr}
- .al-hdr{display:none}
- .al-row>summary{grid-template-columns:1fr;gap:6px}
- .al-det{grid-template-columns:1fr}
+.al-telemetry{padding:var(--al-pad)}
+.al-tele-heading{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.al-tele-heading small{font-size:12px;color:var(--mute);font-weight:500}
+.al-tele-sub{margin:5px 0 0;line-height:1.65;color:var(--mute);font-size:13px;text-wrap:pretty}
+.al-cars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.al-car{display:flex;flex-direction:column;gap:8px;padding:16px;min-width:0;border-radius:10px!important;background:color-mix(in srgb,var(--panel2) 72%,var(--panel))}
+.al-car header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.al-car h3{font-size:13px;font-weight:600;color:var(--ink2);margin:0}
+.al-car header span{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:12px}
+.al-car .al-dot{width:6px;height:6px}
+.al-car .al-I{--al-dot:color-mix(in srgb,var(--t-info-fg) 48%,var(--mute))}
+.al-car strong{font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--ink);font-weight:600}
+.al-car strong small{font-size:13px;font-weight:500;color:var(--ink3)}
+.al-car p{font-size:12.5px;line-height:1.65;color:var(--mute);margin:0;text-wrap:pretty}
+.al-car p+p{margin-top:auto;padding-top:10px;color:var(--ink2);border-top:1px solid var(--line2)}
+@media(max-width:1160px){.al-cars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.al-cars{grid-template-columns:1fr;gap:10px;margin:16px 0}.al-car{padding:14px;gap:6px}}
+.al-trends{padding:var(--al-pad)}
+.al-cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,282px),1fr));gap:24px 32px;margin-top:20px}
+.al-cbox{margin:0;min-width:0;display:flex;flex-direction:column;container-type:inline-size}
+.al-carriers{padding-top:20px;border-top:1px solid var(--line2)}
+.al-ctop,.al-carriers figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.al-ctop>span{color:var(--mute);font-size:12px}
+.al-cbox h3{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+.al-leg{display:flex;align-items:center;flex-wrap:wrap;gap:5px 20px;font-size:12px;color:var(--ink2)}
+.al-leg>span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.al-leg i{width:13px;height:3px;flex:none;background:var(--series);border-radius:2px!important}
+.al-leg b{font:600 13px/1.4 var(--mono);color:var(--ink)}
+.al-carriers .al-leg i,.al-leg i.al-fill{height:10px;width:10px}
+.al-leg i.al-fill{background:color-mix(in srgb,var(--c-l4) 33%,var(--panel));outline:1px solid var(--c-l4)}
+.al-leg i.al-dash{height:0;border-top:2px dashed var(--c-l4)}
+.al-cgrid .al-leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 16px;margin:10px 0 auto}
+.al-cgrid .al-leg b{margin-left:auto}
+.al-cgrid .al-leg:not(.al-pairs)>span:first-child,.al-cgrid .al-leg.al-single>span{grid-column:1/-1}
+.al-plot{position:relative;height:175px;margin:22px 14px 26px 39px;font:12px/1.3 var(--mono);color:var(--mute)}
+.al-carriers .al-plot{height:clamp(180px,18vw,250px)}
+.al-svg{display:block;position:absolute;right:0;top:0;width:calc(100% - var(--missing));height:100%;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
+.al-svg path{vector-effect:non-scaling-stroke}
+.al-yt,.al-xt,.al-endpoint{position:absolute;pointer-events:none;white-space:nowrap}
+.al-yt{height:1px;width:100%;background:var(--line2)}
+.al-yt span{position:absolute;right:calc(100% + 9px);transform:translateY(-50%)}
+.al-yt.al-zero{background:var(--line)}
+.al-yt.al-ref{background:none;color:var(--v-t10)}
+.al-xt{top:calc(100% + 9px);transform:translateX(-50%)}
+.al-endpoint{right:0;transform:translate(50%,-50%);width:7px;height:7px;border:1.5px solid var(--panel);border-radius:50%!important}
+.al-unobserved{position:absolute;inset:0 auto 0 0;width:var(--missing);display:grid;place-items:center;background:repeating-linear-gradient(-45deg,transparent 0 6px,var(--line2) 6px 7px)}
+.al-unobserved span{padding:3px;background:var(--panel);font:12px/1.4 var(--sans)}
+@media(max-width:1070px){
+ .al-cgrid{grid-template-columns:minmax(0,1fr)}
+ .al-cgrid .al-cbox+.al-cbox{padding-top:20px;border-top:1px solid var(--line2)}
+ .al-cgrid .al-leg{display:flex;gap:4px 20px}
 }
-@media(max-width:560px){.al-kpis,.al-cars{grid-template-columns:1fr}}
+@container(max-width:540px){
+ .al-xt.al-minor{display:none}
+ .al-carriers .al-leg,.al-cgrid .al-leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+ .al-carriers .al-leg{width:100%}
+ .al-leg b{margin-left:auto}
+}
+@container(max-width:295px){
+ .al-leg>span{gap:4px;white-space:normal;overflow-wrap:anywhere}
+ .al-leg i{width:8px}
+ .al-leg b{font-size:12px}
+}
 .sv-q{display:flex;flex-direction:column;gap:4px;min-width:0}.sv-q+.sv-q{border-top:1px solid var(--line2);padding-top:9px}
 .sv-q h3{margin:0;font-size:12px;font-weight:400;color:var(--mute)}.sv-q p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}.sv-q p b{font-weight:500}.sv-q p .num{color:var(--ink2);margin-right:8px}.sv-q .sub{line-height:1.5}
 .sv-sec{display:flex;flex-direction:column;gap:12px}.sv-sec>p.sub{margin:0;max-width:110ch}
@@ -3460,20 +3576,25 @@ function svFwd(F){if(!F||!F.entries)return '';const R=Object.entries(F.entries).
  return `<div class="sv-fw">${R.map(e=>{const ja=e.judge_at||[],nx=ja.find(t=>t>(e.n||0))??ja.at(-1),p=nx&&e.n!=null?Math.min(1,e.n/nx):null;
   return `<div class="sv-fr"><span class="t" title="${escA(e.title)}">${esc(e.title)}</span><span class="bar"${p==null?'':` style="--p:${(p*100).toFixed(1)}%"`}>${p==null?'':'<i></i>'}</span><span class="v"><b class="num">${e.n==null?'—':e.n}${nx?` / ${nx}`:''}</b> <small>${esc(e.count_unit||'')}${nx?'':'・沒有設筆數門檻'}</small></span></div>`}).join('')}</div>`}
 function svModeBar(){
- const s=ALD&&ALD.summary;
- const bCls=!s?'al-N':(s.headline_light==='RED'?'al-R':(s.headline_light==='YELLOW'?'al-Y':'al-G'));
- const bTxt=!s?'v15 載入中…':(s.pyx.RED>0?`v15・${s.pyx.RED} 失效警報`:(s.px.RED>0?`v15・0失效 / ${s.px.RED} 上游遷移`:`v15・全綠健康`));
  return `<div class="sv-mode-bar" id="sv-mode-bar">
-  <div class="seg" role="tablist" aria-label="策略看板模式">
-   <button type="button" data-svm="overview" aria-pressed="${SVMODE==='overview'}">📊 策略總覽與績效</button>
-   <button type="button" data-svm="alarm" aria-pressed="${SVMODE==='alarm'}">🚨 策略零件警報器 <span id="sv-al-pill" class="al-badge ${bCls}">${esc(bTxt)}</span></button>
+  <div class="al-modes" role="group" aria-label="策略看板模式">
+   <button type="button" class="al-mode" data-svm="overview" aria-pressed="${SVMODE==='overview'}">${alIcon('overview')}策略總覽</button>
+   <button type="button" class="al-mode" data-svm="alarm" aria-pressed="${SVMODE==='alarm'}">${alIcon('alarm')}策略零件警報器</button>
   </div>
-  <span class="sub">${SVMODE==='alarm'?'每日檢驗各策略底層零件：資料完整性 × 上游假設 × 下游實戰是否仍成立':'切換右側「策略零件警報器」檢視 v15 底層零件健康狀態'}</span>
+  <span id="sv-al-pill" class="al-status" role="status">${alStatus(ALD)}</span>
  </div>`;
 }
+// 加入 strategy_alarm_v3 資料源即可啟用策略，重算端點可選。
+const ALARM_STRATEGIES=[
+ {id:'v15',name:'期貨 v15 / v15_agg',src:'data/v15_health_alarm.json',refresh:()=>opPost('api/v15_alarm_refresh', {})},
+ {id:'rgmc',name:'RGMC'},
+ {id:'dispo',name:'處置股'},
+ {id:'l1_l4',name:'L1 / L4'}
+];
+function alStrategy(){return ALARM_STRATEGIES.find(s=>s.id===AL_STRAT)}
 function hStrat(H){const S=(H.integration||{}).strategies||{},none=H.strategies.filter(s=>!S[s.integration]),un=SVK.map(x=>x[0]).filter(k=>S[k]&&!H.strategies.some(s=>s.integration===k));
  if(SVMODE==='alarm'){
-  return svModeBar()+`<div id="sv-alarm-root" class="u-flex u-col u-g12"><section class="card pad"><div class="sub">載入 v15 策略零件健康警報器…</div></section></div>`;
+  return svModeBar()+`<div id="sv-alarm-root" class="al-app"><div class="al-panel al-message" role="status">讀取策略零件資料中…</div></div>`;
  }
  return svModeBar()+`<nav id="sv-nav" class="section-nav"></nav>`+svLede(H)
   +`<section data-nav-label="策略累積績效與回撤" class="card pad sv-sec"><div class="stg-h"><h2 class="h2">累積績效與回撤</h2><span class="sub">單利(固定本金、賺的不再投入)・${esc(((H.integration||{}).window||[]).join(' ~ '))}・點圖例只看一條</span></div>
@@ -3490,187 +3611,257 @@ function hStrat(H){const S=(H.integration||{}).strategies||{},none=H.strategies.
   +`<details class="sv-old" data-tk="sv-old" data-nav-label="逐年數字表與做法"><summary>逐年數字表<span class="sub">${H.strategies.length} 個策略・Sharpe / 年化 / MDD / 逐年・做法、研究數字、出處</span></summary>${svOld(H)}</details>`
   +`<section id="v11-board" data-nav-label="期貨版本與主圖" class="card pad sv-sec"><div class="sub">載入期貨 v4～v15 全世代互動看板（2007–2026）…</div></section>`}
 async function alarmLoad(force=false){
- if(ALD&&!force)return ALD;
- const j=await gj('data/v15_health_alarm.json');
- if(j&&!j.error)ALD=j;
+ const strategy=alStrategy();
+ if(!force&&ALD?.strategy_id===strategy.id)return ALD;
+ const j=await gj(strategy.src);
+ if(strategy!==alStrategy())return null;
+ ALD=j?.version==='strategy_alarm_v3'&&j.strategy_id===strategy.id&&j.summary&&Array.isArray(j.blocks)?j:null;
  const pill=$('#sv-al-pill');
- if(pill&&ALD&&ALD.summary){
-  const s=ALD.summary;
-  pill.className='al-badge '+(s.headline_light==='RED'?'al-R':(s.headline_light==='YELLOW'?'al-Y':'al-G'));
-  pill.textContent=s.pyx.RED>0?`v15・${s.pyx.RED} 失效警報`:(s.px.RED>0?`v15・0失效 / ${s.px.RED} 上游遷移`:'v15・全綠健康');
- }
+ if(pill)pill.innerHTML=alStatus(ALD,false);
  return ALD;
 }
-function alBadge(lt,lbl){
- const m={GREEN:['al-G','🟢 '+(lbl||'健康')],YELLOW:['al-Y','🟡 '+(lbl||'警戒')],RED:['al-R','🔴 '+(lbl||'異常')],LOW_N:['al-N','⚪ '+(lbl||'低樣本')],'N/A':['al-N','⚪ '+(lbl||'N/A')]};
- const [c,t]=m[lt]||m['N/A'];
- return `<span class="al-badge ${c}">${esc(t)}</span>`;
-}
-function alSvgCarriers(C){
- const d=C.d||[],n=d.length;if(n<2)return '<div class="sub">資料不足</div>';
- const W=600,H=180,P={l:32,r:10,t:10,b:22},pw=W-P.l-P.r,ph=H-P.t-P.b;
- const X=i=>P.l+(i/(n-1))*pw,Y=v=>P.t+(1-Math.max(0,Math.min(100,v))/100)*ph;
- const keys=[['margin','#3b82f6','融資'],['pledge','#ef4444','質押'],['lev2x','#f59e0b','正二ETF'],['fut','#8b5cf6','小微台']];
- let prev=new Array(n).fill(0),areas='';
- keys.forEach(([k,col])=>{
-  const cur=prev.map((p,i)=>p+(C[k][i]||0));
-  const top=cur.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
-  const bot=prev.map((v,i)=>`L${X(n-1-i).toFixed(1)} ${Y(prev[n-1-i]).toFixed(1)}`).join(' ');
-  areas+=`<path d="${top} ${bot} Z" fill="${col}" opacity="0.78"/>`;
-  prev=cur;
- });
- let xt='';
- for(let i=0;i<n;i++)if(i===0||d[i].slice(0,4)!==d[i-1].slice(0,4))xt+=`<text x="${X(i).toFixed(1)}" y="${H-5}" font-size="10" fill="var(--mute)" text-anchor="middle">${d[i].slice(2,4)}</text>`;
- HV.al_car={x:d.map((_,i)=>(P.l+(i/(n-1))*pw)/W),tip:i=>`<div class="sub">${d[i]}・四大載體占比</div>`+keys.map(([k,col,nm])=>`<div class="r"><span><i style="background:${col}"></i>${nm}</span><b class="num">${C[k][i]==null?'—':C[k][i].toFixed(1)+'%'}</b></div>`).join('')};
- return `<svg class="al-svg" data-hv="al_car" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-  ${[0,25,50,75,100].map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line2)" stroke-width="1"/><text x="${P.l-4}" y="${(Y(v)+3).toFixed(1)}" font-size="10" fill="var(--mute)" text-anchor="end">${v}%</text>`).join('')}
-  ${areas}
-  <line x1="${P.l}" x2="${W-P.r}" y1="${Y(45).toFixed(1)}" y2="${Y(45).toFixed(1)}" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1.3"/>
-  ${xt}</svg>`;
-}
-function alSvgLines(id,d,series,yRange,refs){
- const n=(d||[]).length;if(n<2)return '<div class="sub">資料不足</div>';
- const W=600,H=180,P={l:38,r:10,t:10,b:22},pw=W-P.l-P.r,ph=H-P.t-P.b;
- let lo=yRange?yRange[0]:Infinity,hi=yRange?yRange[1]:-Infinity;
- if(!yRange){series.forEach(s=>s.v.forEach(v=>{if(v!=null){if(v<lo)lo=v;if(v>hi)hi=v}}));if(!isFinite(lo)){lo=0;hi=1}const pad=(hi-lo)*0.1||1;lo-=pad;hi+=pad}
- const X=i=>P.l+(i/(n-1))*pw,Y=v=>P.t+(1-(v-lo)/(hi-lo||1))*ph;
- const mkP=arr=>{let p='',on=0;arr.forEach((v,i)=>{if(v==null){on=0;return}p+=(on?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' ';on=1});return p};
- let xt='';for(let i=0;i<n;i++)if(i===0||d[i].slice(0,4)!==d[i-1].slice(0,4))xt+=`<text x="${X(i).toFixed(1)}" y="${H-5}" font-size="10" fill="var(--mute)" text-anchor="middle">${d[i].slice(2,4)}</text>`;
- const ticks=4;let yg='';
- for(let k=0;k<=ticks;k++){const v=lo+(hi-lo)*k/ticks;yg+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line2)" stroke-width="1"/><text x="${P.l-4}" y="${(Y(v)+3).toFixed(1)}" font-size="10" fill="var(--mute)" text-anchor="end">${v.toFixed(0)}</text>`}
- const rlines=(refs||[]).map(r=>`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(r.y).toFixed(1)}" y2="${Y(r.y).toFixed(1)}" stroke="${r.c}" stroke-dasharray="${r.da||'4 3'}" stroke-width="1.2"/>`).join('');
- HV[id]={x:d.map((_,i)=>(P.l+(i/(n-1))*pw)/W),tip:i=>`<div class="sub">${d[i]}</div>`+series.map(s=>`<div class="r"><span><i style="background:${s.c}"></i>${s.nm}</span><b class="num">${s.v[i]==null?'—':s.v[i].toFixed(s.nd??1)+(s.u||'')}</b></div>`).join('')};
- return `<svg class="al-svg" data-hv="${id}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${yg}${rlines}${series.map(s=>`<path d="${mkP(s.v)}" fill="none" stroke="${s.c}" stroke-width="${s.w||1.6}" ${s.da?`stroke-dasharray="${s.da}"`:''}/>`).join('')}${xt}</svg>`;
-}
-function alSvgLowVol(L){
- const d=L.d||[],n=d.length;if(n<2)return '<div class="sub">資料不足</div>';
- const W=600,H=180,P={l:38,r:10,t:10,b:22},pw=W-P.l-P.r,ph=H-P.t-P.b;
- const vals=L.vol20||[],act=L.active||[];
- const hi=Math.max(40,...vals.filter(v=>v!=null))*1.05,lo=0;
- const X=i=>P.l+(i/(n-1))*pw,Y=v=>P.t+(1-(v-lo)/(hi-lo||1))*ph;
- let bands='',s0=-1;
- for(let i=0;i<=n;i++){const on=i<n&&act[i]===1;if(on&&s0<0)s0=i;else if(!on&&s0>=0){bands+=`<rect x="${X(s0).toFixed(1)}" y="${P.t}" width="${Math.max(2,X(i-1)-X(s0)).toFixed(1)}" height="${ph}" fill="#14b8a6" opacity="0.22"/>`;s0=-1}}
- let p='',on=0;vals.forEach((v,i)=>{if(v==null){on=0;return}p+=(on?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' ';on=1});
- let xt='';for(let i=0;i<n;i++)if(i===0||d[i].slice(0,4)!==d[i-1].slice(0,4))xt+=`<text x="${X(i).toFixed(1)}" y="${H-5}" font-size="10" fill="var(--mute)" text-anchor="middle">${d[i].slice(2,4)}</text>`;
- HV.al_lv={x:d.map((_,i)=>(P.l+(i/(n-1))*pw)/W),tip:i=>`<div class="sub">${d[i]}</div><div class="r"><span><i style="background:#0ea5e9"></i>TAIEX vol20</span><b class="num">${vals[i]==null?'—':vals[i].toFixed(1)+'%'}</b></div><div class="r"><span><i style="background:#14b8a6"></i>v15 低波慢牛</span><b class="num">${act[i]?'啟動中':'待機'}</b></div>`};
- return `<svg class="al-svg" data-hv="al_lv" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-  ${[0,14,30,50].filter(v=>v<=hi).map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${v===14?'#14b8a6':'var(--line2)'}" ${v===14?'stroke-dasharray="4 3" stroke-width="1.3"':'stroke-width="1"'}/><text x="${P.l-4}" y="${(Y(v)+3).toFixed(1)}" font-size="10" fill="var(--mute)" text-anchor="end">${v}%</text>`).join('')}
-  ${bands}<path d="${p}" fill="none" stroke="#0ea5e9" stroke-width="1.6"/>${xt}</svg>`;
-}
-// al-components
-async function alarmMount(force=false){
- const root=$('#sv-alarm-root');if(!root||curV!=='strategies'||SVMODE!=='alarm')return;
- const D=await alarmLoad(force);
- if(curV!=='strategies'||SVMODE!=='alarm')return;
- if(!D){root.innerHTML='<section class="card pad"><h2 class="h2">尚無 v15 警報器資料</h2><p class="sub">請在 research-trunk 執行 <code>python research_lab/hub/v15_health_alarm.py</code>，或按下方重算按鈕。</p></section>';return}
- const S=D.summary||{},B=D.blocks||[],C=D.carriers||[],CH=D.charts||{},lv=S.v15_lowvol_now||{};
- const bCls=S.headline_light==='RED'?'al-b-R':(S.headline_light==='YELLOW'?'al-b-Y':'al-b-G');
- const fBlocks=B.filter(b=>ALF==='all'?true:(ALF==='core'?b.is_core:(b.overall_light!=='GREEN')));
- const rowHtml=b=>`<details class="al-row" data-tk="al-${esc(b.id)}">
-  <summary>
-   <div class="al-cell"><span class="nm">${esc(b.name)} ${b.v15_tag?`<span class="pill t-info u-f11">${esc(b.v15_tag)}</span>`:''}</span><span class="sub">${esc(b.role)}</span></div>
-   <div class="al-cell">${alBadge(b.eng.light,b.eng.light==='GREEN'?'0 缺':(b.eng.light==='RED'?'斷更':'有缺'))}<span class="sm">${esc(b.eng.summary)}</span></div>
-   <div class="al-cell">${alBadge(b.px.light,b.px.light==='GREEN'?'結構正常':(b.px.light==='RED'?'結構偏移':'警戒'))}<span class="sm">${esc(b.px.summary)}</span></div>
-   <div class="al-cell">${alBadge(b.pyx.light,b.pyx.light==='GREEN'?'實戰有效':(b.pyx.light==='RED'?'實戰失效':'轉觀察'))}<span class="sm">${esc(b.pyx.summary)}</span></div>
-   <div class="al-cell">${alBadge(b.overall_light,b.overall_txt)}<span class="sub">點開看詳細 ▾</span></div>
-  </summary>
-  <div class="al-det">
-   <div>
-    <h4>這顆零件在賺什麼 / 保護什麼</h4><p>${esc(b.thesis)}</p>
-    <h4>成立前提</h4><p>${esc(b.assumption)}</p>
-    <h4>何時算失效（紅燈門檻）</h4><p>${esc(b.fail_sign)}</p>
-   </div>
-   <div>
-    <h4>上游結構 P(X) 解讀</h4><p>${esc(b.px.detail)}</p>
-    <h4>下游實戰 P(Y|X) 拆解</h4><p>${esc(b.pyx.detail)}</p>
-    ${(b.sub_checks||[]).length?`<div class="al-subs">${b.sub_checks.map(sc=>`<div class="al-subr"><span>${esc(sc.name)}</span><span class="u-flex u-g6" style="align-items:center">${alBadge(sc.light,sc.light==='GREEN'?'有效':(sc.light==='RED'?'失效':'觀察'))}<b class="num">${esc(sc.val)}</b></span></div>`).join('')}</div>`:''}
-   </div>
-  </div>
- </details>`;
-
- root.innerHTML=`
-  <section class="card pad u-flex u-col u-g12">
-   <div class="between">
-    <div class="al-strats" role="tablist" aria-label="警報器策略切換">
-     <button type="button" class="al-stab" aria-pressed="true">🔥 期貨 v15 / v15_agg ${alBadge(S.headline_light,S.pyx.RED>0?`${S.pyx.RED}失效`:'運作中')}</button>
-     <button type="button" class="al-stab" disabled title="尚未建置，待 v15 驗證效果後擴充">RGMC（待建置）</button>
-     <button type="button" class="al-stab" disabled title="尚未建置，待 v15 驗證效果後擴充">處置股（待建置）</button>
-     <button type="button" class="al-stab" disabled title="尚未建置，待 v15 驗證效果後擴充">L1 / L4（待建置）</button>
-    </div>
-    <div class="u-flex u-g8" style="align-items:center">
-     <span class="sub">資料截至 <b class="num">${esc(D.as_of)}</b>・更新於 ${esc(D.updated_at)}</span>
-     <button type="button" class="btn" id="al-refresh-btn" style="padding:4px 10px;font-size:12px">🔄 立即重算</button>
-    </div>
-   </div>
-   <div class="al-banner ${bCls}">
-    ${alBadge(S.headline_light,S.headline_light==='GREEN'?'全面健康':(S.headline_light==='RED'?'失效警報':'上游警戒・下游有效'))}
-    <b>${esc(S.headline_txt)}</b>
-    <span class="sub" style="margin-left:auto">純策略零件與假設診斷，非盤面多空預測</span>
-   </div>
-   <div class="al-kpis">
-    <div class="al-kpi"><span class="k">① 工程完整性 (E)</span><span class="v num">${S.eng.GREEN} 綠 / ${S.eng.YELLOW} 黃 / ${S.eng.RED} 紅</span><span class="s">全部 10 零件真實資料鏈近 20 日缺漏檢查</span></div>
-    <div class="al-kpi"><span class="k">② 上游結構前提 P(X)</span><span class="v num">${S.px.GREEN} 綠 / ${S.px.YELLOW} 黃 / ${S.px.RED} 紅</span><span class="s">市場載體與賽局環境有沒有結構遷移？</span></div>
-    <div class="al-kpi"><span class="k">③ 下游實戰有效 P(Y|X)</span><span class="v num">${S.pyx.GREEN} 綠 / ${S.pyx.YELLOW} 黃 / ${S.pyx.RED} 紅</span><span class="s">各零件在真實交易時段是否仍賺錢/擋賠？</span></div>
-    <div class="al-kpi"><span class="k">④ v15 低波慢牛切換閥</span><span class="v num">${lv.active?'🟢 啟動中':'⚪ 待機中'}</span><span class="s">TAIEX vol20 = ${lv.vol20_pct!=null?lv.vol20_pct.toFixed(1)+'%':'—'}（門檻 &lt;14% 連滿 20 天；目前 ${lv.streak_days||0}/20）</span></div>
-   </div>
-  </section>
-
-  <section class="card pad u-flex u-col u-g10">
-   <div class="between">
-    <div><h2 class="h2">期貨 v15 / v15_agg 十大底層零件健康矩陣</h2><span class="sub">點任一零件展開白話說明、成立前提、紅燈門檻與各子機制實測數字（含 ⑦ U2 三子機制拆解）</span></div>
-    <div class="seg" id="al-filt">
-     <button type="button" data-alf="all" aria-pressed="${ALF==='all'}">全部 (${B.length})</button>
-     <button type="button" data-alf="warn" aria-pressed="${ALF==='warn'}">警戒/異常 (${B.filter(x=>x.overall_light!=='GREEN').length})</button>
-     <button type="button" data-alf="core" aria-pressed="${ALF==='core'}">核心支柱 (${B.filter(x=>x.is_core).length})</button>
-    </div>
-   </div>
-   <div class="al-list">
-    <div class="al-hdr"><span>底層零件 / 定位</span><span>① 工程完整性 (E)</span><span>② 上游結構前提 P(X)</span><span>③ 下游實戰有效 P(Y|X)</span><span>綜合判讀</span></div>
-    ${fBlocks.map(rowHtml).join('')}
-   </div>
-  </section>
-
-  <section class="card pad u-flex u-col u-g12">
-   <div class="between"><h2 class="h2">四大散戶槓桿載體結構遷移（上游背景監視）</h2><span class="sub">追蹤散戶槓桿如何在「融資 → 質押 / 正二 / 小微台」之間搬家（紅虛線 = 融資 45% 覆蓋警戒線）</span></div>
-   <div class="al-cars">
-    ${C.map(c=>`<div class="al-car al-c-${c.light[0]}"><div class="between"><b style="font-size:13px">${esc(c.name)}</b>${alBadge(c.light,c.light==='RED'?'遷移紅燈':(c.light==='YELLOW'?'警戒':'正常'))}</div><div class="num" style="font-size:16px;font-weight:700">${esc(c.val)}</div><div class="sub">${esc(c.sub)}</div><div class="sub" style="color:var(--ink2)">影響：${esc(c.impact)}</div></div>`).join('')}
-   </div>
-   <div class="al-cbox">
-    <div class="between"><b style="font-size:13px">四大散戶純借貸槓桿池占比變化（2015–至今・同口徑已扣除正二自有本金）</b>
-     <div class="al-leg"><span><i style="background:#3b82f6"></i>全市場融資</span><span><i style="background:#ef4444"></i>普通股質押估借</span><span><i style="background:#f59e0b"></i>正二純1×槓桿</span><span><i style="background:#8b5cf6"></i>小+微台槓桿</span></div></div>
-    ${alSvgCarriers(CH.carriers||{})}
-   </div>
-  </section>
-
-  <section class="card pad u-flex u-col u-g12">
-   <h2 class="h2">關鍵結構與實戰滾動趨勢圖（滑鼠移上檢視每週讀數）</h2>
-   <div class="al-cgrid">
-    <div class="al-cbox">
-     <div class="between"><b style="font-size:13px">A. 上游結構遷移：投信 OI 占比 % vs 跨月價差 bp</b><span class="sub">紅線 &gt;25% 警戒 / 藍線 &lt;0 警戒</span></div>
-     <div class="al-leg"><span><i style="background:#dc2626"></i>投信 TX OI 占比 (%)</span><span><i style="background:#0ea5e9"></i>非除息 basis_sp 126D 中位 (bp)</span></div>
-     ${alSvgLines('al_up',(CH.upstream||{}).d,[{nm:'投信OI占比',v:(CH.upstream||{}).trust_pct||[],c:'#dc2626',u:'%'},{nm:'跨月價差中位',v:(CH.upstream||{}).basis_bp||[],c:'#0ea5e9',u:'bp',da:'4 2'}],null,[{y:25,c:'#dc2626'},{y:0,c:'#0ea5e9'}])}
-    </div>
-    <div class="al-cbox">
-     <div class="between"><b style="font-size:13px">B. 下游實戰滾動 t 值：四大主力訊號均在安全區</b><span class="sub">紅虛線 t = −1.0 失效警戒</span></div>
-     <div class="al-leg"><span><i style="background:#2563eb"></i>net10_ex (504D)</span><span><i style="background:#0d9488"></i>M1B-M2 雙組 (504D)</span><span><i style="background:#f97316"></i>U2 脆度斜坡 (504D)</span><span><i style="background:#8b5cf6"></i>DayShBoost (近50)</span></div>
-     ${alSvgLines('al_dn',(CH.downstream||{}).d,[{nm:'net10_ex t',v:(CH.downstream||{}).net10_ex||[],c:'#2563eb',nd:2},{nm:'M1B-M2 Welch t',v:(CH.downstream||{}).m1b_m2||[],c:'#0d9488',nd:2},{nm:'U2 斜坡 Welch t',v:(CH.downstream||{}).u2_ramp||[],c:'#f97316',nd:2},{nm:'DayShBoost t',v:(CH.downstream||{}).dsb||[],c:'#8b5cf6',nd:2,da:'4 2'}],[-2.0,4.5],[{y:0,c:'var(--mute)',da:'2 2'},{y:-1.0,c:'#dc2626'}])}
-    </div>
-   </div>
-   <div class="al-cbox">
-    <div class="between"><b style="font-size:13px">C. ⑩ v15 低波慢牛體制追蹤（TAIEX 20D 年化波動率 %）</b><span class="sub">綠虛線 = 14% 低波線｜青綠陰影 = 連滿 20 天啟動免折返+中性日×0.5</span></div>
-    ${alSvgLowVol(CH.lowvol||{})}
-   </div>
-  </section>`;
-
- const rbtn=$('#al-refresh-btn');
- if(rbtn)rbtn.onclick=async()=>{
-  rbtn.disabled=true;rbtn.textContent='重算中…';
-  try{
-   await opPost('api/v15_alarm_refresh',{});
-   ALD=null;await alarmMount(true);
-  }catch(err){rbtn.disabled=false;rbtn.textContent='重算失敗：'+err.message.slice(0,24)}
+function alIcon(name){
+ const paths={
+  overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  alarm:'M2 12h5l3-8 4 16 3-8h5',
+  refresh:'M20 10a8 8 0 1 0-1.6 7M20 4v6h-6'
  };
- root.querySelectorAll('#al-filt button').forEach(btn=>btn.onclick=()=>{ALF=btn.dataset.alf;alarmMount(false)});
+ return `<svg class="al-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
+}
+function alTone(light){return ({GREEN:'al-G',YELLOW:'al-Y',RED:'al-R',INFO:'al-I'})[light]||'al-N'}
+function alDot(light){return `<i class="al-dot ${alTone(light)}" aria-hidden="true"></i>`}
+function alBadge(light,label){
+ const text=label||({GREEN:'健康',YELLOW:'留意',RED:'異常',LOW_N:'低樣本',INFO:'資訊'})[light]||'未判定';
+ return `<span class="al-badge ${alTone(light)}">${alDot(light)}${esc(text)}</span>`;
+}
+function alStatus(D,loading=true){
+ const s=D?.summary;
+ const counts=[['GREEN','健康'],['YELLOW','留意'],['RED','異常'],['OTHER','未判定']].map(([k,t])=>s?.overall?.[k]?`${s.overall[k]}${t}`:'').filter(Boolean);
+ const txt=s?counts.join(' ')||'尚無零件':loading?'讀取中…':'暫無資料';
+ return `${alDot(s?.headline_light)}<b>${esc(D?.strategy_id||AL_STRAT)}</b> · ${esc(txt)}`;
+}
+function alStrategyNav(D){
+ return `<div class="al-strats" role="group" aria-label="警報器策略">${ALARM_STRATEGIES.map(s=>{
+  const selected=s.id===AL_STRAT;
+  return `<button class="al-stab" type="button" data-al-strategy="${escA(s.id)}" aria-pressed="${selected}" ${s.src?'':'disabled'}>
+   ${selected?alDot(D?.summary.headline_light):''}${esc(selected&&D?D.strategy_name||s.name:s.name)}${!s.src?'<small>建置中</small>':selected?'<small>啟用中</small>':''}</button>`;
+ }).join('')}</div>`;
+}
+function alDimension(label,counts,total){
+ const groups=[['GREEN','綠'],['YELLOW','黃'],['RED','紅'],['OTHER','其他']].map(([light,name])=>({light,name,n:counts?.[light]||0})).filter(g=>g.n>0);
+ const allGreen=total>0&&counts?.GREEN===total;
+ const text=allGreen?`<span class="al-G"><strong>${total}/${total}</strong></span>`:groups.map(g=>`<span class="${alTone(g.light)}"><strong>${g.n}</strong>${g.name}</span>`).join('');
+ return `<div class="al-dim"><div class="al-counts"><b>${label}</b><span class="al-totals">${text||'—'}</span></div>
+  <div class="al-track" aria-hidden="true">${groups.map(g=>`<i class="${alTone(g.light)}"></i>`.repeat(g.n)).join('')}</div></div>`;
+}
+function alOverview(D,refresh){
+ const s=D.summary,p=s.extra_pill;
+ return `<div class="al-overview">
+  <div class="al-intro">
+   <h2 class="al-headline">${alDot(s.headline_light)}<span>${esc(s.headline_title)}</span></h2>
+   <p>${esc(s.headline_txt)}</p>
+   <div class="al-asof"><span title="更新於 ${escA(D.updated_at)}">資料截至 <time>${esc(D.as_of||'—')}</time></span>${refresh}</div>
+  </div>
+  <div><div class="al-dimensions">${[['eng','資料'],['px','前提'],['pyx','實戰']].map(([key,label])=>alDimension(label,s[key],D.blocks.length)).join('')}</div>
+   ${p?`<div class="al-extra"><span class="al-indicator ${alTone(p.light)}">${alDot(p.light)}${esc(p.label)} <b>${esc(p.value)}</b></span><span>${esc(p.sub)}</span></div>`:''}
+  </div>
+ </div>`;
+}
+function alTelemetry(D){
+ const t=D.telemetry,C=D.charts?.carriers;
+ if(!t&&!C)return '';
+ const title=t?.title||'市場資金結構背景',context=title.match(/（([^（）]+)）$/);
+ return `<section class="al-panel al-telemetry">
+  <div class="al-tele-heading"><h2 class="al-title">${esc(context?title.slice(0,context.index):title)}</h2>${context?`<small>${esc(context[1])}</small>`:''}</div>
+  ${t?.subtitle?`<p class="al-tele-sub">${esc(t.subtitle)}</p>`:''}
+  ${t?.items?.length?`<div class="al-cars">${t.items.map(item=>`<article class="al-car">
+   <header><h3>${esc(item.name)}</h3><span>${alDot(item.light)}${esc(item.badge)}</span></header>
+   <strong>${esc(item.val).replace(/（[^（）]*）$/,'<small>$&</small>')}</strong>
+   <p>${esc(item.sub)}</p><p>${esc(item.impact)}</p>
+  </article>`).join('')}</div>`:''}
+  ${C?alSvgCarriers(C,D.as_of):''}
+ </section>`;
+}
+function alSvgCarriers(C,asOf){
+ return alChart('al_car','純借貸占比',C,asOf,[
+  ['margin','融資','--c-txn'],['pledge','質押估借','--c-l1'],['lev2x','正二純槓桿','--c-l4'],['fut','小台＋微台','--c-all']
+ ]);
+}
+function alTrends(CH,asOf,strategyId){
+ const charts=[
+  alChart('al_up','上游關鍵前提',CH.upstream,asOf,[['trust_buy10','投信占十大買方','--c-txn'],['canary_corr','U2 金絲雀靈敏度','--c-all']]),
+  alChart('al_dn','下游實戰滾動 t 值',CH.downstream,asOf,[['net10_ex','net10_ex','--c-txn'],['m1b_m2','M1B-M2','--c-l4'],['u2_ramp','U2 斜坡','--c-all'],['dsb','DayShBoost','--c-l1']]),
+  alChart('al_lv',strategyId+' 低波慢牛體制',CH.lowvol,asOf,[['vol20','TAIEX vol20','--c-txn']])
+ ].join('');
+ return charts?`<section class="al-panel al-trends"><div class="al-ctop"><h2 class="al-title">趨勢驗證</h2><span>移至圖上查看每週讀數</span></div><div class="al-cgrid">${charts}</div></section>`:'';
+}
+// 圖例、曲線與 HV 共用序列及日期座標，軸標放在 SVG 外，窄螢幕不縮字。
+function alChart(id,title,C,asOf,keys){
+ const d=C?.d||[],n=d.length,stack=id==='al_car',vol=id==='al_lv',isT=id==='al_dn';
+ if(n<2||!keys.some(([key])=>C[key]?.some(Number.isFinite)))return '';
+ const series=keys.map(([key,name,token])=>({name,v:C[key]||[],color:stack?`color-mix(in srgb,var(${token}) 75%,var(--panel))`:`var(${token})`}));
+ const fmt=v=>Number.isFinite(v)?(isT?v.toFixed(2):v.toFixed(1)+'%'):'—';
+ const active=i=>C.active?.[i]==null?'—':C.active[i]?'啟動中':'待機';
+ const dates=d.map(day=>asOf&&day>asOf?asOf:day),time=dates.map(Date.parse),first=time[0],last=time[n-1];
+ const start=stack?Math.min(Date.UTC(2015,0),first):first;
+ if(last<=first)return '';
+ const x=time.map(t=>(t-first)/(last-first)),X=i=>(1000*x[i]).toFixed(2);
+ const values=series.flatMap(s=>s.v.filter(Number.isFinite));
+ const step=isT?Math.max(1,Math.ceil((Math.max(0,...values)-Math.min(0,...values))/4)):vol?20:25;
+ const lo=stack||vol?0:Math.min(0,Math.floor(Math.min(...values)/step)*step);
+ const hi=stack?100:Math.max(isT?step:vol?40:100,Math.ceil(Math.max(...values)/step)*step);
+ const Y=v=>((hi-v)/(hi-lo)*100).toFixed(2);
+ let axes='',shapes='',points='',bands='';
+ for(let v=lo;v<=hi;v+=step){
+  if(vol&&Math.abs(v-14)/(hi-lo)<.10)continue;
+  axes+=`<div class="al-yt${v===0?' al-zero':''}" style="top:${Y(v)}%"><span>${v}${isT?'':'%'}</span></div>`;
+ }
+ const y0=new Date(start).getUTCFullYear(),y1=new Date(last).getUTCFullYear();
+ let prev=-1;
+ for(let year=y0;year<=y1;year++){
+  const pos=(Math.max(start,Date.UTC(year,0))-start)/(last-start);
+  const major=pos-prev>=.16&&(year===y0||year===y1||Date.UTC(y1,0)-Date.UTC(year,0)>=(last-start)*.16);
+  if(major)prev=pos;
+  if(major||stack)axes+=`<span class="al-xt${major?'':' al-minor'}" style="left:${(pos*100).toFixed(2)}%">${year}</span>`;
+ }
+ if(vol){
+  axes+=`<div class="al-yt al-ref" style="top:${Y(14)}%"><span>14%</span></div>`;
+  bands=`<path d="M0 ${Y(14)}H1000" stroke="var(--c-l4)" stroke-dasharray="4 4"/>`;
+  for(let i=0;i<n;i++){
+   if(!C.active?.[i])continue;
+   const a=i?(x[i-1]+x[i])/2:0;
+   while(i+1<n&&C.active[i+1])i++;
+   const b=i+1<n?(x[i]+x[i+1])/2:1;
+   bands+=`<rect x="${(a*1000).toFixed(2)}" width="${((b-a)*1000).toFixed(2)}" height="100" fill="var(--c-l4)" opacity=".18"/>`;
+  }
+ }
+ if(stack){
+  // 比例已四捨五入到小數一位，依當週合計歸一；缺值時整週留白。
+  const totals=d.map((_,i)=>series.every(s=>Number.isFinite(s.v[i]))?series.reduce((sum,s)=>sum+s.v[i],0):0);
+  const base=d.map(()=>0);
+  for(const s of series){
+   let path='';
+   for(let i=0;i<n;i++){
+    if(!totals[i])continue;
+    const from=i;
+    while(i+1<n&&totals[i+1])i++;
+    for(let j=from;j<=i;j++)path+=(j===from?'M':'L')+X(j)+' '+Y(base[j]+s.v[j]*100/totals[j]);
+    for(let j=i;j>=from;j--){path+='L'+X(j)+' '+Y(base[j]);base[j]+=s.v[j]*100/totals[j]}
+    path+='Z';
+   }
+   shapes+=`<path d="${path}" fill="${s.color}" stroke="var(--panel)" stroke-width=".6"/>`;
+  }
+ }else{
+  for(const s of series){
+   let path='',on=false;
+   d.forEach((_,i)=>{const v=s.v[i];if(!Number.isFinite(v)){on=false;return}path+=(on?'L':'M')+X(i)+' '+Y(v);on=true});
+   shapes+=`<path d="${path}" fill="none" stroke="${s.color}" stroke-width="1.8"/>`;
+   if(on)points+=`<i class="al-endpoint" style="top:${Y(s.v[n-1])}%;background:${s.color}"></i>`;
+  }
+ }
+ const legend=series.map(s=>`<span><i style="--series:${s.color}"></i>${s.name}<b>${fmt(s.v[n-1])}</b></span>`).join('')+
+  (vol?'<span><i class="al-dash"></i>14% 門檻</span><span><i class="al-fill"></i>啟動區間</span>':'');
+ HV[id]={x,tip:i=>`<div class="sub">${dates[i]!==d[i]?'截至 ':''}${esc(dates[i])} · ${esc(title)}</div>`+
+  series.map(s=>`<div class="r"><span><i style="background:${s.color}"></i>${s.name}</span><b class="num">${fmt(s.v[i])}</b></div>`).join('')+
+  (vol?`<div class="r"><span><i style="background:var(--c-l4)"></i>低波門檻 14%</span><b>${active(i)}</b></div>`:'')};
+ if(vol)HV[id].y=C.vol20.map(v=>Number.isFinite(v)?Y(v)/100:null);
+ const missing=(first-start)/(last-start)*100;
+ return `<figure class="al-cbox${stack?' al-carriers':''}">
+  <figcaption><div class="al-ctop"><h3>${esc(title)}</h3>${stack?`<span>${y0}–至今 · ${esc(d[0].slice(0,7))} 起有資料</span>`:''}</div>
+   <div class="al-leg ${isT?'al-pairs':vol?'':'al-single'}">${legend}</div></figcaption>
+  <div class="al-plot" style="--missing:${missing.toFixed(3)}%">${axes}
+   ${missing?'<div class="al-unobserved"><span>無資料</span></div>':''}
+   <svg class="al-svg" data-hv="${id}" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="${escA(title)}">${bands}${shapes}</svg>${points}
+  </div></figure>`;
+}
+function alComponents(B){
+ const dimensions=[['eng','資料'],['px','前提'],['pyx','實戰']];
+ const filters=[['all','全部',()=>true],['warn','只看留意/異常',b=>['YELLOW','RED'].includes(b.overall_light)],['core','核心支柱',b=>b.is_core]];
+ const reading=v=>`<span class="al-reading ${alTone(v.light)}">${alDot(v.light)}${esc(v.label||'—')}</span>`;
+ const unit=(v,title)=>`<span class="al-unit"><span class="al-unit-title">${title}</span>${reading(v)}<span class="al-metric">${esc(v.metric??'—')}</span></span>`;
+ const checks=items=>items?.length?`<h4>實測驗證</h4><ul class="al-checks">${items.map(v=>`<li><span>${esc(v.name)}${reading(v)}</span><span class="al-check-val">${esc(v.val??'—')}</span></li>`).join('')}</ul>`:'';
+ const row=(b,i)=>`<article class="al-row" data-filters="${filters.filter(([,,match])=>match(b)).map(([key])=>key).join(' ')}">
+   <button type="button" class="al-grid al-summary" aria-expanded="false" aria-controls="al-diag-${i}">
+    <span class="al-info"><span class="al-identity"><strong id="al-name-${i}">${esc(b.name)}</strong>
+     <span class="al-row-meta">${b.code?`<code>${esc(b.code)}</code>`:''}${b.role||b.tag?`<span>${esc(b.role||b.tag)}</span>`:''}</span></span>
+     <span class="al-caption">${esc(b.one_liner)}</span></span>
+    <span class="al-units">${dimensions.map(([k,title])=>unit(b[k]||{},title)).join('')}</span>
+    <span class="al-result">${alBadge(b.overall_light,b.overall_label)}<svg class="al-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+   </button>
+   <div class="al-drawer" role="region" id="al-diag-${i}" aria-labelledby="al-name-${i}" inert><div>
+    <div class="al-why ${alTone(b.overall_light)}"><strong>為什麼亮這個燈</strong><span>${esc(b.overall_why)}</span></div>
+    <div class="al-det">
+     <div><h4>在賺什麼${b.tag&&b.role&&b.tag!==b.role?`<span class="al-note">${esc(b.tag)}</span>`:''}</h4><p>${esc(b.thesis)}</p>
+      <h4>成立前提</h4><p>${esc(b.assumption)}</p>
+      <h4>何時亮紅燈</h4><p>${esc(b.fail_sign)}</p>
+      ${b.eng?.detail?`<p class="al-source">${esc(b.eng.detail)}</p>`:''}</div>
+     <div>${checks(b.sub_checks)}
+      ${dimensions.slice(1).map(([k,title])=>b[k]?.detail?`<h4>${alDot(b[k].light)}${title}判讀</h4><p>${esc(b[k].detail)}</p>`:'').join('')}</div>
+    </div>
+   </div></div>
+  </article>`;
+ return `<section class="al-panel al-list" aria-labelledby="al-components">
+  <div class="al-grid al-colheads">
+   <div class="al-tools"><h2 class="al-title" id="al-components">零件診斷</h2>
+    <div class="al-filters" id="al-filt" role="group" aria-label="篩選零件">${filters.map(([k,title,match])=>`<button type="button" data-alf="${k}" aria-pressed="${ALF===k}">${title} <span>(${B.filter(match).length})</span></button>`).join('')}</div></div>
+   <span class="al-units" aria-hidden="true">${dimensions.map(([,title])=>`<span>${title}</span>`).join('')}</span><span aria-hidden="true">綜合</span>
+  </div>
+  ${B.map(row).join('')}<div class="al-list-empty" role="status" hidden>沒有符合條件的零件</div>
+ </section>`;
+}
+function alBindComponents(root){
+ const list=root.querySelector('.al-list');if(!list)return;
+ const applyFilter=()=>{
+  list.querySelectorAll('[data-alf]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.alf===ALF));
+  list.querySelectorAll('.al-row').forEach(r=>r.hidden=!r.dataset.filters.split(' ').includes(ALF));
+  list.querySelector('.al-list-empty').hidden=!!list.querySelector('.al-row:not([hidden])');
+ };
+ list.onclick=e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  if(btn.dataset.alf){ALF=btn.dataset.alf;applyFilter();return}
+  if(!btn.classList.contains('al-summary'))return;
+  const open=btn.getAttribute('aria-expanded')!=='true';
+  btn.setAttribute('aria-expanded',open);
+  btn.nextElementSibling.inert=!open;
+ };
+ applyFilter();
+}
+async function alarmMount(force=false){
+ const root=$('#sv-alarm-root'),strategy=alStrategy();
+ if(!root||curV!=='strategies'||SVMODE!=='alarm')return;
+ const D=await alarmLoad(force);
+ if(!root.isConnected||strategy!==alStrategy()||curV!=='strategies'||SVMODE!=='alarm')return;
+ const refresh=strategy.refresh?`<button type="button" class="al-refresh" id="al-refresh-btn">${alIcon('refresh')}重算</button>`:'';
+ const empty=`<div class="al-message" role="status">讀不到 ${esc(strategy.name)} 的警報器資料。<button type="button" class="al-refresh" data-al-retry>重新讀取</button>${refresh}</div>`;
+ root.innerHTML=`<section class="al-panel">${alStrategyNav(D)}${D?alOverview(D,refresh):empty}</section>
+  ${D?alComponents(D.blocks)+alTelemetry(D)+alTrends(D.charts||{},D.as_of,D.strategy_id):''}`;
+ alBindComponents(root);
+ root.querySelectorAll('[data-al-strategy]:enabled').forEach(btn=>btn.onclick=()=>{
+  if(btn.dataset.alStrategy===AL_STRAT)return;
+  AL_STRAT=btn.dataset.alStrategy;ALD=null;ALF='all';
+  $('#sv-al-pill').innerHTML=alStatus(null);
+  root.innerHTML='<div class="al-panel al-message" role="status">讀取策略零件資料中…</div>';
+  alarmMount().then(()=>root.querySelector('[data-al-strategy][aria-pressed=true]')?.focus({preventScroll:true}));
+ });
+ const retry=root.querySelector('[data-al-retry]');
+ if(retry)retry.onclick=()=>alarmMount(true);
+ const btn=root.querySelector('#al-refresh-btn');
+ if(btn)btn.onclick=async()=>{
+  btn.disabled=true;btn.textContent='重算中…';
+  root.querySelector('.al-error')?.remove();
+  try{
+   await strategy.refresh();
+   if(strategy!==alStrategy())return;
+   ALD=null;
+   if(SVMODE==='alarm')await alarmMount(true);else await alarmLoad(true);
+   $('#al-refresh-btn')?.focus({preventScroll:true});
+  }catch(err){
+   btn.disabled=false;btn.innerHTML=alIcon('refresh')+'重算';
+   const msg=document.createElement('div');
+   msg.className='al-error';msg.setAttribute('role','alert');msg.textContent='重算失敗，'+err.message;
+   btn.parentElement.append(msg);
+  }
+ };
 }
 // 圖要等每日報酬序列:畫累積線、回撤、補熱圖的該年報酬與相關矩陣;序列只取到數字表那一段期間的最後一天,兩邊才對得上
 async function svDraw(H){const D=await svLoad(),box=$('#sv-perf');if(!box||curV!=='strategies')return;
@@ -3705,7 +3896,10 @@ async function svDraw(H){const D=await svLoad(),box=$('#sv-perf');if(!box||curV!
   <p class="sub">${hot.length?`相關 ≥ 0.60 的 ${hot.length} 對:${hot.map(h=>`${h[0]} × ${h[1]} ${h[2].toFixed(2)}`).join('、')}。這幾對同漲同跌,分散的效果有限。`:'沒有相關 ≥ 0.60 的一對。'}L1 和誰都接近 0。</p>`;
  const q=$('#sv-q3c');if(q&&hot.length)q.textContent=`;日報酬相關最高的是 ${hot[0][0]} × ${hot[0][1]} ${hot[0][2].toFixed(2)}`}
 $('#v-hub').addEventListener('click',e=>{if(curV!=='strategies')return;let x;
- if((x=e.target.closest('button[data-svm]'))){const m=x.dataset.svm;if(m!==SVMODE){SVMODE=m;renderHub()}return}
+ if((x=e.target.closest('button[data-svm]'))){
+  const m=x.dataset.svm;
+  if(m!==SVMODE){SVMODE=m;renderHub().then(()=>$('.sv-mode-bar [aria-pressed=true]')?.focus({preventScroll:true}))}
+  return}
  if((x=e.target.closest('button[data-sid]'))){SVSEL=SVSEL===x.dataset.sid?null:x.dataset.sid;svSync();if(SVSEL)$('#sv-card').scrollIntoView({behavior:'smooth',block:'nearest'});return}
  if((x=e.target.closest('[data-svg]'))){SVGRP=SVGRP===x.dataset.svg?null:x.dataset.svg;svSync();return}
  if((x=e.target.closest('[data-svk]'))){SVFOC=SVFOC===x.dataset.svk?null:x.dataset.svk;svFocus()}});

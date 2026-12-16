@@ -4426,9 +4426,9 @@ function v10Box(V,activePreset){
  </div>`;
 }
 const FVOPEN=new Set();
-const FV_NAME={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'v12 雙軌版',v12_agg:'v12 激進版 ×1.30',v13:'v13 空方開關版',v13_agg:'v13 激進版 ×1.30',v14:'v14 空頭日盤疊加版',v14_agg:'v14 激進版 ×1.30',v15:'★ v15 低波慢牛升級版',v15_agg:'🔥 v15 激進版 ×1.45'};
+const FV_NAME={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'v12 雙軌版',v12_agg:'v12 激進版 ×1.30',v13:'v13 空方開關版',v13_agg:'v13 激進版 ×1.30',v14:'v14 空頭日盤疊加版',v14_agg:'v14 激進版 ×1.30',v15:'★ v15 低波慢牛升級版',v15_agg:'🔥 v15 激進版'};
 const FV_MAIN=[
- {id:'v15_agg',title:'🔥 v15 激進版',tag:'×1.45・低波慢牛升級 ★',tagCls:'t-disp',
+ {id:'v15_agg',title:'🔥 v15 激進版',tag:'低波慢牛升級 ★',tagCls:'t-disp',
   why:'v14 全機能 ＋ ① DivGate 補投信淨多前提修反一誤鎖 ＋ ② 連續 20 天低波多頭（vol20<14%）解除折返且平庸日 ×0.5；均槓 1.84× 同 v14_agg（上限 6.5×），四口徑 MDD 全守 −30% 內。',
   bt:'2020–26 實戰單利 <b>+1,101%</b>・Sh <b>2.96</b>・MDD <b>−25.2%</b>（裸跑 −28.3%）',
   stress:'低波 6 年 <b>+426% / Sh 1.56</b>（2019 +112% / MDD −30.5%）｜全 20 年 <b>+1,873% / Sh 1.78</b>'},
@@ -4545,7 +4545,7 @@ const FVE={k:'all',r:null,scale:'auto',show:new Set(['v15_agg','v15','v14_agg','
 const FVE_RG=[['all','2007全史'],['pre20','07-19盲測'],['post20','2020起'],['2008','2008海嘯'],['2011','2011歐債'],['2015','2015股災'],['2020','2020疫情'],['2022','2022熊市'],['3y','近3年'],['1y','近1年']];
 const FVE_ORDER=['v15_agg','v15','v14_agg','v14','v13_agg','v13','v12_agg','v12','v11_agg','v11','bm','v9','v8','v7','v6','v5','v4'];
 const FVE_COL={...VCC,bm:'#94a3b8'};
-const FVE_LBL={v15_agg:'🔥 v15 激進×1.45',v15:'★ v15 低波升級',v14_agg:'v14 激進',v14:'v14 日盤疊加',v13_agg:'v13 激進',v13:'v13 空方開關',v12_agg:'v12 激進',v12:'v12 雙軌',v11_agg:'v11 激進',v11:'v11 標準',bm:'台指 1×',v9:'v9',v8:'v8',v7:'v7',v6:'v6',v5:'v5',v4:'v4'};
+const FVE_LBL={v15_agg:'🔥 v15 激進',v15:'★ v15 低波升級',v14_agg:'v14 激進',v14:'v14 日盤疊加',v13_agg:'v13 激進',v13:'v13 空方開關',v12_agg:'v12 激進',v12:'v12 雙軌',v11_agg:'v11 激進',v11:'v11 標準',bm:'台指 1×',v9:'v9',v8:'v8',v7:'v7',v6:'v6',v5:'v5',v4:'v4'};
 function fvIdxByDate(D,dt,isEnd){
  if(!D||!D.length)return 0;
  if(isEnd){let i=D.length-1;while(i>0&&D[i]>dt)i--;return i}
@@ -6047,7 +6047,7 @@ function v11RenderStage(){
   }
   const H=V11D.bt.hist,[i0,i1]=v11GetRange(H),dMin=H.d[0],dMax=H.d[H.d.length-1];
   const V11_VER_BTNS=[
-    ['eq15a','🔥 v15激進×1.45','#f97316'],['eq15','★ v15低波升級','#14b8a6'],
+    ['eq15a','🔥 v15激進','#f97316'],['eq15','★ v15低波升級','#14b8a6'],
     ['eq14a','v14激進','#991b1b'],['eq14','v14日盤疊加','#dc2626'],
     ['eq13a','v13激進','#ef4444'],['eq13','v13標準','#8b5cf6'],
     ['eq12a','v12激進','#ec4899'],['eq12','v12雙軌','#0ea5e9'],
@@ -6130,7 +6130,7 @@ function v11Draw(){
       ]:[]),
       ...(has15?[
         {k:'eq15',dk:'dd15',n:'★ v15 低波升級',c:'#14b8a6',w:2.6},
-        {k:'eq15a',dk:'dd15a',n:'🔥 v15 激進×1.45',c:'#f97316',w:2.9}
+        {k:'eq15a',dk:'dd15a',n:'🔥 v15 激進',c:'#f97316',w:2.9}
       ]:[])
     ];
     const sers=allSers.filter(s=>V11SHOW.has(s.k));

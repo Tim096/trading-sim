@@ -4949,13 +4949,13 @@ const FVOPEN=new Set();
 const FV_NAME={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'v12 雙軌版',v12_agg:'v12 激進版 ×1.30',v13:'v13 空方開關版',v13_agg:'v13 激進版 ×1.30',v14:'v14 空頭日盤疊加版',v14_agg:'v14 激進版 ×1.30',v15:'v15 低波慢牛升級版',v15_agg:'v15 激進版 ×1.45',v16:'★ v16 正二套利＋護欄版',v16_agg:'🔥 v16 激進版 ×1.45'};
 const FV_MAIN=[
  {id:'v16_agg',title:'🔥 v16 激進版 ×1.45',tag:'正二套利＋護欄 ★',tagCls:'t-disp',
-  why:'v15_agg 全機能 ＋ ① F01 L1 空方統一 −1.0×（−1 參數）＋ ② F02 正二 20D 爆衝鎖（ez>1.5 僅鎖 Track B）＋ ③ A3 非除息月 D-5→D-1 跨月換倉價差（0.725×）＋ ④ B1 非空頭日大跌 13:01→13:44 追空 2.9×。同帳戶淨額峰值保證金 67.4%，四口徑 MDD 全守 −30% 內。',
-  bt:'2020–26 實戰單利 <b>+1,293%</b>・Sh <b>3.37</b>・MDD <b>−21.1%</b>（裸跑 −28.2%）',
-  stress:'8pt <b>Sh 3.04 / MDD −23.5%</b>｜20 年全史 <b>Sh 1.92（20/20 全正年）</b>｜勝 v15 P=1.00'},
+  why:'v15_agg 全機能 ＋ ① F01 L1 統一 −1.0× ＋ ② F02 正二 20D 爆衝鎖（ez>1.5 鎖 Track B）＋ ③ A3 非除息月 D-5→D-1 換倉價差（0.725×，核心同步 D-5 提前 rollover）＋ ④ B1 尾盤追空 2.9× ＋ ⑤ B2 大跌空手夜 21:26→09:00 反手接刀 1.45×（−1.0% 盤中停損）。淨額峰值保證金 65.8%。',
+  bt:'2020–26 實戰單利 <b>+1,325%</b>・Sh <b>3.45</b>・MDD <b>−21.1%</b>（裸跑 −26.3%）',
+  stress:'8pt <b>Sh 3.11 / MDD −23.4%</b>｜20 年全史 <b>Sh 1.94（20/20 全正年）</b>｜勝 v15 P=1.00'},
  {id:'v16',title:'★ v16 正二套利＋護欄版',tag:'×1.00・高夏普低回撤 ★',tagCls:'t-ok',
-  why:'v15 全機能 ＋ F01 匯出空統一 −1.0× ＋ F02 正二 20D 爆衝護欄 ＋ A3 換倉跨月價差（0.50×）＋ B1 大跌尾盤 43m 追空（2.0× NS）；全 4 顆零件在 DEV 與 OOS 均獨立貢獻正報酬。',
-  bt:'2020–26 實戰單利 <b>+992%</b>・Sh <b>3.28</b>・MDD <b>−19.5%</b>（裸跑 −23.6%）',
-  stress:'8pt <b>Sh 2.98 / MDD −20.0%</b>｜20 年全史 <b>Sh 1.87（20/20 全正年）</b>｜勝 v15 P=1.00'},
+  why:'v15 全機能 ＋ F01 匯出空統一 −1.0× ＋ F02 正二爆衝鎖 ＋ A3 換倉價差（0.50×）＋ B1 大跌尾盤追空（2.0× NS）＋ B2 大跌空手夜 21:26→09:00 接刀（1.0×，−1.0% 停損）。',
+  bt:'2020–26 實戰單利 <b>+1,014%</b>・Sh <b>3.35</b>・MDD <b>−19.5%</b>（裸跑 −22.1%）',
+  stress:'8pt <b>Sh 3.04 / MDD −20.0%</b>｜20 年全史 <b>Sh 1.89（20/20 全正年）</b>｜勝 v15 P=1.00'},
  {id:'v15_agg',title:'v15 激進版 ×1.45',tag:'低波慢牛基準',tagCls:'t-info',
   why:'v14 全機能 ＋ ① DivGate 補投信淨多前提修反一誤鎖 ＋ ② 連續 20 天低波多頭（vol20<14%）解除折返且平庸日 ×0.5；均槓 1.84×（上限 6.5×），無 A3/B1 對照基準。',
   bt:'2020–26 實戰單利 <b>+1,141%</b>・Sh <b>3.02</b>・MDD <b>−25.2%</b>（裸跑 −28.3%）',
@@ -5030,9 +5030,9 @@ function futLiveHero(V,D,activePreset){
     <div class="sn">${isU2?'U2 = 維持率 252D Z ∈ [−1.5, 0.0] 斜坡（紅 mz≤−1.5｜紫平空 mz≤−2.5 或 mz≤−1.5&m5z≤−2.0）':'k≥2.5 滿載・1.5~2.5 線性降溫・k≤1.5 休眠（無舊橙燈卡死）'}</div>
    </div>
    <div class="fv-sig">
-    <div class="sh"><span>④ 資金・L1(F01)・v16 A3/B1 套利</span>${shortBadge}</div>
-    <div class="sv">資金 ×${mo.mult??'—'} ・ L1 bp ${bl1.bp_raw?((+bl1.bp_raw).toFixed(1)+'×'):'0.0×'} ・ A3 ${a3T.active?'換倉中 0.5×':(a3T.is_exdiv?'除息休眠':'待機')} ・ B1 ${b1T.armed?'13:00就緒':'空頭日休眠'}</div>
-    <div class="sn">${bl1.active?`L1 疊加：${esc(bl1.reason||'')}`:(ash.active?`15:00 自動空：${esc(ash.reason||'')}`:`資金 ${mo.stale?'過期':(mo.q??'—')}・F01 統一 ${sc>1?'−1.45×':'−1.00×'}・A3 換倉 0.5×（D-5→D-1）・B1 大跌尾盤 −2.0×（非疊加）`)}</div>
+    <div class="sh"><span>④ 資金・L1(F01)・v16 A3/B1/B2 套利</span>${shortBadge}</div>
+    <div class="sv">資金 ×${mo.mult??'—'} ・ L1 bp ${bl1.bp_raw?((+bl1.bp_raw).toFixed(1)+'×'):'0.0×'} ・ A3 ${a3T.active?(sc>1?'換倉中 0.725×':'換倉中 0.50×'):(a3T.is_exdiv?'除息休眠':'待機')} ・ B1 ${b1T.armed?'13:00就緒':'休眠'} ・ B2 ${v16T.b2_rebound?.armed?'21:26就緒':'待機'}</div>
+    <div class="sn">${bl1.active?`L1 疊加：${esc(bl1.reason||'')}`:(ash.active?`15:00 自動空：${esc(ash.reason||'')}`:`資金 ${mo.stale?'過期':(mo.q??'—')}・F01 統一 ${sc>1?'−1.45×':'−1.00×'}・A3 ${sc>1?'0.725×':'0.50×'}（D-5 提前轉倉）・B1 ${sc>1?'−2.9×':'−2.0×'}・B2 空手夜 ${sc>1?'+1.45×':'+1.0×'}（−1%停損）`)}</div>
    </div>
   </div>
   <div class="fv-eq">${eqLine}</div>
@@ -6467,7 +6467,7 @@ async function v11Mount(){
   const v13Mz=v13.mz_prev!=null?Number(v13.mz_prev).toFixed(2):'—';
   const l1Badge=bl1.active?`F01 疊加 (${fmtL(bl1.delta_std)} / ${fmtL(bl1.delta_agg)})`:(v13As.fired?`U2 自動空 ${v13As.votes}票`:(v13As.purple_exit?'U2 紫▲平空鎖0':'待機 0.00×'));
   const l1Cls=bl1.active||v13As.fired?'t-risk':(v13As.purple_exit?'t-lu':'t-mute');
-  const arbBadge=a3.active?'A3 換倉中 0.5×':(b1.armed?'B1 13:00就緒':'A3/B1 待機');
+  const arbBadge=a3.active?'A3 換倉中':(v16.b2_rebound?.armed?'B1/B2 雙就緒':(b1.armed?'B1 13:00就緒':'A3/B1/B2 待機'));
   const arbCls=a3.active?'t-ok':(b1.armed?'t-info':'t-mute');
   const auxBadge=v2.armed?'V2 紫▲武裝':(fd.armed?'凍結日空就緒':(ts.enabled?'轉折空已開':'待機'));
   const auxCls=v2.armed?'t-lu':(fd.armed?'t-disp':(ts.enabled?'t-risk':'t-mute'));
@@ -6486,22 +6486,22 @@ async function v11Mount(){
      <a class="priv pill t-info" href="v14.html" target="_blank" rel="noopener">V14 決策回放與績效拆解 ↗</a>
      ${has16?pill(`★ v16 標準 +${k16.cagr}% · Sh ${k16.sh} · MDD ${k16.mdd}%`,'t-ok'):(has15?pill(`★ v15 標準 +${k15.cagr}% · Sh ${k15.sh} · MDD ${k15.mdd}%`,'t-ok'):'')}
      ${has16?pill(`🔥 v16 激進 ×1.45 +${k16a.cagr}% · Sh ${k16a.sh} · MDD ${k16a.mdd}%`,'t-disp'):(has15?pill(`🔥 v15 激進 ×1.45 +${k15a.cagr}% · Sh ${k15a.sh} · MDD ${k15a.mdd}%`,'t-disp'):'')}
-    <span class="sub">期貨 v4～v16 全世代（2007–2019 真實長史盲測 ＋ 2020–2026 實盤完整引擎）・v16 新增 F01 匯出統一 −1× ＋ F02 正二爆衝鎖 ＋ A3 換倉價差 ＋ B1 大跌尾盤追空（20/20 全正年）</span>
+    <span class="sub">期貨 v4～v16 全世代（2007–2019 真實長史盲測 ＋ 2020–2026 實盤完整引擎）・v16 整合 F01/F02 護欄 ＋ A3 換倉價差 ＋ B1 尾盤追空 ＋ B2 空手夜盤接刀（−1%停損，20/20 全正年）</span>
    </div>
    <div class="sv-signals">
     ${blk(1,`v16 主引擎（雙軌 · U2 ＋ 低波切換 ＋ F02 正二爆衝鎖）`,stdNext!=null?`標準 ${fmtL(stdNext)} / 激進 ${fmtL(aggNext)}`:'—',(stdNext||0)>0?'t-ok':((stdNext||0)<0?'t-risk':'t-mute'),
       `訊號日 ${esc(v16.asof||v13.asof||v9.asof)}・昨日持有 <b class="num">${fmtL(stdHeld)}</b> / <b class="num">${fmtL(aggHeld)}</b>（v15 基準 ${fmtL(v16.v15_std_next)} / ${fmtL(v16.v15_agg_next)}）・DivGate：<b>${v12.div_blocked?'🔒 已鎖死':'放行'}</b>・<b>U2 斜坡</b>：<b>${v13kr}</b>（前日 mz=${esc(v13Mz)}σ）・<b>F02 正二爆衝護欄</b>：${esc(ez16.say||'—')}。`)}
     ${blk(2,'L1 空方開關 F01（VR/FX 統一 −1.0×）＋ ①+② 自動空',l1Badge,l1Cls,
       `<b>L1 疊加（F01）</b>：${esc(bl1.say||'待機 0.00×')}<br><b>v13~v16 U2 自動空</b>：${esc(v13As.say||as.say||'待機中')}`)}
-    ${blk(3,'v16 正二剛性套利雙腿：A3 換倉跨月價差 ＋ B1 大跌尾盤追空',arbBadge,arbCls,
-      `<b>A3 正二換倉跨月價差（標準 0.50× / 激進 0.725×・零方向風險）</b>：${esc(a3.say||'—')}<br><b>B1 大跌尾盤 43m 追空（標準 2.0× / 激進 2.9× 非疊加・不留隔夜）</b>：${esc(b1.say||'—')}`)}
+    ${blk(3,'v16 正二剛性套利三腿：A3 換倉價差 ＋ B1 尾盤追空 ＋ B2 夜盤接刀',arbBadge,arbCls,
+      `<b>A3 正二換倉跨月價差（0.50× / 激進 0.725×・核心同步 D-5 rollover）</b>：${esc(a3.say||'—')}<br><b>B1 大跌尾盤 43m 追空（2.0× / 激進 2.9×・不留隔夜）</b>：${esc(b1.say||'—')}<br><b>B2 大跌空手夜接刀（1.0× / 激進 1.45×・21:26→09:00・−1.0% 停損）</b>：${esc(v16.b2_rebound?.say||'—')}`)}
     ${blk(4,'常駐輔助腿（V2 夜多 / 凍結日空）＋ 手動轉折空 v3',auxBadge,auxCls,
       `<b>V2 紫▲夜多</b>（+0.50× / 激進 +0.725×）：${esc(v2.say||'—')}<br><b>凍結日盤空</b>：${esc(fd.say||'—')}<br><b>轉折空 v3</b>（${ts.enabled?'手動已開':'手動關閉'}）：${esc(ts.say||'—')}・溫度計（${esc(tv.asof)}）：<b>${esc(tv.gear)}</b> k=${tv.k==null?'—':tv.k.toFixed(2)}。`)}
    </div>
    <div class="u-flex u-col u-g6" style="margin-top:4px">
     <div class="seg" id="v11_tabs" role="tablist" aria-label="v16 期貨檢視模式" style="align-self:flex-start">
      <button type="button" data-v11t="eq" aria-pressed="${V11T==='eq'}">淨值與回撤<span>（v5～v16・2007–2026）</span></button>
-     <button type="button" data-v11t="lev" aria-pressed="${V11T==='lev'}">槓桿與出手點<span>（含 v16 日盤空／A3／B1）</span></button>
+     <button type="button" data-v11t="lev" aria-pressed="${V11T==='lev'}">槓桿與出手點<span>（含 v16 日盤空／A3／B1／B2）</span></button>
      <button type="button" data-v11t="yr" aria-pressed="${V11T==='yr'}">20 年逐年實績<span>（2007–2026）</span>與七大股災</button>
     </div>
     <div class="sub num" id="v11_ro"></div>
@@ -6511,10 +6511,10 @@ async function v11Mount(){
    <details data-nav-label="期貨各版本績效表"><summary>各版本績效表<span class="sub">2020–26 實盤引擎 ＋ 2007–26 20 年全史</span></summary><div class="tbl"><table><thead><tr>
     <th>版本（2020+ 微台 1pt 實單引擎同尺）</th><th class="r">20+年化</th><th class="r">20+Sh</th><th class="r">開發 Sh</th><th class="r">期末 Sh</th><th class="r">20+MDD<br><small>下=裸跑</small></th><th class="r">07–26 全史<br><small>年化 / Sh / MDD</small></th><th class="r">8pt Sh</th><th class="r">均槓 / 大槓</th><th class="r">空手%</th>
    </tr></thead><tbody>${kpiRows}</tbody></table></div></details>
-   <details style="margin-top:2px"><summary><b>v16 / v16_agg 怎麼運作（4 顆正交升級零件白話說明）</b><span class="sub">四口徑全守 −30% 內・20 年 20/20 全正年・勝 v15 P=1.00</span></summary>
+   <details style="margin-top:2px"><summary><b>v16 / v16_agg 怎麼運作（5 顆正交升級零件白話說明）</b><span class="sub">四口徑全守 −30% 內・20 年 20/20 全正年・勝 v15 P=1.00</span></summary>
     <div class="sub" style="line-height:1.75;padding:6px 2px 2px">
-     <p style="margin:0 0 6px"><b>v16 在 v15 底盤上整合 4 顆獨立且低相關的升級零件（略過 F05 全部 5 個已證偽方向）：</b>① <b>F01（L1 空方統一 −1.0×，淨 −1 參數）</b>：直讀 <code>thermo_v3.json hist.bf ∈ {1, 2}</code>，把外資台幣急貶匯出從 −0.5× 拉齊為 −1.0×（保留紫▲避軋歸 0，不改 <code>hist.bp</code> 保舊版相容）；② <b>F02（正二 20D 規模爆衝護欄）</b>：嚴格因果 <code>hist.ez &gt; 1.5</code> 時只將 Track B 歸零（Track A 照跑），大幅砍淺高槓桿過熱後反殺回撤；③ <b>A3（正二換倉跨月價差 0.50×）</b>：非除息月（9–5 月）且投信淨多 &gt; 0，於 D-5 用期交所原生價差單「買遠月空近月」至 D-1 收盤平倉（嚴避 D0），零方向風險收租；④ <b>B1（大跌尾盤 43m 追空 2.0× 非疊加）</b>：僅在非空頭日（<code>Lh ≥ −0.05</code>）且 13:00 跌幅 &lt; −1.5% 時，13:01→13:44 追空吃正二強制砍倉，不留隔夜。</p>
-     <p style="margin:0"><b>激進版 🔥 v16_agg（×1.45，套利雙腿同步放大至 A3 0.725× / B1 2.9×）：</b>2020–26 實戰單利 <b>+1,293%</b>（年化 <b>+${k16a.cagr||'—'}%</b>）、Sharpe <b>${k16a.sh||3.37}</b>、1pt Live MDD <b>${k16a.mdd||-21.1}%</b>（比 v15_agg 淺 4.1%）、8pt Sh <b>${k16a.sh_8pt||3.04}</b>、20 年全史（2007–2026）<b>20/20 全正年</b>。同帳戶淨額峰值保證金 67.4%，四口徑全部守在 −30% 紅線內。</p>
+     <p style="margin:0 0 6px"><b>v16 在 v15 底盤上整合 5 顆獨立且低相關的升級零件（略過 F05 全部 5 個已證偽方向）：</b>① <b>F01（L1 空方統一 −1.0×，淨 −1 參數）</b>：直讀 <code>thermo_v3.json hist.bf ∈ {1, 2}</code>，把外資台幣急貶匯出從 −0.5× 拉齊為 −1.0×（保留紫▲避軋歸 0，不改 <code>hist.bp</code> 保舊版相容）；② <b>F02（正二 20D 規模爆衝護欄）</b>：嚴格因果 <code>hist.ez &gt; 1.5</code> 時只將 Track B 歸零（Track A 照跑），大幅砍淺高槓桿過熱後反殺回撤；③ <b>A3（正二換倉跨月價差 0.50× / 激進 0.725×）</b>：非除息月（9–5 月）且投信淨多 &gt; 0，於 D-5 用期交所原生價差單「買遠月空近月」至 D-1 平倉（嚴避 D0），核心持多同步於 D-5 提前執行 <code>rollover.py</code> 省轉倉價差；④ <b>B1（大跌尾盤 43m 追空 2.0× / 激進 2.9× 非疊加）</b>：僅在非空頭日（<code>Lh ≥ −0.05</code>）且 13:00 跌幅 &lt; −1.5% 時，13:01→13:44 追空吃正二強制砍倉，不留隔夜；⑤ <b>B2（大跌空手夜反手接刀 1.0× / 激進 1.45×）</b>：當日大跌 &lt; −1.5% 且今晚核心空手（<code>|L_night| &lt; 0.05</code>）時，避開歐盤於 21:26→09:00 反手做多吃超賣修復，並配 <b>−1.0% 盤中百分比停損</b>鎖死黑天鵝尾巴（零保證金衝突）。</p>
+     <p style="margin:0"><b>激進版 🔥 v16_agg（×1.45，套利三腿同步放大）：</b>2020–26 實戰單利 <b>+1,325%</b>（年化 <b>+${k16a.cagr||'—'}%</b>）、Sharpe <b>${k16a.sh||3.45}</b>、1pt Live MDD <b>${k16a.mdd||-21.1}%</b>（比 v15_agg 淺 4.1%）、8pt Sh <b>${k16a.sh_8pt||3.11}</b>、裸跑 MDD <b>−26.3%</b>、20 年全史（2007–2026）<b>20/20 全正年</b>。同帳戶淨額峰值保證金 65.8%，四口徑全部守在 −30% 紅線內。</p>
     </div></details>`;
 
   nav();
@@ -6785,14 +6785,15 @@ function v11Draw(){
     // Hero standard & agg lines
     x.strokeStyle=has16L?'#10b981':(has13?'#8b5cf6':'#0ea5e9');x.lineWidth=1.6;x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(L13[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
     x.strokeStyle=has16L?'#e11d48':(has13?'#ef4444':'#ec4899');x.lineWidth=1.7;x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(L13A[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
-    // L1 bear overlay markers (bl1), A3 roll spread (a3), B1 tail short (b1), frozen day short (f), V2 night long (v2)
+    // L1 bear overlay markers (bl1), A3 roll spread (a3), B1 tail short (b1), B2 night rebound (b2), frozen day short (f), V2 night long (v2)
     x.strokeStyle='#b91c1c';x.lineWidth=2.0;(H.bl1||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(L12A[i]));x.lineTo(px,Y(L13A[i]));x.stroke()});
-    x.strokeStyle='#0d9488';x.lineWidth=1.5;(H.a3||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(0.5));x.stroke()});
-    x.strokeStyle='#f59e0b';x.lineWidth=2.0;(H.b1||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(-2.0));x.stroke()});
+    x.strokeStyle='#0d9488';x.lineWidth=1.5;(H.a3||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(0.725));x.stroke()});
+    x.strokeStyle='#f59e0b';x.lineWidth=2.0;(H.b1||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(-2.9));x.stroke()});
+    x.strokeStyle='#38bdf8';x.lineWidth=2.2;(H.b2||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(1.45));x.stroke()});
     x.strokeStyle='#f97316';x.lineWidth=1.6;H.f.forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(-1.0));x.stroke()});
     x.strokeStyle='#c084fc';x.lineWidth=2.2;H.v2.forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(0.65));x.stroke()});
     x.textAlign='left';x.textBaseline='top';x.font=`600 11px ${F}`;x.fillStyle=ink2;
-    caption(`每日實際槓桿（${H.d[i0]}～${H.d[i1]}）：${has16L?'玫紅=v16激進 · 翠綠=v16標準 · 灰虛=v15 · 青柱=A3換倉 · 琥珀柱=B1尾盤追空 · 深紅=L1空 · 淡紫=V2夜多':(has13?'紅=v13激進 · 紫=v13標準 · 灰虛=v12 · 深紅柱=L1空方疊加 · 橘柱=凍結日空 · 淡紫柱=V2夜多':'粉=v12激進 · 藍=v12雙軌 · 灰虛=v9 · 橘柱=凍結日空 · 紫柱=V2夜多')}`,pT+2);
+    caption(`每日實際槓桿（${H.d[i0]}～${H.d[i1]}）：${has16L?'玫紅=v16激進 · 翠綠=v16標準 · 灰虛=v15 · 青柱=A3換倉 · 琥珀柱=B1尾盤追空 · 天藍柱=B2夜盤接刀 · 深紅=L1空 · 淡紫=V2夜多':(has13?'紅=v13激進 · 紫=v13標準 · 灰虛=v12 · 深紅柱=L1空方疊加 · 橘柱=凍結日空 · 淡紫柱=V2夜多':'粉=v12激進 · 藍=v12雙軌 · 灰虛=v9 · 橘柱=凍結日空 · 紫柱=V2夜多')}`,pT+2);
     x.textAlign='center';x.textBaseline='top';x.font=`10.5px ${FM}`;x.fillStyle=mute;
     const step=Math.max(1,Math.floor((n-1)/Math.min(7,Math.max(2,Math.floor(pw/95)))));
     for(let i=i0;i<=i1;i+=step){const dt=H.d[i];x.fillText(n>400?dt.slice(0,7):dt.slice(2),X(i),pT+pH+6)}
@@ -6800,10 +6801,10 @@ function v11Draw(){
       const xa=Math.min(X(V11DR[0]),X(V11DR[1])),xb=Math.max(X(V11DR[0]),X(V11DR[1]));
       x.fillStyle='rgba(56,189,248,.16)';x.fillRect(xa,pT,xb-xa,pH);
     }
-    const fSet=new Set(H.f),v2Set=new Set(H.v2),as1Set=new Set(H.as1||[]),as2Set=new Set(H.as2||[]),bl1Set=new Set(H.bl1||[]),a3Set=new Set(H.a3||[]),b1Set=new Set(H.b1||[]),j=V11H!=null&&V11H>=i0&&V11H<=i1?V11H:i1;
+    const fSet=new Set(H.f),v2Set=new Set(H.v2),as1Set=new Set(H.as1||[]),as2Set=new Set(H.as2||[]),bl1Set=new Set(H.bl1||[]),a3Set=new Set(H.a3||[]),b1Set=new Set(H.b1||[]),b2Set=new Set(H.b2||[]),j=V11H!=null&&V11H>=i0&&V11H<=i1?V11H:i1;
     if(V11H!=null&&V11H>=i0&&V11H<=i1){
       const cx=X(j);x.strokeStyle=ink;x.globalAlpha=.35;x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,pT+pH);x.stroke();x.globalAlpha=1;
-      const tag=(a3Set.has(j)?' · 🔄 A3換倉0.5×':'')+(b1Set.has(j)?' · ⚡ B1尾盤空-2×':'')+(bl1Set.has(j)?' · 🔻 L1空方開關':'')+(as2Set.has(j)?' · 🔴 自動空2票':(as1Set.has(j)?' · 🔴 自動空1票':''))+(v2Set.has(j)?' · ▲ V2夜多':'')+(fSet.has(j)?' · ▼ 凍結日空':'');
+      const tag=(a3Set.has(j)?' · 🔄 A3換倉':'')+(b1Set.has(j)?' · ⚡ B1尾盤空':'')+(b2Set.has(j)?' · 🌙 B2夜盤接刀':'')+(bl1Set.has(j)?' · 🔻 L1空方開關':'')+(as2Set.has(j)?' · 🔴 自動空2票':(as1Set.has(j)?' · 🔴 自動空1票':''))+(v2Set.has(j)?' · ▲ V2夜多':'')+(fSet.has(j)?' · ▼ 凍結日空':'');
       const l1=`${H.d[j]}${tag}`,l2=has16L?`🔥 v16激進 ${L13A[j].toFixed(2)}× · ★ v16標準 ${L13[j].toFixed(2)}× · v15 ${Lref[j].toFixed(2)}×`:(has13?`🔥 v13激進 ${L13A[j].toFixed(2)}× · ★ v13標準 ${L13[j].toFixed(2)}× · v12 ${L12[j].toFixed(2)}×`:`🔥 v12激進 ${L12A[j].toFixed(2)}× · ★ v12雙軌 ${L12[j].toFixed(2)}× · v9 ${H.l9[j].toFixed(2)}×`);
       x.font=`600 11.5px ${FM}`;const cw=Math.max(x.measureText(l1).width,x.measureText(l2).width)+22,ch=44;
       if(!narrow){
@@ -6817,7 +6818,7 @@ function v11Draw(){
       :(has13
       ?`<b style="color:#ef4444">🔥 v13 激進 ${L13A[j].toFixed(2)}×</b>・<b style="color:#8b5cf6">★ v13 標準 ${L13[j].toFixed(2)}×</b>・v12 ${L12[j].toFixed(2)}×`
       :`<b style="color:#ec4899">🔥 v12 激進 ${L12A[j].toFixed(2)}×</b>・<b style="color:#0ea5e9">★ v12 雙軌 ${L12[j].toFixed(2)}×</b>・v9 ${H.l9[j].toFixed(2)}×`))
-      +`${a3Set.has(j)?'・<b style="color:#0d9488">🔄 A3 換倉 0.5×</b>':''}${b1Set.has(j)?'・<b style="color:#f59e0b">⚡ B1 尾盤追空 −2×</b>':''}${bl1Set.has(j)?'・<b style="color:#b91c1c">🔻 L1 空方開關</b>':''}${as2Set.has(j)?'・<b style="color:#ef4444">🔴 自動空 2票</b>':(as1Set.has(j)?'・<b style="color:#ef4444">🔴 自動空 1票</b>':'')}${v2Set.has(j)?'・<b style="color:#c084fc">▲ V2 夜多</b>':''}${fSet.has(j)?'・<b style="color:#f97316">▼ 凍結日空</b>':''}`;
+      +`${a3Set.has(j)?'・<b style="color:#0d9488">🔄 A3 換倉 0.5/0.725×</b>':''}${b1Set.has(j)?'・<b style="color:#f59e0b">⚡ B1 尾盤追空 −2/−2.9×</b>':''}${b2Set.has(j)?'・<b style="color:#38bdf8">🌙 B2 夜盤接刀 +1/+1.45×</b>':''}${bl1Set.has(j)?'・<b style="color:#b91c1c">🔻 L1 空方開關</b>':''}${as2Set.has(j)?'・<b style="color:#ef4444">🔴 自動空 2票</b>':(as1Set.has(j)?'・<b style="color:#ef4444">🔴 自動空 1票</b>':'')}${v2Set.has(j)?'・<b style="color:#c084fc">▲ V2 夜多</b>':''}${fSet.has(j)?'・<b style="color:#f97316">▼ 凍結日空</b>':''}`;
   }
 }
 

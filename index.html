@@ -4948,14 +4948,14 @@ function v10Box(V,activePreset){
 const FVOPEN=new Set();
 const FV_NAME={v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版(可做空)',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',v11:'v11 標準版',v11_agg:'v11 激進版 ×1.30',v12:'v12 雙軌版',v12_agg:'v12 激進版 ×1.30',v13:'v13 空方開關版',v13_agg:'v13 激進版 ×1.30',v14:'v14 空頭日盤疊加版',v14_agg:'v14 激進版 ×1.30',v15:'v15 低波慢牛升級版',v15_agg:'v15 激進版 ×1.45',v16:'★ v16 正二套利＋護欄版',v16_agg:'🔥 v16 激進版 ×1.45'};
 const FV_MAIN=[
- {id:'v16_agg',title:'🔥 v16 激進版 ×1.45',tag:'正二套利＋護欄 ★',tagCls:'t-disp',
-  why:'v15_agg 全機能 ＋ ① F01 L1 統一 −1.0× ＋ ② F02 正二 20D 爆衝鎖（ez>1.5 鎖 Track B）＋ ③ A3 非除息月 D-5→D-1 換倉價差（0.725×，核心同步 D-5 提前 rollover）＋ ④ B1 尾盤追空 2.9× ＋ ⑤ B2 大跌空手夜 21:26→09:00 反手接刀 1.45×（−1.0% 盤中停損）。淨額峰值保證金 65.8%。',
-  bt:'2020–26 實戰單利 <b>+1,325%</b>・Sh <b>3.45</b>・MDD <b>−21.1%</b>（裸跑 −26.3%）',
-  stress:'8pt <b>Sh 3.11 / MDD −23.4%</b>｜20 年全史 <b>Sh 1.94（20/20 全正年）</b>｜勝 v15 P=1.00'},
- {id:'v16',title:'★ v16 正二套利＋護欄版',tag:'×1.00・高夏普低回撤 ★',tagCls:'t-ok',
-  why:'v15 全機能 ＋ F01 匯出空統一 −1.0× ＋ F02 正二爆衝鎖 ＋ A3 換倉價差（0.50×）＋ B1 大跌尾盤追空（2.0× NS）＋ B2 大跌空手夜 21:26→09:00 接刀（1.0×，−1.0% 停損）。',
-  bt:'2020–26 實戰單利 <b>+1,014%</b>・Sh <b>3.35</b>・MDD <b>−19.5%</b>（裸跑 −22.1%）',
-  stress:'8pt <b>Sh 3.04 / MDD −20.0%</b>｜20 年全史 <b>Sh 1.89（20/20 全正年）</b>｜勝 v15 P=1.00'},
+ {id:'v16_agg',title:'🔥 v16 激進版 ×1.45',tag:'奧卡姆套利＋護欄 ★',tagCls:'t-disp',
+  why:'v15_agg 底盤退役 V2 與 v10 凍結日空（直省 8 參）＋ ① F01 L1 統一 −1.0× ＋ ② F02 正二 20D 爆衝鎖（ez>1.5 鎖 Track B）＋ ③ A3 非除息月 D-5→D-1 換倉價差（0.725×，核心同步 D-5 提前 rollover）＋ ④ B1 尾盤追空 2.9× ＋ ⑤ B2 大跌空手夜 21:26→09:00 反手接刀 1.45×（−1.0% 盤中停損）。淨額峰值保證金 65.8%。',
+  bt:'2020–26 實戰單利 <b>+1,315%</b>・Sh <b>3.43</b>・MDD <b>−21.1%</b>（裸跑 −26.3%）',
+  stress:'8pt <b>Sh 3.10 / MDD −23.4%</b>｜20 年全史 <b>Sh 1.94（20/20 全正年）</b>｜勝 v15 P=1.00'},
+ {id:'v16',title:'★ v16 正二套利＋護欄版',tag:'×1.00・奧卡姆省8參 ★',tagCls:'t-ok',
+  why:'v15 底盤退役 V2 與 v10 凍結日空（直省 8 參）＋ F01 匯出空統一 −1.0× ＋ F02 正二爆衝鎖 ＋ A3 換倉價差（0.50×）＋ B1 大跌尾盤追空（2.0× NS）＋ B2 大跌空手夜 21:26→09:00 接刀（1.0×，−1.0% 停損）。',
+  bt:'2020–26 實戰單利 <b>+1,007%</b>・Sh <b>3.33</b>・MDD <b>−19.5%</b>（裸跑 −22.1%）',
+  stress:'8pt <b>Sh 3.03 / MDD −20.0%</b>｜20 年全史 <b>Sh 1.88（20/20 全正年）</b>｜勝 v15 P=1.00'},
  {id:'v15_agg',title:'v15 激進版 ×1.45',tag:'低波慢牛基準',tagCls:'t-info',
   why:'v14 全機能 ＋ ① DivGate 補投信淨多前提修反一誤鎖 ＋ ② 連續 20 天低波多頭（vol20<14%）解除折返且平庸日 ×0.5；均槓 1.84×（上限 6.5×），無 A3/B1 對照基準。',
   bt:'2020–26 實戰單利 <b>+1,141%</b>・Sh <b>3.02</b>・MDD <b>−25.2%</b>（裸跑 −28.3%）',
@@ -4970,7 +4970,7 @@ function futLiveHero(V,D,activePreset){
  const P=V.presets||{},cur=P[activePreset]||P[V.active]||{},v12=P.v12||{},v12a=P.v12_agg||{},v13=P.v13||{},v13a=P.v13_agg||{},v16=P.v16||{},v16a=P.v16_agg||{};
  const oc=(cur.occam&&cur.occam.dual_track?cur.occam:(v16.occam||v13.occam||v12.occam||cur.occam))||{};
  const spx=oc.spx||{},dg=oc.div_gate||{},tb=oc.track_b_thermo||{},mo=oc.money||{},v2=oc.v2_night||{},ash=oc.auto_short||{},bl1=oc.bear_l1||((v16.occam||v13.occam||{}).bear_l1)||{};
- const ez=oc.etf20_surge||((v16.occam||{}).etf20_surge)||{},v16Today=(D&&D.today&&D.today.v16)||{},a3T=v16Today.a3_roll||{},b1T=v16Today.b1_tail||{};
+ const ez=oc.etf20_surge||((v16.occam||{}).etf20_surge)||{},v16Today=(D&&D.today&&D.today.v16)||{},a3T=v16Today.a3_roll||{},b1T=v16Today.b1_tail||{},b2T=v16Today.b2_rebound||{};
  const fd=(D&&D.today&&D.today.frozen_day)||{};
  const f=x=>x==null?'—':(+x).toFixed(2)+'×',fn=(x,d=2)=>x==null?'—':(+x).toFixed(d).replace('-','−');
  const pill=(t,cls)=>`<span class="pill ${cls} u-f11">${esc(t)}</span>`;
@@ -4990,7 +4990,7 @@ function futLiveHero(V,D,activePreset){
  const eqLine=v13oc.dual_track
   ? `<b>今日拆解（${esc(V.as_of)}）</b>：雙軌 = 0.5×A <b class="num">${f(v13oc.track_a_lev)}</b> ＋ 0.5×B <b class="num">${f(v13oc.track_b_lev)}</b>`
     + (ezBlk?' <span class="pill t-risk u-f11">F02 正二爆衝鎖 B=0</span>':'')
-    + (ashLev>0?` − ①+② 自動空 <b class="num" style="color:var(--bad)">${f(ashLev)}</b>`:` ＋ V2 <b class="num">${f(v13oc.v2_lev)}</b>`)
+    + (ashLev>0?` − ①+② 自動空 <b class="num" style="color:var(--bad)">${f(ashLev)}</b>`:(refTag==='v16'?'':` ＋ V2 <b class="num">${f(v13oc.v2_lev)}</b>`))
     + (Math.abs(bl1Lev)>1e-6?` ＋ L1 空方(F01) <b class="num" style="color:#ef4444">${bl1Lev>0?'+':''}${bl1Lev.toFixed(2)}×</b>`:` ＋ L1 空方 <b class="num">0.00×</b>`)
     + ` ＝ <b>${refTag}</b> <b class="num">${f(refP.next!=null?refP.next:v12.next)}</b>`
     + (refA.next!=null?`　｜　<b>${refTag}_agg (${refMult})</b> ＝ <b class="num">${f(refA.next)}</b>`:'')
@@ -5031,7 +5031,7 @@ function futLiveHero(V,D,activePreset){
    </div>
    <div class="fv-sig">
     <div class="sh"><span>④ 資金・L1(F01)・v16 A3/B1/B2 套利</span>${shortBadge}</div>
-    <div class="sv">資金 ×${mo.mult??'—'} ・ L1 bp ${bl1.bp_raw?((+bl1.bp_raw).toFixed(1)+'×'):'0.0×'} ・ A3 ${a3T.active?(sc>1?'換倉中 0.725×':'換倉中 0.50×'):(a3T.is_exdiv?'除息休眠':'待機')} ・ B1 ${b1T.armed?'13:00就緒':'休眠'} ・ B2 ${v16T.b2_rebound?.armed?'21:26就緒':'待機'}</div>
+    <div class="sv">資金 ×${mo.mult??'—'} ・ L1 bp ${bl1.bp_raw?((+bl1.bp_raw).toFixed(1)+'×'):'0.0×'} ・ A3 ${a3T.active?(sc>1?'換倉中 0.725×':'換倉中 0.50×'):(a3T.is_exdiv?'除息休眠':'待機')} ・ B1 ${b1T.armed?'13:00就緒':'休眠'} ・ B2 ${b2T.armed?'21:26就緒':'待機'}</div>
     <div class="sn">${bl1.active?`L1 疊加：${esc(bl1.reason||'')}`:(ash.active?`15:00 自動空：${esc(ash.reason||'')}`:`資金 ${mo.stale?'過期':(mo.q??'—')}・F01 統一 ${sc>1?'−1.45×':'−1.00×'}・A3 ${sc>1?'0.725×':'0.50×'}（D-5 提前轉倉）・B1 ${sc>1?'−2.9×':'−2.0×'}・B2 空手夜 ${sc>1?'+1.45×':'+1.0×'}（−1%停損）`)}</div>
    </div>
   </div>
@@ -6486,7 +6486,7 @@ async function v11Mount(){
      <a class="priv pill t-info" href="v14.html" target="_blank" rel="noopener">V14 決策回放與績效拆解 ↗</a>
      ${has16?pill(`★ v16 標準 +${k16.cagr}% · Sh ${k16.sh} · MDD ${k16.mdd}%`,'t-ok'):(has15?pill(`★ v15 標準 +${k15.cagr}% · Sh ${k15.sh} · MDD ${k15.mdd}%`,'t-ok'):'')}
      ${has16?pill(`🔥 v16 激進 ×1.45 +${k16a.cagr}% · Sh ${k16a.sh} · MDD ${k16a.mdd}%`,'t-disp'):(has15?pill(`🔥 v15 激進 ×1.45 +${k15a.cagr}% · Sh ${k15a.sh} · MDD ${k15a.mdd}%`,'t-disp'):'')}
-    <span class="sub">期貨 v4～v16 全世代（2007–2019 真實長史盲測 ＋ 2020–2026 實盤完整引擎）・v16 整合 F01/F02 護欄 ＋ A3 換倉價差 ＋ B1 尾盤追空 ＋ B2 空手夜盤接刀（−1%停損，20/20 全正年）</span>
+    <span class="sub">期貨 v4～v16 全世代（2007–2019 真實長史盲測 ＋ 2020–2026 實盤完整引擎）・v16 奧卡姆退役 V2／凍結日空省 8 參＋整合 F01/F02 護欄＋A3 換倉價差＋B1 尾盤追空＋B2 空手夜盤接刀（−1%停損，20/20 全正年）</span>
    </div>
    <div class="sv-signals">
     ${blk(1,`v16 主引擎（雙軌 · U2 ＋ 低波切換 ＋ F02 正二爆衝鎖）`,stdNext!=null?`標準 ${fmtL(stdNext)} / 激進 ${fmtL(aggNext)}`:'—',(stdNext||0)>0?'t-ok':((stdNext||0)<0?'t-risk':'t-mute'),
@@ -6495,7 +6495,7 @@ async function v11Mount(){
       `<b>L1 疊加（F01）</b>：${esc(bl1.say||'待機 0.00×')}<br><b>v13~v16 U2 自動空</b>：${esc(v13As.say||as.say||'待機中')}`)}
     ${blk(3,'v16 正二剛性套利三腿：A3 換倉價差 ＋ B1 尾盤追空 ＋ B2 夜盤接刀',arbBadge,arbCls,
       `<b>A3 正二換倉跨月價差（0.50× / 激進 0.725×・核心同步 D-5 rollover）</b>：${esc(a3.say||'—')}<br><b>B1 大跌尾盤 43m 追空（2.0× / 激進 2.9×・不留隔夜）</b>：${esc(b1.say||'—')}<br><b>B2 大跌空手夜接刀（1.0× / 激進 1.45×・21:26→09:00・−1.0% 停損）</b>：${esc(v16.b2_rebound?.say||'—')}`)}
-    ${blk(4,'常駐輔助腿（V2 夜多 / 凍結日空）＋ 手動轉折空 v3',auxBadge,auxCls,
+    ${blk(4,'舊版輔助腿（v16 已退役 V2 / 凍結日空）＋ 手動轉折空 v3',auxBadge,auxCls,
       `<b>V2 紫▲夜多</b>（+0.50× / 激進 +0.725×）：${esc(v2.say||'—')}<br><b>凍結日盤空</b>：${esc(fd.say||'—')}<br><b>轉折空 v3</b>（${ts.enabled?'手動已開':'手動關閉'}）：${esc(ts.say||'—')}・溫度計（${esc(tv.asof)}）：<b>${esc(tv.gear)}</b> k=${tv.k==null?'—':tv.k.toFixed(2)}。`)}
    </div>
    <div class="u-flex u-col u-g6" style="margin-top:4px">
@@ -6511,10 +6511,10 @@ async function v11Mount(){
    <details data-nav-label="期貨各版本績效表"><summary>各版本績效表<span class="sub">2020–26 實盤引擎 ＋ 2007–26 20 年全史</span></summary><div class="tbl"><table><thead><tr>
     <th>版本（2020+ 微台 1pt 實單引擎同尺）</th><th class="r">20+年化</th><th class="r">20+Sh</th><th class="r">開發 Sh</th><th class="r">期末 Sh</th><th class="r">20+MDD<br><small>下=裸跑</small></th><th class="r">07–26 全史<br><small>年化 / Sh / MDD</small></th><th class="r">8pt Sh</th><th class="r">均槓 / 大槓</th><th class="r">空手%</th>
    </tr></thead><tbody>${kpiRows}</tbody></table></div></details>
-   <details style="margin-top:2px"><summary><b>v16 / v16_agg 怎麼運作（5 顆正交升級零件白話說明）</b><span class="sub">四口徑全守 −30% 內・20 年 20/20 全正年・勝 v15 P=1.00</span></summary>
+   <details style="margin-top:2px"><summary><b>v16 / v16_agg 怎麼運作（奧卡姆瘦身省 8 參 ＋ 5 顆正交升級零件）</b><span class="sub">四口徑全守 −30% 內・20 年 20/20 全正年・勝 v15 P=1.00</span></summary>
     <div class="sub" style="line-height:1.75;padding:6px 2px 2px">
-     <p style="margin:0 0 6px"><b>v16 在 v15 底盤上整合 5 顆獨立且低相關的升級零件（略過 F05 全部 5 個已證偽方向）：</b>① <b>F01（L1 空方統一 −1.0×，淨 −1 參數）</b>：直讀 <code>thermo_v3.json hist.bf ∈ {1, 2}</code>，把外資台幣急貶匯出從 −0.5× 拉齊為 −1.0×（保留紫▲避軋歸 0，不改 <code>hist.bp</code> 保舊版相容）；② <b>F02（正二 20D 規模爆衝護欄）</b>：嚴格因果 <code>hist.ez &gt; 1.5</code> 時只將 Track B 歸零（Track A 照跑），大幅砍淺高槓桿過熱後反殺回撤；③ <b>A3（正二換倉跨月價差 0.50× / 激進 0.725×）</b>：非除息月（9–5 月）且投信淨多 &gt; 0，於 D-5 用期交所原生價差單「買遠月空近月」至 D-1 平倉（嚴避 D0），核心持多同步於 D-5 提前執行 <code>rollover.py</code> 省轉倉價差；④ <b>B1（大跌尾盤 43m 追空 2.0× / 激進 2.9× 非疊加）</b>：僅在非空頭日（<code>Lh ≥ −0.05</code>）且 13:00 跌幅 &lt; −1.5% 時，13:01→13:44 追空吃正二強制砍倉，不留隔夜；⑤ <b>B2（大跌空手夜反手接刀 1.0× / 激進 1.45×）</b>：當日大跌 &lt; −1.5% 且今晚核心空手（<code>|L_night| &lt; 0.05</code>）時，避開歐盤於 21:26→09:00 反手做多吃超賣修復，並配 <b>−1.0% 盤中百分比停損</b>鎖死黑天鵝尾巴（零保證金衝突）。</p>
-     <p style="margin:0"><b>激進版 🔥 v16_agg（×1.45，套利三腿同步放大）：</b>2020–26 實戰單利 <b>+1,325%</b>（年化 <b>+${k16a.cagr||'—'}%</b>）、Sharpe <b>${k16a.sh||3.45}</b>、1pt Live MDD <b>${k16a.mdd||-21.1}%</b>（比 v15_agg 淺 4.1%）、8pt Sh <b>${k16a.sh_8pt||3.11}</b>、裸跑 MDD <b>−26.3%</b>、20 年全史（2007–2026）<b>20/20 全正年</b>。同帳戶淨額峰值保證金 65.8%，四口徑全部守在 −30% 紅線內。</p>
+     <p style="margin:0 0 6px"><b>v16 先在 v15 底盤退役 2 個歷史沉積物（V2 紫▲隔夜多 ＋ v10 凍結日盤空，直接砍掉 8 個舊參數與 <code>idle_short_pre.json</code> 依賴，並將 14 晚極端暴跌超賣反彈無縫交棒給配停損的 B2），再整合 5 顆正交升級零件：</b>① <b>F01（L1 空方統一 −1.0×，淨 −1 參數）</b>：直讀 <code>thermo_v3.json hist.bf ∈ {1, 2}</code>，把外資台幣急貶匯出從 −0.5× 拉齊為 −1.0×（保留紫▲避軋歸 0，不改 <code>hist.bp</code> 保舊版相容）；② <b>F02（正二 20D 規模爆衝護欄）</b>：嚴格因果 <code>hist.ez &gt; 1.5</code> 時只將 Track B 歸零（Track A 照跑），大幅砍淺高槓桿過熱後反殺回撤；③ <b>A3（正二換倉跨月價差 0.50× / 激進 0.725×）</b>：非除息月（9–5 月）且投信淨多 &gt; 0，於 D-5 用期交所原生價差單「買遠月空近月」至 D-1 平倉（嚴避 D0），核心持多同步於 D-5 提前執行 <code>rollover.py</code> 省轉倉價差；④ <b>B1（大跌尾盤 43m 追空 2.0× / 激進 2.9× 非疊加）</b>：僅在非空頭日（<code>Lh ≥ −0.05</code>）且 13:00 跌幅 &lt; −1.5% 時，13:01→13:44 追空吃正二強制砍倉，不留隔夜；⑤ <b>B2（大跌空手夜反手接刀 1.0× / 激進 1.45×）</b>：當日大跌 &lt; −1.5% 且今晚核心空手（<code>|L_night| &lt; 0.05</code>）時，避開歐盤於 21:26→09:00 反手做多吃超賣修復，並配 <b>−1.0% 盤中百分比停損</b>鎖死黑天鵝尾巴（零保證金衝突）。</p>
+     <p style="margin:0"><b>激進版 🔥 v16_agg（×1.45，套利三腿同步放大）：</b>2020–26 實戰單利 <b>+1,315%</b>（年化 <b>+${k16a.cagr||'—'}%</b>）、Sharpe <b>${k16a.sh||3.43}</b>、1pt Live MDD <b>${k16a.mdd||-21.1}%</b>（比 v15_agg 淺 4.1%）、8pt Sh <b>${k16a.sh_8pt||3.10}</b>、裸跑 MDD <b>−26.3%</b>、20 年全史（2007–2026）<b>20/20 全正年</b>。同帳戶淨額峰值保證金 65.8%，四口徑全部守在 −30% 紅線內。</p>
     </div></details>`;
 
   nav();

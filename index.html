@@ -3577,8 +3577,8 @@ async function alarmMount(force=false){
     ${C.map(c=>`<div class="al-car al-c-${c.light[0]}"><div class="between"><b style="font-size:13px">${esc(c.name)}</b>${alBadge(c.light,c.light==='RED'?'遷移紅燈':(c.light==='YELLOW'?'警戒':'正常'))}</div><div class="num" style="font-size:16px;font-weight:700">${esc(c.val)}</div><div class="sub">${esc(c.sub)}</div><div class="sub" style="color:var(--ink2)">影響：${esc(c.impact)}</div></div>`).join('')}
    </div>
    <div class="al-cbox">
-    <div class="between"><b style="font-size:13px">四大散戶槓桿總池占比變化（2015–至今・滑鼠移上查讀數）</b>
-     <div class="al-leg"><span><i style="background:#3b82f6"></i>全市場融資</span><span><i style="background:#ef4444"></i>普通股質押估借</span><span><i style="background:#f59e0b"></i>正二 ETF 曝險</span><span><i style="background:#8b5cf6"></i>小+微台散戶 OI</span></div></div>
+    <div class="between"><b style="font-size:13px">四大散戶純借貸槓桿池占比變化（2015–至今・同口徑已扣除正二自有本金）</b>
+     <div class="al-leg"><span><i style="background:#3b82f6"></i>全市場融資</span><span><i style="background:#ef4444"></i>普通股質押估借</span><span><i style="background:#f59e0b"></i>正二純1×槓桿</span><span><i style="background:#8b5cf6"></i>小+微台槓桿</span></div></div>
     ${alSvgCarriers(CH.carriers||{})}
    </div>
   </section>
@@ -3593,8 +3593,8 @@ async function alarmMount(force=false){
     </div>
     <div class="al-cbox">
      <div class="between"><b style="font-size:13px">B. 下游實戰滾動 t 值：四大主力訊號均在安全區</b><span class="sub">紅虛線 t = −1.0 失效警戒</span></div>
-     <div class="al-leg"><span><i style="background:#2563eb"></i>net10_ex (504D)</span><span><i style="background:#0d9488"></i>basis_sp (504D)</span><span><i style="background:#f97316"></i>U2 脆度斜坡 (504D)</span><span><i style="background:#8b5cf6"></i>DayShBoost (近50)</span></div>
-     ${alSvgLines('al_dn',(CH.downstream||{}).d,[{nm:'net10_ex t',v:(CH.downstream||{}).net10_ex||[],c:'#2563eb',nd:2},{nm:'basis_sp t',v:(CH.downstream||{}).basis||[],c:'#0d9488',nd:2},{nm:'U2 斜坡 t',v:(CH.downstream||{}).u2_ramp||[],c:'#f97316',nd:2},{nm:'DayShBoost t',v:(CH.downstream||{}).dsb||[],c:'#8b5cf6',nd:2,da:'4 2'}],[-2.0,4.5],[{y:0,c:'var(--mute)',da:'2 2'},{y:-1.0,c:'#dc2626'}])}
+     <div class="al-leg"><span><i style="background:#2563eb"></i>net10_ex (504D)</span><span><i style="background:#0d9488"></i>M1B-M2 雙組 (504D)</span><span><i style="background:#f97316"></i>U2 脆度斜坡 (504D)</span><span><i style="background:#8b5cf6"></i>DayShBoost (近50)</span></div>
+     ${alSvgLines('al_dn',(CH.downstream||{}).d,[{nm:'net10_ex t',v:(CH.downstream||{}).net10_ex||[],c:'#2563eb',nd:2},{nm:'M1B-M2 Welch t',v:(CH.downstream||{}).m1b_m2||[],c:'#0d9488',nd:2},{nm:'U2 斜坡 Welch t',v:(CH.downstream||{}).u2_ramp||[],c:'#f97316',nd:2},{nm:'DayShBoost t',v:(CH.downstream||{}).dsb||[],c:'#8b5cf6',nd:2,da:'4 2'}],[-2.0,4.5],[{y:0,c:'var(--mute)',da:'2 2'},{y:-1.0,c:'#dc2626'}])}
     </div>
    </div>
    <div class="al-cbox">

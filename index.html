@@ -4359,7 +4359,7 @@ const chainLabel=n=>{const t=ivTaskMap().get(n);return t?t.label:n};
 const laneLabel=l=>(FS&&FS.lanes&&FS.lanes[l]?FS.lanes[l].label:l);
 const ivHas=it=>it.seg.some(s=>s.st==='have'),ivUpd=it=>!!((it.chain&&it.chain.length)||it.auto==='live');
 const qChains=(I,q)=>[...new Set(I.items.filter(it=>(it.q||4)===q).flatMap(it=>it.chain||[]))];
-const IV_LIM={data:{D:3,W:11,M:75,Q:190,E:9999},fetched:{D:4,W:11,M:40,Q:40,E:9999}};
+const IV_LIM={data:{D:3,W:11,M:90,Q:190,E:9999},fetched:{D:4,W:11,M:40,Q:40,E:9999}};
 function ivFresh(it){const F=FS&&FS.fresh&&FS.fresh.items?FS.fresh:null,m=F&&F.items[it.name],hv=it.seg.filter(s=>s.st==='have').map(s=>String(s.to)).sort().pop();
  let d=m?m.d:hv;const k=m?m.k:'data';if(!d)return {st:'none'};
  if(m&&k==='fetched'&&it.chain&&FS&&FS.history){const dn=it.chain.map(n=>((FS.history[n]||{}).last_ok_at||'').slice(0,10)).filter(Boolean).sort()[0];if(dn&&dn>d)d=dn}

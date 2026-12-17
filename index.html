@@ -2119,6 +2119,41 @@ button,select,summary,.link,.tabs button,.ptabs button,.seg button,.stg-nav a{fo
 th,.tbl th,.board th,.ribbon .l>span:first-child,.mk .v,.mh-big,.mh-side b,.mh-chips b,
 .tr-kpi .v,.fv-nums .v,.desk-gap b,.desk-changes b{font-weight:700}
 .mk .v small,td.r,.board .r,.num.up,.num.dn,.sname b{font-weight:600}
+/* ── 操盤手首屏：元大期貨 v16 全自動作戰台 ── */
+.v16-ck{display:flex;flex-direction:column;gap:14px;border-left:3px solid var(--acc)}
+.v16-ck-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.v16-ck-hd .h2{margin:0;font-size:18px}
+.v16-ck-mk{display:flex;flex-wrap:wrap;gap:6px 16px;padding:9px 12px;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;font-size:13.5px;color:var(--ink2)}
+.v16-ck-mk b{color:var(--ink);font-family:var(--mono)}
+.v16-ck-next{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:11px 14px;border-radius:8px;background:color-mix(in srgb,var(--acc) 10%,var(--panel2));border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line))}
+.v16-ck-next strong{font-size:15px;color:var(--ink)}
+.v16-ck-accts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px}
+.v16-ac{display:flex;flex-direction:column;gap:9px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.v16-ac-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px}
+.v16-ac-top b{font-size:15px;color:var(--ink)}
+.v16-mbar{position:relative;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.v16-mbar i{display:block;height:100%;border-radius:4px}
+.v16-mbar::after{content:"";position:absolute;left:68%;top:0;bottom:0;width:1.5px;background:var(--warn)}
+.v16-legs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.v16-leg{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line2);font-size:12px;color:var(--mute)}
+.v16-leg.on{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--panel))}
+.v16-leg b{font-size:14px;font-family:var(--mono);color:var(--ink)}
+.v16-why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v16-wcard{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.v16-wcard.fire{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 7%,var(--panel2))}
+.v16-wcard-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.v16-wcard-hd b{font-size:14.5px;color:var(--ink)}
+.v16-kv{font-size:13px;line-height:1.6;color:var(--ink2)}
+.v16-kv span{color:var(--mute);font-weight:600;margin-right:4px}
+.v16-sched{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.v16-slot{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border-radius:7px;border:1px solid var(--line2);background:var(--panel2);font-size:12.5px}
+.v16-slot.upcoming.is-next{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--panel2))}
+.v16-slot.active{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--panel2))}
+.v16-slot.done,.v16-slot.past{opacity:.72}
+.v16-slot-t{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.v16-slot-t b{font-family:var(--mono);font-size:13.5px;color:var(--ink)}
+@media(max-width:980px){.v16-why-grid{grid-template-columns:1fr}.v16-sched{grid-template-columns:repeat(2,minmax(0,1fr))}.v16-legs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.v16-sched{grid-template-columns:1fr}.v16-legs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script>window.CTS_PUBLIC=1</script></head>
 <body>
@@ -4632,13 +4667,16 @@ async function renderTrader(){
   if(box._traderHTML===h&&box.querySelector('.tr-hero'))return;
   box._traderHTML=h;
   const focus=document.activeElement;
-  const cap=document.getElementById('tr-capopts');box.innerHTML=h;const hb=box.querySelector('.hub');if(cap&&hb)hb.appendChild(cap);   // 設定區整塊搬回去,不等 renderCapOpts 的 fetch(否則每 30 秒消失半秒 → 閃)
-  if(cap&&cap.contains(focus))focus.focus({preventScroll:true});
+  const futCk=document.getElementById('tr-fut-cockpit'),cap=document.getElementById('tr-capopts');
+  box.innerHTML=h;const hb=box.querySelector('.hub');
+  if(futCk&&hb){const nv=hb.querySelector('#tr-nav');nv?nv.after(futCk):hb.prepend(futCk)}
+  if(cap&&hb)hb.appendChild(cap);   // 作戰台與設定區整塊搬回去,不等 fetch(否則每 30 秒消失半秒 → 閃)
+  if((cap&&cap.contains(focus))||(futCk&&futCk.contains(focus)))focus.focus({preventScroll:true});
   box.querySelectorAll('details[data-tk]').forEach(x=>{if(keep.has(x.dataset.tk))x.open=true});
   traderNav()};
  const nw=new Date(),p2=n=>String(n).padStart(2,'0'),today=`${nw.getFullYear()}-${p2(nw.getMonth()+1)}-${p2(nw.getDate())}`,hm=`${p2(nw.getHours())}:${p2(nw.getMinutes())}`,isToday=d===today;
- if(!TR){paint(`<div class="hub"><section class="card pad tr-hero"><div class="tr-meta"><b>${esc(d)}</b><span>操盤手</span></div>
-   <p class="tr-head">${esc(d)} 還沒有開會紀錄</p><p class="tr-note">四場會 08:30 早盤・09:20 盤中檢查・12:40 收盤前・13:40 盤後檢查;盤中巡檢 09:30–13:15;每日檢討 16:50。</p></section></div>`);return}
+ if(!TR){paint(`<div class="hub"><nav id="tr-nav" class="section-nav" aria-label="操盤手段落"></nav><section data-nav-label="股票會議" class="card pad tr-hero"><div class="tr-meta"><b>${esc(d)}</b><span>股票 AI 操盤手</span></div>
+   <p class="tr-head">${esc(d)} 股票端還沒有開會紀錄</p><p class="tr-note">四場會 08:30 早盤・09:20 盤中檢查・12:40 收盤前・13:40 盤後檢查;盤中巡檢 09:30–13:15;每日檢討 16:50（元大期貨全自動排程於上方即時運作中）。</p></section></div>`);renderV16Cockpit();renderCapOpts();return}
  const M=TR.meetings||{},pill=(t,c)=>`<span class="pill ${c||''} u-f11">${esc(t)}</span>`,ea=s=>esc(s).replace(/"/g,'&quot;');
  const SC={awaiting:'t-disp',reported:'t-info',review_failed:'t-risk',agent_failed:'t-risk',brief_failed:'t-risk',blocked:'t-risk'};
  const sessZh=s=>TZH[s]||(/^patrol_\d{4}$/.test(s||'')?`巡檢 ${s.slice(7,9)}:${s.slice(9)}`:esc(s||''));
@@ -4812,7 +4850,143 @@ async function renderTrader(){
   <section class="card pad tr-sec"><div class="stg-h"><h2 class="h2">交易日會議</h2><span class="sub">依時間排列，展開看決策依據</span></div><div class="mtg mt-l">${cards}</div></section></div>${patrolSec}
   <section class="card pad u-flex u-col u-g8 tr-plans"><h2 class="h2">計畫與紀錄</h2>${plans}
    ${TR.journal?`<details data-tk="tr-journal"><summary>journal</summary><div class="md">${mdh(TR.journal)}</div></details>`:''}
-   ${TR.lessons?`<details data-tk="tr-lessons"><summary>給操盤手的提醒(lessons)</summary><div class="md">${mdh(TR.lessons)}</div></details>`:''}</section></div>`);renderCapOpts()}
+   ${TR.lessons?`<details data-tk="tr-lessons"><summary>給操盤手的提醒(lessons)</summary><div class="md">${mdh(TR.lessons)}</div></details>`:''}</section></div>`);renderV16Cockpit();renderCapOpts()}
+
+let v16CkID=0;
+async function renderV16Cockpit(){
+ if(curV!=='trader')return;
+ const id=++v16CkID;
+ const D=await gj('api/v16_live_status?_='+Date.now());
+ if(curV!=='trader'||id!==v16CkID||!D||D.error)return;
+ const hub=document.querySelector('#v-hub .hub');if(!hub)return;
+ let sec=document.getElementById('tr-fut-cockpit');
+ if(!sec){
+  sec=document.createElement('section');sec.id='tr-fut-cockpit';sec.className='card pad tr-sec v16-ck priv';sec.dataset.navLabel='期貨自動作戰台';
+  const nv=hub.querySelector('#tr-nav');nv?nv.after(sec):hub.prepend(sec);traderNav();
+ }
+ const M=D.market||{},CS=D.core_signal||{},AC=D.arb_cfg||{},accts=D.accounts||[],nxt=D.next_action||{};
+ const pill=(t,c)=>`<span class="pill ${c||''} u-f11">${esc(t)}</span>`;
+ const fm=v=>v==null?'—':Number(v).toLocaleString(),sg=v=>v==null?'—':(v>0?'+'+v:String(v));
+ const retTxt=M.live_ret_pct!=null?`${M.live_ret_pct>=0?'+':''}${M.live_ret_pct.toFixed(2)}%`:'—';
+ const retCls=M.live_ret_pct>0?'up':M.live_ret_pct<0?'dn':'';
+ const pLbl=FV_NAME[D.preset]||D.preset||'—';
+
+ const acctHtml=accts.map(a=>{
+  const lg=a.legs||{},bs=Object.entries(a.by_symbol||{});
+  const holdStr=bs.length?bs.map(([k,v])=>`${esc(k)} ${v>0?'+'+v:v}口`).join('・'):'目前空手 0 口';
+  const mp=Math.min(100,Math.max(0,+(a.margin_pct||0)));
+  const mCol=mp>=68?'var(--bad)':mp>=45?'var(--warn)':'var(--ok)';
+  const legBox=(nm,val,unit,isOn,sub)=>`<div class="v16-leg${isOn?' on':''}"><span>${esc(nm)}</span><b>${esc(val)}${unit||''}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+  return `<div class="v16-ac">
+   <div class="v16-ac-top">
+    <b>元大期貨帳戶 ${esc(a.account)}</b>
+    <span class="sub num">權益 <b style="color:var(--ink)">${fm(a.equity)}</b> 元・方向淨倉 <b style="color:var(--ink)">${sg(a.net_dir_micro)}</b> 微台</span>
+   </div>
+   <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)">
+    <span>券商合約：<b class="num">${holdStr}</b></span>
+    <span class="num">保證金 <b>${(a.margin_pct||0).toFixed(1)}%</b> / 68% 上限（可用 ${fm(a.avail_margin)}）</span>
+   </div>
+   <div class="v16-mbar" title="68% 為 A3+ 動態保證金安全硬上限"><i style="width:${mp}%;background:${mCol}"></i></div>
+   <div class="v16-legs">
+    ${legBox('15:00 主倉',sg(lg.core_micro),'微',lg.core_micro!==0,'24h 波段')}
+    ${legBox('08:46 日盤空',sg(lg.day_short_micro),'微',lg.day_short_micro!==0,'13:44:40 平')}
+    ${legBox('12:50 A3+價差',String(lg.a3_spread_pairs||0),'組',(lg.a3_spread_pairs||0)>0,'買遠+空近')}
+    ${legBox('13:01 B1+尾空',sg(lg.b1_tail_short_micro),'微',lg.b1_tail_short_micro!==0,'13:44:00 平')}
+    ${legBox('21:26 B2夜多',sg(lg.b2_night_long_micro),'微',lg.b2_night_long_micro!==0,lg.b2_stop_px?`停損 ${fm(lg.b2_stop_px)}`:'09:00:05 平')}
+   </div>
+   <div class="sub" style="font-size:11.5px">券商快照：${esc(a.snapshot_time||'尚無快照')}</div>
+  </div>`;
+ }).join('');
+
+ const a1=accts[0]||{},a2=accts[1]||null,p1=a1.plans||{},p2=a2&&a2.plans||{};
+ const lotPair=(fn)=>{const s1=`帳1 ${fn(a1,p1)}`;return a2?`${s1} ／ 帳2 ${fn(a2,p2)}`:s1};
+ const pxRef=M.live_px||M.prev_close||37000,nxtLev=+(CS.next_lev||0);
+ const estCore=a=>Math.trunc(nxtLev*(a.eff_equity||0)/(pxRef*10));
+
+ const a3Act=(p1.a3||{}).action||'none',b1Fire=!!(p1.b1||{}).fire,b2Fire=!!(p1.b2||{}).fire;
+ const r13=a1.today_state&&a1.today_state.r_1300;
+ const r13Txt=r13!=null?`${r13>=0?'+':''}${(r13*100).toFixed(2)}%`:retTxt;
+
+ const whyCards=[
+  {
+   title:'① 15:00 核心主引擎 ＋ F01 / F02 / M1 見骨 ＋ 08:46 日空',
+   badge:Math.abs(nxtLev)>=0.05?pill(`今日目標 ${nxtLev>=0?'+':''}${nxtLev.toFixed(2)}×`,'t-ok'):pill('今日目標 0.00× 空手','t-info'),
+   fire:Math.abs(nxtLev)>=0.05,
+   why:`50/50 雙軌籌碼＋DivGate＋F02 爆衝鎖（${esc(CS.f02_say||'正常')}）＋F01 空方（${esc(CS.f01_say||'待機')}）＋M1 正二見骨（${esc(CS.m1_say||'待機')}）。`,
+   how:`14:50 起資料到齊即發 TG 預告，15:00:00 自動調倉（預估 ${lotPair(a=>sg(estCore(a))+'微')}）；若隔夜持空單，隔早 08:46:30 自動加空 −${(AC.scale||1).toFixed(2)}× 並於 13:44:40 平倉。`
+  },
+  {
+   title:'② 12:50 A3+ 正二換倉提前轉倉 ＋ 跨月價差',
+   badge:!AC.a3_enabled?pill('已關閉','t-mute'):(a3Act==='enter'||a3Act==='hold'||a3Act==='trim'?pill('換倉視窗運作中','t-ok'):pill(`D-${M.dte??'—'} 常態待機`,'t-mute')),
+   fire:a3Act==='enter'||a3Act==='trim'||(a1.legs&&a1.legs.a3_spread_pairs>0),
+   why:esc((p1.a3||{}).why||'—'),
+   how:`非除息月 D-5～D-2 12:49 發下單前 TG、12:50:00 先將近月主倉 1:1 提前轉遠月 ${esc(M.next_code||'')}，再按閒置保證金開「空${esc(M.near_code||'')}＋買${esc(M.next_code||'')}」價差（鎖總保證金 ≤68%；${lotPair((a,p)=>(p.a3&&p.a3.target_spread_micro||0)+'組')}），D-1 13:35 全平價差。`
+  },
+  {
+   title:'③ 13:01 B1+ 大跌日尾盤 43 分鐘順勢追空',
+   badge:!AC.b1_enabled?pill('已關閉','t-mute'):((a1.today_state&&a1.today_state.b1&&a1.today_state.b1.phase==='open')?pill('⚡ 尾盤空持倉中','t-risk'):(b1Fire?pill('⚡ 達標準備進場','t-risk'):pill(`13:00 ${r13Txt} 未達 -1.5%`,'t-mute'))),
+   fire:b1Fire||((a1.today_state&&a1.today_state.b1||{}).phase==='open'),
+   why:esc((p1.b1||{}).why||'—')+`（正反規模 ${fm(M.rebal_aum_yi)} 億 ≥ 1,000 億，空頭日已全天候解鎖）`,
+   how:`13:00 跌幅 < −1.5% 時先發下單前 TG，13:01:00 順勢放空 −${(AC.b1_mult||2).toFixed(2)}×（${lotPair((a,p)=>sg(p.b1&&p.b1.delta_micro||0)+'微')}），當日 13:44:00 強制買回平倉（早於 13:44:40 日盤空 40 秒，零搶線）。`
+  },
+  {
+   title:'④ 21:26 B2 大跌空手夜盤超跌接刀（配 −1.0% 硬停損）',
+   badge:!AC.b2_enabled?pill('已關閉','t-mute'):((a1.legs&&a1.legs.b2_night_long_micro>0)?pill('⚡ 夜盤多持倉守護中','t-ok'):(b2Fire?pill('⚡ 今晚 21:26 待命出手','t-ok'):pill('今晚常態待機','t-mute'))),
+   fire:b2Fire||(a1.legs&&a1.legs.b2_night_long_micro>0),
+   why:esc((p1.b2||{}).why||'—'),
+   how:`當日 13:00 < −1.5% 且 15:00 主倉空手（0 口）才啟動：21:25 發下單前 TG、21:26:00 買進 +${(AC.b2_mult||1).toFixed(2)}×（${lotPair((a,p)=>'+'+(p.b2&&p.b2.delta_micro||0)+'微')}）；全程每 20 秒盯報價執行 −1.0% 即時停損，未觸停損於隔早 09:00:05 全平。`
+  }
+ ].map(c=>`<div class="v16-wcard${c.fire?' fire':''}">
+  <div class="v16-wcard-hd"><b>${c.title}</b>${c.badge}</div>
+  <div class="v16-kv"><span>為何做：</span>${c.why}</div>
+  <div class="v16-kv"><span>怎麼做：</span>${c.how}</div>
+ </div>`).join('');
+
+ const schedHtml=(D.schedule||[]).map(s=>{
+  const isNext=nxt&&nxt.time===s.time&&s.status==='upcoming';
+  const stPill=s.status==='active'?pill('⚡ 持倉中','t-ok'):isNext?pill('● 下個哨點','t-disp'):s.status==='done'?pill('✓ 已完成','t-ok'):s.status==='past'?pill('今日略過','t-mute'):pill('待命','t-mute');
+  return `<div class="v16-slot ${esc(s.status||'')}${isNext?' is-next':''}">
+   <div class="v16-slot-t"><b>${esc(s.time)}</b>${stPill}</div>
+   <div style="font-weight:600;color:var(--ink)">${esc(s.title)}</div>
+   <div class="sub" style="font-size:12px;line-height:1.45">${esc(s.why||s.what||'')}</div>
+  </div>`;
+ }).join('');
+
+ const H=`<div class="v16-ck-hd">
+   <h2 class="h2">元大期貨全自動作戰台</h2>
+   ${D.halted?pill('⏸ 期貨全停（控制分頁）','t-risk'):pill(`● 全自動排程運行中：${pLbl}`,'t-ok')}
+   ${AC.pre_notify_tg?pill('📋 下單前必發 TG 預告','t-info'):''}
+   ${pill('🛡 同帳戶互斥鎖＋5.5s 冷卻零打架','t-mute')}
+   <button type="button" class="btn" id="v16_ck_rf" style="margin-left:auto">立即重整</button>
+  </div>
+  <div class="v16-ck-mk">
+   <span>近月 <b>${esc(M.near_sym||'—')} ${fm(M.live_px)}</b> <b class="${retCls}">(${retTxt})</b></span>
+   <span>次月價差 <b>${M.spread_pts!=null?(M.spread_pts>=0?'+':'')+M.spread_pts+'pt':'—'}</b></span>
+   <span>結算倒數 <b>D-${M.dte??'—'}</b> (${esc(M.expiry||'—')})</span>
+   <span>投信淨多 <b>${M.trust_net_oi_t1!=null?(M.trust_net_oi_t1/1e4).toFixed(2)+'萬口':'—'}</b></span>
+   <span>正反規模 <b>${fm(M.rebal_aum_yi)}億</b></span>
+   <span>正二維持率 <b>${M.mm_2x!=null?M.mm_2x.toFixed(1)+'%':'—'}</b> <small class="sub">(5D ${M.mm_2x_d5!=null?(M.mm_2x_d5>=0?'+':'')+M.mm_2x_d5.toFixed(1)+'pp':'—'} / 見骨線 &lt;${(M.l_stat||120)+12}%)</small></span>
+  </div>
+  <div class="v16-ck-next">
+   ${pill('今天接下來要做啥','t-disp')}
+   <strong>⏰ ${esc(nxt.time||'—')} — ${esc(nxt.title||'待命')}</strong>
+   <span style="font-size:13.5px;color:var(--ink2)">${esc(nxt.what||'')}（${esc(nxt.why||'')}）</span>
+  </div>
+  <div>
+   <div class="stg-h" style="margin-bottom:8px"><h3 class="h2" style="font-size:15px;margin:0">今天部位與保證金（雙帳戶五腿拆帳）</h3><span class="sub">每筆自動單送出前先發 TG 告訴你原因與口數，成交驗完 FA009 再回報</span></div>
+   <div class="v16-ck-accts">${acctHtml}</div>
+  </div>
+  <div>
+   <div class="stg-h" style="margin-bottom:8px"><h3 class="h2" style="font-size:15px;margin:0">為何做 ＆ 怎麼做（四條腿即時條件對照）</h3><span class="sub">直接對照當下真實盤面讀數與觸發門檻，零黑盒</span></div>
+   <div class="v16-why-grid">${whyCards}</div>
+  </div>
+  <div>
+   <div class="stg-h" style="margin-bottom:8px"><h3 class="h2" style="font-size:15px;margin:0">24 小時 8 哨點自動排程進度</h3><span class="sub">14:50–15:10 特種隊全面禮讓 15:00 主換倉；13:44:00 B1+ 與 13:44:40 日空依序平倉零碰撞</span></div>
+   <div class="v16-sched">${schedHtml}</div>
+  </div>`;
+ if(sec._hk===H)return;sec._hk=H;sec.innerHTML=H;
+ const btn=sec.querySelector('#v16_ck_rf');if(btn)btn.onclick=()=>{sec._hk='';renderV16Cockpit()};
+}
 
 // 操盤手分頁底部:資金方案目標(sharpe / cagr / 11-06 原參數)與期貨版本 v4/v5/v6;寫 config(serve.py /api/objective)
 let CAPT=null,CAPIN=null,CAPOPEN=false;   // 操盤手分頁的總資金預覽 / 正在輸入的數字(30 秒重畫不洗掉)

@@ -622,11 +622,26 @@ tr.tr-cx>td{color:var(--mute)}
 .iv-qctl input[type=number]{width:76px;text-align:right;font-family:var(--mono)}
 .iv-qctl .iv-qpresets{display:inline-flex;flex-wrap:wrap;gap:4px}
 .iv-qctl:empty{display:none}
-.iv-live{border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--acc) 5%,var(--panel));display:flex;flex-direction:column;gap:8px}
+.iv-live{border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--acc) 5%,var(--panel));display:flex;flex-direction:column;gap:10px}
 .iv-live .lhd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
-.iv-arow{display:grid;grid-template-columns:auto minmax(180px,1.1fr) minmax(200px,1.8fr) auto;gap:6px 12px;align-items:center;padding:7px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line2)}
-.iv-arow .nm{font-size:13px;font-weight:600;color:var(--ink)}.iv-arow .hint{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.iv-arow .tm{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.iv-totbar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink2)}
+.iv-pbar{flex:1;height:8px;border-radius:999px;background:var(--line2);overflow:hidden;position:relative;min-width:80px}
+.iv-pbar>i{display:block;height:100%;border-radius:999px;background:var(--acc);transition:width .35s ease}
+.iv-pbar.indet>i{width:32%;animation:iv-slide 1.4s ease-in-out infinite}
+.iv-pbar.paused>i{background:var(--warn,#d97706);animation:none}
+@keyframes iv-slide{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+.iv-arow{display:grid;grid-template-columns:auto minmax(180px,1.05fr) minmax(220px,1.95fr) auto;gap:6px 12px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line2)}
+.iv-arow .nm{font-size:13px;font-weight:600;color:var(--ink)}.iv-arow .pbox{display:flex;flex-direction:column;gap:4px;min-width:0}
+.iv-arow .ptop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.iv-arow .hint{font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.iv-arow .tm{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.iv-ptbl-wrap{max-height:260px;overflow:auto;border:1px solid var(--line2);border-radius:8px;background:var(--panel)}
+.iv-ptbl{width:100%;border-collapse:collapse;font-size:12px}
+.iv-ptbl th{position:sticky;top:0;background:var(--panel2);color:var(--mute);font-weight:600;text-align:left;padding:6px 9px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.iv-ptbl td{padding:5px 9px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.iv-ptbl tr:last-child td{border-bottom:0}
+.iv-ptbl tr.is-act{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.iv-ptbl .pmsg{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'IBM Plex Mono','LXGW WenKai TC',monospace;font-size:11.5px;color:var(--ink2)}
 .iv-qnext{font-size:12px;color:var(--ink2);line-height:1.6}
 .iv-fails{border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));border-radius:10px;padding:10px 14px;background:color-mix(in srgb,var(--bad) 6%,var(--panel));display:flex;flex-direction:column;gap:6px}
 .iv-fails .fhd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--bad)}
@@ -4473,17 +4488,42 @@ function ivQuotaCtlHtml(){if(PUB||!FS||!FS.quota)return '';
 function paintQuotaCtl(){const el=$('#ivqctl');if(!el||PUB||!FS||!FS.quota)return;
  if(_qDirty||el.contains(document.activeElement))return;
  setH(el,ivQuotaCtlHtml())}
+function ivEtaTxt(a){if(!a||a.waiting_quota)return '';
+ const d=Number(a.prog_done||0),t=Number(a.prog_total||0),el=Number(a.elapsed_s||0);
+ if(t>0&&d>0&&d<t&&el>=5){const rem=(t-d)*(el/d);return rem>1?`剩約 ${fDur(rem)}`:''}return ''}
 function ivLiveBox(){if(!FS||!FS.running)return '';
- const act=FS.active||[],q=FS.queue||[],rr=Object.values(FS.run_results||{}),doneN=rr.filter(r=>r.status==='done').length,skipN=rr.filter(r=>r.status==='skipped').length,failN=rr.filter(r=>r.status==='failed').length;
+ const act=FS.active||[],q=FS.queue||[],rr=Object.values(FS.run_results||{});
+ const doneN=rr.filter(r=>r.status==='done').length,skipN=rr.filter(r=>r.status==='skipped').length,failN=rr.filter(r=>r.status==='failed').length;
+ const finishedN=rr.length,totalN=finishedN+act.length+q.length;
+ const totPct=totalN?Math.round(finishedN*100/totalN):0;
  const mLbl={all:'全部更新 → 自動續補歷史',latest:'全部更新到最新',daily:'每日排程更新',backfill:'歷史回補'}[FS.mode]||'指定更新';
- const rows=act.length?act.map(a=>`<div class="iv-arow">
-  <span class="pill ${a.waiting_quota?'t-disp':'t-info'}">${esc(QLBL[a.q]||'Q'+a.q)}</span>
-  <div><div class="nm">${esc(a.label)}</div><div class="sub">${esc(laneLabel(a.lane))}・第 ${a.cmd_idx||1}/${a.cmd_total||1} 步</div></div>
-  <div class="hint" title="${esc(a.last_line||'')}">${esc(a.progress_hint||a.last_line||'執行中…')}</div>
-  <span class="tm">${fDur(a.elapsed_s)}</span></div>`).join(''):'<div class="sub">切換任務中…</div>';
- const nextTxt=q.length?`<div class="iv-qnext"><b>接下來排隊（${q.length} 個，依重要度）：</b>${q.slice(0,6).map((x,i)=>`${i+1}. ${esc(x.label)}`).join(' → ')}${q.length>6?` …等 ${q.length} 個`:''}</div>`:
-  (FS.auto_backfill?'<div class="iv-qnext">目前已在最後階段。</div>':'');
- return `<div class="iv-live"><div class="lhd"><span>現在正在更新（${esc(mLbl)}）</span><span class="sub num">已抓取 ${doneN}${skipN?`・已是最新略過 ${skipN}`:''}${failN?`・失敗 ${failN}`:''}・剩餘佇列 ${q.length}・啟動於 ${fT(FS.started_at)}</span></div>${rows}${nextTxt}</div>`}
+ const rows=act.length?act.map(a=>{
+  const hasNum=a.prog_total>0,hasSteps=(a.cmd_total||1)>1;
+  const pct=hasNum?Math.min(100,Math.max(0,Number(a.prog_pct??(a.prog_done*100/a.prog_total)))):hasSteps?Math.round(((a.cmd_idx||1)-1)*100/a.cmd_total):null;
+  const pTxt=hasNum?`${Number(a.prog_done||0).toLocaleString()} / ${Number(a.prog_total).toLocaleString()} ${esc(a.prog_unit||'')}（${pct.toFixed(1)}%）`:hasSteps?`步驟 ${a.cmd_idx||1}/${a.cmd_total}（${pct}%）`:'進行中';
+  const eta=ivEtaTxt(a);
+  const barCls=a.waiting_quota?'iv-pbar paused':pct==null?'iv-pbar indet':'iv-pbar';
+  const barW=pct==null?32:Math.max(pct,2);
+  return `<div class="iv-arow">
+   <span class="pill ${a.waiting_quota?'t-disp':'t-info'}">${esc(a.waiting_quota?'額度暫停':(QLBL[a.q]||'Q'+a.q))}</span>
+   <div><div class="nm">${esc(a.label)}</div><div class="sub">${esc(laneLabel(a.lane))}・第 ${a.cmd_idx||1}/${a.cmd_total||1} 步</div></div>
+   <div class="pbox"><div class="ptop"><span class="hint" title="${esc(a.last_line||'')}">${esc(a.progress_hint||a.last_line||'執行中…')}</span><span class="num sub" style="white-space:nowrap">${pTxt}</span></div>
+    <div class="${barCls}"><i style="width:${barW}%"></i></div></div>
+   <div class="tm">${fDur(a.elapsed_s)}${eta?`<div class="sub">${esc(eta)}</div>`:''}</div></div>`}).join(''):'<div class="sub">切換任務中…</div>';
+ const tblRows=[];
+ act.forEach(a=>{
+  const pLbl=a.prog_total>0?`${Number(a.prog_done||0).toLocaleString()}/${Number(a.prog_total).toLocaleString()} (${Number(a.prog_pct||0).toFixed(0)}%)`:`步驟 ${a.cmd_idx||1}/${a.cmd_total||1}`;
+  tblRows.push(`<tr class="is-act"><td><span class="pill ${a.q===5?'t-disp':'t-ok'}">${a.q===5?'回補':'Q'+a.q}</span></td><td><b>${esc(a.label)}</b></td><td><span class="pill ${a.waiting_quota?'t-disp':'t-info'}">${a.waiting_quota?'暫停中':'抓取中'}</span></td><td class="pmsg" title="${esc(a.progress_hint||a.last_line||'')}">${esc(pLbl)} · ${esc(a.progress_hint||a.last_line||'')}</td><td class="num">${fDur(a.elapsed_s)}</td></tr>`)});
+ q.forEach((x,i)=>{
+  tblRows.push(`<tr><td><span class="pill ${x.q===5?'t-disp':''}">${x.q===5?'回補':'Q'+x.q}</span></td><td>${esc(x.label)}</td><td><span class="pill t-disp">排隊 #${i+1}</span></td><td class="pmsg">${esc(laneLabel(x.lane))}</td><td class="num sub">—</td></tr>`)});
+ [...rr].reverse().forEach(r=>{
+  const [pk,pl]=r.status==='done'?['t-ok','完成']:r.status==='skipped'?['t-ok','已最新']:r.status==='failed'?['t-risk','失敗']:['t-disp',r.status||'結束'];
+  tblRows.push(`<tr><td><span class="pill ${r.q===5?'t-disp':''}">${r.q===5?'回補':'Q'+r.q}</span></td><td>${esc(r.label)}</td><td><span class="pill ${pk}">${esc(pl)}</span></td><td class="pmsg" title="${esc(r.error||r.last_line||'')}">${esc(r.error||r.last_line||'—')}</td><td class="num">${r.duration_s?fDur(r.duration_s):'0秒'}</td></tr>`)});
+ const tbl=tblRows.length?`<div class="iv-ptbl-wrap"><table class="iv-ptbl"><thead><tr><th>等級</th><th>任務</th><th>狀態</th><th>即時進度 / 訊息</th><th style="text-align:right">耗時</th></tr></thead><tbody>${tblRows.join('')}</tbody></table></div>`:'';
+ return `<div class="iv-live">
+  <div class="lhd"><span>現在正在更新（${esc(mLbl)}）</span><span class="sub num">完成 ${doneN}${skipN?`・略過 ${skipN}`:''}${failN?`・失敗 ${failN}`:''}・執行中 ${act.length}・排隊 ${q.length}・啟動於 ${fT(FS.started_at)}</span></div>
+  <div class="iv-totbar"><b class="num" style="white-space:nowrap">總進度 ${finishedN} / ${totalN}（${totPct}%）</b><span class="iv-pbar"><i style="width:${Math.max(totPct,finishedN?2:0)}%"></i></span></div>
+  ${rows}${tbl}</div>`}
 function ivFailBox(){if(PUB||!FS)return '';const fs=ivFailedTasks();if(!fs.length)return '';
  const allKey=fs.map(t=>t.id).join(',');
  return `<div class="iv-fails"><div class="fhd"><span>上次未成功的任務（${fs.length} 個）</span><button type="button" class="btn sm" data-ftasks="${esc(allKey)}" ${FBUSY?'disabled':''}>全部重試</button></div>

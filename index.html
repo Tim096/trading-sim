@@ -4437,10 +4437,12 @@ function ivFreshCell(it){const f=ivFresh(it);if(f.st==='none')return '<span clas
  const s0=ivStart(it),rangeTip=s0?`涵蓋 ${s0} → ${f.d}`:`資料到 ${f.d}`;
  const dt=`<span class="dt" title="${esc(rangeTip)}">${s0?`<span class="sub">${esc(s0.slice(2))}→</span>`:''}${esc(ivD(f.d))}${f.k==='fetched'?' 抓':''}</span>`;
  return dt+(f.st==='late'?`<span class="st"><span class="pill t-risk">落後 ${f.lag} 天</span></span>`:f.st==='ok'?'<span class="st iv-ok"><i></i>最新</span>':`<span class="st sub">${ivUpd(it)?'':'不更新'}</span>`)}
+function ivBfProg(tid){return (FS&&FS.backfill_progress&&FS.backfill_progress[tid])||null}
 function ivItemTag(it){if(!FS||!it.chain||!it.chain.length)return '';
  const am=ivActiveMap(),qs=ivQueueSet();
  const act=it.chain.map(id=>am.get(id)).find(Boolean);
- if(act)return ` <span class="pill t-info" title="${esc(act.progress_hint||act.last_line||'')}">${act.phase==='backfill'?'回補中':'正在抓'}</span>`;
+ if(act){const bp=ivBfProg(act.task_id);const pct=bp&&bp.total>0?bp.pct:(act.prog_total>0?act.prog_pct:null);
+  return ` <span class="pill t-info" title="${esc(act.progress_hint||act.last_line||'')}">${act.phase==='backfill'?'回補中':'正在抓'}${pct!=null?` ${Number(pct).toFixed(1)}%`:''}</span>`}
  if(it.chain.some(id=>qs.has(id)))return ' <span class="pill t-disp">排隊中</span>';
  const fl=it.chain.map(id=>ivHist(id)).find(h=>h&&h.last_status==='failed');
  if(fl)return ` <span class="pill t-risk" title="${esc(fl.last_error||'上次執行失敗')}">上次失敗</span>`;
@@ -4488,6 +4490,13 @@ function ivQuotaCtlHtml(){if(PUB||!FS||!FS.quota)return '';
 function paintQuotaCtl(){const el=$('#ivqctl');if(!el||PUB||!FS||!FS.quota)return;
  if(_qDirty||el.contains(document.activeElement))return;
  setH(el,ivQuotaCtlHtml())}
+function ivTaskProg(a){
+ const bp=ivBfProg(a.task_id);
+ if(bp&&bp.total>0){
+  const rng=bp.min_date?(bp.min_date===bp.max_date?bp.min_date:`${bp.min_date} → ${bp.max_date}`):'';
+  return {done:bp.done,total:bp.total,unit:bp.unit||'',pct:Number(bp.pct||0),range:rng}}
+ if(a.prog_total>0)return {done:Number(a.prog_done||0),total:Number(a.prog_total),unit:a.prog_unit||'',pct:Number(a.prog_pct??(a.prog_done*100/a.prog_total)),range:''};
+ return null}
 function ivEtaTxt(a){if(!a||a.waiting_quota)return '';
  const d=Number(a.prog_done||0),t=Number(a.prog_total||0),el=Number(a.elapsed_s||0);
  if(t>0&&d>0&&d<t&&el>=5){const rem=(t-d)*(el/d);return rem>1?`剩約 ${fDur(rem)}`:''}return ''}
@@ -4498,24 +4507,29 @@ function ivLiveBox(){if(!FS||!FS.running)return '';
  const totPct=totalN?Math.round(finishedN*100/totalN):0;
  const mLbl={all:'全部更新 → 自動續補歷史',latest:'全部更新到最新',daily:'每日排程更新',backfill:'歷史回補'}[FS.mode]||'指定更新';
  const rows=act.length?act.map(a=>{
-  const hasNum=a.prog_total>0,hasSteps=(a.cmd_total||1)>1;
-  const pct=hasNum?Math.min(100,Math.max(0,Number(a.prog_pct??(a.prog_done*100/a.prog_total)))):hasSteps?Math.round(((a.cmd_idx||1)-1)*100/a.cmd_total):null;
-  const pTxt=hasNum?`${Number(a.prog_done||0).toLocaleString()} / ${Number(a.prog_total).toLocaleString()} ${esc(a.prog_unit||'')}（${pct.toFixed(1)}%）`:hasSteps?`步驟 ${a.cmd_idx||1}/${a.cmd_total}（${pct}%）`:'進行中';
+  const tp=ivTaskProg(a),hasSteps=(a.cmd_total||1)>1;
+  const pct=tp?Math.min(100,Math.max(0,tp.pct)):hasSteps?Math.round(((a.cmd_idx||1)-1)*100/a.cmd_total):null;
+  const pTxt=tp?`${tp.done.toLocaleString()} / ${tp.total.toLocaleString()} ${esc(tp.unit)}（${pct.toFixed(1)}%）`:hasSteps?`步驟 ${a.cmd_idx||1}/${a.cmd_total}（${pct}%）`:'進行中';
+  const rngTxt=tp&&tp.range?`已補 ${tp.range} · `:'';
   const eta=ivEtaTxt(a);
   const barCls=a.waiting_quota?'iv-pbar paused':pct==null?'iv-pbar indet':'iv-pbar';
   const barW=pct==null?32:Math.max(pct,2);
   return `<div class="iv-arow">
    <span class="pill ${a.waiting_quota?'t-disp':'t-info'}">${esc(a.waiting_quota?'額度暫停':(QLBL[a.q]||'Q'+a.q))}</span>
    <div><div class="nm">${esc(a.label)}</div><div class="sub">${esc(laneLabel(a.lane))}・第 ${a.cmd_idx||1}/${a.cmd_total||1} 步</div></div>
-   <div class="pbox"><div class="ptop"><span class="hint" title="${esc(a.last_line||'')}">${esc(a.progress_hint||a.last_line||'執行中…')}</span><span class="num sub" style="white-space:nowrap">${pTxt}</span></div>
+   <div class="pbox"><div class="ptop"><span class="hint" title="${esc(a.last_line||'')}">${esc(rngTxt+(a.progress_hint||a.last_line||'執行中…'))}</span><span class="num sub" style="white-space:nowrap"><b>${pTxt}</b></span></div>
     <div class="${barCls}"><i style="width:${barW}%"></i></div></div>
    <div class="tm">${fDur(a.elapsed_s)}${eta?`<div class="sub">${esc(eta)}</div>`:''}</div></div>`}).join(''):'<div class="sub">切換任務中…</div>';
  const tblRows=[];
  act.forEach(a=>{
-  const pLbl=a.prog_total>0?`${Number(a.prog_done||0).toLocaleString()}/${Number(a.prog_total).toLocaleString()} (${Number(a.prog_pct||0).toFixed(0)}%)`:`步驟 ${a.cmd_idx||1}/${a.cmd_total||1}`;
-  tblRows.push(`<tr class="is-act"><td><span class="pill ${a.q===5?'t-disp':'t-ok'}">${a.q===5?'回補':'Q'+a.q}</span></td><td><b>${esc(a.label)}</b></td><td><span class="pill ${a.waiting_quota?'t-disp':'t-info'}">${a.waiting_quota?'暫停中':'抓取中'}</span></td><td class="pmsg" title="${esc(a.progress_hint||a.last_line||'')}">${esc(pLbl)} · ${esc(a.progress_hint||a.last_line||'')}</td><td class="num">${fDur(a.elapsed_s)}</td></tr>`)});
+  const tp=ivTaskProg(a);
+  const pLbl=tp?`${tp.done.toLocaleString()}/${tp.total.toLocaleString()} ${tp.unit} (${tp.pct.toFixed(1)}%)`:`步驟 ${a.cmd_idx||1}/${a.cmd_total||1}`;
+  const rng=tp&&tp.range?`[${tp.range}] `:'';
+  tblRows.push(`<tr class="is-act"><td><span class="pill ${a.q===5?'t-disp':'t-ok'}">${a.q===5?'回補':'Q'+a.q}</span></td><td><b>${esc(a.label)}</b></td><td><span class="pill ${a.waiting_quota?'t-disp':'t-info'}">${a.waiting_quota?'暫停中':'抓取中'}</span></td><td class="pmsg" title="${esc(a.progress_hint||a.last_line||'')}"><b>${esc(pLbl)}</b> ${esc(rng+String(a.progress_hint||a.last_line||''))}</td><td class="num">${fDur(a.elapsed_s)}</td></tr>`)});
  q.forEach((x,i)=>{
-  tblRows.push(`<tr><td><span class="pill ${x.q===5?'t-disp':''}">${x.q===5?'回補':'Q'+x.q}</span></td><td>${esc(x.label)}</td><td><span class="pill t-disp">排隊 #${i+1}</span></td><td class="pmsg">${esc(laneLabel(x.lane))}</td><td class="num sub">—</td></tr>`)});
+  const bp=ivBfProg(x.id);
+  const qMsg=bp&&bp.total>0?`${bp.done.toLocaleString()}/${bp.total.toLocaleString()} ${bp.unit} (${Number(bp.pct||0).toFixed(1)}%)${bp.min_date?` · 已補 ${bp.min_date}→${bp.max_date}`:''}`:laneLabel(x.lane);
+  tblRows.push(`<tr><td><span class="pill ${x.q===5?'t-disp':''}">${x.q===5?'回補':'Q'+x.q}</span></td><td>${esc(x.label)}</td><td><span class="pill t-disp">排隊 #${i+1}</span></td><td class="pmsg">${esc(qMsg)}</td><td class="num sub">—</td></tr>`)});
  [...rr].reverse().forEach(r=>{
   const [pk,pl]=r.status==='done'?['t-ok','完成']:r.status==='skipped'?['t-ok','已最新']:r.status==='failed'?['t-risk','失敗']:['t-disp',r.status||'結束'];
   tblRows.push(`<tr><td><span class="pill ${r.q===5?'t-disp':''}">${r.q===5?'回補':'Q'+r.q}</span></td><td>${esc(r.label)}</td><td><span class="pill ${pk}">${esc(pl)}</span></td><td class="pmsg" title="${esc(r.error||r.last_line||'')}">${esc(r.error||r.last_line||'—')}</td><td class="num">${r.duration_s?fDur(r.duration_s):'0秒'}</td></tr>`)});
@@ -4533,13 +4547,14 @@ function fetchCard(){if(!FS)return '<p class="sub u-m0">讀取狀態…</p>';if(
  const grps=[['latest','更新到最新（依 Q1 → Q2 → Q3 → Q4 排隊；FinMind 嚴格單線不互搶）'],['backfill','歷史回補（需另行啟動，會持續使用每小時剩餘額度）']];
  return grps.map(([ph,title])=>{const xs=tasks.filter(t=>t.phase===ph);
   return `<div class="fgrp"><div class="hd"><h3 class="h2">${esc(title)}</h3><span class="sub num">${xs.length} 個任務</span></div>
-   ${xs.map(t=>{const a=am.get(t.id),inQ=qs.has(t.id),h=ivHist(t.id);
+   ${xs.map(t=>{const a=am.get(t.id),inQ=qs.has(t.id),h=ivHist(t.id),bp=ivBfProg(t.id);
     const [pk,pl]=a?['t-info','正在抓 '+fDur(a.elapsed_s)]:inQ?['t-disp','排隊中']:h&&h.last_status==='failed'?['t-risk','失敗 '+fT(h.last_fail_at)]:h&&h.last_status==='skipped'?['t-ok','已是最新 '+fT(h.last_checked_at||h.last_ok_at)]:h&&h.last_ok_at?['t-ok','完成 '+fT(h.last_ok_at)]:['t-disp','未跑過'];
     const msg=a?(a.progress_hint||a.last_line):h?(h.last_error||h.last_line):t.detail;
+    const bpHtml=bp&&bp.total>0?`<div style="display:flex;align-items:center;gap:6px;margin-top:3px"><span class="iv-pbar" style="height:5px;max-width:160px"><i style="width:${Math.max(Number(bp.pct||0),bp.done?2:0)}%"></i></span><span class="sub num">${bp.done.toLocaleString()} / ${bp.total.toLocaleString()} ${esc(bp.unit)}（${Number(bp.pct||0).toFixed(1)}%）${bp.min_date?` · ${bp.min_date}→${bp.max_date}`:''}</span></div>`:'';
     return `<div class="frow"><span class="pill ${t.q<=2?'t-ok':t.q===5?'t-disp':''}">${t.q===5?'回補':'Q'+t.q}</span>
      <div><div class="nm">${esc(t.label)}</div><div class="ds">${esc(laneLabel(t.lane))}・${esc(t.est_req||'')}</div></div>
      <div><span class="pill ${pk}">${esc(pl)}</span></div>
-     <div class="lg" title="${esc(msg||'')}">${esc(msg||'—')}</div>
+     <div class="lg" title="${esc(msg||'')}">${esc(msg||'—')}${bpHtml}</div>
      <button type="button" class="btn sm" data-ftasks="${esc(t.id)}" ${a||inQ||FBUSY?'disabled':''} title="強制重跑這項（略過已是最新檢查）">跑這項</button></div>`}).join('')}</div>`}).join('')}
 const ivHit=it=>{const q=DF.s.trim().toLowerCase();return (DF.fam==='all'||it.fam===DF.fam)&&(!q||[it.name,it.use||'',it.ds||'',...it.seg.map(s=>(s.where||'')+' '+(s.note||''))].join(' ').toLowerCase().includes(q))&&(!DF.late||ivFresh(it).st==='late')};
 const ivLate=xs=>xs.filter(it=>ivFresh(it).st==='late').length;

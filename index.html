@@ -7136,27 +7136,29 @@ function v11Draw(){
       const y=Y(v);x.strokeStyle=v===0?mute:grid;x.lineWidth=v===0?1:.7;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();
       x.fillStyle=mute;x.fillText(v+'×',L-6,y);
     });
-    const has16L=!!(H.l16&&H.l16a);
-    const L12=H.l12||H.l9,L12A=H.l12a||H.la,L13=H.l16||H.l15||H.l13||L12,L13A=H.l16a||H.l15a||H.l13a||L12A;
-    // Filled area under v16_agg (or v13_agg / v12_agg)
-    x.fillStyle=has16L?'rgba(225,29,72,.12)':(has13?'rgba(239,68,68,.12)':'rgba(236,72,153,.14)');x.beginPath();x.moveTo(X(i0),Y(0));
+    const has17L=!!(H.l17&&H.l17a),has16L=!!(H.l16&&H.l16a);
+    const L12=H.l12||H.l9,L12A=H.l12a||H.la,L13=H.l17||H.l16||H.l15||H.l13||L12,L13A=H.l17a||H.l16a||H.l15a||H.l13a||L12A;
+    // Filled area under v17_agg (or v16_agg / v13_agg / v12_agg)
+    x.fillStyle=has17L?'rgba(192,38,211,.12)':(has16L?'rgba(225,29,72,.12)':(has13?'rgba(239,68,68,.12)':'rgba(236,72,153,.14)'));x.beginPath();x.moveTo(X(i0),Y(0));
     for(let i=i0;i<=i1;i++)x.lineTo(X(i),Y(Math.max(0,L13A[i])));x.lineTo(X(i1),Y(0));x.closePath();x.fill();
-    // Reference dashed line (v15 when v16 present, else v12/v9)
-    const Lref=has16L?(H.l15||L12):(has13?L12:H.l9);
+    // Reference dashed line (v16_agg when v17 present, v15 when v16 present, else v12/v9)
+    const Lref=has17L?(H.l16a||H.l16||L12):(has16L?(H.l15||L12):(has13?L12:H.l9));
     x.strokeStyle='#94a3b8';x.lineWidth=1.0;x.setLineDash([3,3]);x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(Lref[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
     // Hero standard & agg lines
-    x.strokeStyle=has16L?'#10b981':(has13?'#8b5cf6':'#0ea5e9');x.lineWidth=1.6;x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(L13[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
-    x.strokeStyle=has16L?'#e11d48':(has13?'#ef4444':'#ec4899');x.lineWidth=1.7;x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(L13A[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
-    // L1 bear overlay markers (bl1), A3 roll spread (a3), B1 tail short (b1), B2 night rebound (b2), frozen day short (f), V2 night long (v2)
+    x.strokeStyle=has17L?'#06b6d4':(has16L?'#10b981':(has13?'#8b5cf6':'#0ea5e9'));x.lineWidth=1.6;x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(L13[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    x.strokeStyle=has17L?'#c026d3':(has16L?'#e11d48':(has13?'#ef4444':'#ec4899'));x.lineWidth=1.7;x.beginPath();for(let i=i0;i<=i1;i++){const px=X(i),py=Y(L13A[i]);i>i0?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    // Overlay markers: L1 bear (bl1), A3 roll (a3), B1 tail short (b1), B2 night rebound (b2), M1 (m1), P2 night/day (p2n/p2d), frozen day short (f), V2 night long (v2)
     x.strokeStyle='#b91c1c';x.lineWidth=2.0;(H.bl1||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(L12A[i]));x.lineTo(px,Y(L13A[i]));x.stroke()});
     x.strokeStyle='#0d9488';x.lineWidth=1.5;(H.a3||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(0.725));x.stroke()});
     x.strokeStyle='#f59e0b';x.lineWidth=2.0;(H.b1||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(-2.9));x.stroke()});
     x.strokeStyle='#38bdf8';x.lineWidth=2.2;(H.b2||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(1.45));x.stroke()});
     x.strokeStyle='#a855f7';x.lineWidth=2.2;(H.m1||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(1.45));x.stroke()});
+    x.strokeStyle='#eab308';x.lineWidth=1.5;(H.p2n||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(1.0));x.stroke()});
+    x.strokeStyle='#06b6d4';x.lineWidth=1.5;(H.p2d||[]).forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(-1.2));x.stroke()});
     x.strokeStyle='#f97316';x.lineWidth=1.6;H.f.forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(-1.0));x.stroke()});
     x.strokeStyle='#c084fc';x.lineWidth=2.2;H.v2.forEach(i=>{if(i<i0||i>i1)return;const px=X(i);x.beginPath();x.moveTo(px,Y(0));x.lineTo(px,Y(0.65));x.stroke()});
     x.textAlign='left';x.textBaseline='top';x.font=`600 11px ${F}`;x.fillStyle=ink2;
-    caption(`每日實際槓桿（${H.d[i0]}～${H.d[i1]}）：${has16L?'玫紅=v16激進 · 翠綠=v16標準 · 灰虛=v15 · 紫柱=M1正二見骨 · 青柱=A3+換倉 · 琥珀柱=B1+尾盤空 · 天藍柱=B2夜盤接刀 · 深紅=L1空':(has13?'紅=v13激進 · 紫=v13標準 · 灰虛=v12 · 深紅柱=L1空方疊加 · 橘柱=凍結日空 · 淡紫柱=V2夜多':'粉=v12激進 · 藍=v12雙軌 · 灰虛=v9 · 橘柱=凍結日空 · 紫柱=V2夜多')}`,pT+2);
+    caption(`每日實際槓桿（${H.d[i0]}～${H.d[i1]}）：${has17L?'洋紅=v17激進+P2 · 青藍=v17標準 · 灰虛=v16激進 · 金柱=P2夜盤 · 青柱=P2日盤 · 紫=M1 · 琥珀=B1+ · 天藍=B2':(has16L?'玫紅=v16激進 · 翠綠=v16標準 · 灰虛=v15 · 紫柱=M1正二見骨 · 青柱=A3+換倉 · 琥珀柱=B1+尾盤空 · 天藍柱=B2夜盤接刀 · 深紅=L1空':(has13?'紅=v13激進 · 紫=v13標準 · 灰虛=v12 · 深紅柱=L1空方疊加 · 橘柱=凍結日空 · 淡紫柱=V2夜多':'粉=v12激進 · 藍=v12雙軌 · 灰虛=v9 · 橘柱=凍結日空 · 紫柱=V2夜多'))}`,pT+2);
     x.textAlign='center';x.textBaseline='top';x.font=`10.5px ${FM}`;x.fillStyle=mute;
     const step=Math.max(1,Math.floor((n-1)/Math.min(7,Math.max(2,Math.floor(pw/95)))));
     for(let i=i0;i<=i1;i+=step){const dt=H.d[i];x.fillText(n>400?dt.slice(0,7):dt.slice(2),X(i),pT+pH+6)}
@@ -7164,24 +7166,26 @@ function v11Draw(){
       const xa=Math.min(X(V11DR[0]),X(V11DR[1])),xb=Math.max(X(V11DR[0]),X(V11DR[1]));
       x.fillStyle='rgba(56,189,248,.16)';x.fillRect(xa,pT,xb-xa,pH);
     }
-    const fSet=new Set(H.f),v2Set=new Set(H.v2),as1Set=new Set(H.as1||[]),as2Set=new Set(H.as2||[]),bl1Set=new Set(H.bl1||[]),a3Set=new Set(H.a3||[]),b1Set=new Set(H.b1||[]),b2Set=new Set(H.b2||[]),m1Set=new Set(H.m1||[]),j=V11H!=null&&V11H>=i0&&V11H<=i1?V11H:i1;
+    const fSet=new Set(H.f),v2Set=new Set(H.v2),as1Set=new Set(H.as1||[]),as2Set=new Set(H.as2||[]),bl1Set=new Set(H.bl1||[]),a3Set=new Set(H.a3||[]),b1Set=new Set(H.b1||[]),b2Set=new Set(H.b2||[]),m1Set=new Set(H.m1||[]),p2nSet=new Set(H.p2n||[]),p2dSet=new Set(H.p2d||[]),j=V11H!=null&&V11H>=i0&&V11H<=i1?V11H:i1;
     if(V11H!=null&&V11H>=i0&&V11H<=i1){
       const cx=X(j);x.strokeStyle=ink;x.globalAlpha=.35;x.beginPath();x.moveTo(cx,pT);x.lineTo(cx,pT+pH);x.stroke();x.globalAlpha=1;
-      const tag=(m1Set.has(j)?' · 🟣 M1正二見骨':'')+(a3Set.has(j)?' · 🔄 A3+換倉':'')+(b1Set.has(j)?' · ⚡ B1+尾盤空':'')+(b2Set.has(j)?' · 🌙 B2夜盤接刀':'')+(bl1Set.has(j)?' · 🔻 L1空方開關':'')+(as2Set.has(j)?' · 🔴 自動空2票':(as1Set.has(j)?' · 🔴 自動空1票':''))+(v2Set.has(j)?' · ▲ V2夜多':'')+(fSet.has(j)?' · ▼ 凍結日空':'');
-      const l1=`${H.d[j]}${tag}`,l2=has16L?`🔥 v16激進 ${L13A[j].toFixed(2)}× · ★ v16標準 ${L13[j].toFixed(2)}× · v15 ${Lref[j].toFixed(2)}×`:(has13?`🔥 v13激進 ${L13A[j].toFixed(2)}× · ★ v13標準 ${L13[j].toFixed(2)}× · v12 ${L12[j].toFixed(2)}×`:`🔥 v12激進 ${L12A[j].toFixed(2)}× · ★ v12雙軌 ${L12[j].toFixed(2)}× · v9 ${H.l9[j].toFixed(2)}×`);
+      const tag=(p2nSet.has(j)?' · ⚡ P2夜盤':'')+(p2dSet.has(j)?' · 🎯 P2日盤':'')+(m1Set.has(j)?' · 🟣 M1正二見骨':'')+(a3Set.has(j)?' · 🔄 A3+換倉':'')+(b1Set.has(j)?' · ⚡ B1+尾盤空':'')+(b2Set.has(j)?' · 🌙 B2夜盤接刀':'')+(bl1Set.has(j)?' · 🔻 L1空方開關':'')+(as2Set.has(j)?' · 🔴 自動空2票':(as1Set.has(j)?' · 🔴 自動空1票':''))+(v2Set.has(j)?' · ▲ V2夜多':'')+(fSet.has(j)?' · ▼ 凍結日空':'');
+      const l1=`${H.d[j]}${tag}`,l2=has17L?`🔥 v17激進 ${L13A[j].toFixed(2)}× · ★ v17標準 ${L13[j].toFixed(2)}× · v16激進 ${Lref[j].toFixed(2)}×`:(has16L?`🔥 v16激進 ${L13A[j].toFixed(2)}× · ★ v16標準 ${L13[j].toFixed(2)}× · v15 ${Lref[j].toFixed(2)}×`:(has13?`🔥 v13激進 ${L13A[j].toFixed(2)}× · ★ v13標準 ${L13[j].toFixed(2)}× · v12 ${L12[j].toFixed(2)}×`:`🔥 v12激進 ${L12A[j].toFixed(2)}× · ★ v12雙軌 ${L12[j].toFixed(2)}× · v9 ${H.l9[j].toFixed(2)}×`));
       x.font=`600 11.5px ${FM}`;const cw=Math.max(x.measureText(l1).width,x.measureText(l2).width)+22,ch=44;
       if(!narrow){
       const bx=Math.max(0,Math.min(w-cw,cx>L+pw*.55?cx-cw-12:cx+12)),by=pT+24;
       rrect(x,bx,by,cw,ch,7);x.fillStyle=lt?'rgba(244,243,238,.95)':'rgba(11,16,24,.94)';x.fill();x.strokeStyle=grid;x.stroke();
-      x.textAlign='left';x.textBaseline='top';x.fillStyle=ink;x.fillText(l1,bx+10,by+7);x.fillStyle=has16L?'#e11d48':(has13?'#ef4444':'#ec4899');x.fillText(l2,bx+10,by+24);}
+      x.textAlign='left';x.textBaseline='top';x.fillStyle=ink;x.fillText(l1,bx+10,by+7);x.fillStyle=has17L?'#c026d3':(has16L?'#e11d48':(has13?'#ef4444':'#ec4899'));x.fillText(l2,bx+10,by+24);}
     }
     const ro=$('#v11_ro');
-    if(ro)ro.innerHTML=`${H.d[j]}・`+(has16L
+    if(ro)ro.innerHTML=`${H.d[j]}・`+(has17L
+      ?`<b style="color:#c026d3">🔥 v17 激進+P2 ${L13A[j].toFixed(2)}×</b>・<b style="color:#06b6d4">★ v17 標準 ${L13[j].toFixed(2)}×</b>・v16激進 ${Lref[j].toFixed(2)}×`
+      :(has16L
       ?`<b style="color:#e11d48">🔥 v16 激進 ${L13A[j].toFixed(2)}×</b>・<b style="color:#10b981">★ v16 標準 ${L13[j].toFixed(2)}×</b>・v15 ${Lref[j].toFixed(2)}×`
       :(has13
       ?`<b style="color:#ef4444">🔥 v13 激進 ${L13A[j].toFixed(2)}×</b>・<b style="color:#8b5cf6">★ v13 標準 ${L13[j].toFixed(2)}×</b>・v12 ${L12[j].toFixed(2)}×`
-      :`<b style="color:#ec4899">🔥 v12 激進 ${L12A[j].toFixed(2)}×</b>・<b style="color:#0ea5e9">★ v12 雙軌 ${L12[j].toFixed(2)}×</b>・v9 ${H.l9[j].toFixed(2)}×`))
-      +`${m1Set.has(j)?'・<b style="color:#a855f7">🟣 M1 正二見骨 +1/+1.45×</b>':''}${a3Set.has(j)?'・<b style="color:#0d9488">🔄 A3+ 動態換倉 ≤68%</b>':''}${b1Set.has(j)?'・<b style="color:#f59e0b">⚡ B1+ 尾盤追空 −2/−2.9×</b>':''}${b2Set.has(j)?'・<b style="color:#38bdf8">🌙 B2 夜盤接刀 +1/+1.45×</b>':''}${bl1Set.has(j)?'・<b style="color:#b91c1c">🔻 L1 空方開關</b>':''}${as2Set.has(j)?'・<b style="color:#ef4444">🔴 自動空 2票</b>':(as1Set.has(j)?'・<b style="color:#ef4444">🔴 自動空 1票</b>':'')}${v2Set.has(j)?'・<b style="color:#c084fc">▲ V2 夜多</b>':''}${fSet.has(j)?'・<b style="color:#f97316">▼ 凍結日空</b>':''}`;
+      :`<b style="color:#ec4899">🔥 v12 激進 ${L12A[j].toFixed(2)}×</b>・<b style="color:#0ea5e9">★ v12 雙軌 ${L12[j].toFixed(2)}×</b>・v9 ${H.l9[j].toFixed(2)}×`)))
+      +`${p2nSet.has(j)?'・<b style="color:#eab308">⚡ P2 夜盤(VIX/SOX)</b>':''}${p2dSet.has(j)?'・<b style="color:#06b6d4">🎯 P2 日盤(GapTE/RR/LZ76)</b>':''}${m1Set.has(j)?'・<b style="color:#a855f7">🟣 M1 正二見骨 +1/+1.45×</b>':''}${a3Set.has(j)?'・<b style="color:#0d9488">🔄 A3+ 動態換倉 ≤78%</b>':''}${b1Set.has(j)?'・<b style="color:#f59e0b">⚡ B1+ 尾盤追空 −2/−2.9×</b>':''}${b2Set.has(j)?'・<b style="color:#38bdf8">🌙 B2 夜盤接刀 +1/+1.45×</b>':''}${bl1Set.has(j)?'・<b style="color:#b91c1c">🔻 L1 空方開關</b>':''}${as2Set.has(j)?'・<b style="color:#ef4444">🔴 自動空 2票</b>':(as1Set.has(j)?'・<b style="color:#ef4444">🔴 自動空 1票</b>':'')}${v2Set.has(j)?'・<b style="color:#c084fc">▲ V2 夜多</b>':''}${fSet.has(j)?'・<b style="color:#f97316">▼ 凍結日空</b>':''}`;
   }
 }
 

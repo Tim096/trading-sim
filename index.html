@@ -4900,7 +4900,8 @@ async function renderV16Cockpit(){
 
  const a1=accts[0]||{},a2=accts[1]||null,p1=a1.plans||{},p2=a2&&a2.plans||{};
  const lotPair=(fn)=>{const s1=`帳1 ${fn(a1,p1)}`;return a2?`${s1} ／ 帳2 ${fn(a2,p2)}`:s1};
- const pxRef=M.live_px||M.prev_close||37000,nxtLev=+(CS.next_lev||0);
+ const pxRef=M.live_px||M.prev_close||37000,sigReady=CS.today_1500_ready===true&&CS.next_lev!=null;
+ const nxtLev=sigReady?+CS.next_lev:+(CS.held_lev||0);
  const estCore=a=>Math.trunc(nxtLev*(a.eff_equity||0)/(pxRef*10));
 
  const a3Act=(p1.a3||{}).action||'none',b1Fire=!!(p1.b1||{}).fire,b2Fire=!!(p1.b2||{}).fire;
@@ -4910,10 +4911,10 @@ async function renderV16Cockpit(){
  const whyCards=[
   {
    title:'① 15:00 核心主引擎 ＋ F01 / F02 / M1 見骨 ＋ 08:46 日空',
-   badge:Math.abs(nxtLev)>=0.05?pill(`今日目標 ${nxtLev>=0?'+':''}${nxtLev.toFixed(2)}×`,'t-ok'):pill('今日目標 0.00× 空手','t-info'),
-   fire:Math.abs(nxtLev)>=0.05,
+   badge:!sigReady?pill(`待 14:50 籌碼公布（現持 ${nxtLev>=0?'+':''}${nxtLev.toFixed(2)}×）`,'t-disp'):(Math.abs(nxtLev)>=0.05?pill(`今日 15:00 目標 ${nxtLev>=0?'+':''}${nxtLev.toFixed(2)}×`,'t-ok'):pill('今日 15:00 目標 0.00× 空手','t-info')),
+   fire:sigReady&&Math.abs(nxtLev)>=0.05,
    why:`50/50 雙軌籌碼＋DivGate＋F02 爆衝鎖（${esc(CS.f02_say||'正常')}）＋F01 空方（${esc(CS.f01_say||'待機')}）＋M1 正二見骨（${esc(CS.m1_say||'待機')}）。`,
-   how:`14:50 起資料到齊即發 TG 預告，15:00:00 自動調倉（預估 ${lotPair(a=>sg(estCore(a))+'微')}）；若隔夜持空單，隔早 08:46:30 自動加空 −${(AC.scale||1).toFixed(2)}× 並於 13:44:40 平倉。`
+   how:(sigReady?`今日（${esc(CS.signal_as_of||'')}）籌碼已到位，15:00:00 目標 ${lotPair(a=>sg(estCore(a))+'微')}`:`14:50 起期交所公布當日 net10/basis 即發 TG 預告、15:00:00 自動調倉（目前持有前次目標 ${lotPair(a=>sg(estCore(a))+'微')}）`)+'；若隔夜持空單，隔早 08:46:30 自動加空 −'+(AC.scale||1).toFixed(2)+'× 並於 13:44:40 平倉。'
   },
   {
    title:'② 12:50 A3+ 正二換倉提前轉倉 ＋ 跨月價差',

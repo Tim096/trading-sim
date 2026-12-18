@@ -158,7 +158,7 @@ function futRender(){const F=futPlan();if(!F)return;const sg=x=>(x>0?'+':x<0?'�
  let cur=-1;R.forEach((r,i)=>{if(hm>=r[0])cur=i});
  $('#fut_t tbody').innerHTML=R.map((r,i)=>{const net=r[2]+r[3]+r[4];return `<tr class="${i===cur?'ok-row':''}"><td>${r[0]}</td><td class="u-fi">${r[1]}</td><td class="r">${r[2]?sg(r[2]):'—'}</td><td class="r">${r[3]?sg(r[3]):'—'}</td><td class="r"><b class="${net>0?'up':net<0?'dn':''}">${net?(net>0?'買 ':'賣 ')+Math.abs(net)+' 口':'不下單'}</b></td><td class="r">${r[5]} 口</td></tr>`}).join('');
  }
- $('#fut_note').style.display=F.real?'none':'';$('#fut_note').textContent='為什麼這樣合:期貨(研究時是 v4)不動、晚上多疊 1 倍 TXN,回測(2020-01 ~ 2026-04,v4 有部位期間,扣成本,疊加上限 6.5 倍)Sharpe 1.79 → 1.84、年化 179% → 217%、MDD −64% → −62%。把 v4 改成只抱晚上反而變差(1.11~1.24;13:45 進 08:45 出 0.95),因為 v4 白天也賺(每天 +9bp)。實作要點:15:00 auto_trader 的目標口數 = 期貨目標 + 當時還沒平的疊加口數,否則它會把 TXN 口數當成多的賣掉。'}
+ $('#fut_note').style.display=F.real?'none':'';$('#fut_note').textContent='本分頁顯示股期基準組合視角（期貨主倉 v4 基準 ＋ TXN 隔夜疊加 − L4 避險）；現行元大實單 v17 七腿統一沖銷排程與即時部位明細，請至「操盤手」分頁檢視。註：基準回測（2020-01～2026-04，疊加上限 6.5 倍）期貨不動、夜間疊 1 倍 TXN 可將 Sharpe 由 1.79 升至 1.84、年化 179% → 217%；實作時 15:00 目標口數須含未平疊加口數。'}
 
 // ---- capacity ----
 function capacity(day){const p=+$('#part').value;const rows=[];
@@ -647,7 +647,7 @@ async function readTick(id,force){
  MS=ms;if(bn)bench=bn;if(y){[YQ,YQN,YQD]=y;YQ_T=t}if(u){USQ=u;USQ_T=t}
  FT=ft;FPS=fp;ROLL=roll;daily={date,day,LF:lf,flt,TRD:trd,L4P:l4p};
  // 即使休市仍準時核對每份資料；內容相同時只更新心跳，每分鐘重算一次時段與流程逾時。
- const frame=JSON.stringify([Math.floor(t/60000),state:APP.state,daily,MS,bench,YQ,YQN,YQD,USQ,FT,FPS,ROLL]);
+ const frame=JSON.stringify([Math.floor(t/60000),APP.state,daily,MS,bench,YQ,YQN,YQD,USQ,FT,FPS,ROLL]);
  if(!force&&frame===lastFrame&&APP.IG)return;
  $('#upd').textContent=APP.state.updated;liveMark();integ();
  if(!PUB){renderFT();renderFP();renderRoll()}

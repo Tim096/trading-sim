@@ -313,6 +313,12 @@ BUS.setDecideBadge = n => {
   t[1] = '等你決定' + (n ? ` <b class="num u-c-acc">${n}</b>` : '');
   seg($('#vtabs'), VT, APP.curV, setV);
 };
+BUS.setStrategiesBadge = (redN, yelN) => {
+  const t = VT.find(x => x[0] === 'strategies');
+  if (!t) return;
+  t[1] = '策略看板' + (redN ? ` <b class="num u-c-bad">紅${redN}</b>` : (yelN ? ` <b class="num u-c-warn">${yelN}</b>` : ''));
+  seg($('#vtabs'), VT, APP.curV, setV);
+};
 
 // ---- Background timers, visibility & resize ----
 setInterval(() => tick(), PUB ? 60000 : 3000);
@@ -333,8 +339,14 @@ document.addEventListener('visibilitychange', () => {
 
 // ---- Initial view bootstrap ----
 const firstView = setV((() => { try { return localStorage.getItem('vtab'); } catch (e) { return null; } })() || 'monitor');
-if (!PUB && APP.curV !== 'decide') {
-  const badge = () => loadTab('decide').then(m => m.refreshDecideBadge()).catch(() => {});
-  if (APP.curV === 'monitor') Promise.resolve(firstView).then(badge, badge);
-  else badge();
+if (!PUB) {
+  const bootBadges = () => {
+    if (APP.curV !== 'decide') loadTab('decide').then(m => m.refreshDecideBadge()).catch(() => {});
+    loadTab('strategies').then(m => m.refreshStrategiesBadge?.()).catch(() => {});
+  };
+  if (APP.curV === 'monitor') Promise.resolve(firstView).then(bootBadges, bootBadges);
+  else bootBadges();
+  setInterval(() => {
+    if (!document.hidden) loadTab('strategies').then(m => m.refreshStrategiesBadge?.()).catch(() => {});
+  }, 60000);
 }

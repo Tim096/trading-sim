@@ -235,7 +235,11 @@ function render(){
  $('#kpis').innerHTML=[['合體累積',anyCombo?pct(cumAll):'—',cls(cumAll)],['同期 0050',anyBench?pct(cum0):'—',cls(cum0)],['最大回撤・合體',anyCombo?pct(maxDD(rowsAll.map(r=>r.combo))):'—','dn'],['勝過 0050',wb.length?`${wn}/${wb.length} 天(${Math.round(wn/wb.length*100)}%)`:'—','']]
   .map(([l,v,c])=>`<div><span class="l">${l}</span><span class="v num ${c}">${v}</span></div>`).join('');
  // alerts
- const evs=(day?day.events:[])||[];const al=evs.slice().reverse().filter(e=>!/^回放|啟動/.test(e.msg)).slice(0,30);
+ const evs=(day?day.events:[])||[];
+ const stratReds=(!PUB&&APP.ALARM_ROLLUP&&Array.isArray(APP.ALARM_ROLLUP.red_alerts))
+  ?APP.ALARM_ROLLUP.red_alerts.map(a=>({t:(APP.ALARM_ROLLUP.evaluated_at||'').slice(11,19)||'00:00:00',msg:`失敗：🚨 策略紅燈【${a.strategy_name}】${a.block_name}（${a.label}）— ${a.why}`}))
+  :[];
+ const al=[...stratReds,...evs.slice().reverse().filter(e=>!/^回放|啟動/.test(e.msg))].slice(0,30);
  $('#alertn').textContent=al.length;drawAlerts(al);
  // strategy cards
  const l1=day?Object.entries(day.l1||{}).map(([sid,p])=>({sid,...p})):[];

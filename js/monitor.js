@@ -237,9 +237,13 @@ function render(){
  // alerts
  const evs=(day?day.events:[])||[];
  const stratReds=(!PUB&&APP.ALARM_ROLLUP&&Array.isArray(APP.ALARM_ROLLUP.red_alerts))
-  ?APP.ALARM_ROLLUP.red_alerts.map(a=>({t:(APP.ALARM_ROLLUP.evaluated_at||'').slice(11,19)||'00:00:00',msg:`失敗：🚨 策略紅燈【${a.strategy_name}】${a.block_name}（${a.label}）— ${a.why}`}))
+  ?APP.ALARM_ROLLUP.red_alerts.map(a=>{
+   const cat=a.category==='live_guard'?'🛡 實盤執行／風控異常':'📉 策略零件衰退';
+   return {t:(APP.ALARM_ROLLUP.evaluated_at||'').slice(11,19)||'00:00:00',msg:`失敗：🚨 ${cat}【${a.strategy_name}】${a.block_name}（${a.label}）— ${a.why}`};
+  })
   :[];
  const al=[...stratReds,...evs.slice().reverse().filter(e=>!/^回放|啟動/.test(e.msg))].slice(0,30);
+ if(stratReds.length&&!AG.closed?.has('風險'))AG.open.add('風險');
  $('#alertn').textContent=al.length;drawAlerts(al);
  // strategy cards
  const l1=day?Object.entries(day.l1||{}).map(([sid,p])=>({sid,...p})):[];
@@ -656,7 +660,7 @@ async function readTick(id,force){
  MS=ms;if(bn)bench=bn;if(y){[YQ,YQN,YQD]=y;YQ_T=t}if(u){USQ=u;USQ_T=t}
  FT=ft;FPS=fp;ROLL=roll;daily={date,day,LF:lf,flt,TRD:trd,L4P:l4p};
  // 即使休市仍準時核對每份資料；內容相同時只更新心跳，每分鐘重算一次時段與流程逾時。
- const frame=JSON.stringify([Math.floor(t/60000),APP.state,daily,MS,bench,YQ,YQN,YQD,USQ,FT,FPS,ROLL]);
+ const frame=JSON.stringify([Math.floor(t/60000),APP.state,daily,MS,bench,YQ,YQN,YQD,USQ,FT,FPS,ROLL,PUB?null:APP.ALARM_ROLLUP?.red_alerts||null]);
  if(!force&&frame===lastFrame&&APP.IG)return;
  $('#upd').textContent=APP.state.updated;liveMark();integ();
  if(!PUB){renderFT();renderFP();renderRoll()}
@@ -809,7 +813,7 @@ function drawBoard(){const B=BD;if(!B)return;const sc=APP.IG&&SCH()[igScheme],W=
  if(dT&&!dT.hidden)dT.querySelector('.det-copy').innerHTML=`<div class="todo">${$('#fut_sum').innerHTML}</div><div class="strip">${$('#fut_k').innerHTML}</div><div><button type="button" class="link" data-pos="fut">看期貨淨單完整時間表 →</button></div>`}
 
 // ---- 盤中警示:依類型收合 ----
-const AG={open:new Set(),all:new Set(),init:false,last:[]};
+const AG={open:new Set(),closed:new Set(),all:new Set(),init:false,last:[]};
 const AGN={漲停:'漲停 / 回補',L1:'L1 放空 / 回補',L4:'L4 隔夜部位',TXN:'TXN 隔夜',處置:'處置 / 阻擋',風險:'失敗 / 錯誤',結算:'結算出場',資訊:'資訊'};
 function drawAlerts(al){AG.last=al;const GR=[];al.forEach(e=>{const [k,c]=alertKind(e.msg);let g=GR.find(g=>g.k===k);if(!g)GR.push(g={k,c,items:[]});g.items.push(e)});
  if(!AG.init&&GR.length){AG.open.add(GR[0].k);AG.init=true}
@@ -818,7 +822,7 @@ function drawAlerts(al){AG.last=al;const GR=[];al.forEach(e=>{const [k,c]=alertK
   return `<div class="ag ${o?'open':''}"><button type="button" class="agh" data-g="${g.k}" aria-expanded="${o}"><span class="tag ${g.c}">${g.k}</span><b>${AGN[g.k]||g.k}</b><span class="sum mute">×${g.items.length}</span>${av==null?'':`<span class="sum ${cls(av)}">平均 ${pct(av)}</span>`}<span class="t">${g.items[0].t.slice(0,5)}</span><span class="chev">▾</span></button>
   ${o?`<div class="agb">${its.map(e=>`<div><span>${bp2pct(e.msg)}</span><span class="t">${e.t.slice(0,5)}</span></div>`).join('')}${g.items.length>3?`<div><button type="button" class="link" data-gall="${g.k}">${all?'收起 ▴':`再 ${g.items.length-3} 條 ▾`}</button></div>`:''}</div>`:''}</div>`}).join(''):'<div class="sub">所選日無警示紀錄</div>')}
 $('#alertlist').addEventListener('click',e=>{const a=e.target.closest('[data-gall]');if(a){const k=a.dataset.gall;AG.all.has(k)?AG.all.delete(k):AG.all.add(k);drawAlerts(AG.last);return}
- const h=e.target.closest('.agh');if(h){const k=h.dataset.g;AG.open.has(k)?AG.open.delete(k):AG.open.add(k);drawAlerts(AG.last)}});
+ const h=e.target.closest('.agh');if(h){const k=h.dataset.g;if(AG.open.has(k)){AG.open.delete(k);AG.closed.add(k)}else{AG.open.add(k);AG.closed.delete(k)}drawAlerts(AG.last)}});
 
 // ---- 轉倉價差小卡(大盤細帶裡;點了開「部位與委託 → 轉倉價差」)----
 function rollCell(R){const el=$('#rollCell');if(!el)return;const hd=n=>`<div class="l"><span>期貨轉倉 <span class="lock">私密</span></span><span class="num">${n}</span></div>`;

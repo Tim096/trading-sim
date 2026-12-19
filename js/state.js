@@ -64,7 +64,8 @@ export const VCN = {
   v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',
   v11:'v11 標準版',v11_agg:'v11 激進版',v12:'v12 雙軌版',v12_agg:'v12 激進版',v13:'v13 空方開關版',v13_agg:'v13 激進版',
   v14:'v14 空頭日盤疊加',v14_agg:'v14 激進版',v15:'v15 低波升級',v15_agg:'v15 激進 ×1.45',
-  v16:'v16 套利護欄',v16_agg:'v16 激進 ×1.45',v17:'★ v17 統一沖銷',v17_agg:'🔥 v17 激進 ×1.45+P2'
+  v16:'v16 套利護欄',v16_agg:'v16 激進 ×1.45',v17:'★ v17 統一沖銷',v17_agg:'🔥 v17 激進 ×1.45+P2',
+  v18:'🛡 v18 方案B防守',v18_agg:'⚡ v18 激進 ×1.45'
 };
 
 // Cross-module action hooks (populated as modules initialize; safe no-ops before lazy tabs load)

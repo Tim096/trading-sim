@@ -563,26 +563,31 @@ let FPS=[null,null];
 const PNM={TXF:'大台',MXF:'小台',TMF:'微台'},nt=x=>x==null||isNaN(x)?'—':Math.round(x).toLocaleString(),snt=x=>x==null||isNaN(x)?'—':(x>0?'+':x<0?'−':'')+Math.abs(Math.round(x)).toLocaleString();
 function fpLive(P){if(!P||P.base==null)return null;
  const fresh=!!(YQ&&YQ.updated>P.time),q=(YQ&&YQ.quotes)||{};
- const rows=Object.entries(P.contracts||{}).map(([s,c])=>{const lq=fresh?q['TXF'+s.slice(3)]:null,px=(lq&&lq.last)||c.last_px;return {s,...c,px,live:!!(lq&&lq.last),pnl:c.net*(px-c.open_px)*c.point}});
- const live=fresh&&rows.every(r=>r.live),flt=rows.reduce((a,r)=>a+r.pnl,0);
- return {P,rows,live,eq:live?P.base+flt:P.equity,flt:live?flt:P.float_pnl,chg:live?P.base+flt-P.equity:0,t:live?YQ.updated:P.time,
-  tx:rows.reduce((a,r)=>a+r.net*r.point/200,0),mv:rows.reduce((a,r)=>a+r.net*r.px*r.point,0)}}   // tx 大台等值口數、mv 名目市值(有號)
+ const rows=Object.entries(P.contracts||{}).filter(([s])=>!!PNM[s.slice(0,3)]).map(([s,c])=>{const lq=fresh?q['TXF'+s.slice(3)]:null,px=(lq&&lq.last)||c.last_px;return {s,...c,px,live:!!(lq&&lq.last),pnl:c.net*(px-c.open_px)*c.point}});
+ const ssfRows=Object.entries(P.ssf_contracts||{}).map(([s,c])=>({s,net:+(c.net||0),open_px:+(c.open_px||0),last_px:+(c.last_px||0),unit:+(c.unit||2000),im:+(c.im||0),mmkt:+(c.mmkt||0)}));
+ const ssfFlt=ssfRows.reduce((a,r)=>a+r.mmkt,0),ssfIm=+(P.ssf_im||0)||ssfRows.reduce((a,r)=>a+r.im,0);
+ const live=fresh&&rows.every(r=>r.live),flt=rows.reduce((a,r)=>a+r.pnl,0)+ssfFlt;
+ return {P,rows,ssfRows,ssfIm,live,eq:live?P.base+flt:P.equity,flt:live?flt:P.float_pnl,chg:live?P.base+flt-P.equity:0,t:live?YQ.updated:P.time,
+  tx:rows.reduce((a,r)=>a+r.net*r.point/200,0),mv:rows.reduce((a,r)=>a+r.net*r.px*r.point,0)}}   // tx 大台等值口數、mv 台指名目市值(不含 SSF)
 const txl=v=>`大台 ${v<0?'−':''}${(+Math.abs(v).toFixed(2)).toLocaleString()} 口`;
 function renderFP(){const L=FPS.map(fpLive),el=$('#futEqCell'),box=$('#fut_live');
- const posTxt=x=>x.rows.length?txl(x.tx):'空手';
+ const posTxt=x=>(x.rows.length?txl(x.tx):'空手')+(x.ssfRows.length?` + SSF ${x.ssfRows.length}檔`:'');
  if(el){const hd=`<div class="l"><span>期貨權益快照 <span class="lock">私密</span></span><span class="num">${L.some(x=>x&&x.live)?(L.find(x=>x&&x.live).t.slice(5,19)):'查帳值'}</span></div>`;
   if(!L.some(Boolean))el.innerHTML=hd+`<div class="v num mute">—</div><div class="sub">還沒有新格式的查帳快照(下次 15:00 查帳後出現)</div>`;
   else{const tot=L.reduce((a,x)=>a+(x?x.eq:0),0),ft=L.reduce((a,x)=>a+(x?x.flt:0),0),mv=L.reduce((a,x)=>a+(x?x.mv:0),0);
-   el.innerHTML=hd+`<div class="v num">${nt(tot)}</div><div class="sub" style="line-height:1.6">${L.map((x,i)=>x?`帳戶${i+1} <b class="num u-c-ink">${nt(x.eq)}</b> ${posTxt(x)}`:`帳戶 ${i+1} —`).join('<br>')}<br>市值 <b class="num u-c-ink">${money(Math.abs(mv))}</b>${tot?`(${(mv/tot).toFixed(2)}x)`:''}・未平倉 <b class="num ${cls(ft)}">${snt(ft)}</b></div>`}}
+   el.innerHTML=hd+`<div class="v num">${nt(tot)}</div><div class="sub" style="line-height:1.6">${L.map((x,i)=>x?`帳戶${i+1} <b class="num u-c-ink">${nt(x.eq)}</b> ${posTxt(x)}`:`帳戶 ${i+1} —`).join('<br>')}<br>台指市值 <b class="num u-c-ink">${money(Math.abs(mv))}</b>${tot?`(${(mv/tot).toFixed(2)}x)`:''}・未平倉 <b class="num ${cls(ft)}">${snt(ft)}</b></div>`}}
  if(!box)return;
  if(!L.some(Boolean)){box.innerHTML='';return}
  const th='<tr><th>帳戶</th><th>合約</th><th class="r">口數</th><th class="r">大台等值</th><th class="r">成本</th><th class="r">現價</th><th class="r">名目市值</th><th class="r">未平倉損益</th></tr>';
- const tr=L.map((x,i)=>!x?`<tr><td>帳戶 ${i+1}</td><td colspan="7" class="sub">沒有查帳快照</td></tr>`:(x.rows.length?x.rows:[null]).map(r=>r?`<tr><td>帳戶 ${i+1}</td><td>${esc(r.s)} ${PNM[r.s.slice(0,3)]||''}</td><td class="r ${cls(r.net)}">${r.net>0?'+':''}${r.net}</td><td class="r ${cls(r.net)}">${(r.net>0?'+':'')+(+(r.net*r.point/200).toFixed(2))}</td><td class="r">${r.open_px.toLocaleString(undefined,{maximumFractionDigits:1})}</td><td class="r">${r.px.toLocaleString()}${r.live?'':' <span class="sub">券商</span>'}</td><td class="r">${snt(r.net*r.px*r.point)}</td><td class="r ${cls(r.pnl)}">${snt(r.pnl)}</td></tr>`:`<tr><td>帳戶 ${i+1}</td><td colspan="7" class="sub">空手</td></tr>`).join('')).join('');
- const acc=L.map((x,i)=>!x?'':`<div class="num" style="font-size:13px;color:var(--ink2);line-height:1.7">帳戶 ${i+1}:即時權益 <b style="color:var(--ink);font-size:15px">${nt(x.eq)}</b>${x.live?`(比查帳時 <span class="${cls(x.chg)}">${snt(x.chg)}</span>)`:''}・未平倉 <span class="${cls(x.flt)}">${snt(x.flt)}</span>・${x.rows.length?`${txl(x.tx)}・名目市值 ${nt(Math.abs(x.mv))}(${(x.mv/x.eq).toFixed(2)}x 權益)`:'空手'}${x.P.withdraw?`・策略認列 ${nt(x.eq-x.P.withdraw)}(扣 ${nt(x.P.withdraw)})`:''}<br><span class="sub">券商查帳 ${esc(x.P.time.slice(5,16))} 權益 ${nt(x.P.equity)}・${x.live?`行情 ${esc(x.t.slice(11,19))} 重算`:'行情比查帳舊或沒有報價,顯示券商查帳值'}</span></div>`).join('');
+ const tr=L.map((x,i)=>!x?`<tr><td>帳戶 ${i+1}</td><td colspan="7" class="sub">沒有查帳快照</td></tr>`:(x.rows.length?x.rows:[null]).map(r=>r?`<tr><td>帳戶 ${i+1}</td><td>${esc(r.s)} ${PNM[r.s.slice(0,3)]||''}</td><td class="r ${cls(r.net)}">${r.net>0?'+':''}${r.net}</td><td class="r ${cls(r.net)}">${(r.net>0?'+':'')+(+(r.net*r.point/200).toFixed(2))}</td><td class="r">${r.open_px.toLocaleString(undefined,{maximumFractionDigits:1})}</td><td class="r">${r.px.toLocaleString()}${r.live?'':' <span class="sub">券商</span>'}</td><td class="r">${snt(r.net*r.px*r.point)}</td><td class="r ${cls(r.pnl)}">${snt(r.pnl)}</td></tr>`:`<tr><td>帳戶 ${i+1}</td><td colspan="7" class="sub">台指空手</td></tr>`).join('')).join('');
+ const ssfAll=L.flatMap((x,i)=>x?x.ssfRows.map(r=>({...r,acct:i+1})):[]);
+ const ssfTbl=ssfAll.length?`<div class="between" style="margin-top:4px"><b>個股期貨（SSF）配對持倉</b><span class="sub num">合計 SSF IM ${nt(L.reduce((a,x)=>a+(x?x.ssfIm:0),0))}</span></div><div class="tbl"><table><thead><tr><th>帳戶</th><th>SSF 合約</th><th class="r">口數</th><th class="r">股數/口</th><th class="r">成本</th><th class="r">券商現價</th><th class="r">原始保證金</th><th class="r">未平倉損益</th></tr></thead><tbody class="num">${ssfAll.map(r=>`<tr><td>帳戶 ${r.acct}</td><td>${esc(r.s)}</td><td class="r ${cls(r.net)}">${r.net>0?'+':''}${r.net}</td><td class="r">${r.unit.toLocaleString()}</td><td class="r">${r.open_px.toLocaleString(undefined,{maximumFractionDigits:2})}</td><td class="r">${r.last_px.toLocaleString(undefined,{maximumFractionDigits:2})}</td><td class="r">${nt(r.im)}</td><td class="r ${cls(r.mmkt)}">${snt(r.mmkt)}</td></tr>`).join('')}</tbody></table></div>`:'';
+ const acc=L.map((x,i)=>!x?'':`<div class="num" style="font-size:13px;color:var(--ink2);line-height:1.7">帳戶 ${i+1}:即時權益 <b style="color:var(--ink);font-size:15px">${nt(x.eq)}</b>${x.live?`(比查帳時 <span class="${cls(x.chg)}">${snt(x.chg)}</span>)`:''}・未平倉 <span class="${cls(x.flt)}">${snt(x.flt)}</span>・${x.rows.length?`${txl(x.tx)}・名目市值 ${nt(Math.abs(x.mv))}(${(x.mv/x.eq).toFixed(2)}x 權益)`:'台指空手'}${x.ssfRows.length?`・SSF ${x.ssfRows.length} 檔 (IM ${nt(x.ssfIm)})`:''}${x.P.withdraw?`・策略認列 ${nt(x.eq-x.P.withdraw)}(扣 ${nt(x.P.withdraw)})`:''}<br><span class="sub">券商查帳 ${esc(x.P.time.slice(5,16))} 權益 ${nt(x.P.equity)}・${x.live?`行情 ${esc(x.t.slice(11,19))} 重算`:'行情比查帳舊或沒有報價,顯示券商查帳值'}</span></div>`).join('');
  box.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:8px;background:var(--card2)">
   <div class="between"><b>期貨帳戶即時權益與倉位</b><span class="sub">兩個元大帳戶・每 3 秒更新</span></div>${acc}
   <div class="tbl"><table><thead>${th}</thead><tbody class="num">${tr}</tbody></table></div>
-  <div class="note">即時權益 = 券商查帳時的權益 − 當時浮動損益 + 用元大即時台指期價重算的浮動損益(小台、微台也用台指期價,差幾點)。查帳後若有平倉 / 新倉(尾盤、夜盤停損、轉倉),要等下一次查帳才會反映;想立刻對帳跑 <code>futures/position_snapshot.py [--account 2]</code>。</div></div>`}
+  ${ssfTbl}
+  <div class="note">即時權益 = 券商查帳時的權益 − 當時浮動損益 + 台指即時浮動損益 + SSF 券商查帳損益（台指與個股期貨獨立拆表、不混算大台等值）。查帳後若有平倉 / 新倉(尾盤、夜盤停損、轉倉、SSF 配對),要等下一次查帳才會反映;想立刻對帳跑 <code>futures/position_snapshot.py [--account 2]</code>。</div></div>`}
 // ---- 轉倉價差(state.roll:monitor.py 用 core/futures_roll 算)----
 let ROLL=null;
 function renderRoll(){const box=$('#roll_box');if(!box)return;const R=ROLL;rollCell(R);

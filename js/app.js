@@ -2,7 +2,7 @@
 // Public site ONLY loads base.css, monitor.css, core.js, state.js, monitor.js, app.js.
 // Private CSS & private tab modules (hub_shared.js, tabs/*.js) are dynamically loaded ONLY when !PUB.
 import { $, esc, seg } from './core.js';
-import { PUB, APP, BUS, RGX } from './state.js';
+import { PUB, APP, BUS, RGX, loadRegistry } from './state.js';
 import { initMonitor, BROWS, perfTab, posTab, openRow, render, tick } from './monitor.js';
 
 if (PUB) {
@@ -36,7 +36,12 @@ initMonitor();
 // ---- Private dynamic module loaders (never invoked when PUB) ----
 const _modCache = new Map();
 function loadHubShared() {
-  if (!_modCache.has('hub_shared')) _modCache.set('hub_shared', import('./hub_shared.js'));
+  if (!_modCache.has('hub_shared')) {
+    _modCache.set('hub_shared', Promise.all([import('./hub_shared.js'), loadRegistry()]).then(([m, reg]) => {
+      if (reg && m.applyRegistryNames) m.applyRegistryNames(reg);
+      return m;
+    }));
+  }
   return _modCache.get('hub_shared');
 }
 const _tabLoaders = {
@@ -338,6 +343,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---- Initial view bootstrap ----
+if (!PUB) loadRegistry();
 const firstView = setV((() => { try { return localStorage.getItem('vtab'); } catch (e) { return null; } })() || 'monitor');
 if (!PUB) {
   const bootBadges = () => {

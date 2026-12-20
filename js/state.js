@@ -32,6 +32,7 @@ export const APP = {
   // Shared between trader & strategies
   V11D: null,
   ALARM_ROLLUP: null,
+  REGISTRY: null,
   // Shared filters between lab_agency (openRunItem) & lab_catalog
   RF: { wk: null, line: null, q: '', probe: null },
   PF: { ...pDefaults },
@@ -61,15 +62,26 @@ export const HEDGE = () => !!($('#l4h_on') && $('#l4h_on').checked);
 export const SCH = () => APP.IG.schemes[HEDGE() ? 'on' : 'off'] || APP.IG.schemes;
 export const RGX = () => !!(APP.IG && APP.IG.rgmc && APP.IG.rgmc.archived);   // RGMC 封存(config strategies.rgmc.enabled=false)→ 監看台不顯示
 
-export const VCN = {
-  v4:'v4 原版',v5:'v5 剃刀版',v6:'v6 確認版',v7:'v7 合成版',v8:'v8 資金版',v9:'v9 奧卡姆版',v10:'v10 雙引擎版',
-  v11:'v11 標準版',v11_agg:'v11 激進版',v12:'v12 雙軌版',v12_agg:'v12 激進版',v13:'v13 空方開關版',v13_agg:'v13 激進版',
-  v14:'v14 空頭日盤疊加',v14_agg:'v14 激進版',v15:'v15 低波升級',v15_agg:'v15 激進 ×1.45',
-  v16:'v16 套利護欄',v16_agg:'v16 激進 ×1.45',v17:'★ v17 統一沖銷',v17_agg:'🔥 v17 激進 ×1.45+P2',
-  v18:'🛡 v18 方案B防守',v18_agg:'⚡ v18 激進 ×1.45',
-  v19:'✂ v19 五核心',v19_agg:'🚀 v19 五核心激進 ×1.65',
-  v20:'💎 v20 減波擴套利',v20_agg:'🔥 v20 激進 ×1.65'
-};
+// 由 /api/registry 動態填入（單一真相來源：core/strategy_registry.py），不再於前端硬編碼版本清單
+export const VCN = {};
+
+let _regProm = null;
+export async function loadRegistry(force = false) {
+  if (PUB) return null;
+  if (!force && APP.REGISTRY) return APP.REGISTRY;
+  if (!force && _regProm) return _regProm;
+  _regProm = gj('api/registry').then(j => {
+    if (j && j.vcn) {
+      APP.REGISTRY = j;
+      Object.assign(VCN, j.vcn);
+    }
+    return APP.REGISTRY;
+  }).catch(() => APP.REGISTRY).finally(() => { _regProm = null; });
+  return _regProm;
+}
+
+export const latestFuturesBase = () => APP.REGISTRY?.latest_futures_base || 'v20';
+export const alarmFuturesBases = () => APP.REGISTRY?.alarm_futures_bases || [];
 
 // Cross-module action hooks (populated as modules initialize; safe no-ops before lazy tabs load)
 export const BUS = {

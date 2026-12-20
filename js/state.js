@@ -80,7 +80,7 @@ export async function loadRegistry(force = false) {
   return _regProm;
 }
 
-export const latestFuturesBase = () => APP.REGISTRY?.latest_futures_base || 'v20';
+export const latestFuturesBase = () => APP.REGISTRY?.latest_futures_base || 'v19';
 export const alarmFuturesBases = () => APP.REGISTRY?.alarm_futures_bases || [];
 
 // Cross-module action hooks (populated as modules initialize; safe no-ops before lazy tabs load)

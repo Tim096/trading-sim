@@ -19,12 +19,15 @@ export const pct=(x,d=2)=>x==null||isNaN(x)?'—':(x>0?'+':x<0?'−':'')+Math.ab
 export const cls=x=>x==null||isNaN(x)?'':x>0?'up':x<0?'dn':'';
 export const money=x=>!x?'—':x>=1e8?(x/1e8).toFixed(2)+' 億':x>=1e4?Math.round(x/1e4).toLocaleString()+' 萬':Math.round(x).toLocaleString();
 export const sm=x=>x==null?'—':(x>0?'+':x<0?'−':'')+Math.round(Math.abs(x)).toLocaleString();
-export const tag=k=>`<span class="tag k-${k}">${k}</span>`;
+// 策略代號 → 白話名稱。內容由 monitor.js 的策略總表填入(只有那一份),標籤、流程、事件文字都從這裡換,畫面不出現代號
+export const TAGN={};
+export const zh=s=>String(s??'').replace(/\b(L1 放空|TXN 隔夜|L4 隔夜)/g,k=>k.slice(0,k.indexOf(' '))).replace(/\b(L4H|RGMC|DISPO|TXN|L1|L4)\b/g,k=>TAGN[k]||k);
+export const tag=k=>`<span class="tag k-${k}">${TAGN[k]||k}</span>`;
 export const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 export const escQ=s=>esc(s).replace(/"/g,'&quot;');
 export const escA=escQ;
 // monitor messages still carry "bp" -> show as %
-export const bp2pct=s=>esc(s).replace(/([+\-−]?\d+(?:\.\d+)?)\s*bp/g,(m,v)=>{const n=parseFloat(v.replace('−','-'))/100;return (n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(2)+'%'});
+export const bp2pct=s=>esc(zh(s)).replace(/([+\-−]?\d+(?:\.\d+)?)\s*bp/g,(m,v)=>{const n=parseFloat(v.replace('−','-'))/100;return (n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(2)+'%'});
 export const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 export const tkA=p=>new Proxy({},{get:(_,k)=>css('--'+p+'-'+String(k))});// 色盤一律讀 :root 變數(畫布用解析後的值)
 export const seg=(el,items,cur,cb)=>{if(!el)return;el.innerHTML=items.map(([k,l])=>`<button type="button" aria-pressed="${k===cur}" data-k="${k}">${l}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>cb(b.dataset.k))};

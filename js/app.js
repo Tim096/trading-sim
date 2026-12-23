@@ -117,8 +117,9 @@ document.addEventListener('click', e => {
     const monitor = run => async () => { if (APP.curV !== 'monitor') await setV('monitor'); if (APP.curV === 'monitor') run(); };
     for (const [k, label] of VT) add('分頁', label.replace(/<[^>]+>/g, ''), () => setV(k), k);
     for (const [target, label, keywords] of [
+      ['#verdict', '今天的判斷', '異常 正常 系統 故障 要處理'],
       ['#market', '大盤狀況', '即時價格 報價 台指期 NQ 道瓊 標普 等權 漲跌'], ['#mhero', '合體損益', '0050 超額'],
-      ['#desk-long', '全期累積走勢', '合體 0050 比較'], ['.desk-read', '阻擋名單', '處置 預繳'],
+      ['#desk-long', '全期累積', '合體 0050 比較'], ['.desk-read', '阻擋名單', '處置 預繳'],
       ...(PUB ? [] : [['.desk-read', '權益與轉倉', '即時權益 帳戶 轉倉價差']]),
       ['#strategies', '策略總表', '權重 分配方案'], ['.att', '風險水位與盤中警示', '停損 漲停'],
       ['#today', PUB ? '交易時段' : '每日流程', '交易時段'], ['#engine', '引擎健康與事件紀錄', '監看程式 錯誤 log']

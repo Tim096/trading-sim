@@ -34,12 +34,14 @@
 <div class="pubnote" id="pubnote" hidden>公開快照,每個交易日 21:00 更新:全部是策略理論部位,實單與帳戶資訊已遮蔽</div>
 
 <div id="v-monitor">
+  <!-- 今天的判斷:一句話 + 狀態列,由 monitor.js drawVerdict 彙整下面各區的結果;帳戶與流程資訊標 .priv -->
+  <section class="verdict" id="verdict" aria-label="今天的判斷"><h2 class="vd-h">讀取今天的狀態中…</h2></section>
   <section class="day quotes" aria-label="大盤狀況">
-    <div class="ribhead u-mt0" id="market"><b>大盤狀況 <span id="mk_asof"></span></b><button type="button" id="accountJump" class="link priv">權益與轉倉 ↓</button><details><summary>時段與報價來源</summary><span class="sub" id="mk_t"></span></details></div>
+    <div class="ribhead u-mt0" id="market"><b>大盤狀況 <span id="mk_asof"></span></b><button type="button" id="accountJump" class="link priv">權益與轉倉 ↓</button><details id="mk_more"><summary>走勢圖與報價來源</summary><span class="sub" id="mk_t"></span></details></div>
     <div class="ribbon"><div id="mkstrip" style="display:contents"></div></div>
   </section>
-<div class="desk-overview">
-  <section class="mhero" id="mhero" aria-label="所選日損益與策略"></section>
+  <div class="desk-overview">
+    <section class="mhero" id="mhero" aria-label="所選日損益與策略"></section>
   <aside class="att">
     <section class="panel" aria-label="風險水位"><h3>風險水位 <span class="s u-mla" id="riskStamp">理論部位</span></h3><div id="risks"></div></section>
     <section class="panel" id="alerts" aria-label="盤中警示"><h3>盤中警示 <span class="cnt num" id="alertn">0</span><span class="s u-mla">依規則處理・依類型收合</span></h3><div id="alertlist"></div></section>
@@ -62,7 +64,7 @@
     <div class="focus" id="focus"></div>
     <div class="more"><span class="m-hide">點時間軸上任一點看那一步的說明與每筆單狀態・</span><span id="rules_now"></span><span class="m-hide">・</span><button type="button" class="link" id="flowToggle">展開完整流程 ▾</button></div>
     <div id="flowbox" hidden>
-      <div class="flowhead"><b>每日流程:五個策略今天要做的事</b><span class="sub">各工作做完自己回報狀態・過了時間沒回報標故障・TXN 已併入期貨</span></div>
+      <div class="flowhead"><b>每日流程:五個策略今天要做的事</b><span class="sub">各工作做完自己回報狀態・過了時間沒回報標故障・台指隔夜已併入期貨</span></div>
       <div class="flow" id="sched"></div>
     </div>
   </section>
@@ -89,13 +91,13 @@
       </div>
       <div class="pbody" data-pane="hist" hidden>
         <div class="sub">合體、0050、超額三欄以同一刻度對照。零軸左負右正，缺報不畫。</div>
-        <div class="tbl scroll" style="max-height:560px"><table id="hist"><thead><tr><th>日期</th><th class="r">合體</th><th class="r">0050</th><th class="r">超額</th><th class="r c-rg">RGMC</th><th class="r">處置股</th><th class="r">期貨</th><th class="r">TXN</th><th class="r">L1</th><th class="r">L4</th><th class="r">累積</th><th class="r">0050 累積</th></tr></thead><tbody class="num"></tbody></table></div>
+        <div class="tbl scroll" style="max-height:560px"><table id="hist"><thead><tr><th>日期</th><th class="r">合體</th><th class="r">0050</th><th class="r">超額</th><th class="r c-rg">動能選股</th><th class="r">處置股</th><th class="r">期貨</th><th class="r">台指隔夜</th><th class="r">跳空放空</th><th class="r">籌碼隔夜</th><th class="r">累積</th><th class="r">0050 累積</th></tr></thead><tbody class="num"></tbody></table></div>
       </div>
       <div class="pbody" data-pane="alloc" id="integ" hidden>
         <div class="sub">資金分配:五個策略怎麼分錢・方案 <b id="ig_cur" class="u-c-ink">—</b>(切換在「策略」表右上角,會同時套用到累積績效的合體線)</div>
-        <div class="cfg">總資金 <input id="c_total" class="num" type="number" value="10000000" step="1000000" style="width:130px"> 元・依權重直接分配;實際可放多少看「資金容量」・<label style="display:inline-flex;align-items:center;gap:6px;color:var(--ink2)"><input type="checkbox" id="l4h_on"> 啟動 L4 避險(L4H:放空 0.9 倍台指期)</label></div>
+        <div class="cfg">總資金 <input id="c_total" class="num" type="number" value="10000000" step="1000000" style="width:130px"> 元・依權重直接分配;實際可放多少看「資金容量」・<label style="display:inline-flex;align-items:center;gap:6px;color:var(--ink2)"><input type="checkbox" id="l4h_on"> 啟動籌碼隔夜避險(放空 0.9 倍台指期)</label></div>
         <div class="strip" id="ig_kpi"></div>
-        <div class="tbl scroll"><table id="ig_tbl"><thead><tr><th>策略</th><th class="r">權重</th><th class="r">分配金額</th><th class="r">單獨年化<br>單利 / 複利</th><th class="r">單獨 Sharpe</th><th class="r">單獨 MDD<br>單利 / 複利</th><th>資金用途</th></tr></thead><tbody class="num"></tbody></table></div>
+        <div class="tbl scroll"><table id="ig_tbl"><thead><tr><th>策略</th><th class="r">權重</th><th class="r">分配金額</th><th class="r">單獨年化<br>單利 / 複利</th><th class="r">單獨夏普值</th><th class="r">單獨最大回撤<br>單利 / 複利</th><th>資金用途</th></tr></thead><tbody class="num"></tbody></table></div>
         <div class="sub">單利 = 每日損益加總 ÷ 固定本金再年化(245 天),等於各策略固定資本額、賺的不再投入時拿得到的;複利 = 每天報酬連乘,等於賺的全部再投入而且都買得到時的上限。回撤:單利用累加曲線、複利用連乘曲線。</div>
         <div id="ig_chart"></div>
         <div class="legend" id="ig_legend"></div>
@@ -110,11 +112,11 @@
         <div class="strip" id="capk"></div>
         <div class="sub">每組上條為可放金額，缺今日成交額時用 20 日均額。下條為已分配金額，兩條依該組較大值等比例畫。台指期為名目成交額，與保證金分開看。</div>
         <div class="tbl scroll"><table id="cap"><thead><tr><th>零件</th><th>標的</th><th class="r">今日成交額</th><th class="r">20 日均額</th><th class="r">可放(依今日)</th><th class="r">可放(依均額)</th></tr></thead><tbody class="num"></tbody></table></div>
-        <div class="note">可放 = 參與率 × 成交金額;卡片下方的「分配」是資金分配給這個策略的金額,分配大於可放就代表放不進去。參與率 = 你的單佔當天成交金額的比例。1–2% 幾乎不影響價格,5% 以上開始推動價格。L1 碰到漲停時只能分到部分成交量;L4 在收盤競價成交,競價量只有全天的一小部分,建議用 1% 看。</div>
+        <div class="note">可放 = 參與率 × 成交金額;卡片下方的「分配」是資金分配給這個策略的金額,分配大於可放就代表放不進去。參與率 = 你的單佔當天成交金額的比例。1–2% 幾乎不影響價格,5% 以上開始推動價格。跳空放空碰到漲停時只能分到部分成交量;籌碼隔夜在收盤競價成交,競價量只有全天的一小部分,建議用 1% 看。</div>
       </div>
     </div>
     <div class="panel sidep">
-      <div class="ph m-fold"><h3>不打架的規則・今日檢查</h3></div>
+      <div class="ph m-fold"><h3>策略之間不打架的規則</h3></div>
       <div class="pbody" style="padding-top:0"><div class="list" id="ig_rules"></div></div>
       <div class="ph" hidden style="border-top:1px solid var(--line2);padding-top:14px"><h3>最近事件</h3><span class="s" id="recentN"></span><div class="tools"><button type="button" class="link" id="toLog">完整紀錄 ↓</button></div></div>
       <div class="list recent" id="recentLog" hidden></div>
@@ -148,13 +150,13 @@
 <!-- 各策略明細:頁面載入後搬進上面策略總表的展開列 -->
 <div id="details_home">
 <section id="l1" aria-label="L1 跳空放空明細" class="u-flex u-col u-g12">
-  <div class="between"><h2 class="h2"><span class="tag k-L1">L1</span> 跳空放空明細</h2><span class="sub">盤前版:停利 3%・碰漲停 −3 檔全補・12:00 / 12:30 / 13:00 / 13:20 分段補・剩下收盤補・成本 0.236%</span></div>
+  <div class="between"><h2 class="h2">跳空放空明細</h2><span class="sub">盤前版:停利 3%・碰漲停 −3 檔全補・12:00 / 12:30 / 13:00 / 13:20 分段補・剩下收盤補・成本 0.236%</span></div>
   <div class="tbl scroll"><table id="l1t"><thead><tr><th>標的</th><th class="r">股數(回測)</th><th class="r">成本(放空價)</th><th class="r">現價</th><th class="r">報酬</th><th class="r">目前權重</th><th class="r">換股時目標</th><th class="r">依分配金額</th><th>進場日</th><th>預計出場 / 條件</th><th class="r">跳空</th><th class="r">漲停價</th><th>離漲停</th><th>狀態</th><th class="r">回補</th><th class="r">損益</th></tr></thead><tbody class="num"></tbody></table></div>
   <div class="note" id="l1note"></div>
 </section>
 
 <section id="d_l4" aria-label="籌碼選股隔夜明細" class="u-flex u-col u-g12">
-  <div class="between"><h2 class="h2"><span class="tag k-L4">L4</span> 籌碼選股隔夜明細</h2><span class="sub" id="d_l4_sub"></span></div>
+  <div class="between"><h2 class="h2">籌碼選股隔夜明細</h2><span class="sub" id="d_l4_sub"></span></div>
   <div class="todo" id="d_l4_todo"></div>
   <div class="tbl scroll"><table id="d_l4_t"><thead></thead><tbody class="num"></tbody></table></div>
   <div class="sub" id="d_l4_x_h"></div>
@@ -163,39 +165,39 @@
 </section>
 
 <section id="d_rgmc" aria-label="動能選股明細" class="u-flex u-col u-g12">
-  <div class="between"><h2 class="h2"><span class="tag k-RGMC">RGMC</span> 動能選股明細</h2><span class="sub" id="d_rgmc_sub"></span></div>
+  <div class="between"><h2 class="h2">動能選股明細</h2><span class="sub" id="d_rgmc_sub"></span></div>
   <div class="todo" id="d_rgmc_todo"></div>
   <div class="tbl scroll"><table id="d_rgmc_t"><thead></thead><tbody class="num"></tbody></table></div>
   <div class="note" id="d_rgmc_note"></div>
 </section>
 
 <section id="d_dispo" aria-label="處置股明細" class="u-flex u-col u-g12">
-  <div class="between"><h2 class="h2"><span class="tag k-DISPO">DISPO</span> 處置股明細</h2><span class="sub" id="d_dispo_sub"></span></div>
+  <div class="between"><h2 class="h2">處置股明細</h2><span class="sub" id="d_dispo_sub"></span></div>
   <div class="todo" id="d_dispo_todo"></div>
   <div class="tbl scroll"><table id="d_dispo_t"><thead></thead><tbody class="num"></tbody></table></div>
   <div class="note" id="d_dispo_note"></div>
 </section>
 
 <section id="d_v41" aria-label="台指期槓桿明細" class="u-flex u-col u-g12">
-  <div class="between"><h2 class="h2"><span class="tag k-V41">V41</span> 台指期槓桿明細</h2><span class="sub" id="d_v41_sub"></span></div>
+  <div class="between"><h2 class="h2">台指期槓桿明細</h2><span class="sub" id="d_v41_sub"></span></div>
   <div class="todo" id="d_v41_todo"></div>
   <div class="tbl scroll"><table id="d_v41_t"><thead></thead><tbody class="num"></tbody></table></div>
   <div class="tbl scroll"><table id="d_v41_t2"><thead></thead><tbody class="num"></tbody></table></div>
   <div class="note" id="d_v41_note"></div>
 </section>
 
-<section id="d_u15" aria-label="ultra15 季調多因子明細" class="u-flex u-col u-g12">
-  <div class="between"><h2 class="h2"><span class="tag k-ULTRA15">ULTRA15</span> 季調多因子 15 檔:目標倉位</h2><span class="sub" id="d_u15_sub"></span></div>
+<section id="d_u15" aria-label="季調多因子明細" class="u-flex u-col u-g12">
+  <div class="between"><h2 class="h2">季調多因子 15 檔:目標倉位</h2><span class="sub" id="d_u15_sub"></span></div>
   <div class="tbl scroll"><table id="d_u15_t"><thead></thead><tbody class="num"></tbody></table></div>
 </section>
 
-<section id="d_la" aria-label="long_alloc 雙池配置明細" class="u-flex u-col u-g12">
-  <div class="between"><h2 class="h2"><span class="tag k-LALLOC">LALLOC</span> long_alloc 雙池:目標倉位</h2><span class="sub" id="d_la_sub"></span></div>
+<section id="d_la" aria-label="長線雙池配置明細" class="u-flex u-col u-g12">
+  <div class="between"><h2 class="h2">長線雙池配置:目標倉位</h2><span class="sub" id="d_la_sub"></span></div>
   <div class="tbl scroll"><table id="d_la_t"><thead></thead><tbody class="num"></tbody></table></div>
 </section>
 
-<section id="d_stack3" hidden aria-label="STACK3 三模型選股明細">
-  <div class="between"><h2 class="h2"><span class="tag k-STACK3">STACK3</span> 三模型排名選股明細</h2><span class="sub" id="d_stack3_sub"></span></div>
+<section id="d_stack3" hidden aria-label="三模型選股明細">
+  <div class="between"><h2 class="h2">三模型排名選股明細</h2><span class="sub" id="d_stack3_sub"></span></div>
   <div class="todo" id="d_stack3_todo"></div>
   <div class="tbl scroll"><table id="d_stack3_t"><thead></thead><tbody class="num"></tbody></table></div>
   <div class="note" id="d_stack3_note"></div>
@@ -216,24 +218,24 @@
         <span class="sub" id="hold_sum"></span>
       </div>
       <div class="tbl scroll"><table id="ov"><thead><tr><th>零件</th><th>標的</th><th>進場日</th><th class="r">進場</th><th class="r">出場 / 現價</th><th>狀態 / 金額</th><th class="r">報酬</th></tr></thead><tbody class="num"></tbody></table></div>
-      <div class="note">理論 = 由策略引擎推算的部位(不讀帳戶),金額依「資金分配」換算。L4 不避險(帶大盤隔夜漲跌)。處置股實單買進要先預繳。</div>
+      <div class="note">理論 = 由策略引擎推算的部位(不讀帳戶),金額依「資金分配」換算。籌碼隔夜不避險(帶大盤隔夜漲跌)。處置股實單買進要先預繳。</div>
     </section>
 
     <section id="orders" class="pbody" data-pane="orders" aria-label="策略委託" hidden>
       <div class="between"><h2 class="h2">策略委託:規則訊號 → 理論成交</h2><div class="seg" id="otabs"></div></div>
-      <div class="cfg">每檔金額 = 分配金額 ÷ 當天檔數(L1 依當天放空檔數、L4 依 5 檔)・TXN 口數見「期貨淨單」・合約 <select id="c_ct"><option value="10">微台(×10)</option><option value="50">小台(×50)</option><option value="200">大台(×200)</option></select></div>
+      <div class="cfg">每檔金額 = 分配金額 ÷ 當天檔數(跳空放空依當天檔數、籌碼隔夜依 5 檔)・台指隔夜口數見「期貨淨單」・合約 <select id="c_ct"><option value="10">微台(×10)</option><option value="50">小台(×50)</option><option value="200">大台(×200)</option></select></div>
       <div class="tbl scroll"><table id="ord"><thead><tr><th>時間</th><th>零件</th><th>商品</th><th>方向</th><th class="r">數量</th><th class="r">成交價</th><th>委託方式</th><th class="r">金額</th><th>說明</th></tr></thead><tbody class="num"></tbody></table></div>
       <div class="note" id="ordnote"></div>
     </section>
 
     <section id="fut" class="pbody" data-pane="fut" aria-label="期貨帳戶淨單" hidden>
-      <div class="between"><div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 class="h2"><span class="tag k-V41">期貨</span> <span id="fut_title">期貨帳戶:三個訊號合成一張淨單</span></h2><span class="sub" id="fut_desc">期貨槓桿部位 + TXN 隔夜疊加 − L4 避險,同一個帳戶只下淨口數</span></div><span class="sub" id="fut_sub"></span></div>
-      <div class="cfg">TXN 槓桿 <input id="c_ov" class="num" type="number" value="1" step="0.25" min="0" style="width:70px"> 倍 TXN 分配金額・L4 避險依「資金分配」的開關・合約依「策略委託」的設定</div>
+      <div class="between"><div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 class="h2"><span class="tag k-V41">期貨</span> <span id="fut_title">期貨帳戶:三個訊號合成一張淨單</span></h2><span class="sub" id="fut_desc">期貨槓桿部位 + 台指隔夜疊加 − 籌碼隔夜避險,同一個帳戶只下淨口數</span></div><span class="sub" id="fut_sub"></span></div>
+      <div class="cfg">台指隔夜槓桿 <input id="c_ov" class="num" type="number" value="1" step="0.25" min="0" style="width:70px"> 倍台指隔夜分配金額・籌碼隔夜避險依「資金分配」的開關・合約依「策略委託」的設定</div>
       <div id="fut_live" class="priv"></div>
       <div id="fut_real" class="priv"></div>
       <div class="strip" id="fut_k"></div>
       <div class="todo" id="fut_sum" style="font-size:14px;line-height:1.7;padding:10px 12px;border-radius:8px;background:var(--panel2)"></div>
-      <div class="tbl scroll"><table id="fut_t"><thead id="fut_th"><tr><th>時間</th><th>這一刻在做什麼</th><th class="r">期貨</th><th class="r">TXN 疊加</th><th class="r">這筆淨單</th><th class="r">下單後總部位</th></tr></thead><tbody class="num"></tbody></table></div>
+      <div class="tbl scroll"><table id="fut_t"><thead id="fut_th"><tr><th>時間</th><th>這一刻在做什麼</th><th class="r">期貨</th><th class="r">台指隔夜疊加</th><th class="r">這筆淨單</th><th class="r">下單後總部位</th></tr></thead><tbody class="num"></tbody></table></div>
       <div class="note" id="fut_note"></div>
     </section>
 
@@ -262,7 +264,9 @@
   </div>
 </section>
 
-<p class="note" style="margin-top:16px">規則:處置股 / L4 剃刀版、L1 盤前版、期貨 <span id="note_v41">配置快照待載入</span>(細節在「策略看板」)。研究融合 WF(OOS 2023-01~2026-11,1,000 萬整張、盤前 L1 回補 60%):259% / Sharpe 5.03 / MDD −26%。單日、單週結果雜訊很大,要看長期累積。</p>
+<details class="note vd-foot"><summary>理論部位用哪一版規則、研究回測多少</summary>
+<p>處置股與籌碼隔夜用精簡版規則、跳空放空用盤前掛單版、期貨用 <span id="note_v41">配置快照待載入</span>(細節在「策略看板」)。</p>
+<p>研究回測(沒看過的資料 2023-01~2026-11、本金 1,000 萬只買整張、盤前放空回補 60%):年化 259%、夏普值 5.03、最大回撤 −26%。單日、單週結果雜訊很大,要看長期累積。</p></details>
 </div>
 <div id="v-hub" hidden></div>
 </div>

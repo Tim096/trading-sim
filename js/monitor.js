@@ -1,6 +1,6 @@
 // Public Monitor tab module: live quotes, timeline, strategy board, alerts, performance & positions panels.
 import {
-  $, gj, missingToday, pct, cls, money, sm, tag, esc, bp2pct, css, seg,
+  $, gj, missingToday, pct, cls, money, sm, tag, TAGN, zh, esc, bp2pct, css, seg,
   hm2m, dayChart, idxCard, sessChart, spark, maxDD, HV, pxTip,
   LOT, allocLots, lotTxt, localDay, setH, flash, mnt, nowHM, dur, nxt
 } from './core.js';
@@ -36,7 +36,7 @@ function equityPath(values,X,Y){
  return values.map((v,i)=>v==null?'':(i&&values[i-1]!=null?'L':'M')+X(i)+' '+Y(v)+(values[i-1]==null&&values[i+1]==null?'h.1':'')).join(' ')}
 const hasPair=r=>r.combo!=null&&r.b0050!=null;
 function chart(rows){const W=800,H=250,box=$('#chart');
- const keys=[['b0050','--mute2','0050 基準',1.5,''],['combo','--c-all','合體(依方案)',2.25,''],['rgmc','--c-rg','RGMC',1.4,'6 4'],['dispo','--c-dp','處置股',1.4,'6 4'],['v41','--c-v4','期貨',1.4,'6 4'],['txn','--c-txn','TXN',1.4,'6 4'],['l1','--c-l1','L1',1.4,'6 4'],['l4','--c-l4','L4',1.4,'6 4']].filter(k=>!(k[0]==='rgmc'&&RGX()));
+ const keys=[['b0050','--mute2','0050 基準',1.5,''],['combo','--c-all','合體(依方案)',2.25,''],['rgmc','--c-rg',TAGN.RGMC,1.4,'6 4'],['dispo','--c-dp','處置股',1.4,'6 4'],['v41','--c-v4','期貨',1.4,'6 4'],['txn','--c-txn',TAGN.TXN,1.4,'6 4'],['l1','--c-l1',TAGN.L1,1.4,'6 4'],['l4','--c-l4',TAGN.L4,1.4,'6 4']].filter(k=>!(k[0]==='rgmc'&&RGX()));
  if(!rows.length){box.innerHTML='<div class="sub">尚無績效紀錄</div>';$('#bars').innerHTML=$('#legend').innerHTML='';$('#rangeDays').textContent=0;$('#winrate').textContent='—';return}
  const ser={};keys.forEach(([k])=>{let e=1;ser[k]=['combo','b0050'].includes(k)?equitySeries(rows,k):[0,...rows.map(r=>(e*=1+(r[k]||0))-1)]});
  const all=Object.values(ser).flat();let lo=Math.min(...all),hi=Math.max(...all);const pd=(hi-lo)*0.08||0.005;lo-=pd;hi+=pd;
@@ -96,16 +96,16 @@ function orders(day,isToday){
   if(x.cover!=null)O.push({t:(x.cover_t||'13:30').padEnd(8,':00').slice(0,8),k:'L1',p:lab,s:'買進(回補)',q:q.txt,px:x.cover,how:x.status==='漲停市價回補'?'盤中・漲停價':'收盤競價・限價漲停價',amt:q.sh*x.cover,why:`${x.status} → ${pct(x.ret)}`})});
  if(day.txn_entry){const e=day.txn_entry,n=txLots(e.entry);O.push({t:e.t,k:'TXN',p:ctn,s:'買進',q:n+' 口',px:e.entry,how:'13:30 市價',amt:n*e.entry*mul,why:'抱隔夜,明天 09:00 出'});
   const hh=hedgeOn&&(day.l4_entry||[]).length?Math.max(1,Math.round(p4*day.l4_entry.length*0.9/(e.entry*mul))):0,nn=n-hh;
-  if(hh)O.push({t:e.t,k:'L4H',p:ctn,s:'賣出(避險)',q:hh+' 口',px:e.entry,how:'13:30 市價',amt:hh*e.entry*mul,why:'L4 避險 beta 0.9;和 TXN 合成淨單'});
-  O.push({t:e.t,k:'V41',p:`${ctn}・期貨淨單`,s:nn>=0?'買進':'賣出',q:Math.abs(nn)+' 口',px:e.entry,how:'13:30 市價(實際只送這一張)',amt:Math.abs(nn)*e.entry*mul,why:`TXN +${n}`+(hh?` − 避險 ${hh}`:'')+` = 淨 ${nn>=0?'+':''}${nn} 口`})}
+  if(hh)O.push({t:e.t,k:'L4H',p:ctn,s:'賣出(避險)',q:hh+' 口',px:e.entry,how:'13:30 市價',amt:hh*e.entry*mul,why:'抵掉籌碼隔夜的大盤風險;和台指隔夜合成淨單'});
+  O.push({t:e.t,k:'V41',p:`${ctn}・期貨淨單`,s:nn>=0?'買進':'賣出',q:Math.abs(nn)+' 口',px:e.entry,how:'13:30 市價(實際只送這一張)',amt:Math.abs(nn)*e.entry*mul,why:`台指隔夜 +${n}`+(hh?` − 避險 ${hh}`:'')+` = 淨 ${nn>=0?'+':''}${nn} 口`})}
  (day.l4_entry||[]).forEach(e=>{const q=q4(e.sid);O.push({t:'13:30:00',k:'L4',p:`<span class="code">${e.sid}</span> ${e.name||nm(e.sid)}${dtag(e.sid)}`,s:'買進',q:q.txt,px:e.entry,how:'收盤競價・限價',amt:q.sh*e.entry,why:'抱隔夜,明天開盤賣'})});
  if(isToday&&APP.IG){const g=APP.IG.rgmc,T=igToday();
   if(T.rebalToday){const ra=IGAMT.RGMC||0,rr=g.rows.slice().sort((a,b)=>(b.target_w||0)-(a.target_w||0)),rl=allocLots(rr.filter(r=>r.target_w>0).map(r=>({id:r.sid,px:r.px,base:r.target_w*ra,adv:r.adv20||0})),ra),rp=r=>`<span class="code">${r.sid}</span> ${nm(r.sid)}${dtag(r.sid)}`;
-   rr.filter(r=>!(r.target_w>0)).forEach(r=>{const n=Math.floor((r.w||0)*ra/(r.px*LOT));O.push({t:'09:05:00',k:'RGMC',p:rp(r),s:'賣出',q:lotTxt(n),px:r.px,how:'AI 操盤手 am 場次・現價 ×0.99',amt:n*LOT*r.px,why:`換股賣出(成本 ${r.cost} → ${pct(r.ret,1)},價格以昨收估)`})});
-   rr.filter(r=>r.new).forEach(r=>{const n=rl[r.sid]||0;O.push({t:'13:10:00',k:'RGMC',p:rp(r),s:'買進',q:lotTxt(n),px:r.px,how:'AI 操盤手 pre_close 場次・限價 ROD',amt:n*LOT*r.px,why:`換股買進・目標 ${pct(r.target_w,1)}(價格以昨收估)`})})}
+   rr.filter(r=>!(r.target_w>0)).forEach(r=>{const n=Math.floor((r.w||0)*ra/(r.px*LOT));O.push({t:'09:05:00',k:'RGMC',p:rp(r),s:'賣出',q:lotTxt(n),px:r.px,how:'AI 操盤手早盤場次・現價 ×0.99',amt:n*LOT*r.px,why:`換股賣出(成本 ${r.cost} → ${pct(r.ret,1)},價格以昨收估)`})});
+   rr.filter(r=>r.new).forEach(r=>{const n=rl[r.sid]||0;O.push({t:'13:10:00',k:'RGMC',p:rp(r),s:'買進',q:lotTxt(n),px:r.px,how:'AI 操盤手收盤前場次・限價當日有效',amt:n*LOT*r.px,why:`換股買進・目標 ${pct(r.target_w,1)}(價格以昨收估)`})})}
   const dR=sid=>(APP.IG.dispo.rows||[]).find(x=>x.stock_id===sid)||{},dpx=sid=>dR(sid).mark_px??dR(sid).ref_price_basis,dl=allocLots(T.dispoTargets.map(([sid,w])=>({id:sid,px:dpx(sid),base:w*(IGAMT.DISPO||0),adv:((APP.IG.dispo.liq||{})[sid]||{}).adv20||0})),IGAMT.DISPO||0);
-  T.dispoTargets.forEach(([sid,w])=>{const n=dl[sid]||0;O.push({t:'13:10:00',k:'DISPO',p:`<span class="code">${sid}</span> ${nm(sid)}${dtag(sid)}`,s:'買進',q:lotTxt(n),px:dpx(sid)??'—',how:'AI 操盤手 pre_close 場次・限價 ROD',amt:n?n*LOT*dpx(sid):w*(IGAMT.DISPO||0),why:'處置期倒數進場(成交價以收盤估算)'})});
-  if(F&&F.tgt!==F.cur)O.push({t:'15:00:00',k:'V41',p:`${F.ctn}・夜盤`,s:F.tgt>F.cur?'買進':'賣出',q:Math.abs(F.tgt-F.cur)+' 口',px:F.px,how:'auto_trader・穿價限價',amt:Math.abs(F.tgt-F.cur)*F.px*F.mul,why:`槓桿 ${APP.IG.v41.current_lev}x → ${APP.IG.v41.execution_target_lev}x(目標口數要加上未平的疊加 ${F.ovn>=0?'+':''}${F.ovn} 口)`})}
+  T.dispoTargets.forEach(([sid,w])=>{const n=dl[sid]||0;O.push({t:'13:10:00',k:'DISPO',p:`<span class="code">${sid}</span> ${nm(sid)}${dtag(sid)}`,s:'買進',q:lotTxt(n),px:dpx(sid)??'—',how:'AI 操盤手收盤前場次・限價當日有效',amt:n?n*LOT*dpx(sid):w*(IGAMT.DISPO||0),why:'處置期倒數進場(成交價以收盤估算)'})});
+  if(F&&F.tgt!==F.cur)O.push({t:'15:00:00',k:'V41',p:`${F.ctn}・夜盤`,s:F.tgt>F.cur?'買進':'賣出',q:Math.abs(F.tgt-F.cur)+' 口',px:F.px,how:'期貨自動下單・穿價限價',amt:Math.abs(F.tgt-F.cur)*F.px*F.mul,why:`槓桿 ${APP.IG.v41.current_lev}x → ${APP.IG.v41.execution_target_lev}x(目標口數要加上未平的疊加 ${F.ovn>=0?'+':''}${F.ovn} 口)`})}
  return O.sort((a,b)=>a.t.localeCompare(b.t))}
 
 // ---- futures account: one net order ----
@@ -113,7 +113,7 @@ function igToday(){const today=new Date().toISOString().slice(0,10),g=APP.IG.rgm
  return {rebalToday:g.pending_action?g.pending_action==='rebalance'&&today>g.as_of:g.regime_on&&dtr!=null&&dtr<=1&&today>g.as_of,dispoOn:(n.capital||0)>=1000,dispoTargets:(n.capital||0)>=1000?Object.entries(APP.IG.dispo.weights).filter(([k])=>k!=='CASH'):[]}}
 // futures sub-rows under 期貨 in the allocation table: TXN overlay and L4 hedge share the 期貨 futures equity
 function futRows(amt){const F=futPlan();if(!F)return '';const t=APP.IG.strategies.TXN||{},sub=(k,l,lots,notional,st,why)=>`<tr style="background:var(--card2)"><td style="padding-left:22px">└ ${tag(k)} <span class="sub">${l}</span></td><td class="r sub">共用</td><td class="r">${sm(lots)} 口<div class="sub">名目 ${money(notional)}</div></td>${st}<td class="u-fi u-f12 u-c-ink3">${why}</td></tr>`;
- return (F.hedge?sub('L4H','L4 避險',-F.hedge,F.hedge*F.px*F.mul,'<td class="r sub">—</td><td class="r sub">—</td><td class="r sub">—</td>',`空單,抵掉 L4 ${money(amt.L4||0)} 股票的大盤風險(beta 0.9);績效算在 L4 裡`):'')
+ return (F.hedge?sub('L4H','放空台指',-F.hedge,F.hedge*F.px*F.mul,'<td class="r sub">—</td><td class="r sub">—</td><td class="r sub">—</td>',`空單,抵掉籌碼隔夜 ${money(amt.L4||0)} 股票的大盤風險;績效算在籌碼隔夜裡`):'')
   +`<tr style="background:var(--card2)"><td style="padding-left:22px">└ ${tag('ALL')} <span class="sub">期貨淨部位</span></td><td class="r sub">—</td><td class="r"><b>白天 ${F.tgt} / 隔夜 ${F.tgt+F.ovn} 口</b></td><td colspan="3" class="sub">期貨 ${F.tgt} ${F.txn?'+'+F.txn:''} ${F.hedge?'− '+F.hedge:''}</td><td class="u-fi u-f12 u-c-ink3">同一個期貨帳戶只下淨單</td></tr>`}
 function futReal(){const today=new Date().toISOString().slice(0,10);return (FT&&FT.date===today&&FT.target_lots!=null)?FT:null}
 function futPlan(){if(!APP.IG)return null;const R=futReal();
@@ -130,15 +130,15 @@ function futRender(){const F=futPlan();if(!F)return;const sg=x=>(x>0?'+':x<0?'�
  const px_=Math.round(F.px).toLocaleString(),l4amt=IGAMT.L4||0,night=F.tgt+F.ovn,o1330=F.txn-F.hedge;
  $('#fut_k').innerHTML=([
   ['V41',F.real?'實際:期貨目標':'理論:期貨今天想持有',`${F.tgt} 口`,F.real?`= 目標槓桿 ${F.real.target_lev}x × 權益 ${money(F.eq)} ÷ (結算 ${px_} × 10);原有 ${F.cur} 口`:`= 目標槓桿 ${APP.IG.v41.execution_target_lev}x × 分配 ${money(F.eq)} ÷ (台指 ${px_} × ${F.mul});目前 ${F.cur} 口`,'--c-v4'],
-  ['TXN','TXN 今晚想多買',`+${F.txn} 口`,`= ${F.ov} 倍 × TXN 分配 ${money(F.txe)} ÷ (台指 ${px_} × ${F.mul});13:30 進、明天 09:00 出`,'--c-txn'],
-  F.hedge?['L4H','L4 今晚想避險(空)',`−${F.hedge} 口`,`= 0.9 × L4 分配 ${money(IGAMT.L4||0)} ÷ (台指 ${px_} × ${F.mul});13:30 進、明天 09:00 出`,'--c-l4']:null,
-  F.real?['ALL','實際帳戶部位',`${F.real.status==='done'?F.tgt:F.cur} 口`,`微台等值・實際`,'--c-all']:['ALL','合起來',`白天 ${F.tgt} / 隔夜 ${night} 口`,`隔夜 = ${F.tgt} ${sg(F.txn)} − ${F.hedge}(TXN 與避險${F.txn===F.hedge?'剛好互相抵銷':'軋差 '+sg(o1330)+' 口'})`,'--c-all']]).filter(c=>c&&(!F.real||c[0]==='V41'||c[0]==='ALL'))
+  ['TXN','今晚想多買',`+${F.txn} 口`,`= ${F.ov} 倍 × 台指隔夜分配 ${money(F.txe)} ÷ (台指 ${px_} × ${F.mul});13:30 進、明天 09:00 出`,'--c-txn'],
+  F.hedge?['L4H','今晚想避險(空)',`−${F.hedge} 口`,`= 0.9 × 籌碼隔夜分配 ${money(IGAMT.L4||0)} ÷ (台指 ${px_} × ${F.mul});13:30 進、明天 09:00 出`,'--c-l4']:null,
+  F.real?['ALL','實際帳戶部位',`${F.real.status==='done'?F.tgt:F.cur} 口`,`微台等值・實際`,'--c-all']:['ALL','合起來',`白天 ${F.tgt} / 隔夜 ${night} 口`,`隔夜 = ${F.tgt} ${sg(F.txn)} − ${F.hedge}(台指隔夜與避險${F.txn===F.hedge?'剛好互相抵銷':'軋差 '+sg(o1330)+' 口'})`,'--c-all']]).filter(c=>c&&(!F.real||c[0]==='V41'||c[0]==='ALL'))
   .map(([k,l,v,n,c])=>`<div class="card kpi" style="--kc:var(${c})"><div class="sub">${tag(k)} ${l}</div><div class="v num">${v}</div><div class="sub">${n}</div></div>`).join('');
- $('#fut_title').textContent=F.real?'期貨帳戶(實際)':'期貨帳戶(理論):期貨 + TXN'+(HEDGE()?' − L4 避險':'')+' 合成一張淨單';$('#fut_desc').textContent=F.real?'期貨自動下單的實際結果(auto_trader)':'期貨槓桿部位 + TXN 隔夜疊加 − L4 避險,同一個帳戶只下淨口數';
+ $('#fut_title').textContent=F.real?'期貨帳戶(實際)':'期貨帳戶(理論):期貨 + 台指隔夜'+(HEDGE()?' − 籌碼隔夜避險':'')+' 合成一張淨單';$('#fut_desc').textContent=F.real?'期貨自動下單的實際結果':'期貨槓桿部位 + 台指隔夜疊加 − 籌碼隔夜避險,同一個帳戶只下淨口數';
  {const c=$('#fut .cfg');if(c)c.style.display=F.real?'none':'';}
  const RD=F.real&&F.real.status==='done',dT=RD?(F.real.done_time||'').slice(0,5):'',dq=F.tgt-F.cur;
  if(F.real){
-  $('#fut_sum').innerHTML=(RD?`<b>實際:${dT} 完成今天調倉</b>:${fills||'沒有成交(差額在 deadband 內)'}(微台等值 ${dq>0?'+':''}${dq} 口,${F.cur} → ${F.tgt} 口)`
+  $('#fut_sum').innerHTML=(RD?`<b>實際:${dT} 完成今天調倉</b>:${fills||'沒有成交(差額太小不調)'}(微台等值 ${dq>0?'+':''}${dq} 口,${F.cur} → ${F.tgt} 口)`
     :F.real.status==='aborted'?`<b>今天調倉中止</b>:${esc(F.real.abort||'')}`:`<b>今天調倉尚未完成</b>(目標 ${F.tgt} 口,原有 ${F.cur} 口)`)
 ;
   const R=[['09:00','實際:白天帳戶不動(期貨持有)',0,F.cur],
@@ -146,19 +146,19 @@ function futRender(){const F=futPlan();if(!F)return;const sg=x=>(x>0?'+':x<0?'�
   $('#fut_th').innerHTML='<tr><th>時間</th><th>實際動作</th><th class="r">期貨</th><th class="r">這筆淨單</th><th class="r">下單後總部位</th></tr>';
   $('#fut_t tbody').innerHTML=R.map(r=>`<tr class="${r[2]&&RD?'ok-row':''}"><td>${r[0]}</td><td class="u-fi">${r[1]}</td><td class="r">${r[2]?sg(r[2]):'—'}</td><td class="r"><b class="${r[2]>0?'up':r[2]<0?'dn':''}">${r[2]?(r[2]>0?'買 ':'賣 ')+Math.abs(r[2])+' 口':'不下單'}</b></td><td class="r">${r[3]} 口</td></tr>`).join('');
  } else {
-  $('#fut_th').innerHTML='<tr><th>時間</th><th>這一刻在做什麼</th><th class="r">期貨</th><th class="r">TXN 疊加</th><th class="r">這筆淨單</th><th class="r">下單後總部位</th></tr>';
- $('#fut_sum').innerHTML=(F.real?`<b>今天的期貨單</b><span class="sub">(實際帳戶只做 15:00 的期貨;13:30 / 09:00 的 TXN 只算理論部位,沒有實際下單)</span>:`:`<b>今天實際只要下的單:</b>`)
-  +`13:30 ${o1330?`<b class="${o1330>0?'up':'dn'}">${o1330>0?'買':'賣'} ${Math.abs(o1330)} 口</b>(TXN${F.hedge?' +'+F.txn+'、L4 避險 −'+F.hedge+' 軋差':''})`:'<b>不用下單</b>'}・`
-  +`15:00 ${F.real&&F.real.status==='done'?`<b>已成交</b> ${fills||'無(差額在 deadband 內)'}(期貨 ${F.cur} → ${F.tgt} 口微台等值)`:F.tgt-F.cur?`<b class="${F.tgt>F.cur?'up':'dn'}">${F.tgt>F.cur?'買':'賣'} ${Math.abs(F.tgt-F.cur)} 口</b>(期貨 ${F.cur} → ${F.tgt})`:'<b>不用下單</b>(期貨不變)'}・`
+  $('#fut_th').innerHTML='<tr><th>時間</th><th>這一刻在做什麼</th><th class="r">期貨</th><th class="r">台指隔夜疊加</th><th class="r">這筆淨單</th><th class="r">下單後總部位</th></tr>';
+ $('#fut_sum').innerHTML=(F.real?`<b>今天的期貨單</b><span class="sub">(實際帳戶只做 15:00 的期貨;13:30 / 09:00 的台指隔夜只算理論部位,沒有實際下單)</span>:`:`<b>今天實際只要下的單:</b>`)
+  +`13:30 ${o1330?`<b class="${o1330>0?'up':'dn'}">${o1330>0?'買':'賣'} ${Math.abs(o1330)} 口</b>(台指隔夜${F.hedge?' +'+F.txn+'、籌碼隔夜避險 −'+F.hedge+' 軋差':''})`:'<b>不用下單</b>'}・`
+  +`15:00 ${F.real&&F.real.status==='done'?`<b>已成交</b> ${fills||'無(差額太小不調)'}(期貨 ${F.cur} → ${F.tgt} 口微台等值)`:F.tgt-F.cur?`<b class="${F.tgt>F.cur?'up':'dn'}">${F.tgt>F.cur?'買':'賣'} ${Math.abs(F.tgt-F.cur)} 口</b>(期貨 ${F.cur} → ${F.tgt})`:'<b>不用下單</b>(期貨不變)'}・`
   +`明天 09:00 ${o1330?`<b class="${o1330>0?'dn':'up'}">${o1330>0?'賣':'買'} ${Math.abs(o1330)} 口</b>(把 13:30 那筆平掉)`:'<b>不用下單</b>'}。`;
  const hm=new Date().toTimeString().slice(0,5);
- const R=[['09:00',F.real?'TXN 平倉(不下單)':'TXN 平倉(白天只留期貨)',0,-F.txn,F.hedge,F.cur],
-  ['13:30',F.real?'TXN 進場(不下單)':'TXN 進場',0,F.txn,-F.hedge,F.cur+F.ovn],
+ const R=[['09:00',F.real?'台指隔夜平倉(不下單)':'台指隔夜平倉(白天只留期貨)',0,-F.txn,F.hedge,F.cur],
+  ['13:30',F.real?'台指隔夜進場(不下單)':'台指隔夜進場',0,F.txn,-F.hedge,F.cur+F.ovn],
   ['15:00',F.real&&F.real.status==='done'?`期貨夜盤調槓桿・實際成交:${fills||'無'}`:'期貨夜盤調槓桿(疊加口數不動)',F.tgt-F.cur,0,0,F.tgt+F.ovn]];
  let cur=-1;R.forEach((r,i)=>{if(hm>=r[0])cur=i});
  $('#fut_t tbody').innerHTML=R.map((r,i)=>{const net=r[2]+r[3]+r[4];return `<tr class="${i===cur?'ok-row':''}"><td>${r[0]}</td><td class="u-fi">${r[1]}</td><td class="r">${r[2]?sg(r[2]):'—'}</td><td class="r">${r[3]?sg(r[3]):'—'}</td><td class="r"><b class="${net>0?'up':net<0?'dn':''}">${net?(net>0?'買 ':'賣 ')+Math.abs(net)+' 口':'不下單'}</b></td><td class="r">${r[5]} 口</td></tr>`}).join('');
  }
- $('#fut_note').style.display=F.real?'none':'';$('#fut_note').textContent='本分頁顯示股期基準組合視角（期貨主倉 v4 基準 ＋ TXN 隔夜疊加 − L4 避險）；現行元大實單主力期貨統一排程與即時部位明細，請至「操盤手」分頁檢視。註：基準回測（2020-01～2026-04，疊加上限 6.5 倍）期貨不動、夜間疊 1 倍 TXN 可將 Sharpe 由 1.79 升至 1.84、年化 179% → 217%；實作時 15:00 目標口數須含未平疊加口數。'}
+ $('#fut_note').style.display=F.real?'none':'';$('#fut_note').textContent='本分頁顯示股期基準組合視角（期貨主倉原版 ＋ 台指隔夜疊加 − 籌碼隔夜避險）；現行元大實單主力期貨統一排程與即時部位明細，請至「操盤手」分頁檢視。註：基準回測（2020-01～2026-04，疊加上限 6.5 倍）期貨不動、夜間疊 1 倍台指隔夜可將夏普值由 1.79 升至 1.84、年化 179% → 217%；實作時 15:00 目標口數須含未平疊加口數。'}
 
 // ---- capacity ----
 function capacity(day){const p=+$('#part').value;const rows=[];
@@ -168,11 +168,11 @@ function capacity(day){const p=+$('#part').value;const rows=[];
  const lots=(APP.state.cap&&APP.state.cap.tx_lots)||0,nl=(APP.state.cap&&APP.state.cap.tx_notional_lot)||0;
  if(APP.IG){APP.IG.rgmc.rows.forEach(r=>rows.push({k:'RGMC',s:`<span class="code">${r.sid}</span> ${nm(r.sid)}${dtag(r.sid)}`,amt:r.amt||0,adv:r.adv20||0}));
   Object.entries(APP.IG.dispo.liq||{}).forEach(([sid,x])=>rows.push({k:'DISPO',s:`<span class="code">${sid}</span> ${nm(sid)}${dtag(sid)}`,amt:x.amt||0,adv:x.adv20||0}))}
- rows.push({k:'V41',s:`台指期(今日 ${lots.toLocaleString()} 口・期貨 + TXN 共用)`,amt:lots*nl,adv:lots*nl});
+ rows.push({k:'V41',s:`台指期(今日 ${lots.toLocaleString()} 口・期貨 + 台指隔夜共用)`,amt:lots*nl,adv:lots*nl});
  const sum=k=>rows.filter(r=>r.k===k).reduce((a,r)=>a+p*(r.amt||r.adv),0);
  const c1=sum('L1'),c4=sum('L4'),ct=sum('V41'),cr=sum('RGMC'),cd=sum('DISPO');
  const al=k=>IGAMT[k]?`分配 ${money(IGAMT[k])}`:'';
- $('#capk').innerHTML=[['RGMC','RGMC 可放',cr,`持股合計・${al('RGMC')}`,'--c-rg'],['DISPO','處置股可放',cd,`候選合計・處置股撮合較慢・${al('DISPO')}`,'--c-dp'],['V41','台指期可放',ct,`期貨 + TXN 共用・${al('V41')}`,'--c-v4'],['L1','L1 今天可放',c1,'','--c-l1'],['L4','L4 今天可放',c4,`收盤競價,建議用 1%・${al('L4')}`,'--c-l4']].filter(x=>!(x[0]==='RGMC'&&RGX()))
+ $('#capk').innerHTML=[['RGMC','今天可放',cr,`持股合計・${al('RGMC')}`,'--c-rg'],['DISPO','今天可放',cd,`候選合計・處置股撮合較慢・${al('DISPO')}`,'--c-dp'],['V41','今天可放',ct,`和台指隔夜共用・${al('V41')}`,'--c-v4'],['L1','今天可放',c1,'','--c-l1'],['L4','今天可放',c4,`收盤競價,建議用 1%・${al('L4')}`,'--c-l4']].filter(x=>!(x[0]==='RGMC'&&RGX()))
   .map(([k,l,v,n,c])=>{
     const a=IGAMT[k],mx=Math.max(v,a);
     const bars=k!=='V41'&&v>0&&a>0?`<div class="cap-compare" aria-hidden="true"><i style="width:${v/mx*100}%"></i><i style="width:${a/mx*100}%"></i></div>`:'';
@@ -189,6 +189,42 @@ function syncDay(){
  const sel=$('#day');if(sel.dataset.k!==opts.join()){sel.innerHTML=opts.map(d=>`<option>${d}</option>`).join('');sel.dataset.k=opts.join()}
  if(!APP.dayPinned||!opts.includes(APP.selDay))APP.selDay=td0;sel.value=APP.selDay;{const dv=$('#dayview');dv.hidden=APP.selDay===td0;dv.textContent='回看 '+APP.selDay}   // 沒手動選日期就跟著今天
 }
+// ---- 今天的判斷:一句話 + 狀態列。只彙整各區已經算好的結果,不另立門檻、不重算部位 ----
+const AI_STEPS=new Set(['am','orders_am','open','pre_close','orders_pre_close','safety','post']);   // 股票 AI 操盤手自己回報的步驟,關掉時整天不會有回報
+let OPS=null,OPS_T=0;   // api/v16_live_status:期貨全停、股票 AI 是否啟用(只在非公開模式讀,每分鐘一次)
+function drawVerdict({SV,off,rk,reds,errs,hr,l1hold,ovn}){
+ const today=APP.selDay===localDay(),E=engine(),todo=[],memo=[],info=[],fail=SV.filter(([,f])=>f.s==='failed'),name=x=>x[0]+' '+x[1].replace(/^★ /,'');
+ const go=(attr,v)=>`data-${attr}="${v}"`;
+ if(today&&!PUB&&E.k==='bad')todo.push([`監看程式${E.t}，之後的部位與警示都不是現況`,go('jump','#engine')]);
+ const quiet=fail.filter(([x,f])=>!f.t&&AI_STEPS.has(x[5])),loud=fail.filter(v=>!quiet.includes(v));
+ if(!PUB){
+  if(today&&reds)todo.push([`策略看板有 ${reds} 項紅燈`,go('vtab','strategies')]);
+  loud.forEach(([x,f])=>todo.push([`${name(x)}：${zh(f.note)||'失敗'}`,go('open-step',x[0])]));
+  if(quiet.length&&today&&OPS?.trader_enabled===true)todo.push([`股票 AI 操盤手有 ${quiet.length} 步沒有回報`,go('jump','#today')]);
+  else if(quiet.length)info.push(today&&OPS?.trader_enabled===false?`股票 AI 操盤手關閉中，相關 ${quiet.length} 步不會執行`:`股票 AI 操盤手 ${quiet.length} 步沒有回報，關閉時屬正常`);
+  if(today&&OPS?.halted)memo.push('期貨全停開啟中，不會開新倉');
+ }
+ rk.forEach(([k,l,v,lim,vs,ls,ok])=>{if(v==null)return;
+  if(ok){if(v/lim>=.85)memo.push(`${l} ${vs}，接近界線 ${ls}`)}
+  else if(k==='L1')memo.push(`有放空股離漲停只剩 ${vs}，碰到會自動回補`);
+  else todo.push([k==='L4'?`今晚名單有 ${vs}處置股，買進前要先預繳`:`${l} ${vs}，已過停損線 ${ls}`,go('open-row',k)])});
+ if(errs)memo.push(`抓資料失敗 ${errs} 次`);
+ const n=todo.length,day=today?'':`回看 ${APP.selDay}：`,tone=n?'bad':off?'mute':memo.length&&today?'warn':'ok';
+ const head=PUB?(n?`理論部位有 ${n} 項要留意`:'理論部位都在風控界線內'):n>1?`${day}有 ${n} 件事要處理`:n?day+todo[0][0]:off?`${day||'今天'}休市，沒有要處理的事`:`${day}${today?'目前':'當天'}正常，沒有要處理的事`;
+ const nxs=SV.find(([,f])=>f.s==='pending'),run=SV.find(([,f])=>f.s==='running'),bad=rk.filter(r=>r[2]!=null&&!r[6]).length,done=SV.filter(([,f])=>f.s==='done').length;
+ const step=today&&!PUB?[run&&`現在 ${name(run[0])}`,nxs&&`下一步 ${name(nxs[0])}`].filter(Boolean).join('，'):'';
+ const F=PUB?[]:FPS.map(fpLive).filter(Boolean),eq=F.reduce((a,x)=>a+x.eq,0),mv=F.reduce((a,x)=>a+x.mv,0),flt=F.reduce((a,x)=>a+x.flt,0);
+ const cell=(k,l,v,s,at,priv)=>`<button type="button" class="vd-c${priv?' priv':''}" ${at}><span class="vd-l"><i class="dot" style="background:var(${TONE[k]})"></i>${l}</span><b>${v}</b><small>${s}</small></button>`;
+ setH($('#verdict'),`<div class="vd-top" style="--c:var(${TONE[tone]})"><div><h2 class="vd-h">${esc(head)}</h2>
+  ${n>1?`<ol class="vd-list">${todo.slice(0,n>5?4:5).map(([t,at])=>`<li><button type="button" class="link" ${at}>${esc(t)}</button></li>`).join('')}${n>5?`<li class="sub vd-more">另外 ${n-4} 件在下面的流程與警示</li>`:''}</ol>`:''}
+  ${step||memo.length||info.length?`<p class="vd-p">${esc([step,...memo,...info].filter(Boolean).join('。'))}。</p>`:''}</div>
+  ${n?`<button type="button" class="ibtn vd-go" ${todo[0][1]}>${n>1?'看第一件':'去看'}</button>`:PUB?'':`<button type="button" class="ibtn vd-go priv" data-jump="#today">看今天流程</button>`}</div>
+ <div class="vd-cells">${cell(E.k,'監看程式',E.t,'資料時間 '+esc(String(APP.state.updated).slice(5,16)),go('jump','#engine'))}
+  ${PUB?'':cell(loud.length?'bad':off?'mute':'ok',today?'今天流程':'當天流程',off?'休市':`${done} 步完成`,loud.length?`${loud.length} 步沒成功或沒回報`:'沒有故障',go('jump','#today'),1)}
+  ${cell(bad?'bad':'ok','風控界線',bad?`${bad} 項碰線`:'都在界線內',`合體當日 ${pct(hr.combo??null)}，停損線 −2.00%`,go('jump','.att'))}
+  ${cell('mute','理論部位',[ovn&&`隔夜 ${ovn} 筆`,l1hold&&`放空 ${l1hold} 檔`].filter(Boolean).join('・')||'空手','不讀帳戶，依規則推算',go('pos','holdings'))}
+  ${PUB?'':cell(OPS?.halted?'warn':'mute','期貨帳戶',F.length&&eq?`${(mv/eq).toFixed(2)} 倍`:'—',F.length?`未平倉 ${snt(flt)}`:'還沒有查帳快照',go('pos','fut'),1)}</div>`);
+ if(!PUB)document.title=(today&&n?`(${n}) `:'')+'合體策略監看台'}
 let daily=null;
 function render(){
  if(APP.curV!=='monitor'||!daily||daily.date!==APP.selDay||!APP.state)return;
@@ -213,8 +249,8 @@ function render(){
    <div class="ch">${sessChart(sp.br,'09:00','13:30',0.5,css('--acc'),'s_br',v=>`上漲比 <b class="num">${Math.round(v*100)}%</b>`)}</div></div>`);
  $('#mklimits').innerHTML=`
   <div class="mk blk"><div class="l"><span>阻擋名單</span><span>處置 / 暫停當沖</span></div>
-   <div class="v num u-c-warn">${APP.state.blocked??'—'} <small class="mute">檔不做 L1</small></div>
-   <div class="sub u-mt6">L4 入選處置股 <span class="num warn">${((APP.state.cap&&APP.state.cap.l4_picks)||[]).filter(x=>APP.dispo.has(x.sid)).length}</span> 檔・需預繳</div></div>`;
+   <div class="v num u-c-warn">${APP.state.blocked??'—'} <small class="mute">檔不放空</small></div>
+   <div class="sub u-mt6">隔夜名單裡的處置股 <span class="num warn">${((APP.state.cap&&APP.state.cap.l4_picks)||[]).filter(x=>APP.dispo.has(x.sid)).length}</span> 檔・需預繳</div></div>`;
  // history & chart
  const LO=liveOld(),rowsAll=days.filter(d=>!((MS&&MS.closed_days)||[]).includes(d)).map(d=>{const o=(APP.IG&&APP.IG.recent&&APP.IG.recent[d])||(d===today?{RGMC:LO.rgmc,DISPO:LO.dispo,V41:LO.v41,live:1}:{}),r={d,...H[d],b0050:(bench.ret||{})[d],rgmc:o.RGMC??null,stack3:o.STACK3??null,dispo:o.DISPO??null,v41:o.V41??null,live:!!o.live};if(HEDGE()&&r.l4!=null)r.l4=r.l4+(r.l4h||0);r.combo=comboOf(r);return r});const rows=range==='5'?rowsAll.slice(-5):range==='20'?rowsAll.slice(-20):rowsAll;
  seg($('#ranges'),[['5','近 5 日'],['20','近 20 日'],['ALL','全部']],range,k=>{range=k;render()});
@@ -252,11 +288,11 @@ function render(){
  const p1=perL1(day),near=l1.filter(p=>p.cover==null&&p.last).map(p=>p.limit/p.last-1);const minDist=near.length?Math.min(...near):null;
  const picks=(APP.state.cap&&APP.state.cap.l4_picks)||[];const dispN=picks.filter(x=>APP.dispo.has(x.sid)).length;
  const dayLoss=hr.combo==null?null:Math.min(0,hr.combo);
- $('#riskStamp').textContent='理論部位・'+APP.selDay+' / L4 快照 '+today.slice(5);
+ $('#riskStamp').textContent='理論部位・'+APP.selDay+' / 名單 '+today.slice(5);
  const rk=[
-  ['ALL','合體虧損 / 日停損線',dayLoss==null?null:Math.abs(dayLoss),0.02,pct(dayLoss),'−2.00%',dayLoss>-0.02],
-  ['L1','L1 最近漲停距離',minDist==null?null:Math.max(0,0.1-minDist),0.1,minDist==null?(!day||l1hold?'—':'無持倉'):pct(minDist,1),'0%(觸及即回補)',minDist==null||minDist>0.02],
-  ['L4','L4 入選處置股',APP.state.cap?.l4_picks?dispN:null,2,APP.state.cap?.l4_picks?dispN+' 檔':'—','2 檔',dispN<2]];
+  ['ALL','合體當日虧損',dayLoss==null?null:Math.abs(dayLoss),0.02,pct(dayLoss),'−2.00%',dayLoss>-0.02],
+  ['L1','放空股離漲停最近',minDist==null?null:Math.max(0,0.1-minDist),0.1,minDist==null?(!day||l1hold?'—':'無持倉'):pct(minDist,1),'0%(觸及即回補)',minDist==null||minDist>0.02],
+  ['L4','隔夜名單裡的處置股',APP.state.cap?.l4_picks?dispN:null,2,APP.state.cap?.l4_picks?dispN+' 檔':'—','2 檔',dispN<2]];
  $('#risks').innerHTML=rk.map(([k,l,v,lim,vs,ls,ok])=>{const w=Math.min(100,v/lim*100),c=v==null?'--mute':!ok?'--bad':w>=85?'--warn':'--ok';return `<button type="button" class="rm" data-open-row="${k}"><div class="row"><span>${l}</span><span><span style="color:var(${c})">${vs}</span> <span class="u-c-mute2">/ ${ls}</span></span></div><div class="mbar"><i style="width:${w}%;background:var(${c})"></i></div></button>`}).join('');
  {const ck=k=>!rowsAll.some(r=>r[k]!=null)?null:rowsAll.reduce((e,r)=>e*(1+(r[k]||0)),1)-1,sk=k=>{if(k==='combo'||k==='b0050')return equitySeries(rowsAll.slice(-20),k);let e=1;return [0,...rowsAll.slice(-20).map(r=>(e*=1+(r[k]||0))-1)]},K=['combo','b0050','rgmc','dispo','v41','txn','l1','l4'];
   BD={rowsAll,curves:rows===rowsAll?ser:null,hr,h,hm,day,txo,picks,l1,l1hold,minDist,isToday,est:hr.live?'盤中暫估':isToday?(h.final?'今日已收盤':'今日盤中暫估'):APP.selDay,since:rowsAll.length?rowsAll[0].d:null,n:Math.min(20,rowsAll.length),
@@ -274,7 +310,7 @@ function render(){
  $('#ov tbody').innerHTML+=(th0.length?head("策略快照 · 金額依分配方案",th0.length):"")+th0.map(c=>{const s=c.sid?`<span class="code">${c.sid}</span> ${nm(c.sid)}${dtag(c.sid)}`:`台指期 ${c.contract}`;return `<tr><td>${tag(c.kind)}</td><td>${s}</td><td>${c.date}</td><td class="r">${c.entry}</td><td class="r">${c.mark_px??'—'}</td><td><span class="mute">${money(c.amt)}</span></td><td class="r ${cls(c.unreal)}">${c.unreal==null?'—':pct(c.unreal)}</td></tr>`}).join('');
  $('#pt_hold').textContent=ov.length+th0.length;
  // orders
- const O=orders(day,isToday);$('#pt_ord').textContent=O.length;const fk={all:'全部',RGMC:'RGMC',DISPO:'處置股',V41:'期貨',L1:'L1',TXN:'TXN',L4:'L4'};
+ const O=orders(day,isToday);$('#pt_ord').textContent=O.length;const fk={all:'全部',RGMC:TAGN.RGMC,DISPO:TAGN.DISPO,V41:TAGN.V41,L1:TAGN.L1,TXN:TAGN.TXN,L4:TAGN.L4};
  const fo=o=>ofilter==='all'||o.k===ofilter||(ofilter==='L4'&&o.k==='L4H');
  seg($('#otabs'),Object.entries(fk).map(([k,l])=>[k,`${l} <span class="num">${O.filter(o=>k==='all'||o.k===k||(k==='L4'&&o.k==='L4H')).length}</span>`]),ofilter,k=>{ofilter=k;render()});
  const OF=O.filter(fo);
@@ -284,7 +320,7 @@ function render(){
  const rv=[];if(LF)Object.entries(LF.accounts||{}).forEach(([a,x])=>Object.entries(x.matches||{}).forEach(([sid,m])=>[['sell','賣'],['buy','買']].forEach(([k,s])=>{if(!(m[k]>0))return;
   const o=O.find(o=>sidOf(o)===sid&&o.s.startsWith(s)),avg=+m[k+'_avg_price'],d=o&&+o.px?(k==='sell'?avg/o.px-1:1-avg/o.px):null;
   rv.push(`<tr><td>${ACN[a]||a}</td><td><span class="code">${sid}</span> ${esc(m.name||nm(sid))}</td><td><span class="side ${k==='sell'?'dn':'up'}">${s}${k==='sell'?'出':'進'}</span></td><td class="r">${m[k].toLocaleString()}</td><td class="r">${avg.toFixed(2)}${(()=>{const f=(m.fills||[]).filter(f=>f.side===k.toUpperCase()).sort((x,y)=>String(x.time).localeCompare(y.time))[0];return f?`<br><span class="sub">首筆 ${String(f.time).replace(/(\d\d)(\d\d)(\d\d)/,'$1:$2:$3')} @ ${f.price}</span>`:''})()}</td><td class="r">${n0(m[k+'_amount'])}</td><td>${o?tag(o.k):'<span class="warn">策略沒有這筆</span>'}</td><td class="r">${o?o.q:'—'}</td><td class="r">${o?o.px:'—'}</td><td class="r">${o?n0(o.amt):'—'}</td><td class="r ${cls(d)}">${d==null?'—':(d*1e4).toFixed(0)+' bp'+(d>0?' 較佳':d<0?' 較差':' 持平')}</td></tr>`)})));
- $('#rvs_t tbody').innerHTML=rv.join('')||`<tr><td colspan="11" class="mute">${LF?'這天沒有實際成交':'沒有實單成交資料(auto_daily 每段下單後與 13:35 自動查)'}</td></tr>`;
+ $('#rvs_t tbody').innerHTML=rv.join('')||`<tr><td colspan="11" class="mute">${LF?'這天沒有實際成交':'沒有實單成交資料(每段下單後與 13:35 自動查)'}</td></tr>`;
  // 實單部位損益:成本 = 券商成交均價;未平倉部位以監看台現價(L1 已回補用回補價)計
  const pxOf=sid=>{const p=l1.find(p=>p.sid===sid);return p?+(p.cover??p.last):null};
  const rp=[];let rpT=0;if(LF)Object.entries(LF.accounts||{}).forEach(([a,x])=>Object.entries(x.matches||{}).forEach(([sid,m])=>{
@@ -295,7 +331,7 @@ function render(){
  $('#rvp_t tbody').innerHTML=rp.join('')||`<tr><td colspan="8" class="mute">沒有實單成交</td></tr>`;
  $('#rvp_note').textContent=rp.length?`實單損益合計 ${n0(rpT)} 元。損益 = 賣出金額 − 買進金額 + 淨部位 × 現價 − 費稅;券商沒回費稅時以手續費 0.1425% + 當沖證交稅 0.15% 估。`:'';
  $('#rvs_upd').textContent=LF?'券商資料 '+(LF.updated||'').slice(11):'';
- $('#rvs_note').textContent=(LF?Object.entries(LF.accounts||{}).map(([a,x])=>`${ACN[a]||a} 未成交委託 ${(x.pending||[]).length} 筆${x.error?'('+x.error+')':''}`).join('・')+'。':'')+'每股價差:賣出 = 實單均價 ÷ 理論價 − 1,買進 = 1 − 實單均價 ÷ 理論價,正值 = 實單比理論好。理論數量依分配金額;實單 L1 每檔 1 張、L4 每檔 1 股是刻意的最小量,股數不同不是錯。';
+ $('#rvs_note').textContent=(LF?Object.entries(LF.accounts||{}).map(([a,x])=>`${ACN[a]||a} 未成交委託 ${(x.pending||[]).length} 筆${x.error?'('+x.error+')':''}`).join('・')+'。':'')+'每股價差:賣出 = 實單均價 ÷ 理論價 − 1,買進 = 1 − 實單均價 ÷ 理論價,正值 = 實單比理論好。理論數量依分配金額;實單跳空放空每檔 1 張、籌碼隔夜每檔 1 股是刻意的最小量,股數不同不是錯。';
  $('#ordnote').textContent=`共 ${O.length} 筆策略委託・成交價依規則取當時實際價格(開盤競價 / 漲停價 / 收盤競價 / 台指期當時成交價),未計排隊與衝擊。`;
  // L1 table
  const l1R=l1.slice().sort((a,b)=>(b.og||0)-(a.og||0)).map(p=>({sid:p.sid,name:p.name,shares:p.shares,cost:p.open,px:p.cover??p.last,ret:p.ret,w:p.cover==null?1/l1.length:0,tw:1/l1.length,apx:p.open,adv:p.adv20||0}));
@@ -306,7 +342,7 @@ function render(){
   <td>${p.cover!=null?'—':pct(dist,1)+`<span class="meter"><i style="width:${(f*100).toFixed(0)}%;background:var(${f>.8?'--up':'--warn'})"></i></span>`}</td>
   <td>${p.cover==null?'<span class="pill t-info">持有空單</span>':`<span class="pill ${/漲停/.test(p.status)?'t-lu':'t-ok'}">${esc(p.status)}</span>`}${p.touch_before10?' <span class="warn" title="10:00 前碰過漲停">●</span>':''}</td>
   <td class="r">${p.cover!=null?p.cover+' <span class="mute">'+(p.cover_t||'')+'</span>':'—'}</td><td class="r ${cls(l1P(p))}">${sm(l1P(p))}</td></tr>`}).join(''):`<tr><td colspan="16" class="mute">${isToday&&!APP.state.market_open?'等待 09:00 開盤…':'這天沒有符合條件的股票'}</td></tr>`;
- const tt=l1.reduce((a,p)=>a+l1P(p),0);$('#l1note').textContent=l1.length?`合計損益 ${sm(tt)} 元(${l1.length} 檔;每檔 ${money(p1)} = L1 分配 ÷ 檔數)`:'';
+ const tt=l1.reduce((a,p)=>a+l1P(p),0);$('#l1note').textContent=l1.length?`合計損益 ${sm(tt)} 元(${l1.length} 檔;每檔 ${money(p1)} = 跳空放空分配 ÷ 檔數)`:'';
  capacity(day);
  // 今日事件與心跳另隨共用頂列更新
  const LV=e=>/失敗|錯誤/.test(e)?['ERR','t-risk']:/漲停|處置/.test(e)?['WARN','t-disp']:/出場|放空|回補|買進/.test(e)?['FILL','t-info']:['INFO','t-ok'];
@@ -316,7 +352,7 @@ function render(){
  // 單據規則 {s:場次, f:篩選, end:這類單最晚何時送完, hide:沒單就不顯示}:狀態直接由下單紀錄(data/trader_<日>.json)算,每筆單只歸第一張符合的卡
  const T0='2026-10-21',OR=(sess,f,end,hide)=>({s:sess,f,end,hide}),ot=o=>o.t||'';
  const S=[['08:25','監看啟動','監看程式啟動,載入處置 / 暫停當沖名單;之後整天算理論部位與 L1 名單',['系統'],['08:30','08:35']],
-  ['08:20','資料更新','auto_daily 在早盤會議前 10 分鐘更新股價、處置股;每場會產生資訊包時再檢查一次,缺檔或過期就先重抓再交給操盤手',['系統'],['08:25','08:50']],
+  ['08:20','資料更新','排程在早盤會議前 10 分鐘更新股價、處置股;每場會產生資訊包時再檢查一次,缺檔或過期就先重抓再交給操盤手',['系統'],['08:25','08:50']],
   ['08:30','★ 早盤會議','對帳(持倉、掛單、每筆單實況)→ 操盤手寫上午的程式 → 審查 → TG 核准鈕。最好 09:00 前按',['RGMC','DISPO','L1','L4'],['09:00','09:15'],'am',T0],
   ['09:00','L1 名單','08:59 盤前門檻單:試撮跳空 8%–9.5% 現沖先賣,限價 = 前收 × 1.08(開盤成交 = 跳空 ≥ 8%);監看程式用開盤跳空 8%–9.5% 算理論空單',['L1'],['09:05','09:30'],'08:59'],
   ['09:01','早盤程式','核准後啟動,一路跑到 13:25;它做的每個動作在下面各一張卡',['L4','L1','RGMC','DISPO'],['13:30','13:40'],'orders_am',T0],
@@ -330,8 +366,8 @@ function render(){
   ['12:40','★ 收盤前會議','對帳 → 操盤手寫下午的程式 → 審查 → TG 核准鈕。要 13:10 前按;早盤沒核准就不開',['RGMC','DISPO','L4'],['13:00','13:15'],'pre_close',T0],
   ['13:10','收盤前程式','核准後啟動,跑到 13:25;它做的每個動作在下面各一張卡',['RGMC','DISPO','L4'],['13:30','13:40'],'orders_pre_close',T0],
   ['13:10','上午剩單補賣','上午沒賣掉的零股或剩單',['L4','RGMC','DISPO'],0,'o6',T0,OR(['pre_close'],o=>o.kind==='sell'&&ot(o)<'13:25','13:15')],
-  ['13:10','RGMC 買','依排名買進(ref ×1.05)',['RGMC'],0,'o7',T0,OR(['pre_close'],o=>o.strategy==='rgmc'&&o.kind==='buy','13:15')],
-  ['13:10','處置股買','EV 閘門:現價 > ref×1.03 或漲停就跳過、遞補下一名',['DISPO'],0,'o8',T0,OR(['pre_close'],o=>o.strategy==='disposition_combined'&&o.kind==='buy','13:15')],
+  ['13:10','RGMC 買','依排名買進(參考價 ×1.05)',['RGMC'],0,'o7',T0,OR(['pre_close'],o=>o.strategy==='rgmc'&&o.kind==='buy','13:15')],
+  ['13:10','處置股買','追價上限:現價超過參考價 3% 或漲停就跳過、遞補下一名',['DISPO'],0,'o8',T0,OR(['pre_close'],o=>o.strategy==='disposition_combined'&&o.kind==='buy','13:15')],
   ['13:25','L1 收盤回補','刪掉沒成交的先賣單,剩下的空單用漲停價回補',['L1'],0,'o9',T0,OR(['am','pre_close'],o=>o.cover,'13:30')],
   ['13:25','處置股競價賣','到期的處置股 ×0.97 掛收盤競價',['DISPO'],0,'o10',T0,OR(['pre_close'],o=>o.strategy==='disposition_combined'&&o.kind==='sell','13:30')],
   ['13:25','L4 收盤買','×1.03 掛收盤競價,明天 09:01 賣',['L4'],0,'o11',T0,OR(['pre_close'],o=>o.strategy==='l4'&&o.kind==='buy','13:30')],
@@ -342,7 +378,7 @@ function render(){
   ['15:00','期貨調倉','期貨夜盤調整口數(元大,只下淨口數)',['V41'],['15:05','16:05']],
   ['16:10','研究數據更新','當天資料到齊後(17:30 補抓後)自動重算六策略報酬與組合圖,網站畫到今天(約 16 分鐘)',['系統'],['20:00','20:30']],
   ['17:30','收盤資料補抓','15:3x 那次上櫃資料常常還沒上架,17:30 重抓一次,隔天早盤資訊包才不缺檔',['系統'],['17:35','18:00'],'17:30',T0],
-  ['21:00','公開頁','auto_daily 把監看台快照(遮掉實單/帳戶)推到 github.io',['系統'],['21:10','21:30'],'21:00',T0]].filter(x=>!(RGX()&&x[3].join()==='RGMC')).map(x=>RGX()?[x[0],x[1],x[2],x[3].filter(k=>k!=='RGMC'),...x.slice(4)]:x);
+  ['21:00','公開頁','排程把監看台快照(遮掉實單/帳戶)推到 github.io',['系統'],['21:10','21:30'],'21:00',T0]].filter(x=>!(RGX()&&x[3].join()==='RGMC')).map(x=>RGX()?[x[0],x[1],x[2],x[3].filter(k=>k!=='RGMC'),...x.slice(4)]:x).map(x=>[x[0],zh(x[1]),zh(x[2]),...x.slice(3)]);
  // 每個工作做完自己回報(core/flow_status.py → data/flow_<日>.jsonl);沒回報又過了時間 → 故障
  const FL=flt==null?null:flt.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean);
  const fdn=new Date(),td=`${fdn.getFullYear()}-${String(fdn.getMonth()+1).padStart(2,"0")}-${String(fdn.getDate()).padStart(2,"0")}`,past=APP.selDay<td;
@@ -358,7 +394,7 @@ function render(){
    const s=bad.length?'failed':known&&fil>=tot?'done':closed||(M&&M.finished)?'done':'running';
    return {s,note:s==='done'&&known&&fil<tot?note+`;未成交 ${(tot-fil).toLocaleString()} 股`:s==='done'&&!known?note+'(成交請看 app)':note,t:os.map(ot).sort().pop()}}
   if(R.hide)return null;
-  if(/^o[59]$/.test(x[5])&&(past||hm>='09:30')&&!(TRD&&TRD.orders||[]).some(o=>o.kind==='short'))return {s:'done',note:'今天沒有 L1 空單,不用回補'};
+  if(/^o[59]$/.test(x[5])&&(past||hm>='09:30')&&!(TRD&&TRD.orders||[]).some(o=>o.kind==='short'))return {s:'done',note:'今天沒有放空,不用回補'};
   if(ap&&ap.decision==='go'&&M.finished)return {s:'done',note:'程式已結束,今天沒有這類單'};
   if(!(past||hm>=R.end))return ap&&ap.decision==='go'&&hm>=x[0]?{s:'running',note:`已核准,${x[0]}–${R.end} 監看中,還沒有單`}:{s:'pending',note:ap&&ap.decision==='go'?'已核准,等時間到':''};
   if(ap&&ap.decision==='go')return {s:'done',note:'今天沒有這類單'};
@@ -376,14 +412,14 @@ function render(){
  const SV=S.map((x,i)=>[x,fst[i]]).filter(([x,f])=>f);
  // 同一個時間的事合併成一張卡,卡裡每件事各一行(各自的狀態)
  const pl=s=>{const [lb,c]=FS[s];return `<span class="pill ${c}"${c?'':' style="color:var(--mute);border:1px solid var(--line)"'}>${lb}</span>`};
- const nt=({s,note,t})=>note?`<span style="font-size:12px;color:var(${s==='failed'?'--t-risk-fg':'--mute'})">${t?`<span class="num">${t.slice(0,5)}</span> `:''}${esc(note)}</span>`:'';
+ const nt=({s,note,t})=>note?`<span style="font-size:12px;color:var(${s==='failed'?'--t-risk-fg':'--mute'})">${t?`<span class="num">${t.slice(0,5)}</span> `:''}${esc(zh(note))}</span>`:'';
  const GP=[];SV.forEach(v=>{const g=GP[GP.length-1];if(g&&g[0][0][0]===v[0][0])g.push(v);else GP.push([v])});
  const agg=fs=>fs.some(f=>f.s==='failed')?'failed':fs.some(f=>f.s==='running')?'running':fs.some(f=>f.s==='waiting')?'waiting':fs.some(f=>f.s==='pending')?'pending':fs.every(f=>f.s==='none')?'none':fs.every(f=>f.s==='skipped')?'skipped':'done';
  $('#sched').innerHTML=GP.map(g=>{const s=agg(g.map(([x,f])=>f)),one=g.length===1;
   const body=one?`<span class="u-f13 u-fw5 u-c-ink">${g[0][0][1]}</span><span class="ds">${g[0][0][2]}</span><span>${g[0][0][3].map(tag).join(' ')}</span>${nt(g[0][1])}`
    :g.map(([x,f])=>`<div style="border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px"><div class="between u-g8"><span class="u-f13 u-fw5 u-c-ink">${x[1]}</span>${pl(f.s)}</div><span class="ds">${x[2]}</span><span>${x[3].map(tag).join(' ')}</span>${nt(f)}</div>`).join('');
   return `<div class="step ${s==='running'||s==='waiting'?'now':s==='done'?'done':s==='failed'?'bad':''}"><div class="between"><span class="num tm">${g[0][0][0]}</span>${pl(s)}</div>${body}</div>`}).join('');
-
+ drawVerdict({SV,off,rk,reds:stratReds.length,errs:evs.filter(e=>/失敗|錯誤/.test(e.msg)).length,hr,l1hold,ovn:ov.filter(c=>!c.done).length});
  const SF=SV.map(([x,f])=>f),nf=SF.filter(x=>x.s==="failed").length,ri=SF.findIndex(x=>x.s==="running"),pi=SF.findIndex(x=>x.s==="pending"),SX=SV.map(([x])=>x);
  $('#rules_now').innerHTML=(off?`<b>${APP.selDay===td?'今日':''}休市</b>・`:'')+(nf?`<b style="color:var(--t-risk-fg)">${nf} 項故障</b>・`:'')+(!FL?(APP.selDay===td?(off?'沒有流程回報':'今天還沒有任何流程回報(休市或排程沒啟動)'):APP.selDay+' 沒有流程紀錄'):[ri>=0?`目前:<b style="color:var(--c-all)">${SX[ri][0]} ${SX[ri][1]}</b>`:'',pi>=0?`下一步 ${SX[pi][0]} ${SX[pi][1]}`:''].filter(Boolean).join('・')||(APP.selDay===td?'今天':'這天')+'流程已全部結束');{const mf=$('#mh_flow');if(mf)mf.innerHTML=`<span>${$('#rules_now').innerHTML}</span>`}
  FLOW={GP,SV,agg,off,FL:!!FL,past,isToday:APP.selDay===td,day:APP.selDay};drawFlow();drawBoard();
@@ -431,24 +467,24 @@ function details(){if(!APP.IG)return;detailStack3();detailU15();detailLA();const
  // L4
  const picks=(((APP.state&&APP.state.cap)||{}).l4_picks)||[],ent=new Map((((APP.state&&APP.state.l4)||{}).entry||[]).map(e=>[e.sid,e])),p4=IGAMT.L4||0;
  $('#d_l4_sub').textContent=`監看快照 ${APP.state?.updated||'待更新'}・${picks.length} 檔・分配 ${money(p4)}`;
- $('#d_l4_todo').innerHTML=picks.length?`<b>操作規則　</b>13:25 收盤競價買進下面 ${picks.length} 檔(每檔約 ${money(p4/Math.max(1,picks.length))}),次一交易日 09:00 開盤競價全部賣出。處置股要先預繳,RGMC / L1 當日的標的要跳過。`:'快照中尚無選股(l4_today.py 在 09:05 之後跑)。';
+ $('#d_l4_todo').innerHTML=picks.length?`<b>操作規則　</b>13:25 收盤競價買進下面 ${picks.length} 檔(每檔約 ${money(p4/Math.max(1,picks.length))}),次一交易日 09:00 開盤競價全部賣出。處置股要先預繳,動能選股與跳空放空當日的標的要跳過。`:'快照中尚無選股(09:05 之後產生)。';
  const l4d=APP.state?APP.state.updated.slice(0,10):today;
  $('#d_l4_t thead').innerHTML=th([...STD8,...EX2,['預測隔夜','r'],['20 日均額','r'],['衝突'],['狀態']]);
  const rgs=new Set(APP.IG.rgmc.holdings),l1s=new Set((((APP.state&&APP.state.l1)||{}).positions||[]).map(p=>p.sid));
  const l4K=Math.min(5,picks.length),l4Z=l4K*(l4K+1)/2+(5-l4K)*l4K,l4R=picks.map((x,i)=>{const e=ent.get(x.sid),tw=i<5?(5-i)/l4Z:0;return {sid:x.sid,name:x.name,shares:null,cost:e?e.entry:null,px:x.last??null,ret:e&&x.last?x.last/e.entry-1:null,w:e?(e.w??tw):0,tw,apx:e?e.entry:x.last,adv:x.adv20||0}}),l4L=std8Lots(l4R,p4);
- $('#d_l4_t tbody').innerHTML=picks.map((x,i)=>{const cf=[rgs.has(x.sid)?'RGMC 持有':'',l1s.has(x.sid)?'快照日 L1':'',APP.dispo.has(x.sid)?'處置股':''].filter(Boolean);const e=ent.get(x.sid);
+ $('#d_l4_t tbody').innerHTML=picks.map((x,i)=>{const cf=[rgs.has(x.sid)?'動能選股持有':'',l1s.has(x.sid)?'快照日已放空':'',APP.dispo.has(x.sid)?'處置股':''].filter(Boolean);const e=ent.get(x.sid);
   return `<tr class="${cf.length?'bad-row':'ok-row'}">${std8Cells(l4R[i],l4L)}${ex2Cells(xw(l4d,'13:25',e?'收盤競價買進':'待收盤競價買進'),xw(tdNext(l4d),'09:00','開盤競價全部賣出'))}<td class="r up">+${(x.pred_bp/100).toFixed(2)}%</td><td class="r">${money(x.adv20)}</td><td>${cf.length?`<span class="pill t-risk u-f11">${cf.join('・')}</span>`:'<span class="pill t-ok u-f11">無</span>'}</td><td>${e?`已買 @ ${e.entry}`:'快照待買 13:25'}</td></tr>`}).join('')||'<tr><td colspan="14" class="sub">尚無選股</td></tr>';
  // 今早 09:00 開盤賣出的昨天部位(monitor.py closed_overnight)
  const co=(APP.state&&APP.state.closed_overnight)||[],xo=co.filter(c=>c.kind==='L4'),xh=co.find(c=>c.kind==='L4H'),xa=xo.length?xo.reduce((a,c)=>a+(c.w??1/xo.length)*(c.ret+(((APP.state.l4||{}).leg2||{})[c.sid]?0.5*(1+APP.state.l4.leg2[c.sid].gap)*(APP.state.l4.leg2[c.sid].ret||0):0)),0)/Math.max(1e-9,xo.reduce((a,c)=>a+(c.w??1/xo.length),0)):null;
- $('#d_l4_x_h').innerHTML=xo.length?`<b>快照日早盤出場　</b>${xo[0].date} 收盤買進的 ${xo.length} 檔,09:00 開盤賣出・排名加權報酬(扣成本,含第二腿)<span class="${cls(xa)}">${pct(xa)}</span>`+(xh?`・避險腿 <span class="${cls(xh.ret)}">${pct(xh.ret)}</span>・含避險 <span class="${cls(xa+xh.ret)}">${pct(xa+xh.ret)}</span>`:''):'<b>快照日早盤出場　</b>無(前一交易日沒有 L4 部位,或還沒開盤)';
+ $('#d_l4_x_h').innerHTML=xo.length?`<b>快照日早盤出場　</b>${xo[0].date} 收盤買進的 ${xo.length} 檔,09:00 開盤賣出・排名加權報酬(扣成本,含第二腿)<span class="${cls(xa)}">${pct(xa)}</span>`+(xh?`・避險腿 <span class="${cls(xh.ret)}">${pct(xh.ret)}</span>・含避險 <span class="${cls(xa+xh.ret)}">${pct(xa+xh.ret)}</span>`:''):'<b>快照日早盤出場　</b>無(前一交易日沒有籌碼隔夜部位,或還沒開盤)';
  $('#d_l4_x thead').innerHTML=th([['標的'],['買進日'],['買進價','r'],['賣出價','r'],['賣出時間'],['報酬(扣成本)','r'],['損益(每檔 '+money(perL4())+')','r']]);
  $('#d_l4_x tbody').innerHTML=xo.map(c=>`<tr><td><span class="code">${c.sid}</span> ${esc(nm(c.sid))}${dtag(c.sid)}</td><td>${c.date}</td><td class="r">${c.entry}</td><td class="r">${c.exit}</td><td>${c.exit_t}</td><td class="r ${cls(c.ret)}">${pct(c.ret)}</td><td class="r ${cls(c.ret)}">${c.ret<0?'−':'+'}${money(Math.abs(c.ret*perL4()))}</td></tr>`).join('')||'<tr><td colspan="7" class="sub">快照日早盤沒有出場</td></tr>';
- $('#d_l4_note').textContent='L4 剃刀版(2026-11-09 上線,core/l4_runner.py):預算 = L4 分配 × 短線溫度倍數(0.25–1,只縮不放);前 5 名配額 5:4:3:2:1,整張、每檔 ≤ 5% 20 日均額、買不到一張遞補。隔天開盤賣出後,同一檔開盤 ≥ 昨收就現沖先賣 0.5 倍(第二腿,不佔資金),+7% 停損,收盤回補。預測隔夜 = 模型預測收盤到次一交易日開盤的超額報酬。不避險;研究 WF 2022-01~2026-11 整張 1,000 萬 107.5% / Sharpe 3.64 / MDD −12%(競價衝擊未實測)。';
+ $('#d_l4_note').textContent='2026-11-09 上線的精簡版規則:預算 = 籌碼隔夜分配 × 短線溫度倍數(0.25–1,只縮不放);前 5 名配額 5:4:3:2:1,整張、每檔 ≤ 5% 20 日均額、買不到一張遞補。隔天開盤賣出後,同一檔開盤 ≥ 昨收就現沖先賣 0.5 倍(第二腿,不佔資金),+7% 停損,收盤回補。預測隔夜 = 模型預測收盤到次一交易日開盤的超額報酬。不避險;研究回測 2022-01~2026-11 整張 1,000 萬:年化 107.5%、夏普值 3.64、最大回撤 −12%(競價衝擊未實測)。';
  // RGMC
  const g=APP.IG.rgmc,amt=IGAMT.RGMC||0,dtr=g.days_to_rebal;
  const rebalToday=igToday().rebalToday;
  $('#d_rgmc_sub').textContent=`資料日 ${g.as_of}・最近換股 ${g.last_rebal}・分配 ${money(amt)}`;
- $('#d_rgmc_todo').innerHTML=`<b>操作規則　</b>`+(!g.regime_on?'大盤開關關閉,全部現金,不買。':g.pending_action==='rebalance'&&!rebalToday?`<span class="warn">下個交易日換股</span>:引擎已依 ${g.as_of} 收盤排名定出新目標,AI 操盤手 09:05 賣出 ${g.rows.filter(r=>!(r.target_w>0)).length} 檔、13:10 買進 ${g.rows.filter(r=>r.new).length} 檔新標的(下表「新買進」,成本以 ${g.as_of} 收盤估算)。`:rebalToday?'<span class="warn">換股日</span>:AI 操盤手 09:05 先賣出(am 場次)、13:10 買進(pre_close 場次),依最新排名重新配置(每 7 個交易日一次)。':dtr===0?'資料日就是換股日,13:10 依排名配置。':`不換股,持有下面 ${g.rows.length} 檔;資料日後第 ${dtr} 個交易日換股。`)+(g.cash_w!=null?` 現金比例 ${Math.round(g.cash_w*100)}%。`:'');
+ $('#d_rgmc_todo').innerHTML=`<b>操作規則　</b>`+(!g.regime_on?'大盤開關關閉,全部現金,不買。':g.pending_action==='rebalance'&&!rebalToday?`<span class="warn">下個交易日換股</span>:引擎已依 ${g.as_of} 收盤排名定出新目標,AI 操盤手 09:05 賣出 ${g.rows.filter(r=>!(r.target_w>0)).length} 檔、13:10 買進 ${g.rows.filter(r=>r.new).length} 檔新標的(下表「新買進」,成本以 ${g.as_of} 收盤估算)。`:rebalToday?'<span class="warn">換股日</span>:AI 操盤手 09:05 先賣出(早盤場次)、13:10 買進(收盤前場次),依最新排名重新配置(每 7 個交易日一次)。':dtr===0?'資料日就是換股日,13:10 依排名配置。':`不換股,持有下面 ${g.rows.length} 檔;資料日後第 ${dtr} 個交易日換股。`)+(g.cash_w!=null?` 現金比例 ${Math.round(g.cash_w*100)}%。`:'');
  $('#d_rgmc_t thead').innerHTML=th([...STD8,...EX2]);
  // 換股:資料日後第 dtr 個交易日收盤排名 → 下個交易日 09:05 賣 / 13:10 買
  const nd=dtr>0?tdNext(g.as_of,dtr):g.as_of,nx=tdNext(nd),ex0=tdNext(g.as_of);
@@ -456,7 +492,7 @@ function details(){if(!APP.IG)return;detailStack3();detailU15();detailLA();const
  const rb=g.pending_action==='rebalance',rgR=g.rows.slice().sort((a,b)=>(b.target_w||0)-(a.target_w||0)).map(r=>({sid:r.sid,shares:r.shares,cost:r.cost,px:r.px,ret:r.new?0:r.ret,w:r.w,tw:r.target_w,adv:r.adv20||0,new:r.new,alloc:rb&&!(r.target_w>0)?'<span class="sub">換股賣出</span>':null,
   ed:r.new?xw(ex0,'13:10','待買進'):r.entry_date,xd:rb&&!(r.target_w>0)?xw(ex0,'09:05','換股賣出(跌出新目標)'):keepX})),rgL=std8Lots(rgR,amt);
  $('#d_rgmc_t tbody').innerHTML=rgR.map(r=>`<tr class="${r.new?'bad-row':''}">${std8Cells(r,rgL,r.new?' <span class="pill t-disp u-f11">新買進</span>':'')}${ex2Cells(r.ed,r.xd)}</tr>`).join('');
- $('#d_rgmc_note').textContent='持股來自 RGMC 回測引擎跑到最新資料日的理論部位(不讀帳戶)。股數(回測)是回測帳本的規模;依分配金額 = 分配金額 × 換股時目標,用整張分配器取整(每檔 ≤ 5% 20 日均額,買不到一張就跳過,附一張的金額),以現價估算。「新買進」= 引擎已排定、下個交易日買進的標的,股數(回測)= 回測帳本目標金額 ÷ 收盤,成本 = 收盤估算進場價。';
+ $('#d_rgmc_note').textContent='持股來自動能選股回測引擎跑到最新資料日的理論部位(不讀帳戶)。股數(回測)是回測帳本的規模;依分配金額 = 分配金額 × 換股時目標,用整張分配器取整(每檔 ≤ 5% 20 日均額,買不到一張就跳過,附一張的金額),以現價估算。「新買進」= 引擎已排定、下個交易日買進的標的,股數(回測)= 回測帳本目標金額 ÷ 收盤,成本 = 收盤估算進場價。';
  {const hm=nowHM(),f=d=>d.slice(5).replace('-','/');const tg=g.thermo_gate===0;BX.RGMC={pos:!g.regime_on?'大盤開關關閉・全部現金':tg?'溫度閘關(長熱短冷)・全部現金':`${g.rows.filter(r=>!r.new).length} 檔持有中`,
   nt:rebalToday?(hm<'09:05'?'09:05':'13:10'):null,nx:!g.regime_on?'<span class="mute">—</span>':tg?'等溫度閘打開(閘開後下一個換股日進場)':rebalToday?(hm<'09:05'?nxt('09:05','換股賣出'):hm<'13:10'?nxt('13:10','換股買進'):'換股日'):rb?nxt(f(ex0),'換股(09:05 賣・13:10 買)'):nxt(f(nx),'下次換股')}}
  // DISPO
@@ -467,7 +503,7 @@ function details(){if(!APP.IG)return;detailStack3();detailU15();detailLA();const
  const hpe=d.held_pe||{},extra=Object.keys(held).filter(s=>!tsid.has(s)),exits=extra.filter(s=>!hpe[s]||hpe[s]<=dd),keeps=extra.filter(s=>hpe[s]&&hpe[s]>dd);
  const nb=rows.filter(r=>['買進','加碼'].includes(act(r)[0])).length,ns=rows.filter(r=>act(r)[0]==='賣出').length+exits.length;
  $('#d_dispo_sub').textContent=`決策日 ${dd}・持有截至 ${d.positions_as_of||'—'}・目標 ${rows.length} 檔・分配 ${money(pa)}`;
- $('#d_dispo_todo').innerHTML=`<b>${dd} 操作規則　</b>AI 操盤手 pre_close 場次下單 — 13:10 買進/加碼 ${nb} 檔、13:25 收盤競價賣出 ${ns} 檔、續抱 ${rows.filter(r=>act(r)[0]==='續抱').length+keeps.length} 檔。規則:處置期結束前倒數 5~2 個交易日每天進一批(每批 10%、單檔上限 40%;含上市第二次處置,排最後),出關日 13:25 收盤競價賣出(現價 ×0.97);買進價不追超過公告日收盤 +3%。`;
+ $('#d_dispo_todo').innerHTML=`<b>${dd} 操作規則　</b>AI 操盤手收盤前場次下單 — 13:10 買進/加碼 ${nb} 檔、13:25 收盤競價賣出 ${ns} 檔、續抱 ${rows.filter(r=>act(r)[0]==='續抱').length+keeps.length} 檔。規則:處置期結束前倒數 5~2 個交易日每天進一批(每批 10%、單檔上限 40%;含上市第二次處置,排最後),出關日 13:25 收盤競價賣出(現價 ×0.97);買進價不追超過公告日收盤 +3%。`;
  $('#d_dispo_t thead').innerHTML=th([...STD8,...EX2,['處置類別'],['買進上限','r'],['決策日動作']]);
  const peX=(pe,proj,how)=>xw(pe,'13:25',(how||'出關日收盤競價賣出')+(proj?'(出關日推估)':''));
  const cb=d.cap_base||1,liq=d.liq||{};
@@ -475,12 +511,12 @@ function details(){if(!APP.IG)return;detailStack3();detailU15();detailLA();const
   return {sid:r.stock_id,shares:sh,cost:r.entry_px??null,px,ret:r.ret??null,w:h?held[r.stock_id]:0,tw:a==='賣出'||a==='不動'?0:sh*r.ref_price_basis/cb,apx:r.ref_price_basis,adv:(liq[r.stock_id]||{}).adv20||0}}),dpL=std8Lots(dpR,pa);
  const sim=d.sim||{},blank=(s,w)=>{const m=sim[s];return `<td><span class="code">${s}</span> ${esc(nm(s))}</td><td class="r">—</td><td class="r">${m?m.entry_px:'—'}</td><td class="r">${m?m.mark_px:'—'}</td><td class="r ${m?cls(m.ret):''}">${m?pct(m.ret,1):'—'}</td><td class="r">${w==null?'—':pct(w,1)}</td><td class="r">0.0%</td><td class="r">${m?`<span class="sub">一張 ${money(LOT*m.mark_px)}</span>`:'—'}</td>`};
  $('#d_dispo_t tbody').innerHTML=rows.map((r,i)=>{const [a,why,c]=act(r),cap=r.ref_price_basis*(1+(r.chase_cap_pct||0));
-  return `<tr class="${a==='續抱'||a==='不動'?'ok-row':'bad-row'}">${std8Cells(dpR[i],dpL,rgs.has(r.stock_id)?' <span class="pill t-risk u-f11">RGMC 持有→讓出</span>':'')}${ex2Cells(r.entry_date,r.period_end?peX(r.period_end,r.period_end_mode==='projected'):'—')}<td>${esc(r.measure||'')}・${r.auction_interval_minutes||'—'} 分盤</td><td class="r">${cap.toFixed(2)}</td><td><span class="pill ${c} u-f11">${a}</span> <span class="sub">${why}</span></td></tr>`}).join('')
+  return `<tr class="${a==='續抱'||a==='不動'?'ok-row':'bad-row'}">${std8Cells(dpR[i],dpL,rgs.has(r.stock_id)?' <span class="pill t-risk u-f11">動能選股持有→讓出</span>':'')}${ex2Cells(r.entry_date,r.period_end?peX(r.period_end,r.period_end_mode==='projected'):'—')}<td>${esc(r.measure||'')}・${r.auction_interval_minutes||'—'} 分盤</td><td class="r">${cap.toFixed(2)}</td><td><span class="pill ${c} u-f11">${a}</span> <span class="sub">${why}</span></td></tr>`}).join('')
   +exits.map(s=>`<tr class="bad-row">${blank(s,held[s])}${ex2Cells((sim[s]||{}).entry_date,hpe[s]?peX(dd,false,`出關日 ${hpe[s]} 已到,收盤競價賣出`):xw(dd,'13:25','收盤競價賣出'))}<td class="sub">已持有</td><td class="r">—</td><td><span class="pill t-risk u-f11">賣出</span> <span class="sub">13:25 競價賣出</span></td></tr>`).join('')
   +keeps.map(s=>`<tr class="ok-row">${blank(s,held[s])}${ex2Cells((sim[s]||{}).entry_date,peX(hpe[s]))}<td class="sub">不在決策日新目標內;依賣出保護抱到出關日</td><td class="r">—</td><td><span class="pill t-ok u-f11">續抱</span></td></tr>`).join('')
   +(d.skipped||[]).filter(x=>!(x.stock_id in held)).map(x=>`<tr>${blank(x.stock_id,null)}${ex2Cells(sim[x.stock_id]?xw(sim[x.stock_id].entry_date,'13:10',`理論進場 @ ${sim[x.stock_id].entry_px}`):'<span class="sub">未進場</span>','—')}<td colspan="2" class="sub">${x.reason==='gross_weight_cap'?'名額已滿(總權重上限)':x.reason}</td><td><span class="pill t-info u-f11">跳過</span></td></tr>`).join('')
   ||'<tr><td colspan="13" class="sub">決策日沒有目標</td></tr>';
- $('#d_dispo_note').textContent=`持有 = 處置股 adapter 前一交易日(${d.positions_as_of||'—'})的理論部位,不讀帳戶;目前權重 = 該部位佔試算資金比例,換股時目標 > 目前權重 = 決策日加碼一批。股數(回測)= 處置股 adapter 用試算資金 ${money(d.cap_base)} 算出的目標股數;成本 = 進場窗第一天收盤;換股時目標 = 目標股數 × 公告日收盤 ÷ 試算資金;依分配金額用整張分配器(每檔 ≤ 5% 20 日均額)。已持有但不在目標內、或被跳過的名單:成本 = 同一進場窗第一天收盤(理論,進場日 = 出關日往前 4 個交易日),依分配金額欄列一張的金額。出關日標「推估」= 依處置天數推算,公告後以實際為準。`;
+ $('#d_dispo_note').textContent=`持有 = 處置股程式前一交易日(${d.positions_as_of||'—'})的理論部位,不讀帳戶;目前權重 = 該部位佔試算資金比例,換股時目標 > 目前權重 = 決策日加碼一批。股數(回測)= 處置股程式用試算資金 ${money(d.cap_base)} 算出的目標股數;成本 = 進場窗第一天收盤;換股時目標 = 目標股數 × 公告日收盤 ÷ 試算資金;依分配金額用整張分配器(每檔 ≤ 5% 20 日均額)。已持有但不在目標內、或被跳過的名單:成本 = 同一進場窗第一天收盤(理論,進場日 = 出關日往前 4 個交易日),依分配金額欄列一張的金額。出關日標「推估」= 依處置天數推算,公告後以實際為準。`;
  BX.DISPO={pos:`目標 ${rows.length}・持有 ${Object.keys(held).length} 檔`,nt:nb?'13:10':ns?'13:25':null,nx:nb||ns?[nb?nxt('13:10',`買 ${nb} 檔`):'',ns?nxt('13:25',`賣 ${ns} 檔`):''].filter(Boolean).join(' '):'決策日不動'};
  // V41
  const v=APP.IG.v41,eqv=IGAMT.V41||0,px=v.index_close||1,lot=x=>x*eqv/(px*10);
@@ -497,8 +533,8 @@ function details(){if(!APP.IG)return;detailStack3();detailU15();detailLA();const
  $('#d_v41_t tbody').innerHTML=fr.map(([k,r])=>`<tr><td>${k}</td>${std8Cells(r,{})}${ex2Cells(r.ed,r.xd)}</tr>`).join('');
  $('#d_v41_t2 thead').innerHTML=th([['項目'],['數值','r']]);
  const hist=(v.lev_hist||[]).map(x=>x[1]);
- $('#d_v41_t2 tbody').innerHTML=[['目前槓桿',v.current_lev+'x'],['訊號目標槓桿',v.execution_target_lev+'x'],['槓桿上限',v.gap_cap+'x'],['訊號口徑',v.execution_policy],['基差 / net10 資料日',`${v.basis_as_of} / ${v.net10_as_of}`]].map(([a,b])=>`<tr><td>${a}</td><td class="r">${esc(b)}</td></tr>`).join('')+`<tr><td>近 ${hist.length} 天槓桿</td><td>${spark(hist,css('--c-v4'))}</td></tr>`;
- $('#d_v41_note').textContent=`期貨用同一套 8 欄:股數→口數,目前權重 / 換股時目標→槓桿(名目 ÷ 權益),依分配金額→依分配金額換算的口數;成本 = 期貨理論帳本的平均成本(${v.avg_cost_since||'—'} 換月建倉起算,加碼加權平均、減碼不變;實際帳戶成本未接)。理論值來自 run_v41(13:45 結算價口徑,會高估報酬)。實盤由 futures/auto_trader.py 每天 15:00 依權益算口數。10/15 理論單日 −24.9%(台指 −3.8% × 約 6.5 倍槓桿)。`;
+ $('#d_v41_t2 tbody').innerHTML=[['目前槓桿',v.current_lev+'x'],['訊號目標槓桿',v.execution_target_lev+'x'],['槓桿上限',v.gap_cap+'x'],['訊號口徑',v.execution_policy],['基差 / 大額交易人資料日',`${v.basis_as_of} / ${v.net10_as_of}`]].map(([a,b])=>`<tr><td>${a}</td><td class="r">${esc(b)}</td></tr>`).join('')+`<tr><td>近 ${hist.length} 天槓桿</td><td>${spark(hist,css('--c-v4'))}</td></tr>`;
+ $('#d_v41_note').textContent=`期貨用同一套 8 欄:股數→口數,目前權重 / 換股時目標→槓桿(名目 ÷ 權益),依分配金額→依分配金額換算的口數;成本 = 期貨理論帳本的平均成本(${v.avg_cost_since||'—'} 換月建倉起算,加碼加權平均、減碼不變;實際帳戶成本未接)。理論值用 13:45 結算價計算,會高估報酬。實盤由期貨自動下單程式每天 15:00 依權益算口數。10/15 理論單日 −24.9%(台指 −3.8% × 約 6.5 倍槓桿)。`;
 }
 
 // STACK3 先不上網頁(使用者 2026-10-19 指示):資料照產生,畫面不顯示
@@ -526,23 +562,23 @@ function igChart(){const W=800,H=180,sc=SCH(),ks=['old','rec','ewv','all','plan'
  const CV=Object.fromEntries(ks.map(k=>[k,new Map(sc[k].curve)]));
  HV.ig={x:D.map((_,i)=>i/(n-1)),tip:i=>`<div class="sub">${D[i]}</div>`+ks.map(k=>{const v=CV[k].get(D[i]);return `<div class="r"><span><i style="background:var(${col[k]})"></i>${esc(sc[k].label)}</span><b class="num ${cls(v)}">${v==null?'—':pct(v,0)}</b></div>`}).join('')};
  $('#ig_chart').innerHTML=`<div class="between sub"><span>各方案累積報酬(對數刻度,回測 ${APP.IG.window[0]} ~ ${APP.IG.window[1]})</span><span class="num">${ks.map(k=>pct(sc[k].curve.at(-1)[1],0)).join(' / ')}</span></div><svg data-hv="ig" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="資金分配方案累積報酬" style="width:100%;height:180px;background:var(--card2);border-radius:6px">${p}</svg>`;
- $('#ig_legend').innerHTML=ks.map(k=>`<span><i style="background:var(${col[k]})"></i>${sc[k].label} <span class="num">Sharpe ${sc[k].sharpe.toFixed(2)}</span></span>`).join('')}
+ $('#ig_legend').innerHTML=ks.map(k=>`<span><i style="background:var(${col[k]})"></i>${sc[k].label} <span class="num">夏普值 ${sc[k].sharpe.toFixed(2)}</span></span>`).join('')}
 function integ(){
  if(!APP.IG)return;
  // allocation
  seg($('#ig_seg'),Object.entries(SCH()).map(([k,v])=>[k,v.label.split(':').pop()]),igScheme,k=>{$('#scheme').open=false;$('#scheme summary').focus({preventScroll:true});igScheme=k;try{localStorage.setItem('ig_scheme_v5',k)}catch(_){}integ();render()});
  if(!SCH()[igScheme])igScheme='all';
- const s=SCH()[igScheme],T=+$('#c_total').value||0,{amt}=igAlloc(s,T),old=SCH().old;IGAMT=amt;$('#ig_cur').textContent=s.label+(HEDGE()?'・L4 避險':'')+(s.note?'・'+s.note:'');
- $('#ig_kpi').innerHTML=[['方案 Sharpe',s.sharpe.toFixed(2),`現況 ${old.sharpe.toFixed(2)}`],['年化報酬・單利',pct(s.cagr_s,0),`現況 ${pct(old.cagr_s,0)}`],['年化報酬・複利',pct(s.cagr,0),`現況 ${pct(old.cagr,0)}`],['最大回撤・單利',pct(s.mdd_s,1),`現況 ${pct(old.mdd_s,1)}`],['最大回撤・複利',pct(s.mdd,1),`現況 ${pct(old.mdd,1)}`],['最差一年 Sharpe',Math.min(...Object.values(s.years)).toFixed(2),Object.entries(s.years).map(([y,v])=>y.slice(2)+':'+v.toFixed(1)).join(' ')]]
+ const s=SCH()[igScheme],T=+$('#c_total').value||0,{amt}=igAlloc(s,T),old=SCH().old;IGAMT=amt;$('#ig_cur').textContent=s.label+(HEDGE()?'・籌碼隔夜避險':'')+(s.note?'・'+s.note:'');
+ $('#ig_kpi').innerHTML=[['方案夏普值',s.sharpe.toFixed(2),`現況 ${old.sharpe.toFixed(2)}`],['年化報酬・單利',pct(s.cagr_s,0),`現況 ${pct(old.cagr_s,0)}`],['年化報酬・複利',pct(s.cagr,0),`現況 ${pct(old.cagr,0)}`],['最大回撤・單利',pct(s.mdd_s,1),`現況 ${pct(old.mdd_s,1)}`],['最大回撤・複利',pct(s.mdd,1),`現況 ${pct(old.mdd,1)}`],['最差一年夏普值',Math.min(...Object.values(s.years)).toFixed(2),Object.entries(s.years).map(([y,v])=>y.slice(2)+':'+v.toFixed(1)).join(' ')]]
   .map(([l,v,n])=>`<div class="card kpi" style="--kc:var(--c-all)"><div class="sub">${l}</div><div class="v num">${v}</div><div class="sub num">${n}</div></div>`).join('');
  $('#ig_tbl tbody').innerHTML=Object.keys(s.weights).map(k=>{const st=APP.IG.strategies[k];
   return `<tr><td>${tag(IGN[k][0])}</td><td class="r">${(s.weights[k]*100).toFixed(1)}%<i aria-hidden="true" style="display:block;height:4px;margin-top:4px;background:var(--acc);width:${100*Math.abs(s.weights[k])/Math.max(1,...Object.values(s.weights).map(Math.abs))}%"></i></td><td class="r"><b>${money(amt[k])}</b></td><td class="r ${cls(st.cagr_s)}">${pct(st.cagr_s,0)} / ${pct(st.cagr,0)}</td><td class="r">${st.sharpe.toFixed(2)}</td><td class="r dn">${pct(st.mdd_s,1)} / ${pct(st.mdd,1)}</td><td class="u-fi u-f12 u-c-ink3">${IGN[k][1]}</td></tr>`+(k==='V41'?futRows(amt):'')}).join('')
 ;
  igChart();
  // conflict rules + today's checks
- const R=[[true,'期貨只下一張淨單','期貨、TXN(各自一份資金)和 L4 避險(可開關)在同一個期貨帳戶軋成淨口數;15:00 期貨調倉時要把當時未平的疊加與避險口數算進去,否則會被當成多出來的口數修掉'],
-  [true,'資金不互相佔用','L1 用當沖額度(收盤前平倉不佔現金);L4 隔夜佔現金(T+2 交割,隔天賣出回補);期貨策略用期貨帳戶保證金']];
- $('#ig_rules').innerHTML=R.map(([ok,t,d])=>`<div><span class="pill ${ok?'t-ok':'t-risk'}" style="font-size:11px;padding:2px 7px">${ok?'OK':'注意'}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span class="u-f13 u-fw5 u-c-ink">${t}</span><span style="font-size:12px;color:var(--ink3);line-height:1.5">${esc(d)}</span></div></div>`).join('');
+ const R=[[true,'期貨只下一張淨單','期貨、台指隔夜(各自一份資金)和籌碼隔夜避險(可開關)在同一個期貨帳戶軋成淨口數;15:00 期貨調倉時要把當時未平的疊加與避險口數算進去,否則會被當成多出來的口數修掉'],
+  [true,'資金不互相佔用','跳空放空用當沖額度(收盤前平倉不佔現金);籌碼隔夜佔現金(T+2 交割,隔天賣出回補);期貨策略用期貨帳戶保證金']];
+ $('#ig_rules').innerHTML=R.map(([,t,d])=>`<div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span class="u-f13 u-fw5 u-c-ink">${t}</span><span style="font-size:12px;color:var(--ink3);line-height:1.5">${esc(d)}</span></div></div>`).join('');
  // correlation
  const K=['RGMC','DISPO','V41','L1','L4','TXN'].filter(k=>!(k==='RGMC'&&RGX()));
  $('#ig_corr thead').innerHTML=`<tr><th></th>${K.map(k=>`<th class="r">${tag(IGN[k][0])}</th>`).join('')}</tr>`;
@@ -557,9 +593,9 @@ function renderFT(){const box=$('#fut_real');if(!box)return;const today=new Date
  if(!FT||FT.date!==today){box.innerHTML=`<div class="note">今天的期貨自動下單(15:00)還沒完成或還沒解析;完成後一分鐘內自動更新。</div>`;return}
  const st={done:['t-ok','已完成'],aborted:['t-risk','中止'],running:['t-info','進行中'],no_run:['','未執行']}[FT.status]||['',FT.status];
  const mix=s=>(s||'').replace(/[{}' ]/g,'').replace(/MXF:/,'小台 ').replace(/TMF:/,'微台 ').replace(/TXF:/,'大台 ').replace(/,/g,'、');
- const rows=(FT.fills||[]).map(f=>`<tr><td>${f.time}</td><td>${f.side}</td><td>${esc(f.sym)}</td><td class="r">${f.qty}</td><td class="r">${f.px.toLocaleString()}</td></tr>`).join('')||'<tr><td colspan="5" class="sub">沒有成交(差額在 deadband 內或中止)</td></tr>';
+ const rows=(FT.fills||[]).map(f=>`<tr><td>${f.time}</td><td>${f.side}</td><td>${esc(f.sym)}</td><td class="r">${f.qty}</td><td class="r">${f.px.toLocaleString()}</td></tr>`).join('')||'<tr><td colspan="5" class="sub">沒有成交(差額太小不調或中止)</td></tr>';
  box.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:8px;background:var(--card2)">
-  <div class="between"><b>今天期貨實際下單(auto_trader)</b><span><span class="pill ${st[0]} u-f11">${st[1]}</span> <span class="sub num">${FT.done_time||''}・嘗試 ${FT.attempts||0} 次</span></span></div>
+  <div class="between"><b>今天期貨實際下單</b><span><span class="pill ${st[0]} u-f11">${st[1]}</span> <span class="sub num">${FT.done_time||''}・嘗試 ${FT.attempts||0} 次</span></span></div>
   <div class="num" style="font-size:13px;color:var(--ink2);line-height:1.7">目標槓桿 <b>${FT.target_lev??'—'}x</b>(結算價 ${FT.settle?.toLocaleString()??'—'})・目標 ${FT.target_lots??'—'} 口 / 原有 ${FT.current_lots??'—'} 口 / 差 ${FT.diff>0?'+':''}${FT.diff??'—'} 口(微台等值)・拆單 ${esc(FT.split||'—')}<br>
   驗倉:${FT.verified?`${FT.verified.lots_micro} 口(${mix(FT.verified.mix)})・權益 ${money(FT.verified.equity)}`:'—'}${FT.abort?`<br><span class="warn">${esc(FT.abort)}</span>`:''}</div>
   <div class="tbl"><table><thead><tr><th>時間</th><th>方向</th><th>合約</th><th class="r">口數</th><th class="r">成交價</th></tr></thead><tbody class="num">${rows}</tbody></table></div>
@@ -616,17 +652,26 @@ let YQ=null,YQN=null,YQD=null;   // 元大即時行情(dashboard/yuanta_quotes.p
 let USQ=null,USQ_T=0;   // 美股三大指數期貨(serve.py us_index_loop:Yahoo 分鐘線 + 新浪即時買賣中價,每 5 秒更新)
 let MS=null;   // serve.py 每分鐘寫:今天是否休市(週末/公告休市/颱風假)
 // 每頁保留共同日期、心跳、價格來源、事件與錯誤。非監看台不需讀行情、部位或重建表格。
+const TONE={ok:'--ok',warn:'--warn',bad:'--bad',mute:'--mute2'};
+function engine(){
+ const up=String(APP.state.updated),today=localDay(),hm=nowHM(),at=up.slice(11,16),same=up.slice(0,10)===today,age=(Date.now()-new Date(up.replace(' ','T')))/1000;
+ if(PUB)return {k:'mute',t:'快照 '+up.slice(5,10)};
+ if(age<30)return {k:'ok',t:Math.max(0,age).toFixed(0)+' 秒前'};
+ if(MS?.date===today?MS.closed:new Date().getDay()%6===0)return {k:'mute',t:'休市'};
+ if(hm<'08:35')return {k:'mute',t:'未開工'};
+ if(hm>='13:50'&&same&&at>='13:45')return {k:'mute',t:'已收工'};
+ return {k:age<120?'warn':'bad',t:`停在 ${same?'':up.slice(5,10)+' '}${at}`}}
 function updateHealth(day){
  const evs=day&&day.events||[];
- const age=(Date.now()-new Date(APP.state.updated.replace(' ','T')))/1000,on=age<30;
+ const age=(Date.now()-new Date(APP.state.updated.replace(' ','T')))/1000,E=engine(),ec=TONE[E.k];
  const srcs=Object.values(APP.state.src||{});const fb=srcs.filter(s=>!/^元大$/.test(s)).length;
  const errs=evs.filter(e=>/失敗|錯誤/.test(e.msg)).length;
- $('#hb_dot').style.background=css(on?'--ok':'--bad');$('#hb_txt').textContent=on?age.toFixed(0)+'s 前':'未執行';
+ $('#hb_dot').style.background=css(ec);$('#hb_txt').textContent=E.t;
  $('#src_txt').textContent=srcs.length?(fb?`元大 ${srcs.length-fb}・備援 ${fb}`:'元大證券'):'—';
  $('#hc_err').textContent=errs;$('#hc_ev').textContent=evs.length;
  if(APP.curV!=='monitor')return;
- $('#eng_state').innerHTML=`<span class="dot" style="width:7px;height:7px;background:var(${on?'--ok':'--bad'})"></span><span style="color:var(${on?'--ok':'--bad'})">${on?'運行中':'未執行'}</span>`;
- $('#health').innerHTML=[['心跳延遲',age<1e5?age.toFixed(0)+'s':'—','上次 '+APP.state.updated.slice(11),on?'--ok':'--bad'],['資料錯誤(今日)',errs,'抓資料失敗次數',errs?'--warn':'--ok'],['價格來源',srcs.length?(srcs.length-fb)+'/'+srcs.length:'—','元大即時 / 總檔數',fb?'--warn':'--ok'],['事件(今日)',evs.length,'含進出場與回補','--ink']]
+ $('#eng_state').innerHTML=`<span class="dot" style="width:7px;height:7px;background:var(${ec})"></span><span style="color:var(${ec})">${E.k==='ok'?'運行中':E.t}</span>`;
+ $('#health').innerHTML=[['心跳延遲',age<1e5?age.toFixed(0)+'s':'—','上次 '+APP.state.updated.slice(11),ec],['資料錯誤(今日)',errs,'抓資料失敗次數',errs?'--warn':'--ok'],['價格來源',srcs.length?(srcs.length-fb)+'/'+srcs.length:'—','元大即時 / 總檔數',fb?'--warn':'--ok'],['事件(今日)',evs.length,'含進出場與回補','--ink']]
  .map(([l,v,s,c])=>`<div class="inner" style="gap:4px;padding:10px 12px"><span class="u-f11 u-c-mute">${l}</span><span class="num" style="font-size:18px;font-weight:500;color:var(${c})">${v}</span><span class="num u-f11 u-c-mute2">${s}</span></div>`).join('');
 }
 let YQ_T=0,tickID=0,lastFrame='';
@@ -652,6 +697,7 @@ async function readTick(id,force){
    gj(`live_fills_${date}.json`),todayFile(`data/flow_${date}.jsonl`),todayFile(`data/trader_${date}.json`),todayFile(`l4_picks_${date}.json`)])
  ]:shared);
  if(id!==tickID)return;
+ if(!PUB&&monitor&&t-OPS_T>60000){OPS_T=t;gj('api/v16_live_status').then(j=>{if(j&&!j.error){OPS=j;render()}})}
  if(!st||!st.updated){$('#hb_txt').textContent='讀不到 state.json';$('#hb_dot').style.background=css('--bad');return}
  APP.state=st;syncDay();
  if(date!==APP.selDay)return tick(true);
@@ -695,7 +741,7 @@ function drawFlow(){const F=FLOW;if(!F)return;
  const runs=SV.filter(([,f])=>f.s==='running'||f.s==='waiting'),nx=SV.find(([,f])=>f.s==='pending'),fails=SV.filter(([,f])=>f.s==='failed'),dones=SV.filter(([,f])=>f.s==='done'&&f.t).sort((a,b)=>a[1].t.localeCompare(b[1].t));
  const rk=x=>x[3][0]==='TXN'?['paper','監看']:x[3].length===1&&x[3][0]==='系統'?['sys','系統']:['','實單'],toC=mnt('13:30')-m;
  const items=runs.map(([x,f])=>{const [c,l]=rk(x),r=(x[2].match(/跑到 (\d\d:\d\d)/)||[])[1];return `<button type="button" class="run" data-open-step="${x[0]}"><span class="rk ${c}">${l}</span><div><b>${esc(x[1])}</b><span class="m">${x[0]}${r?' → '+r:''}</span><div class="d">${esc(f.note||x[2])}</div></div></button>`});
- if(live&&B.l1hold)items.push(`<button type="button" class="run" data-open-row="L1"><span class="rk paper">監看</span><div><b>L1 空單 ${B.l1hold} 檔</b><span class="m">${B.minDist==null?'':'離漲停最近 '+pct(B.minDist,1)}</span><div class="d">停利 3%、碰漲停 −3 檔全補、12:00 起分段補,剩下 13:25 收盤補</div></div></button>`);
+ if(live&&B.l1hold)items.push(`<button type="button" class="run" data-open-row="L1"><span class="rk paper">監看</span><div><b>跳空放空 ${B.l1hold} 檔</b><span class="m">${B.minDist==null?'':'離漲停最近 '+pct(B.minDist,1)}</span><div class="d">停利 3%、碰漲停 −3 檔全補、12:00 起分段補,剩下 13:25 收盤補</div></div></button>`);
  const f1=`<div class="fc ${items.length?'now':'idle'}"><div class="k"><span class="dot" style="background:var(${items.length?'--now':'--mute2'})"></span>現在・進行中 ${items.length} 件${live&&m>=540&&toC>0?`<span class="cd u-c-now">距收盤 ${toC} 分</span>`:''}</div>${items.length?`<div class="runs">${items.join('')}</div>`:`<div class="d">${F.off?'休市':live?'目前沒有進行中的工作':'回看 '+F.day+',不是今天'}</div>`}</div>`;
  const f2=nx?`<button type="button" class="fc you" data-open-step="${nx[0][0]}"><div class="k"><span class="dot" style="background:var(--acc)"></span>下一步${live?`<span class="cd">${dur(mnt(nx[0][0])-m)}</span>`:''}</div><div class="v">${nx[0][0]} ${esc(nx[0][1])}</div><div class="d">${esc(nx[0][2])}</div></button>`
   :`<div class="fc idle"><div class="k"><span class="dot" style="background:var(--mute2)"></span>下一步</div><div class="v">${F.FL?(live?'今天':'這天')+'流程已全部結束':'沒有流程紀錄'}</div></div>`;
@@ -710,10 +756,11 @@ function toggleFlow(){const f=$('#flowbox');f.hidden=!f.hidden;drawFlow();if(!f.
 // ---- 策略總表:每列一個策略,展開列放原本的明細區塊 ----
 // [key, 名稱, 說明, 顏色, 報酬欄位, 明細區塊 id(null = 由程式產生)]
 const BROWS=[['grp','合起來'],['ALL','合體','','--c-all','combo',null],['BM','0050 基準','同期比較','--c-bm','b0050',''],
- ['grp','每日訊號'],['RGMC','RGMC','動能選股 8 檔・每 7 交易日換股・溫度閘','--c-rg','rgmc','d_rgmc'],['DISPO','處置股','出關前 pe-6~pe-2 分批進場・每批 0.20','--c-dp','dispo','d_dispo'],
- ['V41','期貨','台指期槓桿部位(保證金)','--c-v4','v41','d_v41'],['TXN','TXN','台指期 13:30 買 → 09:00 賣','--c-txn','txn',null],
- ['L1','L1','盤前門檻單・跳空 8–9.5% 放空・當沖','--c-l1','l1','l1'],['L4','L4','籌碼排名加權 5 檔・隔夜 + 第二腿・不避險','--c-l4','l4','d_l4'],
- ['grp','季度 / 手動(不在資金分配方案內)'],['U15','ultra15','季調多因子 15 檔・累積 = 本季','--c-u15','','d_u15'],['LA','long_alloc','雙池配置・永遠手動','--c-la','','d_la']];
+ ['grp','每日訊號'],['RGMC','動能選股','8 檔・每 7 個交易日換股・長熱短冷時空手','--c-rg','rgmc','d_rgmc'],['DISPO','處置股','處置期結束前幾天分批買・出關日收盤賣','--c-dp','dispo','d_dispo'],
+ ['V41','期貨','台指期槓桿部位(保證金)','--c-v4','v41','d_v41'],['TXN','台指隔夜','台指期 13:30 買 → 隔天 09:00 賣','--c-txn','txn',null],
+ ['L1','跳空放空','開盤跳空 8–9.5% 放空・當天回補','--c-l1','l1','l1'],['L4','籌碼隔夜','籌碼排名前 5 檔・收盤買隔天開盤賣・不避險','--c-l4','l4','d_l4'],
+ ['grp','季度 / 手動(不在資金分配方案內)'],['U15','季調多因子','15 檔・累積 = 本季','--c-u15','','d_u15'],['LA','長線雙池','台股與美股兩池・永遠手動','--c-la','','d_la']];
+BROWS.forEach(([k,n])=>{if(k!=='grp')TAGN[k]=n});TAGN.L4H=TAGN.L4+'避險';
 function boardOpen(){try{return new Set(JSON.parse(localStorage.getItem('board_open')||'[]'))}catch(e){return new Set()}}
 function buildBoard(){const tb=$('#board'),open=boardOpen();
  BROWS.forEach(([k,nm,desc,c,key,sec])=>{if(k==='grp'){tb.insertAdjacentHTML('beforeend',`<tr class="grp"><td colspan="7">${nm}</td></tr>`);return}
@@ -763,7 +810,7 @@ function mHero(R,B){
   return !miss.length?'':`${label} ${n-miss.length}/${n} 日${miss.length<n?'，缺 '+miss.map(r=>esc(r.d.slice(5))).join('、'):''}`}).filter(Boolean).join('　');
  const diff=ca!=null&&cb!=null&&rows.some(hasPair)?ca-cb:null,any=ca!=null||cb!=null;
  const period=n?`${esc(rows[0].d)} 至 ${esc(rows[n-1].d)}${!rows[n-1].final?'（暫估）':''}`:'';
- $('#schemeName').textContent=(APP.IG&&SCH()[igScheme]?.label||'全部等權').split(':').pop().split('(')[0]+(HEDGE()?'・L4 避險':'');
+ $('#schemeName').textContent=(APP.IG&&SCH()[igScheme]?.label||'全部等權').split(':').pop().split('(')[0]+(HEDGE()?'・籌碼隔夜避險':'');
  const noDay=a==null&&b==null,field=noDay?'cm':'td';
  $('#scheme').hidden=!APP.IG;
  const nm=k=>$(`#board tr.s[data-k="${k}"] .sname b`)?.textContent||k;
@@ -780,7 +827,7 @@ function drawBoard(){const B=BD;if(!B)return;const sc=APP.IG&&SCH()[igScheme],W=
  const day=B.day||{},co=day.closed_overnight||[],v4=APP.IG&&APP.IG.v41,FR=F&&F.real,u=APP.IG&&APP.IG.ultra15,la=APP.IG&&APP.IG.lalloc;
  const txIn=(B.isToday&&B.txo)||day.txn_entry,txOut=co.find(c=>c.kind==='TXN'),l4n=(day.l4_entry||[]).length,l4x=co.filter(c=>c.kind==='L4');
  const R={
-  ALL:{td:B.hr.combo,cm:B.cum.combo,sp:'combo',desc:(sc?sc.label:'全部等權')+(HEDGE()?'・L4 避險':'')+'・'+B.est.replace(/^今日/,''),pos:sc?Object.keys(W).length+' 個策略合體':'—',nx:'<span class="mute">—</span>',al:money(T),w:100},
+  ALL:{td:B.hr.combo,cm:B.cum.combo,sp:'combo',desc:(sc?sc.label:'全部等權')+(HEDGE()?'・籌碼隔夜避險':'')+'・'+B.est.replace(/^今日/,''),pos:sc?Object.keys(W).length+' 個策略合體':'—',nx:'<span class="mute">—</span>',al:money(T),w:100},
   BM:{td:B.hr.b0050,cm:B.cum.b0050,sp:'b0050',al:''},
   RGMC:{td:B.hr.rgmc,cm:B.cum.rgmc,sp:'rgmc',...BX.RGMC},
   DISPO:{td:B.hr.dispo,cm:B.cum.dispo,sp:'dispo',...BX.DISPO},
@@ -803,7 +850,7 @@ function drawBoard(){const B=BD;if(!B)return;const sc=APP.IG&&SCH()[igScheme],W=
   const td=q('.b-td');td.className='num big b-td '+cls(v.td);td.textContent=v.td==null&&(k==='U15'||k==='LA')?'—':pct(v.td);
   const cm=q('.b-cm');cm.className='num b-cm '+cls(v.cm);cm.textContent=v.cm==null?'—':pct(v.cm)+(v.cmL?' '+v.cmL:'');
   if(v.sp)q('.b-sp').innerHTML=bSpark(B.sp[v.sp],tr.dataset.c);
-  if(v.desc!=null){q('.b-desc').textContent=k==='ALL'?(HEDGE()?'L4 避險・':'')+(v.td==null?'當日無損益資料':B.est.replace(/^今日/,'')):v.desc;q('.b-desc').title=v.desc}
+  if(v.desc!=null){q('.b-desc').textContent=k==='ALL'?(HEDGE()?'籌碼隔夜避險・':'')+(v.td==null?'當日無損益資料':B.est.replace(/^今日/,'')):v.desc;q('.b-desc').title=v.desc}
   const p=q('.b-pos');p.innerHTML=v.pos??'';p.title=p.textContent;
   const x=q('.b-nx');x.innerHTML=v.nx??'';x.title=x.textContent;x.classList.toggle('soon',!!(!archived&&B.isToday&&v.nt&&mnt(v.nt)>=mn&&mnt(v.nt)-mn<=60));
   q('.b-al').textContent=v.al??(k in W?money(IGAMT[k]):'—');const w=q('.b-w');if(w)w.style.width=(v.w??(W[k]||0)*100)+'%'});
@@ -814,12 +861,12 @@ function drawBoard(){const B=BD;if(!B)return;const sc=APP.IG&&SCH()[igScheme],W=
 
 // ---- 盤中警示:依類型收合 ----
 const AG={open:new Set(),closed:new Set(),all:new Set(),init:false,last:[]};
-const AGN={漲停:'漲停 / 回補',L1:'L1 放空 / 回補',L4:'L4 隔夜部位',TXN:'TXN 隔夜',處置:'處置 / 阻擋',風險:'失敗 / 錯誤',結算:'結算出場',資訊:'資訊'};
+const AGN={漲停:'漲停 / 回補',L1:'跳空放空 / 回補',L4:'籌碼隔夜',TXN:'台指隔夜',處置:'處置 / 阻擋',風險:'失敗 / 錯誤',結算:'結算出場',資訊:'資訊'};
 function drawAlerts(al){AG.last=al;const GR=[];al.forEach(e=>{const [k,c]=alertKind(e.msg);let g=GR.find(g=>g.k===k);if(!g)GR.push(g={k,c,items:[]});g.items.push(e)});
  if(!AG.init&&GR.length){AG.open.add(GR[0].k);AG.init=true}
  setH($('#alertlist'),GR.length?GR.map(g=>{const o=AG.open.has(g.k),all=AG.all.has(g.k),its=all?g.items:g.items.slice(0,3);
   const r=g.items.map(e=>{const m=bp2pct(e.msg).match(/報酬\s*([+−\-]?[\d.]+)%/);return m?parseFloat(m[1].replace('−','-')):null}).filter(x=>x!=null),av=r.length?r.reduce((a,b)=>a+b,0)/r.length/100:null;
-  return `<div class="ag ${o?'open':''}"><button type="button" class="agh" data-g="${g.k}" aria-expanded="${o}"><span class="tag ${g.c}">${g.k}</span><b>${AGN[g.k]||g.k}</b><span class="sum mute">×${g.items.length}</span>${av==null?'':`<span class="sum ${cls(av)}">平均 ${pct(av)}</span>`}<span class="t">${g.items[0].t.slice(0,5)}</span><span class="chev">▾</span></button>
+  return `<div class="ag ${o?'open':''}"><button type="button" class="agh" data-g="${g.k}" aria-expanded="${o}"><span class="tag ${g.c}">${AGN[g.k]||g.k}</span><span class="sum mute">×${g.items.length}</span>${av==null?'':`<span class="sum ${cls(av)}">平均 ${pct(av)}</span>`}<span class="t">${g.items[0].t.slice(0,5)}</span><span class="chev">▾</span></button>
   ${o?`<div class="agb">${its.map(e=>`<div><span>${bp2pct(e.msg)}</span><span class="t">${e.t.slice(0,5)}</span></div>`).join('')}${g.items.length>3?`<div><button type="button" class="link" data-gall="${g.k}">${all?'收起 ▴':`再 ${g.items.length-3} 條 ▾`}</button></div>`:''}</div>`:''}</div>`}).join(''):'<div class="sub">所選日無警示紀錄</div>')}
 $('#alertlist').addEventListener('click',e=>{const a=e.target.closest('[data-gall]');if(a){const k=a.dataset.gall;AG.all.has(k)?AG.all.delete(k):AG.all.add(k);drawAlerts(AG.last);return}
  const h=e.target.closest('.agh');if(h){const k=h.dataset.g;if(AG.open.has(k)){AG.open.delete(k);AG.closed.add(k)}else{AG.open.add(k);AG.closed.delete(k)}drawAlerts(AG.last)}});
@@ -880,6 +927,8 @@ export function initMonitor() {
   });
   document.addEventListener('click', e => {
     const t = e.target; let x;
+    if ((x = t.closest('[data-jump]'))) { x.dataset.jump === '#engine' ? $('#healthChip').click() : $(x.dataset.jump).scrollIntoView({ block: 'start' }); return; }
+    if ((x = t.closest('[data-vtab]'))) { BUS.setV(x.dataset.vtab); return; }
     if ((x = t.closest('[data-open-step]'))) { openStep(x.dataset.openStep, true); return; }
     if ((x = t.closest('[data-open-row]'))) { openRow(x.dataset.openRow); return; }
     if ((x = t.closest('[data-pos]'))) { posTab(x.dataset.pos); $('#positions').scrollIntoView({ block: 'start' }); return; }

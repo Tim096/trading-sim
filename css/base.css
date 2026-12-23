@@ -223,6 +223,9 @@ b,strong,h1,h2,h3,h4{font-weight:600}
  @media(max-width:370px){#hb_txt::before{content:"監看 ";font-family:var(--sans,system-ui)}.topbar .health{padding-right:0}.topbar .right{gap:2px}}
  @media(max-width:329px){.topbar .right{flex-wrap:wrap}}
  .seg button{min-height:40px}
+ /* 底部 7 個分頁共 23 個字:字級隨視窗縮,角標放在指示條與文字之間 */
+ .tabs{scrollbar-width:none}.tabs button{flex:1 1 auto;height:56px;padding:16px 1px 0;font-size:clamp(11.5px,3.3vw,14px);line-height:1.2}
+ .tabs button b{top:6px;right:50%;transform:translateX(50%);background:none;padding:0;line-height:1}
 }
 /* 說明、可操作項目、主要讀值。正黑體與 Consolas 需超過 500 才會切換粗體。 */
 p,.page-deck,.zh p{font-weight:530}

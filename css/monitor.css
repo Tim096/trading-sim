@@ -461,9 +461,8 @@ tr.s.open>td{background:color-mix(in srgb,var(--acc) 3%,transparent);border-bott
 .vd-l .dot{border-radius:50%!important}
 .vd-c b{font-size:17px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .vd-c small{font-size:var(--fs-note);font-weight:500;color:var(--mute);overflow-wrap:anywhere}
-/* 大盤:平常一行六個數字,打開才畫走勢 */
+/* 大盤:六張卡預設直接顯示走勢圖 */
 #v-monitor>.quotes{margin-top:16px;padding-top:6px}
-.quotes:not(:has(#mk_more[open])) #mkstrip .ch{display:none}
 #mkstrip .v{font-size:18px}#mkstrip .mk{padding-block:6px 10px}
 .quotes #mk_more{width:auto}.quotes #mk_more[open]{width:100%}
 /* 損益、風險、警示同一排;各策略當日只留在下面的策略表 */
@@ -475,8 +474,8 @@ tr.s.open>td{background:color-mix(in srgb,var(--acc) 3%,transparent);border-bott
 .att #mh_flow{display:none}
 @media (min-width:761px){#alertlist{max-height:228px;padding-bottom:24px;mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}}
 .agh .tag{white-space:normal}
-/* 策略右欄:長期曲線只留在「績效與配置」,這裡留一行總結 */
-#desk-long .desk-plot{display:none}#desk-long{padding-bottom:12px}#desk-long .desk-summary{margin-top:12px}
+/* 策略右欄:保留合體與 0050 累積走勢圖 */
+#desk-long{padding-bottom:12px}#desk-long .desk-summary{margin-top:12px}
 #v-monitor .zh{margin-top:24px}#v-monitor .zone{margin-top:0}#v-monitor .zh h2{font-size:17px;color:var(--ink);letter-spacing:0}
 /* 固定規則不是每天要看的檢查,放到績效下面一整列 */
 #perf .two{grid-template-columns:minmax(0,1fr)}

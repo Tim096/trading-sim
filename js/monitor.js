@@ -191,7 +191,8 @@ function syncDay(){
 }
 // ---- 今天的判斷:一句話 + 狀態列。只彙整各區已經算好的結果,不另立門檻、不重算部位 ----
 const AI_STEPS=new Set(['am','orders_am','open','pre_close','orders_pre_close','safety','post']);   // 股票 AI 操盤手自己回報的步驟,關掉時整天不會有回報
-let OPS=null,OPS_T=0;   // api/v16_live_status:期貨全停、股票 AI 是否啟用(只在非公開模式讀,每分鐘一次)
+const MON_STEPS=new Set(['08:25','08:59','l4picks','13:30']);   // monitor.py / l4_today.py 回報的步驟,股票紙上監看停用時不會跑
+let OPS=null,OPS_T=0;   // api/v16_live_status:期貨全停、股票 AI 與紙上監看是否啟用(只在非公開模式讀,每分鐘一次)
 function drawVerdict({SV,off,rk,reds,errs,hr,l1hold,ovn}){
  const today=APP.selDay===localDay(),E=engine(),todo=[],memo=[],info=[],fail=SV.filter(([,f])=>f.s==='failed'),name=x=>x[0]+' '+x[1].replace(/^★ /,'');
  const go=(attr,v)=>`data-${attr}="${v}"`;
@@ -202,6 +203,7 @@ function drawVerdict({SV,off,rk,reds,errs,hr,l1hold,ovn}){
   loud.forEach(([x,f])=>todo.push([`${name(x)}：${zh(f.note)||'失敗'}`,go('open-step',x[0])]));
   if(quiet.length&&today&&OPS?.trader_enabled===true)todo.push([`股票 AI 操盤手有 ${quiet.length} 步沒有回報`,go('jump','#today')]);
   else if(quiet.length)info.push(today&&OPS?.trader_enabled===false?`股票 AI 操盤手關閉中，相關 ${quiet.length} 步不會執行`:`股票 AI 操盤手 ${quiet.length} 步沒有回報，關閉時屬正常`);
+  if(today&&OPS?.stock_monitors_enabled===false)info.push('股票紙上監看已停用（保留期貨即時行情與網站）');
   if(today&&OPS?.halted)memo.push('期貨全停開啟中，不會開新倉');
  }
  rk.forEach(([k,l,v,lim,vs,ls,ok])=>{if(v==null)return;
@@ -219,7 +221,7 @@ function drawVerdict({SV,off,rk,reds,errs,hr,l1hold,ovn}){
   ${n>1?`<ol class="vd-list">${todo.slice(0,n>5?4:5).map(([t,at])=>`<li><button type="button" class="link" ${at}>${esc(t)}</button></li>`).join('')}${n>5?`<li class="sub vd-more">另外 ${n-4} 件在下面的流程與警示</li>`:''}</ol>`:''}
   ${step||memo.length||info.length?`<p class="vd-p">${esc([step,...memo,...info].filter(Boolean).join('。'))}。</p>`:''}</div>
   ${n?`<button type="button" class="ibtn vd-go" ${todo[0][1]}>${n>1?'看第一件':'去看'}</button>`:PUB?'':`<button type="button" class="ibtn vd-go priv" data-jump="#today">看今天流程</button>`}</div>
- <div class="vd-cells">${cell(E.k,'監看程式',E.t,'資料時間 '+esc(String(APP.state.updated).slice(5,16)),go('jump','#engine'))}
+ <div class="vd-cells">${cell(E.k,'監看程式',E.t,(OPS?.stock_monitors_enabled===false?'最後快照 ':'資料時間 ')+esc(String(APP.state.updated).slice(5,16)),go('jump','#engine'))}
   ${PUB?'':cell(loud.length?'bad':off?'mute':'ok',today?'今天流程':'當天流程',off?'休市':`${done} 步完成`,loud.length?`${loud.length} 步沒成功或沒回報`:'沒有故障',go('jump','#today'),1)}
   ${cell(bad?'bad':'ok','風控界線',bad?`${bad} 項碰線`:'都在界線內',`合體當日 ${pct(hr.combo??null)}，停損線 −2.00%`,go('jump','.att'))}
   ${cell('mute','理論部位',[ovn&&`隔夜 ${ovn} 筆`,l1hold&&`放空 ${l1hold} 檔`].filter(Boolean).join('・')||'空手','不讀帳戶，依規則推算',go('pos','holdings'))}
@@ -383,6 +385,7 @@ function render(){
  const FL=flt==null?null:flt.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean);
  const fdn=new Date(),td=`${fdn.getFullYear()}-${String(fdn.getMonth()+1).padStart(2,"0")}-${String(fdn.getDate()).padStart(2,"0")}`,past=APP.selDay<td;
  const off=!!(MS&&(MS.date===APP.selDay&&MS.closed||(MS.closed_days||[]).includes(APP.selDay)));   // 休市日(含回看過去的休市日):排程本來就停,沒回報不算故障
+ const monOff=!PUB&&APP.selDay===td&&OPS?.stock_monitors_enabled===false;
  const FS={done:['已完成','t-ok'],running:['進行中','t-info'],waiting:['待命','t-info'],failed:['故障','t-risk'],skipped:['已略過','t-disp'],pending:['待執行',''],none:['無紀錄','']};
  // 每筆單歸到第一張符合的單據卡
  const OB=new Map();(TRD&&TRD.orders||[]).forEach(o=>{const x=S.find(x=>x[7]&&x[7].s.includes(o.session)&&x[7].f(o));if(x){if(!OB.has(x))OB.set(x,[]);OB.get(x).push(o)}});
@@ -401,11 +404,12 @@ function render(){
   return {s:'skipped',note:!M?'會議沒開,不送':ap?'你按了不做':'沒核准,不送'}};
  const fst=S.map(x=>{if(x[6]&&APP.selDay<x[6])return {s:'none',note:`${x[6].slice(5)} 起上線,這天還沒有`};
   if(x[7]){const r=ordSt(x);return off&&r&&r.s==='pending'?{s:'skipped',note:'休市,不送'}:r}
-  if(x[5]==='l4picks')return L4P?{s:'done',note:`選出 ${(L4P.picks||[]).length} 檔:${(L4P.picks||[]).join('、')}`}:off?{s:'skipped',note:'休市,沒有名單'}:{s:!past&&hm<x[4][0]?'pending':'failed',note:!past&&hm<x[4][0]?'':'時間已過,還沒有名單'};
+  if(x[5]==='l4picks')return L4P?{s:'done',note:`選出 ${(L4P.picks||[]).length} 檔:${(L4P.picks||[]).join('、')}`}:off?{s:'skipped',note:'休市,沒有名單'}:monOff?{s:'skipped',note:'股票紙上監看已停用，不跑'}:{s:!past&&hm<x[4][0]?'pending':'failed',note:!past&&hm<x[4][0]?'':'時間已過,還沒有名單'};
   const by={};(FL||[]).filter(e=>e.step===(x[5]||x[0])).forEach(e=>by[e.src]=e);const L=Object.values(by),of=k=>L.filter(e=>e.status===k);
   let s=of('failed').length?'failed':of('running').length?'running':of('waiting').length?'waiting':of('done').length?'done':of('skipped').length?'skipped':FL?'pending':'none';
   let note=(s==='failed'?of('failed'):L).map(e=>e.note).filter(Boolean).join(';');
   if(off&&s==='pending'){s='skipped';note='休市,不跑'}
+  else if(monOff&&MON_STEPS.has(x[5]||x[0])&&s==='pending'){s='skipped';note='股票紙上監看已停用，不跑'}
   else if(FL&&(s==='pending'&&(past||hm>=x[4][0]))){s='failed';note='時間已過,沒有任何回報(程式沒跑?)'}
   else if(FL&&(s==='running'||s==='waiting')&&(past||hm>=x[4][1])){s=off?'skipped':'failed';note=(off?'休市,之後沒有回報':'逾時未完成')+(note?':'+note:'')}
   return {s,note,t:L.map(e=>e.t).sort().pop()}});
@@ -657,6 +661,7 @@ function engine(){
  const up=String(APP.state.updated),today=localDay(),hm=nowHM(),at=up.slice(11,16),same=up.slice(0,10)===today,age=(Date.now()-new Date(up.replace(' ','T')))/1000;
  if(PUB)return {k:'mute',t:'快照 '+up.slice(5,10)};
  if(age<30)return {k:'ok',t:Math.max(0,age).toFixed(0)+' 秒前'};
+ if(OPS?.stock_monitors_enabled===false)return {k:'mute',t:'股票監看已停用'};
  if(MS?.date===today?MS.closed:new Date().getDay()%6===0)return {k:'mute',t:'休市'};
  if(hm<'08:35')return {k:'mute',t:'未開工'};
  if(hm>='13:50'&&same&&at>='13:45')return {k:'mute',t:'已收工'};
@@ -684,29 +689,31 @@ function tick(force=false){
 async function readTick(id,force){
  const monitor=APP.curV==='monitor',date=APP.dayPinned&&APP.selDay||localDay(),t=Date.now();
  const current=gj('state.json'),status=monitor?gj('data/market_status.json'):null;
- // 只有今天已確認休市、且只有實際回 404 的當日檔，才暫緩重問。當輪解除休市立刻重讀。
- const todayFile=u=>monitor&&!force&&!APP.dayPinned&&MS?.date===date&&MS.closed&&t<missingToday.get(u)
-  ?status.then(ms=>ms?.date===date&&ms.closed?null:gj(u)):gj(u);
+ // 實際回 404 的當日選填檔先冷卻 30 秒再重問，避免每 3 秒觸發 404 破壞 keep-alive 連線。
+ const todayFile=u=>monitor&&!force&&!APP.dayPinned&&t<(missingToday.get(u)||0)?Promise.resolve(null):gj(u);
  const readDay=()=>todayFile(`day_${date}.json`);
  const shared=[current,PUB?current.then(s=>s?.history?.[date]?readDay():null):readDay()];
- const [st,day,ms,bn,,y,u,ft,fp,roll,lf,flt,trd,l4p]=await Promise.all(monitor?[...shared,
+ const opsProm=(!PUB&&monitor&&(!OPS||t-OPS_T>60000))?gj('api/v16_live_status'):null;
+ const [st,day,ms,bn,,y,u,ft,fp,roll,lf,flt,trd,l4p,opsRes]=await Promise.all(monitor?[...shared,
   status,gj('bench.json'),force||!APP.IG?monitorRefs():null,
   force||t-YQ_T>9000?Promise.all(['tx','night','day'].map(k=>gj(`data/yuanta_${k}.json`))):null,
   force||t-USQ_T>5000?gj('data/us_index.json'):null,
-  ...(PUB?Array(7).fill(null):[gj('futures_today.json'),Promise.all(['','_2'].map(s=>gj(`data/futures_position${s}.json`))),gj('data/roll.json'),
-   gj(`live_fills_${date}.json`),todayFile(`data/flow_${date}.jsonl`),todayFile(`data/trader_${date}.json`),todayFile(`l4_picks_${date}.json`)])
+  ...(PUB?Array(8).fill(null):[gj('futures_today.json'),Promise.all(['','_2'].map(s=>gj(`data/futures_position${s}.json`))),gj('data/roll.json'),
+   todayFile(`live_fills_${date}.json`),todayFile(`data/flow_${date}.jsonl`),todayFile(`data/trader_${date}.json`),todayFile(`l4_picks_${date}.json`),opsProm])
  ]:shared);
  if(id!==tickID)return;
- if(!PUB&&monitor&&t-OPS_T>60000){OPS_T=t;gj('api/v16_live_status').then(j=>{if(j&&!j.error){OPS=j;render()}})}
+ if(opsProm){OPS_T=t;if(opsRes&&!opsRes.error)OPS=opsRes}
  if(!st||!st.updated){$('#hb_txt').textContent='讀不到 state.json';$('#hb_dot').style.background=css('--bad');return}
  APP.state=st;syncDay();
  if(date!==APP.selDay)return tick(true);
  updateHealth(day);
  if(!monitor||APP.curV!=='monitor')return;
  MS=ms;if(bn)bench=bn;if(y){[YQ,YQN,YQD]=y;YQ_T=t}if(u){USQ=u;USQ_T=t}
- FT=ft;FPS=fp;ROLL=roll;daily={date,day,LF:lf,flt,TRD:trd,L4P:l4p};
+ FT=ft;FPS=fp;ROLL=roll;
+ const prevDaily=daily&&daily.date===date?daily:null;
+ daily={date,day:day??(prevDaily?prevDaily.day:null),LF:lf??(prevDaily?prevDaily.LF:null),flt:flt??(prevDaily?prevDaily.flt:null),TRD:trd??(prevDaily?prevDaily.TRD:null),L4P:l4p??(prevDaily?prevDaily.L4P:null)};
  // 即使休市仍準時核對每份資料；內容相同時只更新心跳，每分鐘重算一次時段與流程逾時。
- const frame=JSON.stringify([Math.floor(t/60000),APP.state,daily,MS,bench,YQ,YQN,YQD,USQ,FT,FPS,ROLL,PUB?null:APP.ALARM_ROLLUP?.red_alerts||null]);
+ const frame=JSON.stringify([Math.floor(t/60000),APP.state,daily,MS,bench,YQ,YQN,YQD,USQ,FT,FPS,ROLL,PUB?null:APP.ALARM_ROLLUP?.red_alerts||null,PUB?null:[OPS?.stock_monitors_enabled,OPS?.trader_enabled,OPS?.halted]]);
  if(!force&&frame===lastFrame&&APP.IG)return;
  $('#upd').textContent=APP.state.updated;liveMark();integ();
  if(!PUB){renderFT();renderFP();renderRoll()}

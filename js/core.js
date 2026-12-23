@@ -9,7 +9,7 @@ export function localDay(){const nd=new Date();return `${nd.getFullYear()}-${Str
 
 export function gj(u){
  if(!reads.has(u))reads.set(u,fetch(u,NC).then(r=>{
-  if(r.status===404&&/^(day_|data\/flow_|data\/trader_|l4_picks_)/.test(u)&&u.includes(localDay()))missingToday.set(u,Date.now()+30000);
+  if(r.status===404&&/^(day_|data\/flow_|data\/trader_|l4_picks_|live_fills_)/.test(u)&&u.includes(localDay()))missingToday.set(u,Date.now()+30000);
   else missingToday.delete(u);
   return !r.ok?null:u.endsWith('.jsonl')?r.text():r.json()
  }).catch(()=>null).finally(()=>reads.delete(u)));

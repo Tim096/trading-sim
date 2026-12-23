@@ -39,8 +39,9 @@ function loadHubShared() {
   if (!_modCache.has('hub_shared')) {
     _modCache.set('hub_shared', Promise.all([import('./hub_shared.js'), loadRegistry()]).then(([m, reg]) => {
       if (reg && m.applyRegistryNames) m.applyRegistryNames(reg);
+      if (!reg) _modCache.delete('hub_shared');   // 名稱表沒讀到:這次先用,下次再讀
       return m;
-    }));
+    }).catch(e => { _modCache.delete('hub_shared'); throw e; }));
   }
   return _modCache.get('hub_shared');
 }
@@ -55,7 +56,8 @@ const _tabLoaders = {
   ops: () => import('./tabs/ops.js'),
 };
 function loadTab(name) {
-  if (!_modCache.has(name)) _modCache.set(name, _tabLoaders[name]());
+  // 載入失敗不留在快取,否則伺服器恢復後這個分頁仍然打不開
+  if (!_modCache.has(name)) _modCache.set(name, _tabLoaders[name]().catch(e => { _modCache.delete(name); throw e; }));
   return _modCache.get(name);
 }
 function tabNameFor(k) {
@@ -212,7 +214,25 @@ function setL(l) {
   return renderHub();
 }
 
+// 分頁讀不到時給原因與重試按鈕;serverNotice 偵測到伺服器恢復也會自動重試
+function loadFail(note) {
+  const box = $('#v-hub');
+  box.innerHTML = `<section class="card pad load-fail" role="alert"><h2 class="h2">這一頁沒有讀到</h2><p class="sub">${esc(note)}</p><button type="button" class="ibtn">重試</button></section>`;
+  box.querySelector('.load-fail button').onclick = () => { viewLoading(); renderHub(); };
+}
+
 async function renderHub() {
+  const v = APP.curV, l = APP.curL;
+  try {
+    return await drawHub();
+  } catch (e) {
+    console.error(e);
+    // 只取代「讀取資料中」;已經畫出來的內容(可能有填到一半的表單)不動
+    if (v === APP.curV && l === APP.curL && $('#v-hub > [role="status"]')) loadFail('可能是網站伺服器正在重啟，恢復後會自動重新載入；也可以按重試。');
+  }
+}
+
+async function drawHub() {
   if (PUB || APP.curV === 'monitor') return;
   if (APP.curV === 'cycle') {
     const id = ++APP.hubID;
@@ -246,8 +266,7 @@ async function renderHub() {
   if (moved()) return;
   BUS.labGraphDrop();
   if (H.error) {
-    box.innerHTML = '<section class="card pad"><h2 class="h2">讀不到 data/hub.json</h2><p class="sub">在 research-trunk 執行 python research_lab/hub/publish_hub.py 發佈研究資料。</p></section>';
-    return;
+    return loadFail('研究資料沒有回應。可能是網站伺服器正在重啟；如果其他分頁都正常，代表研究資料還沒發佈，要在 research-trunk 執行 python research_lab/hub/publish_hub.py。');
   }
   const renderers = {
     strategies: () => tabMod.hStrat(H),
@@ -343,7 +362,10 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---- Initial view bootstrap ----
-if (!PUB) loadRegistry();
+if (!PUB) {
+  loadRegistry();
+  import('./server_notice.js').then(m => m.watchServer()).catch(() => {});
+}
 const firstView = setV((() => { try { return localStorage.getItem('vtab'); } catch (e) { return null; } })() || 'monitor');
 if (!PUB) {
   const bootBadges = () => {

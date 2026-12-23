@@ -1,12 +1,17 @@
 /* Base tokens, reset, typography, shared controls, topbar, quick-jump, utilities */
+/* 色彩語意(全站只認這一套):
+   漲跌 --up 紅 / --dn 綠;狀態 --ok 青(正常) --warn 黃(留意) --bad 橘(要處理);--acc 琥珀只給目前位置、連結與主要按鈕。
+   執行身分 --x-*:實單=實心、紙上=虛線框、可切換=細框、停用=無框變暗;不靠顏色也分得出來。 */
 :root{
+  --fs-xs:12px;--fs-s:13px;--fs-m:14px;--fs-l:17px;--fs-xl:22px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;
+  --x-live-bg:#f3f4f5;--x-live-fg:#08090a;--x-paper:#9CC8F5;--x-idle:#a4abb4;--x-off:#929aa3;--bar-have:#2c6f68;
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei UI",sans-serif;
-  --mono:Consolas,ui-monospace,"Courier New",monospace;
+  --mono:Consolas,ui-monospace,"Courier New","Noto Sans TC","PingFang TC","Microsoft JhengHei UI",monospace;
   --bg:#08090a;--panel:#0e1012;--panel2:#16191c;--line:#34383d;--line2:#24282c;--btn:#495058;
   --ink:#f3f4f5;--ink2:#d7dbe0;--ink3:#bcc1c7;--mute:#a4abb4;--mute2:#929aa3;
-  --up:#FF4D4D;--dn:#2BD96B;--ok:#2BD96B;--warn:#FFD84D;--bad:#FF8A3D;--acc:#FFB000;--now:#FFB000;
+  --up:#FF4D4D;--dn:#2BD96B;--ok:#3CC4B4;--warn:#FFD84D;--bad:#FF8A3D;--acc:#FFB000;--now:#FFB000;
   --c-l1:#B9A5F6;--c-txn:#79B9FB;--c-l4:#49CCBE;--c-all:#DFA95B;--c-rg:#EE95B8;--c-dp:#C5B65A;--c-v4:#7CC98D;--c-s3:#48C7E2;--c-u15:#EF9E70;--c-la:#D99ADD;--c-bm:#95989D;
-  --t-disp-bg:#33270F;--t-disp-fg:#F0C060;--t-lu-bg:#3A1A1A;--t-info-bg:#1B2A3A;--t-info-fg:#9CC8F5;--t-risk-bg:#3A1F17;--t-risk-fg:#F4A07A;--t-ok-bg:#15302A;--t-ok-fg:#7FDCB0;
+  --t-disp-bg:#33270F;--t-disp-fg:#F0C060;--t-lu-bg:#3A1A1A;--t-info-bg:#1B2A3A;--t-info-fg:#9CC8F5;--t-risk-bg:#3A1F17;--t-risk-fg:#F4A07A;--t-ok-bg:#12302F;--t-ok-fg:#7ED9CD;
   --th-hot:#e8890c;--th-cold:#1f6fd1;--th-cold2:#4a8fe8;--th-true:#d62728;--th-false:#5c6b7d;--th-fund:#2e9e6b;--th-hot-t:#f0a040;--th-cold-t:#5c9df0;--th-band-mid:#66717f;--th-band-lo:#a86400;
   --te-0:#2a78d6;--te-1:#2e9d6b;--te-2:#eb8a1e;--te-3:#d63c3c;--te-t0:#5c9df0;--te-t1:#2e9d6b;--te-t2:#eb8a1e;--te-t3:#ef5b5b;
   --thc-0:#3b6fd4;--thc-1:#86b6e8;--thc-2:#3a424d;--thc-3:#e8924a;--thc-4:#e0544c;--thx-0:#fff;--thx-1:#10202e;--thx-2:#e6e9ee;--thx-3:#1f2a37;--thx-4:#fff;
@@ -14,11 +19,12 @@
   --v-5:#E08A00;--v-6:#9B5DE5;--v-8:#1F9D55;--v-9:#0EA5E9;--v-10:#0D9488;--v-up:#E0602B;--v-dn:#9B5DE5;--v-t5:#E08A00;--v-t6:#B58AF0;--v-t8:#2FB36A;--v-t9:#38B6F0;--v-t10:#1FB5A8;--on-acc:#0B1220;--on-now:#1a1204;
   --card:var(--panel);--card2:var(--bg);--hover:rgba(255,255,255,.03);--r:0px;color-scheme:dark}
 :root[data-theme="light"]{
+  --x-live-bg:#14181c;--x-live-fg:#fff;--x-paper:#1D4E89;--x-idle:#505962;--x-off:#59636c;--bar-have:#7fb3bb;
   --bg:#f5f6f8;--panel:#fff;--panel2:#edf0f3;--line:#c9cfd5;--line2:#dde1e6;--btn:#a6afb9;
   --ink:#14181c;--ink2:#262d34;--ink3:#3c444d;--mute:#505962;--mute2:#59636c;
-  --up:#C4201F;--dn:#00713B;--ok:#00713B;--warn:#8A6200;--bad:#B8470A;--acc:#8F5200;--now:#8F5200;
+  --up:#C4201F;--dn:#00713B;--ok:#00697A;--warn:#8A6200;--bad:#B8470A;--acc:#8F5200;--now:#8F5200;
   --c-l1:#765BB6;--c-txn:#1B71BC;--c-l4:#00756A;--c-all:#9D5F00;--c-rg:#AA4673;--c-dp:#826F00;--c-v4:#17843F;--c-s3:#0081A1;--c-u15:#AC5107;--c-la:#964E9B;--c-bm:#6F7479;
-  --t-disp-bg:#FEF3C7;--t-disp-fg:#92400E;--t-lu-bg:#FEE4E2;--t-info-bg:#E0EDFC;--t-info-fg:#1D4E89;--t-risk-bg:#FEE4D6;--t-risk-fg:#9A3412;--t-ok-bg:#DCFAE6;--t-ok-fg:#05603A;
+  --t-disp-bg:#FEF3C7;--t-disp-fg:#92400E;--t-lu-bg:#FEE4E2;--t-info-bg:#E0EDFC;--t-info-fg:#1D4E89;--t-risk-bg:#FEE4D6;--t-risk-fg:#9A3412;--t-ok-bg:#DDF1F4;--t-ok-fg:#075A68;
   --th-hot-t:#9a5600;--th-cold-t:#1f62b8;--te-t0:#1f62b8;--te-t1:#1c7a50;--te-t2:#9a5600;--te-t3:#b82a2a;
   --thc-0:#2f5597;--thc-1:#9dc3e6;--thc-2:#e3ded4;--thc-3:#f2a65a;--thc-4:#d9534f;--thx-2:#1f2a37;
   --v-t5:#9a5600;--v-t6:#7440C2;--v-t8:#17753F;--v-t9:#0B6F9E;--v-t10:#0B6B63;--on-acc:#fff;--on-now:#fff;
@@ -234,3 +240,11 @@ button,select,summary,.link,.tabs button,.ptabs button,.seg button{font-weight:6
 .tabs button[aria-pressed=true],.ptabs button[aria-selected=true],.seg button[aria-pressed=true],
 th,.tbl th{font-weight:700}
 td.r,.num.up,.num.dn{font-weight:600}
+/* 執行身分徽章:資料裡的執行狀態決定樣式,前端不列策略名 */
+.t-mute{color:var(--mute)}
+.pill.x-live{background:var(--x-live-bg)!important;color:var(--x-live-fg);border-color:var(--x-live-bg);font-weight:700}
+.pill.x-paper{color:var(--x-paper);border-style:dashed}
+.pill.x-standby{color:var(--x-idle);border-color:var(--line)}
+.pill.x-off{color:var(--x-off);border-color:transparent;padding-inline:0}
+/* 讀取中:先佔住版面,資料到了不會整頁跳動 */
+#v-hub>[role=status]{min-height:60vh;background:repeating-linear-gradient(var(--panel) 0 72px,transparent 72px 88px) 0 48px no-repeat}

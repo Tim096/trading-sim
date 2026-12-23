@@ -28,7 +28,9 @@ try {
 // ---- research hub tabs(資料 data/hub.json 由 research-trunk 的 python research_lab/hub/publish_hub.py 發佈)----
 const VT=PUB?[['monitor','監看台']]:[['monitor','監看台'],['cycle','盤勢溫度'],['trader','操盤手'],['strategies','策略看板'],['lab','研究所'],['decide','等你決定'],['ops','控制']];
 // 研究所:原本的零件庫/研究報告/因子工廠/計畫與籃子/方法論合併成子分頁,加上 Agent 組織與飛輪紀錄(research_lab/agency)
-const LT = [['org', 'Agent 組織'], ['runs', '研究飛輪'], ['parts', '零件庫'], ['reports', '研究報告'], ['factory', '因子工廠'], ['data', '資料盤點'], ['plan', '計畫與籃子'], ['method', '方法論']];
+// 依「你來這裡要找什麼」分三組;分頁代號與內容不變
+const LTG = [['成果', [['parts', '零件庫'], ['reports', '研究報告'], ['factory', '因子工廠']]], ['方向', [['plan', '計畫與籃子'], ['method', '方法論']]], ['運作', [['org', 'Agent 組織'], ['runs', '研究飛輪'], ['data', '資料盤點']]]];
+const LT = LTG.flatMap(g => g[1]);
 if (!LT.some(x => x[0] === APP.curL)) APP.curL = 'org';
 
 initMonitor();
@@ -287,7 +289,10 @@ async function drawHub() {
     ? `<div class="hd"><div class="seg" id="ltabs" role="tablist" aria-label="研究所分頁"></div><span class="sub">零件 ${nP}・報告 ${nR}・資料 ${esc((H.built || '').slice(5))} 更新</span></div>`
     : `<span class="sub">研究資料建置於 ${esc(H.built || '')}・零件 ${nP} 條・報告 ${nR} 份・策略 ${nS} 個</span>`}${renderers[k]()}</div>`;
   if (k === 'decide') tabMod.setupDecisionFilter();
-  if (v === 'lab') seg($('#ltabs'), LT, APP.curL, setL);
+  if (v === 'lab') {
+    seg($('#ltabs'), LT, APP.curL, setL);
+    for (const [label, xs] of LTG) $(`#ltabs [data-k="${xs[0][0]}"]`).insertAdjacentHTML('beforebegin', `<span class="lt-g" aria-hidden="true">${label}</span>`);
+  }
   if (k === 'plan' || k === 'method') shared.labSections();
   if (k === 'runs') tabMod.wireRunHistory();
   if (org) tabMod.labGraphSetup(k, H.agency);

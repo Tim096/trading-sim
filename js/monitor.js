@@ -201,8 +201,10 @@ function drawVerdict({SV,off,rk,reds,errs,hr,l1hold,ovn}){
  if(!PUB){
   if(today&&reds)todo.push([`策略看板有 ${reds} 項紅燈`,go('vtab','strategies')]);
   loud.forEach(([x,f])=>todo.push([`${name(x)}：${zh(f.note)||'失敗'}`,go('open-step',x[0])]));
+  const aiSkipped=SV.filter(([x,f])=>AI_STEPS.has(x[5])&&f.s==='skipped'&&!f.t).length;
   if(quiet.length&&today&&OPS?.trader_enabled===true)todo.push([`股票 AI 操盤手有 ${quiet.length} 步沒有回報`,go('jump','#today')]);
-  else if(quiet.length)info.push(today&&OPS?.trader_enabled===false?`股票 AI 操盤手關閉中，相關 ${quiet.length} 步不會執行`:`股票 AI 操盤手 ${quiet.length} 步沒有回報，關閉時屬正常`);
+  else if(today&&OPS?.trader_enabled===false&&aiSkipped)info.push(`股票 AI 操盤手關閉中，相關 ${aiSkipped} 步不會執行`);
+  else if(quiet.length)info.push(`股票 AI 操盤手 ${quiet.length} 步沒有回報，關閉時屬正常`);
   if(today&&OPS?.stock_monitors_enabled===false)info.push('股票紙上監看已停用（保留期貨即時行情與網站）');
   if(today&&OPS?.halted)memo.push('期貨全停開啟中，不會開新倉');
  }
@@ -386,6 +388,7 @@ function render(){
  const fdn=new Date(),td=`${fdn.getFullYear()}-${String(fdn.getMonth()+1).padStart(2,"0")}-${String(fdn.getDate()).padStart(2,"0")}`,past=APP.selDay<td;
  const off=!!(MS&&(MS.date===APP.selDay&&MS.closed||(MS.closed_days||[]).includes(APP.selDay)));   // 休市日(含回看過去的休市日):排程本來就停,沒回報不算故障
  const monOff=!PUB&&APP.selDay===td&&OPS?.stock_monitors_enabled===false;
+ const aiOff=!PUB&&APP.selDay===td&&OPS?.trader_enabled===false;
  const FS={done:['已完成','t-ok'],running:['進行中','t-info'],waiting:['待命','t-info'],failed:['故障','t-risk'],skipped:['已略過','t-disp'],pending:['待執行',''],none:['無紀錄','']};
  // 每筆單歸到第一張符合的單據卡
  const OB=new Map();(TRD&&TRD.orders||[]).forEach(o=>{const x=S.find(x=>x[7]&&x[7].s.includes(o.session)&&x[7].f(o));if(x){if(!OB.has(x))OB.set(x,[]);OB.get(x).push(o)}});
@@ -410,6 +413,7 @@ function render(){
   let note=(s==='failed'?of('failed'):L).map(e=>e.note).filter(Boolean).join(';');
   if(off&&s==='pending'){s='skipped';note='休市,不跑'}
   else if(monOff&&MON_STEPS.has(x[5]||x[0])&&s==='pending'){s='skipped';note='股票紙上監看已停用，不跑'}
+  else if(aiOff&&AI_STEPS.has(x[5])&&s==='pending'){s='skipped';note='股票 AI 操盤手關閉中，不跑'}
   else if(FL&&(s==='pending'&&(past||hm>=x[4][0]))){s='failed';note='時間已過,沒有任何回報(程式沒跑?)'}
   else if(FL&&(s==='running'||s==='waiting')&&(past||hm>=x[4][1])){s=off?'skipped':'failed';note=(off?'休市,之後沒有回報':'逾時未完成')+(note?':'+note:'')}
   return {s,note,t:L.map(e=>e.t).sort().pop()}});
